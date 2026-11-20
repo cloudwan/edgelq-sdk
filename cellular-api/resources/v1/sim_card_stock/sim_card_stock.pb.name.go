@@ -46,8 +46,8 @@ var (
 	_ = &meta.Meta{}
 )
 
-var simCardStock_RegexpId = regexp.MustCompile("^(?P<sim_card_stock_id>\\d{19})$")
-var regexPath = regexp.MustCompile("^simCardStocks/(?P<sim_card_stock_id>-|\\d{19})$")
+var simCardStock_RegexpId = regexp.MustCompile("^(?P<sim_card_stock_id>\\d{19,20})$")
+var regexPath = regexp.MustCompile("^simCardStocks/(?P<sim_card_stock_id>-|\\d{19,20})$")
 
 func (r *SimCardStock) MaybePopulateDefaults() error {
 	simCardStockInterface := interface{}(r)

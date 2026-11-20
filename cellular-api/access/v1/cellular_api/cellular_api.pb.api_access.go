@@ -9,11 +9,13 @@ import (
 
 	bundle_access "github.com/cloudwan/edgelq-sdk/cellular-api/access/v1/bundle"
 	contract_access "github.com/cloudwan/edgelq-sdk/cellular-api/access/v1/contract"
+	rate_plan_access "github.com/cloudwan/edgelq-sdk/cellular-api/access/v1/rate_plan"
 	sim_card_access "github.com/cloudwan/edgelq-sdk/cellular-api/access/v1/sim_card"
 	sim_card_stock_access "github.com/cloudwan/edgelq-sdk/cellular-api/access/v1/sim_card_stock"
 	cellular_api_client "github.com/cloudwan/edgelq-sdk/cellular-api/client/v1/cellular_api"
 	bundle "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/bundle"
 	contract "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/contract"
+	rate_plan "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/rate_plan"
 	sim_card "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/sim_card"
 	sim_card_stock "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/sim_card_stock"
 )
@@ -23,6 +25,7 @@ type CellularApiApiAccess interface {
 
 	bundle.BundleAccess
 	contract.ContractAccess
+	rate_plan.RatePlanAccess
 	sim_card.SimCardAccess
 	sim_card_stock.SimCardStockAccess
 }
@@ -32,6 +35,7 @@ type apiCellularApiAccess struct {
 
 	bundle.BundleAccess
 	contract.ContractAccess
+	rate_plan.RatePlanAccess
 	sim_card.SimCardAccess
 	sim_card_stock.SimCardStockAccess
 }
@@ -40,6 +44,7 @@ func NewApiAccess(client cellular_api_client.CellularApiClient) CellularApiApiAc
 
 	bundleAccess := bundle_access.NewApiBundleAccess(client)
 	contractAccess := contract_access.NewApiContractAccess(client)
+	ratePlanAccess := rate_plan_access.NewApiRatePlanAccess(client)
 	simCardAccess := sim_card_access.NewApiSimCardAccess(client)
 	simCardStockAccess := sim_card_stock_access.NewApiSimCardStockAccess(client)
 
@@ -48,12 +53,14 @@ func NewApiAccess(client cellular_api_client.CellularApiClient) CellularApiApiAc
 
 			bundle.AsAnyCastAccess(bundleAccess),
 			contract.AsAnyCastAccess(contractAccess),
+			rate_plan.AsAnyCastAccess(ratePlanAccess),
 			sim_card.AsAnyCastAccess(simCardAccess),
 			sim_card_stock.AsAnyCastAccess(simCardStockAccess),
 		),
 
 		BundleAccess:       bundleAccess,
 		ContractAccess:     contractAccess,
+		RatePlanAccess:     ratePlanAccess,
 		SimCardAccess:      simCardAccess,
 		SimCardStockAccess: simCardStockAccess,
 	}

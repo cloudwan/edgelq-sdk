@@ -43,6 +43,7 @@ var (
 	deleteContractDescriptor         *DeleteContractDescriptor
 	subscribeCarrierEventsDescriptor *SubscribeCarrierEventsDescriptor
 	listBundleProductsDescriptor     *ListBundleProductsDescriptor
+	searchCarrierSimsDescriptor      *SearchCarrierSimsDescriptor
 )
 
 type GetContractDescriptor struct{}
@@ -2112,6 +2113,205 @@ func GetListBundleProductsDescriptor() *ListBundleProductsDescriptor {
 	return listBundleProductsDescriptor
 }
 
+type SearchCarrierSimsDescriptor struct{}
+
+type SearchCarrierSimsDescriptorClientMsgHandle struct{}
+
+type SearchCarrierSimsDescriptorServerMsgHandle struct{}
+
+func (d *SearchCarrierSimsDescriptor) NewEmptyClientMsg() proto.Message {
+	return &SearchCarrierSimsRequest{}
+}
+
+func (d *SearchCarrierSimsDescriptor) NewEmptyServerMsg() proto.Message {
+	return &SearchCarrierSimsResponse{}
+}
+
+func (d *SearchCarrierSimsDescriptor) IsUnary() bool {
+	return true
+}
+
+func (d *SearchCarrierSimsDescriptor) IsClientStream() bool {
+	return false
+}
+
+func (d *SearchCarrierSimsDescriptor) IsServerStream() bool {
+	return false
+}
+
+func (d *SearchCarrierSimsDescriptor) IsCollection() bool {
+	return false
+}
+
+func (d *SearchCarrierSimsDescriptor) IsPlural() bool {
+	return false
+}
+
+func (d *SearchCarrierSimsDescriptor) HasResource() bool {
+	return true
+}
+
+func (d *SearchCarrierSimsDescriptor) RequestHasResourceBody() bool {
+	return false
+}
+
+func (d *SearchCarrierSimsDescriptor) GetVerb() string {
+	return "searchCarrierSims"
+}
+
+func (d *SearchCarrierSimsDescriptor) GetMethodName() string {
+	return "SearchCarrierSims"
+}
+
+func (d *SearchCarrierSimsDescriptor) GetFullMethodName() string {
+	return "/ntt.cellular_api.v1.ContractService/SearchCarrierSims"
+}
+
+func (d *SearchCarrierSimsDescriptor) GetProtoPkgName() string {
+	return "ntt.cellular_api.v1"
+}
+
+func (d *SearchCarrierSimsDescriptor) GetApiName() string {
+	return "ContractService"
+}
+
+func (d *SearchCarrierSimsDescriptor) GetServiceDomain() string {
+	return "cellular-api.edgelq.com"
+}
+
+func (d *SearchCarrierSimsDescriptor) GetServiceVersion() string {
+	return "v1"
+}
+
+func (d *SearchCarrierSimsDescriptor) GetApiDescriptor() gotenclient.ApiDescriptor {
+	return contractServiceDescriptor
+}
+
+func (d *SearchCarrierSimsDescriptor) GetResourceDescriptor() gotenresource.Descriptor {
+	return contract.GetDescriptor()
+}
+
+func (d *SearchCarrierSimsDescriptor) GetClientMsgReflectHandle() gotenclient.MethodMsgHandle {
+	return &SearchCarrierSimsDescriptorClientMsgHandle{}
+}
+
+func (d *SearchCarrierSimsDescriptor) GetServerMsgReflectHandle() gotenclient.MethodMsgHandle {
+	return &SearchCarrierSimsDescriptorServerMsgHandle{}
+}
+
+func (h *SearchCarrierSimsDescriptorClientMsgHandle) ExtractResourceName(msg proto.Message) gotenresource.Name {
+	typedMsg := msg.(*SearchCarrierSimsRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceName(*SearchCarrierSimsRequest) *contract.Name
+	})
+	if ok {
+		return override.OverrideExtractResourceName(typedMsg)
+	}
+	{
+		if name := typedMsg.GetName(); name != nil {
+			return name
+		}
+	}
+	return (*contract.Name)(nil)
+}
+
+func (h *SearchCarrierSimsDescriptorClientMsgHandle) ExtractResourceNames(msg proto.Message) gotenresource.NameList {
+	typedMsg := msg.(*SearchCarrierSimsRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceNames(*SearchCarrierSimsRequest) []*contract.Name
+	})
+	if ok {
+		return contract.ContractNameList(override.OverrideExtractResourceNames(typedMsg))
+	}
+	return nil
+}
+
+func (h *SearchCarrierSimsDescriptorClientMsgHandle) ExtractCollectionName(msg proto.Message) gotenresource.Name {
+	return nil
+}
+
+func (h *SearchCarrierSimsDescriptorClientMsgHandle) ExtractResourceBody(msg proto.Message) gotenresource.Resource {
+	typedMsg := msg.(*SearchCarrierSimsRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBody(*SearchCarrierSimsRequest) *contract.Contract
+	})
+	if ok {
+		return override.OverrideExtractResourceBody(typedMsg)
+	}
+	return nil
+}
+
+func (h *SearchCarrierSimsDescriptorClientMsgHandle) ExtractResourceBodies(msg proto.Message) gotenresource.ResourceList {
+	typedMsg := msg.(*SearchCarrierSimsRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBodies(*SearchCarrierSimsRequest) []*contract.Contract
+	})
+	if ok {
+		return contract.ContractList(override.OverrideExtractResourceBodies(typedMsg))
+	}
+	return nil
+}
+
+func (h *SearchCarrierSimsDescriptorServerMsgHandle) ExtractResourceName(msg proto.Message) gotenresource.Name {
+	typedMsg := msg.(*SearchCarrierSimsResponse)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceName(*SearchCarrierSimsResponse) *contract.Name
+	})
+	if ok {
+		return override.OverrideExtractResourceName(typedMsg)
+	}
+	return nil
+}
+
+func (h *SearchCarrierSimsDescriptorServerMsgHandle) ExtractResourceNames(msg proto.Message) gotenresource.NameList {
+	typedMsg := msg.(*SearchCarrierSimsResponse)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceNames(*SearchCarrierSimsResponse) []*contract.Name
+	})
+	if ok {
+		return contract.ContractNameList(override.OverrideExtractResourceNames(typedMsg))
+	}
+	return nil
+}
+
+func (h *SearchCarrierSimsDescriptorServerMsgHandle) ExtractCollectionName(msg proto.Message) gotenresource.Name {
+	return nil
+}
+
+func (h *SearchCarrierSimsDescriptorServerMsgHandle) ExtractResourceBody(msg proto.Message) gotenresource.Resource {
+	typedMsg := msg.(*SearchCarrierSimsResponse)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBody(*SearchCarrierSimsResponse) *contract.Contract
+	})
+	if ok {
+		return override.OverrideExtractResourceBody(typedMsg)
+	}
+	return nil
+}
+
+func (h *SearchCarrierSimsDescriptorServerMsgHandle) ExtractResourceBodies(msg proto.Message) gotenresource.ResourceList {
+	typedMsg := msg.(*SearchCarrierSimsResponse)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBodies(*SearchCarrierSimsResponse) []*contract.Contract
+	})
+	if ok {
+		return contract.ContractList(override.OverrideExtractResourceBodies(typedMsg))
+	}
+	return nil
+}
+
+func GetSearchCarrierSimsDescriptor() *SearchCarrierSimsDescriptor {
+	return searchCarrierSimsDescriptor
+}
+
 type ContractServiceDescriptor struct{}
 
 func (d *ContractServiceDescriptor) AllMethodDescriptors() []gotenclient.MethodDescriptor {
@@ -2126,6 +2326,7 @@ func (d *ContractServiceDescriptor) AllMethodDescriptors() []gotenclient.MethodD
 		deleteContractDescriptor,
 		subscribeCarrierEventsDescriptor,
 		listBundleProductsDescriptor,
+		searchCarrierSimsDescriptor,
 	}
 }
 
@@ -2165,6 +2366,7 @@ func initDescriptors() {
 	deleteContractDescriptor = &DeleteContractDescriptor{}
 	subscribeCarrierEventsDescriptor = &SubscribeCarrierEventsDescriptor{}
 	listBundleProductsDescriptor = &ListBundleProductsDescriptor{}
+	searchCarrierSimsDescriptor = &SearchCarrierSimsDescriptor{}
 	gotenclient.GetRegistry().RegisterApiDescriptor(contractServiceDescriptor)
 	gotenclient.GetRegistry().RegisterMethodDescriptor(getContractDescriptor)
 	gotenclient.GetRegistry().RegisterMethodDescriptor(batchGetContractsDescriptor)
@@ -2176,6 +2378,7 @@ func initDescriptors() {
 	gotenclient.GetRegistry().RegisterMethodDescriptor(deleteContractDescriptor)
 	gotenclient.GetRegistry().RegisterMethodDescriptor(subscribeCarrierEventsDescriptor)
 	gotenclient.GetRegistry().RegisterMethodDescriptor(listBundleProductsDescriptor)
+	gotenclient.GetRegistry().RegisterMethodDescriptor(searchCarrierSimsDescriptor)
 }
 
 func init() {

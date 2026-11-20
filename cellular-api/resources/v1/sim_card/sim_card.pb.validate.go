@@ -58,6 +58,12 @@ func (obj *SimCard) GotenValidate() error {
 			return gotenvalidate.NewValidationError("SimCard", "metadata", obj.Metadata, "nested object validation failed", err)
 		}
 	}
+	{
+		rlen := utf8.RuneCountInString(obj.ExternalReference)
+		if rlen > 255 {
+			return gotenvalidate.NewValidationError("SimCard", "externalReference", obj.ExternalReference, "field must contain at most 255 characters", nil)
+		}
+	}
 	if subobj, ok := interface{}(obj.BundleRequest).(gotenvalidate.Validator); ok {
 		if err := subobj.GotenValidate(); err != nil {
 			return gotenvalidate.NewValidationError("SimCard", "bundleRequest", obj.BundleRequest, "nested object validation failed", err)
@@ -93,12 +99,40 @@ func (obj *SimCard_Status) GotenValidate() error {
 			}
 		}
 	}
+	if subobj, ok := interface{}(obj.Terms).(gotenvalidate.Validator); ok {
+		if err := subobj.GotenValidate(); err != nil {
+			return gotenvalidate.NewValidationError("Status", "terms", obj.Terms, "nested object validation failed", err)
+		}
+	}
+	if subobj, ok := interface{}(obj.ExternalReference).(gotenvalidate.Validator); ok {
+		if err := subobj.GotenValidate(); err != nil {
+			return gotenvalidate.NewValidationError("Status", "externalReference", obj.ExternalReference, "nested object validation failed", err)
+		}
+	}
 	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
 		return cvobj.GotenCustomValidate()
 	}
 	return nil
 }
 func (obj *SimCard_Status_Bundle) GotenValidate() error {
+	if obj == nil {
+		return nil
+	}
+	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
+		return cvobj.GotenCustomValidate()
+	}
+	return nil
+}
+func (obj *SimCard_Status_Terms) GotenValidate() error {
+	if obj == nil {
+		return nil
+	}
+	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
+		return cvobj.GotenCustomValidate()
+	}
+	return nil
+}
+func (obj *SimCard_Status_ExternalReference) GotenValidate() error {
 	if obj == nil {
 		return nil
 	}

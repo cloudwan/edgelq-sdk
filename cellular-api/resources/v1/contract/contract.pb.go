@@ -63,12 +63,77 @@ type Contract struct {
 	// services by higher ones).
 	Metadata *meta.Meta `protobuf:"bytes,2,opt,name=metadata,proto3" json:"metadata,omitempty"`
 	RatePlan string     `protobuf:"bytes,3,opt,name=rate_plan,json=ratePlan,proto3" json:"rate_plan,omitempty"`
+	// ServiceProfile names the carrier's profile subscriptions on this agreement
+	// are opened with.
+	//
+	// The carrier has three distinct things here and they are easy to conflate:
+	//
+	//   - a rate plan (tariff) is how charges are calculated, and is what
+	//     rate_plan above carries and what the activate body validates as
+	//     tariffName;
+	//   - a service pack is the set of services and options a SIM may use;
+	//   - a service profile names one pack and one plan together, plus the
+	//     allow/deny and usage limits applied on top.
+	//
+	// So a profile is not a second axis beside the plan -- it contains the plan.
+	// The pack is never ours to set: it is chosen once, in the carrier's console,
+	// when someone creates a profile, and their documentation says a profile's
+	// pack and plan cannot be changed afterwards. Nothing in this schema carries
+	// a pack, because there is nothing we could do with one.
+	//
+	// Empty sends nothing, which is the normal case: on the accounts we have
+	// seen, activating on a plan attaches that plan's profile by itself. This
+	// field is for an account where one plan carries several profiles. The
+	// provider documents it as optional on activate and as mutually exclusive
+	// with an explicit options list, so an agreement that names no profile must
+	// omit it rather than send a blank one.
+	//
+	// Field 10 because 4 was used and removed before this schema was published.
+	ServiceProfile string `protobuf:"bytes,10,opt,name=service_profile,json=serviceProfile,proto3" json:"service_profile,omitempty"`
+	// BundleProductId is the product of a SimCard bundle_request that names none.
+	// A Transatel OCS product ID, such as WW_IOT_STACK_RBRP_EUROPE_200GB. Empty:
+	// such a request is refused. A SIM with no bundle_request gets no bundle,
+	// whatever this holds.
+	//
+	// Only for a SIM on bundle pricing, which on Transatel's Capped Plans offer
+	// is an option the subscription carries, not a property of the rate plan:
+	// the same plan runs pay per use too. A SIM on bundle pricing with no bundle
+	// passes no traffic; a SIM on pay per use cannot hold one. See
+	// docs/bundles.md.
+	//
+	// Read when the request is carried out, so changing it changes what later
+	// requests get and orders nothing for a SIM already holding its bundle.
+	BundleProductId string `protobuf:"bytes,12,opt,name=bundle_product_id,json=bundleProductId,proto3" json:"bundle_product_id,omitempty"`
+	// EsimSpn is the Service Provider Network name the eSIM profiles issued under
+	// this agreement report on the device.
+	//
+	// Not cosmetic, and not derivable from the carrier's own name: management
+	// platforms match profiles on this string literally, and a profile sold by
+	// one brand routinely reports another -- Transatel's report "eSIM". A wrong
+	// value does not fail loudly, it silently matches no profile, or worse, the
+	// wrong one on a eUICC carrying several.
+	//
+	// It lives here rather than in a consumer's deployment configuration because
+	// it is a property of the agreement: every profile on this contract reports
+	// the same name, and two tenants drawing on this contract cannot disagree
+	// about it. Empty leaves the consumer on whatever default it was configured
+	// with.
+	EsimSpn string `protobuf:"bytes,8,opt,name=esim_spn,json=esimSpn,proto3" json:"esim_spn,omitempty"`
 	// AccountReference is the carrier's own identifier for the account this
 	// agreement draws on. Transatel calls it the mvnoRef.
 	//
 	// Sent in OCS orders, for example M2MA_WW_TSL_GSUK. Optional. Required to
 	// order bundles. Transatel Contracts only: letters, digits, _ and -, at
 	// most 64.
+	//
+	// Scopes a fleet search to one account. Empty searches whatever account the
+	// API credentials land in, which is what a fleet search did before the field
+	// existed and is correct wherever those credentials serve one account -- so
+	// for a fleet search this is a narrowing, not a requirement.
+	//
+	// It is not the tenant boundary. Several of our projects share one account
+	// and are separated by the carrier's groups; see SearchCarrierSimsRequest,
+	// which requires those and refuses without them.
 	AccountReference string `protobuf:"bytes,9,opt,name=account_reference,json=accountReference,proto3" json:"account_reference,omitempty"`
 	// BundleCatalog is the carrier's catalogue the product is looked up in, and
 	// asked what ordering it would do. Transatel calls it the class of service:
@@ -76,10 +141,8 @@ type Contract struct {
 	//
 	// Optional. Transatel Contracts only: letters, digits, _ and -, at most 64.
 	BundleCatalog string `protobuf:"bytes,13,opt,name=bundle_catalog,json=bundleCatalog,proto3" json:"bundle_catalog,omitempty"`
-	// Field 14: 8 to 13 belong to the eSIM and bundle fields of
-	// cloudwan/edgelq#1314, so the two can merge in either order. 9
-	// (account_reference) and 13 (bundle_catalog) are declared here with its
-	// names and meaning; 8 and 10 to 12 are still free for it.
+	// Field 14: 8 to 13 are held for the eSIM and bundle fields of this
+	// message.
 	Status *Contract_Status `protobuf:"bytes,14,opt,name=status,proto3" json:"status,omitempty"`
 	// CarrierAccount contains api credential for backend to call each carrier
 	// APIs, therefore it is packed as a Secret resource (for Transatel, the
@@ -207,6 +270,27 @@ func (m *Contract) GetRatePlan() string {
 	return ""
 }
 
+func (m *Contract) GetServiceProfile() string {
+	if m != nil {
+		return m.ServiceProfile
+	}
+	return ""
+}
+
+func (m *Contract) GetBundleProductId() string {
+	if m != nil {
+		return m.BundleProductId
+	}
+	return ""
+}
+
+func (m *Contract) GetEsimSpn() string {
+	if m != nil {
+		return m.EsimSpn
+	}
+	return ""
+}
+
 func (m *Contract) GetAccountReference() string {
 	if m != nil {
 		return m.AccountReference
@@ -277,6 +361,27 @@ func (m *Contract) SetRatePlan(fv string) {
 		panic(fmt.Errorf("can't set %s on nil %s", "RatePlan", "Contract"))
 	}
 	m.RatePlan = fv
+}
+
+func (m *Contract) SetServiceProfile(fv string) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "ServiceProfile", "Contract"))
+	}
+	m.ServiceProfile = fv
+}
+
+func (m *Contract) SetBundleProductId(fv string) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "BundleProductId", "Contract"))
+	}
+	m.BundleProductId = fv
+}
+
+func (m *Contract) SetEsimSpn(fv string) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "EsimSpn", "Contract"))
+	}
+	m.EsimSpn = fv
 }
 
 func (m *Contract) SetAccountReference(fv string) {
@@ -645,14 +750,21 @@ var edgelq_cellular_api_proto_v1_contract_proto_rawDesc = []byte{
 	0x69, 0x6f, 0x6e, 0x73, 0x2f, 0x6d, 0x75, 0x6c, 0x74, 0x69, 0x5f, 0x72, 0x65, 0x67, 0x69, 0x6f,
 	0x6e, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x1a, 0x16, 0x67, 0x6f, 0x74, 0x65, 0x6e, 0x2f, 0x74,
 	0x79, 0x70, 0x65, 0x73, 0x2f, 0x6d, 0x65, 0x74, 0x61, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x22,
-	0xa3, 0x08, 0x0a, 0x08, 0x43, 0x6f, 0x6e, 0x74, 0x72, 0x61, 0x63, 0x74, 0x12, 0x24, 0x0a, 0x04,
+	0x93, 0x09, 0x0a, 0x08, 0x43, 0x6f, 0x6e, 0x74, 0x72, 0x61, 0x63, 0x74, 0x12, 0x24, 0x0a, 0x04,
 	0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x42, 0x10, 0xb2, 0xda, 0x21, 0x0c,
 	0x0a, 0x0a, 0x0a, 0x08, 0x43, 0x6f, 0x6e, 0x74, 0x72, 0x61, 0x63, 0x74, 0x52, 0x04, 0x6e, 0x61,
 	0x6d, 0x65, 0x12, 0x2d, 0x0a, 0x08, 0x6d, 0x65, 0x74, 0x61, 0x64, 0x61, 0x74, 0x61, 0x18, 0x02,
 	0x20, 0x01, 0x28, 0x0b, 0x32, 0x11, 0x2e, 0x67, 0x6f, 0x74, 0x65, 0x6e, 0x2e, 0x74, 0x79, 0x70,
 	0x65, 0x73, 0x2e, 0x4d, 0x65, 0x74, 0x61, 0x52, 0x08, 0x6d, 0x65, 0x74, 0x61, 0x64, 0x61, 0x74,
 	0x61, 0x12, 0x1b, 0x0a, 0x09, 0x72, 0x61, 0x74, 0x65, 0x5f, 0x70, 0x6c, 0x61, 0x6e, 0x18, 0x03,
-	0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x72, 0x61, 0x74, 0x65, 0x50, 0x6c, 0x61, 0x6e, 0x12, 0x2b,
+	0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x72, 0x61, 0x74, 0x65, 0x50, 0x6c, 0x61, 0x6e, 0x12, 0x27,
+	0x0a, 0x0f, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x5f, 0x70, 0x72, 0x6f, 0x66, 0x69, 0x6c,
+	0x65, 0x18, 0x0a, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0e, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65,
+	0x50, 0x72, 0x6f, 0x66, 0x69, 0x6c, 0x65, 0x12, 0x2a, 0x0a, 0x11, 0x62, 0x75, 0x6e, 0x64, 0x6c,
+	0x65, 0x5f, 0x70, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x5f, 0x69, 0x64, 0x18, 0x0c, 0x20, 0x01,
+	0x28, 0x09, 0x52, 0x0f, 0x62, 0x75, 0x6e, 0x64, 0x6c, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63,
+	0x74, 0x49, 0x64, 0x12, 0x19, 0x0a, 0x08, 0x65, 0x73, 0x69, 0x6d, 0x5f, 0x73, 0x70, 0x6e, 0x18,
+	0x08, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x65, 0x73, 0x69, 0x6d, 0x53, 0x70, 0x6e, 0x12, 0x2b,
 	0x0a, 0x11, 0x61, 0x63, 0x63, 0x6f, 0x75, 0x6e, 0x74, 0x5f, 0x72, 0x65, 0x66, 0x65, 0x72, 0x65,
 	0x6e, 0x63, 0x65, 0x18, 0x09, 0x20, 0x01, 0x28, 0x09, 0x52, 0x10, 0x61, 0x63, 0x63, 0x6f, 0x75,
 	0x6e, 0x74, 0x52, 0x65, 0x66, 0x65, 0x72, 0x65, 0x6e, 0x63, 0x65, 0x12, 0x25, 0x0a, 0x0e, 0x62,

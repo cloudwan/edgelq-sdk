@@ -101,3 +101,40 @@ func (obj *ListBundleProductsResponse_Product) GotenValidate() error {
 	}
 	return nil
 }
+func (obj *SearchCarrierSimsRequest) GotenValidate() error {
+	if obj == nil {
+		return nil
+	}
+	if len(obj.Groups) < 1 {
+		return gotenvalidate.NewValidationError("SearchCarrierSimsRequest", "groups", obj.Groups, "field must have at least 1 items", nil)
+	}
+	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
+		return cvobj.GotenCustomValidate()
+	}
+	return nil
+}
+func (obj *SearchCarrierSimsResponse) GotenValidate() error {
+	if obj == nil {
+		return nil
+	}
+	for idx, elem := range obj.Sims {
+		if subobj, ok := interface{}(elem).(gotenvalidate.Validator); ok {
+			if err := subobj.GotenValidate(); err != nil {
+				return gotenvalidate.NewValidationError("SearchCarrierSimsResponse", "sims", obj.Sims[idx], "nested object validation failed", err)
+			}
+		}
+	}
+	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
+		return cvobj.GotenCustomValidate()
+	}
+	return nil
+}
+func (obj *SearchCarrierSimsResponse_CarrierSim) GotenValidate() error {
+	if obj == nil {
+		return nil
+	}
+	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
+		return cvobj.GotenCustomValidate()
+	}
+	return nil
+}

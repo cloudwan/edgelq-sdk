@@ -36,3 +36,55 @@ message DeallocateRequest {
   // if unspecified, will try to transit to SUSPENDED
   ntt.cellular_api.carrier.SimState state = 3;
 }
+
+// A request message of the GetEsimProfile method.
+message GetEsimProfileRequest {
+  // Name of ntt.cellular_api.v1.SimCardStock
+  string name = 1;
+}
+
+// A request message of the ReleaseEsimProfile method.
+message ReleaseEsimProfileRequest {
+  // Name of ntt.cellular_api.v1.SimCardStock
+  string name = 1;
+
+  // eUICC to bind the profile to.
+  //
+  // Optional, and the reason this is called when a device is known: bound, the
+  // provider refuses to install the profile on any other chip. Left empty the
+  // profile joins the general pool, which is what a pallet of spares wants and
+  // what a named installation does not.
+  string eid = 2;
+}
+
+// An eSIM profile as the provider describes it.
+//
+// Shared by GetEsimProfile and ReleaseEsimProfile: a release is a read that
+// also changes something, and returning a different shape from the two would
+// make a caller hold two ideas of the same profile.
+message EsimProfile {
+  string iccid = 1;
+
+  // The provider's own lifecycle: available, allocated, released, downloaded,
+  // installed, enabled, disabled, deleted. A string rather than an enum because
+  // it is theirs -- a value we have not seen yet should arrive intact and be
+  // reported, not collapse into UNSPECIFIED and read as a missing field.
+  string status = 2;
+
+  string status_time = 3;
+
+  // The GSMA credential, 1$<SM-DP+ address>$<matching id>, which is what a
+  // device needs to fetch this profile.
+  //
+  // Empty until the profile is released: that is the threshold where it comes
+  // into existence, so an empty one on an available profile is ordinary and not
+  // a failure. Never stored by this service.
+  string activation_code = 4;
+
+  string matching_id = 5;
+
+  string smdp_address = 6;
+
+  // The eUICC the profile is bound to, when it is bound to one.
+  string eid = 7;
+}

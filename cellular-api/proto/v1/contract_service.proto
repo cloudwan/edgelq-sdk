@@ -434,4 +434,12 @@ service ContractService {
       post : "/v1/{name=contracts/*}:listBundleProducts"
     };
   }
+
+  // SearchCarrierSims
+  rpc SearchCarrierSims(SearchCarrierSimsRequest)
+      returns (SearchCarrierSimsResponse) {
+    option (google.api.http) = {
+      post : "/v1/{name=contracts/*}:searchCarrierSims"
+    };
+  }
 }

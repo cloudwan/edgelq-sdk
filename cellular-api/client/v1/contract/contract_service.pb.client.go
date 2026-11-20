@@ -59,6 +59,7 @@ type ContractServiceClient interface {
 	DeleteContract(ctx context.Context, in *DeleteContractRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	SubscribeCarrierEvents(ctx context.Context, in *SubscribeCarrierEventsRequest, opts ...grpc.CallOption) (SubscribeCarrierEventsClientStream, error)
 	ListBundleProducts(ctx context.Context, in *ListBundleProductsRequest, opts ...grpc.CallOption) (*ListBundleProductsResponse, error)
+	SearchCarrierSims(ctx context.Context, in *SearchCarrierSimsRequest, opts ...grpc.CallOption) (*SearchCarrierSimsResponse, error)
 }
 
 type client struct {
@@ -237,6 +238,15 @@ func (x *subscribeCarrierEventsSubscribeCarrierEventsClient) Recv() (*SubscribeC
 func (c *client) ListBundleProducts(ctx context.Context, in *ListBundleProductsRequest, opts ...grpc.CallOption) (*ListBundleProductsResponse, error) {
 	out := new(ListBundleProductsResponse)
 	err := c.cc.Invoke(ctx, "/ntt.cellular_api.v1.ContractService/ListBundleProducts", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *client) SearchCarrierSims(ctx context.Context, in *SearchCarrierSimsRequest, opts ...grpc.CallOption) (*SearchCarrierSimsResponse, error) {
+	out := new(SearchCarrierSimsResponse)
+	err := c.cc.Invoke(ctx, "/ntt.cellular_api.v1.ContractService/SearchCarrierSims", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}

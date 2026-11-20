@@ -8,6 +8,8 @@ import "edgelq-sdk/cellular-api/proto/v1/bundle_service.proto";
 import "edgelq-sdk/cellular-api/proto/v1/contract.proto";
 import "edgelq-sdk/cellular-api/proto/v1/contract_custom.proto";
 import "edgelq-sdk/cellular-api/proto/v1/contract_service.proto";
+import "edgelq-sdk/cellular-api/proto/v1/rate_plan.proto";
+import "edgelq-sdk/cellular-api/proto/v1/rate_plan_service.proto";
 import "edgelq-sdk/cellular-api/proto/v1/sim_card.proto";
 import "edgelq-sdk/cellular-api/proto/v1/sim_card_custom.proto";
 import "edgelq-sdk/cellular-api/proto/v1/sim_card_service.proto";

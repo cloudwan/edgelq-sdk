@@ -164,6 +164,10 @@ func (ResourceChangeLogPathSelectorAuthentication) Impersonation() ResourceChang
 	return ResourceChangeLogPathSelectorAuthenticationImpersonation{}
 }
 
+func (ResourceChangeLogPathSelectorAuthentication) UserTokenIssuer() ResourceChangeLogPathSelectorAuthenticationUserTokenIssuer {
+	return ResourceChangeLogPathSelectorAuthenticationUserTokenIssuer{}
+}
+
 type ResourceChangeLogPathSelectorAuthenticationPrincipal struct{}
 
 func (ResourceChangeLogPathSelectorAuthenticationPrincipal) FieldPath() *ResourceChangeLog_FieldSubPath {
@@ -418,6 +422,23 @@ func (s ResourceChangeLogPathSelectorAuthenticationImpersonationSignedInUserComp
 }
 
 func (s ResourceChangeLogPathSelectorAuthenticationImpersonationSignedInUserCompanyId) WithArrayOfValues(values []string) *ResourceChangeLog_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ResourceChangeLog_FieldSubPathArrayOfValues)
+}
+
+type ResourceChangeLogPathSelectorAuthenticationUserTokenIssuer struct{}
+
+func (ResourceChangeLogPathSelectorAuthenticationUserTokenIssuer) FieldPath() *ResourceChangeLog_FieldSubPath {
+	return &ResourceChangeLog_FieldSubPath{
+		selector: ResourceChangeLog_FieldPathSelectorAuthentication,
+		subPath:  common.NewAuthenticationFieldPathBuilder().UserTokenIssuer().FieldPath(),
+	}
+}
+
+func (s ResourceChangeLogPathSelectorAuthenticationUserTokenIssuer) WithValue(value string) *ResourceChangeLog_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ResourceChangeLog_FieldSubPathValue)
+}
+
+func (s ResourceChangeLogPathSelectorAuthenticationUserTokenIssuer) WithArrayOfValues(values []string) *ResourceChangeLog_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ResourceChangeLog_FieldSubPathArrayOfValues)
 }
 

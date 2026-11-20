@@ -36,6 +36,15 @@ func (ContractFieldPathBuilder) Metadata() ContractPathSelectorMetadata {
 func (ContractFieldPathBuilder) RatePlan() ContractPathSelectorRatePlan {
 	return ContractPathSelectorRatePlan{}
 }
+func (ContractFieldPathBuilder) ServiceProfile() ContractPathSelectorServiceProfile {
+	return ContractPathSelectorServiceProfile{}
+}
+func (ContractFieldPathBuilder) BundleProductId() ContractPathSelectorBundleProductId {
+	return ContractPathSelectorBundleProductId{}
+}
+func (ContractFieldPathBuilder) EsimSpn() ContractPathSelectorEsimSpn {
+	return ContractPathSelectorEsimSpn{}
+}
 func (ContractFieldPathBuilder) AccountReference() ContractPathSelectorAccountReference {
 	return ContractPathSelectorAccountReference{}
 }
@@ -765,6 +774,48 @@ func (s ContractPathSelectorRatePlan) WithValue(value string) *Contract_FieldTer
 }
 
 func (s ContractPathSelectorRatePlan) WithArrayOfValues(values []string) *Contract_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Contract_FieldTerminalPathArrayOfValues)
+}
+
+type ContractPathSelectorServiceProfile struct{}
+
+func (ContractPathSelectorServiceProfile) FieldPath() *Contract_FieldTerminalPath {
+	return &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorServiceProfile}
+}
+
+func (s ContractPathSelectorServiceProfile) WithValue(value string) *Contract_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*Contract_FieldTerminalPathValue)
+}
+
+func (s ContractPathSelectorServiceProfile) WithArrayOfValues(values []string) *Contract_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Contract_FieldTerminalPathArrayOfValues)
+}
+
+type ContractPathSelectorBundleProductId struct{}
+
+func (ContractPathSelectorBundleProductId) FieldPath() *Contract_FieldTerminalPath {
+	return &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorBundleProductId}
+}
+
+func (s ContractPathSelectorBundleProductId) WithValue(value string) *Contract_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*Contract_FieldTerminalPathValue)
+}
+
+func (s ContractPathSelectorBundleProductId) WithArrayOfValues(values []string) *Contract_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Contract_FieldTerminalPathArrayOfValues)
+}
+
+type ContractPathSelectorEsimSpn struct{}
+
+func (ContractPathSelectorEsimSpn) FieldPath() *Contract_FieldTerminalPath {
+	return &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorEsimSpn}
+}
+
+func (s ContractPathSelectorEsimSpn) WithValue(value string) *Contract_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*Contract_FieldTerminalPathValue)
+}
+
+func (s ContractPathSelectorEsimSpn) WithArrayOfValues(values []string) *Contract_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*Contract_FieldTerminalPathArrayOfValues)
 }
 

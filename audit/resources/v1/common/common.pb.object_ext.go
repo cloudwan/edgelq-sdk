@@ -82,6 +82,9 @@ func (o *Authentication) MakeDiffFieldMask(other *Authentication) *Authenticatio
 			}
 		}
 	}
+	if o.GetUserTokenIssuer() != other.GetUserTokenIssuer() {
+		res.Paths = append(res.Paths, &Authentication_FieldTerminalPath{selector: Authentication_FieldPathSelectorUserTokenIssuer})
+	}
 	return res
 }
 
@@ -98,6 +101,7 @@ func (o *Authentication) Clone() *Authentication {
 	result.PrincipalType = o.PrincipalType
 	result.User = o.User.Clone()
 	result.Impersonation = o.Impersonation.Clone()
+	result.UserTokenIssuer = o.UserTokenIssuer
 	return result
 }
 
@@ -120,6 +124,7 @@ func (o *Authentication) Merge(source *Authentication) {
 		}
 		o.Impersonation.Merge(source.GetImpersonation())
 	}
+	o.UserTokenIssuer = source.GetUserTokenIssuer()
 }
 
 func (o *Authentication) MergeRaw(source gotenobject.GotenObjectExt) {

@@ -33,6 +33,9 @@ func (AuthenticationFieldPathBuilder) User() AuthenticationPathSelectorUser {
 func (AuthenticationFieldPathBuilder) Impersonation() AuthenticationPathSelectorImpersonation {
 	return AuthenticationPathSelectorImpersonation{}
 }
+func (AuthenticationFieldPathBuilder) UserTokenIssuer() AuthenticationPathSelectorUserTokenIssuer {
+	return AuthenticationPathSelectorUserTokenIssuer{}
+}
 
 type AuthenticationPathSelectorPrincipal struct{}
 
@@ -309,6 +312,20 @@ func (s AuthenticationPathSelectorImpersonationSignedInUserCompanyId) WithValue(
 
 func (s AuthenticationPathSelectorImpersonationSignedInUserCompanyId) WithArrayOfValues(values []string) *Authentication_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*Authentication_FieldSubPathArrayOfValues)
+}
+
+type AuthenticationPathSelectorUserTokenIssuer struct{}
+
+func (AuthenticationPathSelectorUserTokenIssuer) FieldPath() *Authentication_FieldTerminalPath {
+	return &Authentication_FieldTerminalPath{selector: Authentication_FieldPathSelectorUserTokenIssuer}
+}
+
+func (s AuthenticationPathSelectorUserTokenIssuer) WithValue(value string) *Authentication_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*Authentication_FieldTerminalPathValue)
+}
+
+func (s AuthenticationPathSelectorUserTokenIssuer) WithArrayOfValues(values []string) *Authentication_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Authentication_FieldTerminalPathArrayOfValues)
 }
 
 type UserIdentityFieldPathBuilder struct{}

@@ -47,7 +47,7 @@ var (
 )
 
 var bundle_RegexpId = regexp.MustCompile("^(?P<bundle_id>[a-z0-9][a-z0-9\\-]{0,62}[a-z0-9])$")
-var regexPath_Project_Region_SimCard = regexp.MustCompile("^projects/(?P<project_id>-|[\\w][\\w.-]{0,127})/regions/(?P<region_id>-|[a-z][a-z0-9\\-]{0,28}[a-z0-9])/simCards/(?P<sim_card_id>-|\\d{19})/bundles/(?P<bundle_id>-|[a-z0-9][a-z0-9\\-]{0,62}[a-z0-9])$")
+var regexPath_Project_Region_SimCard = regexp.MustCompile("^projects/(?P<project_id>-|[\\w][\\w.-]{0,127})/regions/(?P<region_id>-|[a-z][a-z0-9\\-]{0,28}[a-z0-9])/simCards/(?P<sim_card_id>-|\\d{19,20})/bundles/(?P<bundle_id>-|[a-z0-9][a-z0-9\\-]{0,62}[a-z0-9])$")
 
 func (r *Bundle) MaybePopulateDefaults() error {
 	bundleInterface := interface{}(r)

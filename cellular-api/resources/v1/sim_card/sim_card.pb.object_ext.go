@@ -84,6 +84,12 @@ func (o *SimCard) MakeDiffFieldMask(other *SimCard) *SimCard_FieldMask {
 	if o.GetRatePlan() != other.GetRatePlan() {
 		res.Paths = append(res.Paths, &SimCard_FieldTerminalPath{selector: SimCard_FieldPathSelectorRatePlan})
 	}
+	if o.GetServiceProfile() != other.GetServiceProfile() {
+		res.Paths = append(res.Paths, &SimCard_FieldTerminalPath{selector: SimCard_FieldPathSelectorServiceProfile})
+	}
+	if o.GetExternalReference() != other.GetExternalReference() {
+		res.Paths = append(res.Paths, &SimCard_FieldTerminalPath{selector: SimCard_FieldPathSelectorExternalReference})
+	}
 	{
 		subMask := o.GetBundleRequest().MakeDiffFieldMask(other.GetBundleRequest())
 		if subMask.IsFull() {
@@ -139,6 +145,8 @@ func (o *SimCard) Clone() *SimCard {
 	}
 	result.Imsi = o.Imsi
 	result.RatePlan = o.RatePlan
+	result.ServiceProfile = o.ServiceProfile
+	result.ExternalReference = o.ExternalReference
 	result.BundleRequest = o.BundleRequest.Clone()
 	result.Status = o.Status.Clone()
 	return result
@@ -181,6 +189,8 @@ func (o *SimCard) Merge(source *SimCard) {
 	}
 	o.Imsi = source.GetImsi()
 	o.RatePlan = source.GetRatePlan()
+	o.ServiceProfile = source.GetServiceProfile()
+	o.ExternalReference = source.GetExternalReference()
 	if source.GetBundleRequest() != nil {
 		if o.BundleRequest == nil {
 			o.BundleRequest = new(SimCard_BundleRequest)
@@ -294,6 +304,15 @@ func (o *SimCard_Status) MakeDiffFieldMask(other *SimCard_Status) *SimCard_Statu
 	if o.GetError() != other.GetError() {
 		res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorError})
 	}
+	if o.GetRatePlan() != other.GetRatePlan() {
+		res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorRatePlan})
+	}
+	if o.GetServiceProfile() != other.GetServiceProfile() {
+		res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorServiceProfile})
+	}
+	if o.GetServiceProfileDeviation() != other.GetServiceProfileDeviation() {
+		res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorServiceProfileDeviation})
+	}
 	if o.GetMsisdn() != other.GetMsisdn() {
 		res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorMsisdn})
 	}
@@ -309,6 +328,16 @@ func (o *SimCard_Status) MakeDiffFieldMask(other *SimCard_Status) *SimCard_Statu
 	} else {
 		res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorBundles})
 	}
+	{
+		subMask := o.GetTerms().MakeDiffFieldMask(other.GetTerms())
+		if subMask.IsFull() {
+			res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorTerms})
+		} else {
+			for _, subpath := range subMask.Paths {
+				res.Paths = append(res.Paths, &SimCardStatus_FieldSubPath{selector: SimCardStatus_FieldPathSelectorTerms, subPath: subpath})
+			}
+		}
+	}
 
 	if len(o.GetOptions()) == len(other.GetOptions()) {
 		for i, lValue := range o.GetOptions() {
@@ -320,6 +349,16 @@ func (o *SimCard_Status) MakeDiffFieldMask(other *SimCard_Status) *SimCard_Statu
 		}
 	} else {
 		res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorOptions})
+	}
+	{
+		subMask := o.GetExternalReference().MakeDiffFieldMask(other.GetExternalReference())
+		if subMask.IsFull() {
+			res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorExternalReference})
+		} else {
+			for _, subpath := range subMask.Paths {
+				res.Paths = append(res.Paths, &SimCardStatus_FieldSubPath{selector: SimCardStatus_FieldPathSelectorExternalReference, subPath: subpath})
+			}
+		}
 	}
 	return res
 }
@@ -335,15 +374,20 @@ func (o *SimCard_Status) Clone() *SimCard_Status {
 	result := &SimCard_Status{}
 	result.State = o.State
 	result.Error = o.Error
+	result.RatePlan = o.RatePlan
+	result.ServiceProfile = o.ServiceProfile
+	result.ServiceProfileDeviation = o.ServiceProfileDeviation
 	result.Msisdn = o.Msisdn
 	result.Bundles = make([]*SimCard_Status_Bundle, len(o.Bundles))
 	for i, sourceValue := range o.Bundles {
 		result.Bundles[i] = sourceValue.Clone()
 	}
+	result.Terms = o.Terms.Clone()
 	result.Options = make([]string, len(o.Options))
 	for i, sourceValue := range o.Options {
 		result.Options[i] = sourceValue
 	}
+	result.ExternalReference = o.ExternalReference.Clone()
 	return result
 }
 
@@ -354,6 +398,9 @@ func (o *SimCard_Status) CloneRaw() gotenobject.GotenObjectExt {
 func (o *SimCard_Status) Merge(source *SimCard_Status) {
 	o.State = source.GetState()
 	o.Error = source.GetError()
+	o.RatePlan = source.GetRatePlan()
+	o.ServiceProfile = source.GetServiceProfile()
+	o.ServiceProfileDeviation = source.GetServiceProfileDeviation()
 	o.Msisdn = source.GetMsisdn()
 	for _, sourceValue := range source.GetBundles() {
 		exists := false
@@ -373,6 +420,12 @@ func (o *SimCard_Status) Merge(source *SimCard_Status) {
 		}
 	}
 
+	if source.GetTerms() != nil {
+		if o.Terms == nil {
+			o.Terms = new(SimCard_Status_Terms)
+		}
+		o.Terms.Merge(source.GetTerms())
+	}
 	for _, sourceValue := range source.GetOptions() {
 		exists := false
 		for _, currentValue := range o.Options {
@@ -388,6 +441,12 @@ func (o *SimCard_Status) Merge(source *SimCard_Status) {
 		}
 	}
 
+	if source.GetExternalReference() != nil {
+		if o.ExternalReference == nil {
+			o.ExternalReference = new(SimCard_Status_ExternalReference)
+		}
+		o.ExternalReference.Merge(source.GetExternalReference())
+	}
 }
 
 func (o *SimCard_Status) MergeRaw(source gotenobject.GotenObjectExt) {
@@ -467,4 +526,159 @@ func (o *SimCard_Status_Bundle) Merge(source *SimCard_Status_Bundle) {
 
 func (o *SimCard_Status_Bundle) MergeRaw(source gotenobject.GotenObjectExt) {
 	o.Merge(source.(*SimCard_Status_Bundle))
+}
+
+func (o *SimCard_Status_Terms) GotenObjectExt() {}
+
+func (o *SimCard_Status_Terms) MakeFullFieldMask() *SimCard_Status_Terms_FieldMask {
+	return FullSimCard_Status_Terms_FieldMask()
+}
+
+func (o *SimCard_Status_Terms) MakeRawFullFieldMask() gotenobject.FieldMask {
+	return FullSimCard_Status_Terms_FieldMask()
+}
+
+func (o *SimCard_Status_Terms) MakeDiffFieldMask(other *SimCard_Status_Terms) *SimCard_Status_Terms_FieldMask {
+	if o == nil && other == nil {
+		return &SimCard_Status_Terms_FieldMask{}
+	}
+	if o == nil || other == nil {
+		return FullSimCard_Status_Terms_FieldMask()
+	}
+
+	res := &SimCard_Status_Terms_FieldMask{}
+	if o.GetState() != other.GetState() {
+		res.Paths = append(res.Paths, &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorState})
+	}
+	if o.GetError() != other.GetError() {
+		res.Paths = append(res.Paths, &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorError})
+	}
+	if o.GetAttempts() != other.GetAttempts() {
+		res.Paths = append(res.Paths, &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorAttempts})
+	}
+	if !proto.Equal(o.GetNextAttemptTime(), other.GetNextAttemptTime()) {
+		res.Paths = append(res.Paths, &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorNextAttemptTime})
+	}
+	if o.GetRequestId() != other.GetRequestId() {
+		res.Paths = append(res.Paths, &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorRequestId})
+	}
+	if o.GetSubscriptionId() != other.GetSubscriptionId() {
+		res.Paths = append(res.Paths, &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorSubscriptionId})
+	}
+	return res
+}
+
+func (o *SimCard_Status_Terms) MakeRawDiffFieldMask(other gotenobject.GotenObjectExt) gotenobject.FieldMask {
+	return o.MakeDiffFieldMask(other.(*SimCard_Status_Terms))
+}
+
+func (o *SimCard_Status_Terms) Clone() *SimCard_Status_Terms {
+	if o == nil {
+		return nil
+	}
+	result := &SimCard_Status_Terms{}
+	result.State = o.State
+	result.Error = o.Error
+	result.Attempts = o.Attempts
+	result.NextAttemptTime = proto.Clone(o.NextAttemptTime).(*timestamppb.Timestamp)
+	result.RequestId = o.RequestId
+	result.SubscriptionId = o.SubscriptionId
+	return result
+}
+
+func (o *SimCard_Status_Terms) CloneRaw() gotenobject.GotenObjectExt {
+	return o.Clone()
+}
+
+func (o *SimCard_Status_Terms) Merge(source *SimCard_Status_Terms) {
+	o.State = source.GetState()
+	o.Error = source.GetError()
+	o.Attempts = source.GetAttempts()
+	if source.GetNextAttemptTime() != nil {
+		if o.NextAttemptTime == nil {
+			o.NextAttemptTime = new(timestamppb.Timestamp)
+		}
+		proto.Merge(o.NextAttemptTime, source.GetNextAttemptTime())
+	}
+	o.RequestId = source.GetRequestId()
+	o.SubscriptionId = source.GetSubscriptionId()
+}
+
+func (o *SimCard_Status_Terms) MergeRaw(source gotenobject.GotenObjectExt) {
+	o.Merge(source.(*SimCard_Status_Terms))
+}
+
+func (o *SimCard_Status_ExternalReference) GotenObjectExt() {}
+
+func (o *SimCard_Status_ExternalReference) MakeFullFieldMask() *SimCard_Status_ExternalReference_FieldMask {
+	return FullSimCard_Status_ExternalReference_FieldMask()
+}
+
+func (o *SimCard_Status_ExternalReference) MakeRawFullFieldMask() gotenobject.FieldMask {
+	return FullSimCard_Status_ExternalReference_FieldMask()
+}
+
+func (o *SimCard_Status_ExternalReference) MakeDiffFieldMask(other *SimCard_Status_ExternalReference) *SimCard_Status_ExternalReference_FieldMask {
+	if o == nil && other == nil {
+		return &SimCard_Status_ExternalReference_FieldMask{}
+	}
+	if o == nil || other == nil {
+		return FullSimCard_Status_ExternalReference_FieldMask()
+	}
+
+	res := &SimCard_Status_ExternalReference_FieldMask{}
+	if o.GetState() != other.GetState() {
+		res.Paths = append(res.Paths, &SimCardStatusExternalReference_FieldTerminalPath{selector: SimCardStatusExternalReference_FieldPathSelectorState})
+	}
+	if o.GetError() != other.GetError() {
+		res.Paths = append(res.Paths, &SimCardStatusExternalReference_FieldTerminalPath{selector: SimCardStatusExternalReference_FieldPathSelectorError})
+	}
+	if o.GetAttempts() != other.GetAttempts() {
+		res.Paths = append(res.Paths, &SimCardStatusExternalReference_FieldTerminalPath{selector: SimCardStatusExternalReference_FieldPathSelectorAttempts})
+	}
+	if !proto.Equal(o.GetNextAttemptTime(), other.GetNextAttemptTime()) {
+		res.Paths = append(res.Paths, &SimCardStatusExternalReference_FieldTerminalPath{selector: SimCardStatusExternalReference_FieldPathSelectorNextAttemptTime})
+	}
+	if o.GetObserved() != other.GetObserved() {
+		res.Paths = append(res.Paths, &SimCardStatusExternalReference_FieldTerminalPath{selector: SimCardStatusExternalReference_FieldPathSelectorObserved})
+	}
+	return res
+}
+
+func (o *SimCard_Status_ExternalReference) MakeRawDiffFieldMask(other gotenobject.GotenObjectExt) gotenobject.FieldMask {
+	return o.MakeDiffFieldMask(other.(*SimCard_Status_ExternalReference))
+}
+
+func (o *SimCard_Status_ExternalReference) Clone() *SimCard_Status_ExternalReference {
+	if o == nil {
+		return nil
+	}
+	result := &SimCard_Status_ExternalReference{}
+	result.State = o.State
+	result.Error = o.Error
+	result.Attempts = o.Attempts
+	result.NextAttemptTime = proto.Clone(o.NextAttemptTime).(*timestamppb.Timestamp)
+	result.Observed = o.Observed
+	return result
+}
+
+func (o *SimCard_Status_ExternalReference) CloneRaw() gotenobject.GotenObjectExt {
+	return o.Clone()
+}
+
+func (o *SimCard_Status_ExternalReference) Merge(source *SimCard_Status_ExternalReference) {
+	o.State = source.GetState()
+	o.Error = source.GetError()
+	o.Attempts = source.GetAttempts()
+	if source.GetNextAttemptTime() != nil {
+		if o.NextAttemptTime == nil {
+			o.NextAttemptTime = new(timestamppb.Timestamp)
+		}
+		proto.Merge(o.NextAttemptTime, source.GetNextAttemptTime())
+	}
+	o.Observed = source.GetObserved()
+}
+
+func (o *SimCard_Status_ExternalReference) MergeRaw(source gotenobject.GotenObjectExt) {
+	o.Merge(source.(*SimCard_Status_ExternalReference))
 }

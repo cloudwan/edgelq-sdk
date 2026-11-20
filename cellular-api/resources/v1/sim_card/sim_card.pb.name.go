@@ -50,8 +50,8 @@ var (
 	_ = &meta.Meta{}
 )
 
-var simCard_RegexpId = regexp.MustCompile("^(?P<sim_card_id>\\d{19})$")
-var regexPath_Project_Region = regexp.MustCompile("^projects/(?P<project_id>-|[\\w][\\w.-]{0,127})/regions/(?P<region_id>-|[a-z][a-z0-9\\-]{0,28}[a-z0-9])/simCards/(?P<sim_card_id>-|\\d{19})$")
+var simCard_RegexpId = regexp.MustCompile("^(?P<sim_card_id>\\d{19,20})$")
+var regexPath_Project_Region = regexp.MustCompile("^projects/(?P<project_id>-|[\\w][\\w.-]{0,127})/regions/(?P<region_id>-|[a-z][a-z0-9\\-]{0,28}[a-z0-9])/simCards/(?P<sim_card_id>-|\\d{19,20})$")
 
 func (r *SimCard) MaybePopulateDefaults() error {
 	simCardInterface := interface{}(r)

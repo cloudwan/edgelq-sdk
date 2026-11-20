@@ -35,8 +35,27 @@ resources:
     withStoreHandle:
       readOnly: true
       transaction: NONE
+  # One page of the carrier's own fleet for this agreement.
+  #
+  # On Contract because the account is what a search is against: an agreement is
+  # one carrier account, and the SIMs it holds are its fleet. Scoping to a tenant
+  # is the caller's job, by passing the carrier-side groups that belong to it --
+  # one account holds SIMs for several, and nothing else tells them apart.
+  - name: SearchCarrierSims
+    verb: searchCarrierSims
+    withStoreHandle:
+      readOnly: true
+      transaction: NONE
+# The tariffs a contract actually offers. Under Contract rather than global
+# because a plan is a line in one agreement: the same name means different
+# things, or nothing at all, on somebody else's paper.
+- name: RatePlan
+  parents:
+  - Contract
+  multiRegion:
+    syncType: ALWAYS_GLOBALLY
 - name: SimCardStock
-  idPattern: "\\\\d{19}"
+  idPattern: "\\\\d{19,20}"
   multiRegion:
     syncType: ALWAYS_GLOBALLY
   actions:
@@ -52,12 +71,39 @@ resources:
     skipResponseMsgGen: true
     withStoreHandle:
       transaction: MANUAL
+  # The eSIM profile behind a stocked ICCID, as the provider describes it.
+  #
+  # Read-only and carrier-observed: this reports their lifecycle, and the caller
+  # keeps its own. Disagreement is the point -- a profile they deleted under a
+  # SIM we still hold has no other signal.
+  - name: GetEsimProfile
+    verb: getEsimProfile
+    requestName: GetEsimProfileRequest
+    skipRequestMsgGen: true
+    responseName: EsimProfile
+    skipResponseMsgGen: true
+    withStoreHandle:
+      readOnly: true
+      transaction: NONE
+  # Make the profile downloadable and return the credential that unlocks it.
+  #
+  # The credential does not exist until this is called, which is why it happens
+  # when the eUICC is known rather than at intake: bound to an EID, the profile
+  # cannot be installed on another box.
+  - name: ReleaseEsimProfile
+    verb: releaseEsimProfile
+    requestName: ReleaseEsimProfileRequest
+    skipRequestMsgGen: true
+    responseName: EsimProfile
+    skipResponseMsgGen: true
+    withStoreHandle:
+      transaction: SNAPSHOT
 - name: SimCard
   parents:
   - iam.edgelq.com/Project
   scopeAttributes:
   - Region
-  idPattern: "\\\\d{19}"
+  idPattern: "\\\\d{19,20}"
   actions:
   # The four transitions manage their own transactions: the carrier is polled
   # outside any, and an activation orders its bundle request through Subscribe,

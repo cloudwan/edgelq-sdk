@@ -557,6 +557,10 @@ func (b *filterCndBuilderAuthentication) Impersonation() *filterCndBuilderAuthen
 	return &filterCndBuilderAuthenticationImpersonation{builder: b.builder}
 }
 
+func (b *filterCndBuilderAuthentication) UserTokenIssuer() *filterCndBuilderAuthenticationUserTokenIssuer {
+	return &filterCndBuilderAuthenticationUserTokenIssuer{builder: b.builder}
+}
+
 type filterCndBuilderAuthenticationPrincipal struct {
 	builder *FilterBuilder
 }
@@ -1357,6 +1361,65 @@ func (b *filterCndBuilderAuthenticationImpersonationSignedInUserCompanyId) compa
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                         op,
 		ResourceChangeLog_FieldPathValue: NewResourceChangeLogFieldPathBuilder().Authentication().Impersonation().SignedInUser().CompanyId().WithValue(value),
+	})
+}
+
+type filterCndBuilderAuthenticationUserTokenIssuer struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderAuthenticationUserTokenIssuer) Eq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderAuthenticationUserTokenIssuer) Neq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderAuthenticationUserTokenIssuer) Gt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderAuthenticationUserTokenIssuer) Gte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderAuthenticationUserTokenIssuer) Lt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderAuthenticationUserTokenIssuer) Lte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderAuthenticationUserTokenIssuer) In(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		ResourceChangeLog_FieldPathArrayOfValues: NewResourceChangeLogFieldPathBuilder().Authentication().UserTokenIssuer().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderAuthenticationUserTokenIssuer) NotIn(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		ResourceChangeLog_FieldPathArrayOfValues: NewResourceChangeLogFieldPathBuilder().Authentication().UserTokenIssuer().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderAuthenticationUserTokenIssuer) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewResourceChangeLogFieldPathBuilder().Authentication().UserTokenIssuer().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderAuthenticationUserTokenIssuer) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewResourceChangeLogFieldPathBuilder().Authentication().UserTokenIssuer().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderAuthenticationUserTokenIssuer) compare(op gotenfilter.CompareOperator, value string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                         op,
+		ResourceChangeLog_FieldPathValue: NewResourceChangeLogFieldPathBuilder().Authentication().UserTokenIssuer().WithValue(value),
 	})
 }
 

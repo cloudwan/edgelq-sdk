@@ -53,6 +53,7 @@ func FullAuthentication_FieldMask() *Authentication_FieldMask {
 	res.Paths = append(res.Paths, &Authentication_FieldTerminalPath{selector: Authentication_FieldPathSelectorPrincipalType})
 	res.Paths = append(res.Paths, &Authentication_FieldTerminalPath{selector: Authentication_FieldPathSelectorUser})
 	res.Paths = append(res.Paths, &Authentication_FieldTerminalPath{selector: Authentication_FieldPathSelectorImpersonation})
+	res.Paths = append(res.Paths, &Authentication_FieldTerminalPath{selector: Authentication_FieldPathSelectorUserTokenIssuer})
 	return res
 }
 
@@ -71,7 +72,7 @@ func (fieldMask *Authentication_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 4)
+	presentSelectors := make([]bool, 5)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*Authentication_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -101,7 +102,7 @@ func (fieldMask *Authentication_FieldMask) Reset() {
 
 func (fieldMask *Authentication_FieldMask) Subtract(other *Authentication_FieldMask) *Authentication_FieldMask {
 	result := &Authentication_FieldMask{}
-	removedSelectors := make([]bool, 4)
+	removedSelectors := make([]bool, 5)
 	otherSubMasks := map[Authentication_FieldPathSelector]gotenobject.FieldMask{
 		Authentication_FieldPathSelectorUser:          &UserIdentity_FieldMask{},
 		Authentication_FieldPathSelectorImpersonation: &UserImpersonation_FieldMask{},
@@ -302,6 +303,8 @@ func (fieldMask *Authentication_FieldMask) Project(source *Authentication) *Auth
 			case Authentication_FieldPathSelectorImpersonation:
 				result.Impersonation = source.Impersonation
 				wholeImpersonationAccepted = true
+			case Authentication_FieldPathSelectorUserTokenIssuer:
+				result.UserTokenIssuer = source.UserTokenIssuer
 			}
 		case *Authentication_FieldSubPath:
 			switch tp.selector {

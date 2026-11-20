@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package ntt.cellular_api.v1;
 
+import "edgelq-sdk/cellular-api/proto/v1/contract.proto";
+import "edgelq-sdk/cellular-api/proto/v1/contract_change.proto";
 import "edgelq-sdk/cellular-api/proto/v1/sim_card.proto";
 import "google/protobuf/duration.proto";
 import "google/protobuf/timestamp.proto";
@@ -116,5 +118,107 @@ message ListBundleProductsResponse {
     // a group the SIM already holds one of switches to it at the old one's
     // renewal; any other order adds.
     repeated string exclusion_groups = 8;
+  }
+}
+
+// A request message of the SearchCarrierSims method.
+message SearchCarrierSimsRequest {
+  // Name of ntt.cellular_api.v1.Contract
+  string name = 1;
+
+  // Carrier-side groups whose SIMs to return.
+  //
+  // The tenant boundary, and required. One carrier account holds SIMs for
+  // several tenants, separated by the carrier's own grouping, and this is the
+  // only thing that tells them apart -- an unfiltered search returns the whole
+  // account. A caller that wants everything says so by naming every group,
+  // which is a decision somebody made rather than one nobody noticed.
+  repeated string groups = 2;
+
+  // Zero-based page, and how many rows it holds.
+  //
+  // Paged rather than drained here because a fleet is large and the caller is
+  // writing each page into its own inventory: one call returning everything
+  // would hold the whole account in memory to save a loop nobody minds writing.
+  int32 page = 3;
+
+  int32 page_size = 4;
+
+  // Ask the carrier what kind of SIM each row is.
+  //
+  // Off by default because it costs one extra call per row: the fleet search
+  // returns no such field, so the only way to know is to ask the eSIM API about
+  // each SIM in turn and read a not-found as "this one is plastic".
+  //
+  // Worth the calls for an import, which has to record the kind and cannot
+  // guess it. The tempting guess -- a row reporting an eSIM profile status is
+  // an eSIM -- is wrong, because that status stays empty until a profile has
+  // been downloaded, so a fresh eSIM reads as a physical card.
+  bool classify_sim_kind = 5;
+}
+
+// A response message of the SearchCarrierSims method.
+message SearchCarrierSimsResponse {
+  repeated CarrierSim sims = 1;
+
+  // One SIM as the carrier describes it.
+  //
+  // Deliberately not a SimCard. This is what the carrier holds, which is a
+  // different thing from what we hold: it is the input to an import and to a
+  // drift check, and turning it into our own resource here would lose exactly
+  // the disagreements both exist to find.
+  message CarrierSim {
+    string iccid = 1;
+
+    string status = 2;
+
+    string rate_plan = 3;
+
+    // The carrier's grouping this SIM is in, echoed back so an importer can
+    // record which group a row arrived under without matching it against the
+    // filter it sent.
+    string group = 4;
+
+    // The carrier's own reference for the consignment this SIM shipped on.
+    string order_reference = 5;
+
+    // The eUICC the profile was last seen on, and where its download had got
+    // to. Observed: a profile can end up on a different chip than the one it
+    // was paired with, and these are how that is noticed.
+    string last_eid = 6;
+
+    string last_esim_profile_status = 7;
+
+    string last_esim_profile_time = 8;
+
+    // The carrier account this row is really on, as the carrier reports it.
+    //
+    // Echoed back rather than assumed, because the account is configuration on
+    // our side: a Contract naming the wrong one narrows a search to nothing and
+    // looks exactly like an account with no SIMs in it. One row settles which.
+    string account = 9;
+
+    SimKind kind = 10;
+
+    // The customer's own label on this SIM, as the carrier holds it -- our
+    // SimCard.external_reference seen from their side.
+    //
+    // Here so that an import can adopt a label somebody typed into the
+    // carrier's console, and so a drift check can report one that disagrees
+    // with ours instead of only noticing SIMs that are missing outright.
+    string external_reference = 11;
+
+    // What kind of SIM this is, when classify_sim_kind asked.
+    //
+    // UNSPECIFIED whenever it was not asked for, or the carrier could not say:
+    // an importer must be able to tell "this is a card" from "nobody knows",
+    // because only one of those is safe to record.
+    enum SimKind {
+      SIM_KIND_UNSPECIFIED = 0;
+
+      PHYSICAL = 1;
+
+      ESIM = 2;
+    }
   }
 }

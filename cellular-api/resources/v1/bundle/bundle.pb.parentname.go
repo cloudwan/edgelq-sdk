@@ -46,7 +46,7 @@ var (
 	_ = &meta.Meta{}
 )
 
-var parentRegexPath_Project_Region_SimCard = regexp.MustCompile("^projects/(?P<project_id>-|[\\w][\\w.-]{0,127})/regions/(?P<region_id>-|[a-z][a-z0-9\\-]{0,28}[a-z0-9])/simCards/(?P<sim_card_id>-|\\d{19})$")
+var parentRegexPath_Project_Region_SimCard = regexp.MustCompile("^projects/(?P<project_id>-|[\\w][\\w.-]{0,127})/regions/(?P<region_id>-|[a-z][a-z0-9\\-]{0,28}[a-z0-9])/simCards/(?P<sim_card_id>-|\\d{19,20})$")
 
 type ParentName struct {
 	NamePattern

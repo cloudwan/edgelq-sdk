@@ -20,7 +20,7 @@ message SimCardStock {
   // Name of SimCardStock
   // When creating a new instance, this field is optional and if not provided,
   // it will be generated automatically. Last ID segment must conform to the
-  // following regex: \\d{19}
+  // following regex: \\d{19,20}
   string name = 1;
 
   // Metadata is an object with information like create, update and delete time

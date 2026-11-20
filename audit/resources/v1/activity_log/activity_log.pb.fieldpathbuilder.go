@@ -171,6 +171,10 @@ func (ActivityLogPathSelectorAuthentication) Impersonation() ActivityLogPathSele
 	return ActivityLogPathSelectorAuthenticationImpersonation{}
 }
 
+func (ActivityLogPathSelectorAuthentication) UserTokenIssuer() ActivityLogPathSelectorAuthenticationUserTokenIssuer {
+	return ActivityLogPathSelectorAuthenticationUserTokenIssuer{}
+}
+
 type ActivityLogPathSelectorAuthenticationPrincipal struct{}
 
 func (ActivityLogPathSelectorAuthenticationPrincipal) FieldPath() *ActivityLog_FieldSubPath {
@@ -425,6 +429,23 @@ func (s ActivityLogPathSelectorAuthenticationImpersonationSignedInUserCompanyId)
 }
 
 func (s ActivityLogPathSelectorAuthenticationImpersonationSignedInUserCompanyId) WithArrayOfValues(values []string) *ActivityLog_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ActivityLog_FieldSubPathArrayOfValues)
+}
+
+type ActivityLogPathSelectorAuthenticationUserTokenIssuer struct{}
+
+func (ActivityLogPathSelectorAuthenticationUserTokenIssuer) FieldPath() *ActivityLog_FieldSubPath {
+	return &ActivityLog_FieldSubPath{
+		selector: ActivityLog_FieldPathSelectorAuthentication,
+		subPath:  common.NewAuthenticationFieldPathBuilder().UserTokenIssuer().FieldPath(),
+	}
+}
+
+func (s ActivityLogPathSelectorAuthenticationUserTokenIssuer) WithValue(value string) *ActivityLog_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ActivityLog_FieldSubPathValue)
+}
+
+func (s ActivityLogPathSelectorAuthenticationUserTokenIssuer) WithArrayOfValues(values []string) *ActivityLog_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ActivityLog_FieldSubPathArrayOfValues)
 }
 

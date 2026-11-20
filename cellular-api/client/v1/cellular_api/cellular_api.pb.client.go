@@ -12,10 +12,12 @@ import (
 import (
 	bundle_client "github.com/cloudwan/edgelq-sdk/cellular-api/client/v1/bundle"
 	contract_client "github.com/cloudwan/edgelq-sdk/cellular-api/client/v1/contract"
+	rate_plan_client "github.com/cloudwan/edgelq-sdk/cellular-api/client/v1/rate_plan"
 	sim_card_client "github.com/cloudwan/edgelq-sdk/cellular-api/client/v1/sim_card"
 	sim_card_stock_client "github.com/cloudwan/edgelq-sdk/cellular-api/client/v1/sim_card_stock"
 	bundle "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/bundle"
 	contract "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/contract"
+	rate_plan "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/rate_plan"
 	sim_card "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/sim_card"
 	sim_card_stock "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/sim_card_stock"
 )
@@ -31,6 +33,8 @@ var (
 	_ = &bundle_client.GetBundleRequest{}
 	_ = &contract.Contract{}
 	_ = &contract_client.GetContractRequest{}
+	_ = &rate_plan.RatePlan{}
+	_ = &rate_plan_client.GetRatePlanRequest{}
 	_ = &sim_card.SimCard{}
 	_ = &sim_card_client.GetSimCardRequest{}
 	_ = &sim_card_stock.SimCardStock{}
@@ -40,6 +44,7 @@ var (
 type CellularApiClient interface {
 	bundle_client.BundleServiceClient
 	contract_client.ContractServiceClient
+	rate_plan_client.RatePlanServiceClient
 	sim_card_client.SimCardServiceClient
 	sim_card_stock_client.SimCardStockServiceClient
 }
@@ -47,6 +52,7 @@ type CellularApiClient interface {
 type cellularApiClient struct {
 	bundle_client.BundleServiceClient
 	contract_client.ContractServiceClient
+	rate_plan_client.RatePlanServiceClient
 	sim_card_client.SimCardServiceClient
 	sim_card_stock_client.SimCardStockServiceClient
 }
@@ -55,6 +61,7 @@ func NewCellularApiClient(cc grpc.ClientConnInterface) CellularApiClient {
 	return &cellularApiClient{
 		BundleServiceClient:       bundle_client.NewBundleServiceClient(cc),
 		ContractServiceClient:     contract_client.NewContractServiceClient(cc),
+		RatePlanServiceClient:     rate_plan_client.NewRatePlanServiceClient(cc),
 		SimCardServiceClient:      sim_card_client.NewSimCardServiceClient(cc),
 		SimCardStockServiceClient: sim_card_stock_client.NewSimCardStockServiceClient(cc),
 	}

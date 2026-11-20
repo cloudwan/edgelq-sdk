@@ -52,6 +52,9 @@ func FullContract_FieldMask() *Contract_FieldMask {
 	res.Paths = append(res.Paths, &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorName})
 	res.Paths = append(res.Paths, &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorMetadata})
 	res.Paths = append(res.Paths, &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorRatePlan})
+	res.Paths = append(res.Paths, &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorServiceProfile})
+	res.Paths = append(res.Paths, &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorBundleProductId})
+	res.Paths = append(res.Paths, &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorEsimSpn})
 	res.Paths = append(res.Paths, &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorAccountReference})
 	res.Paths = append(res.Paths, &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorBundleCatalog})
 	res.Paths = append(res.Paths, &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorTransatel})
@@ -77,7 +80,7 @@ func (fieldMask *Contract_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 10)
+	presentSelectors := make([]bool, 13)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*Contract_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -107,7 +110,7 @@ func (fieldMask *Contract_FieldMask) Reset() {
 
 func (fieldMask *Contract_FieldMask) Subtract(other *Contract_FieldMask) *Contract_FieldMask {
 	result := &Contract_FieldMask{}
-	removedSelectors := make([]bool, 10)
+	removedSelectors := make([]bool, 13)
 	otherSubMasks := map[Contract_FieldPathSelector]gotenobject.FieldMask{
 		Contract_FieldPathSelectorMetadata:  &meta.Meta_FieldMask{},
 		Contract_FieldPathSelectorTransatel: &Contract_TransatelAccount_FieldMask{},
@@ -329,6 +332,12 @@ func (fieldMask *Contract_FieldMask) Project(source *Contract) *Contract {
 				wholeMetadataAccepted = true
 			case Contract_FieldPathSelectorRatePlan:
 				result.RatePlan = source.RatePlan
+			case Contract_FieldPathSelectorServiceProfile:
+				result.ServiceProfile = source.ServiceProfile
+			case Contract_FieldPathSelectorBundleProductId:
+				result.BundleProductId = source.BundleProductId
+			case Contract_FieldPathSelectorEsimSpn:
+				result.EsimSpn = source.EsimSpn
 			case Contract_FieldPathSelectorAccountReference:
 				result.AccountReference = source.AccountReference
 			case Contract_FieldPathSelectorBundleCatalog:

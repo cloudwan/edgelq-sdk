@@ -216,6 +216,18 @@ func (b *filterCndBuilder) RatePlan() *filterCndBuilderRatePlan {
 	return &filterCndBuilderRatePlan{builder: b.builder}
 }
 
+func (b *filterCndBuilder) ServiceProfile() *filterCndBuilderServiceProfile {
+	return &filterCndBuilderServiceProfile{builder: b.builder}
+}
+
+func (b *filterCndBuilder) BundleProductId() *filterCndBuilderBundleProductId {
+	return &filterCndBuilderBundleProductId{builder: b.builder}
+}
+
+func (b *filterCndBuilder) EsimSpn() *filterCndBuilderEsimSpn {
+	return &filterCndBuilderEsimSpn{builder: b.builder}
+}
+
 func (b *filterCndBuilder) AccountReference() *filterCndBuilderAccountReference {
 	return &filterCndBuilderAccountReference{builder: b.builder}
 }
@@ -2447,6 +2459,183 @@ func (b *filterCndBuilderRatePlan) compare(op gotenfilter.CompareOperator, value
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                op,
 		Contract_FieldPathValue: NewContractFieldPathBuilder().RatePlan().WithValue(value),
+	})
+}
+
+type filterCndBuilderServiceProfile struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderServiceProfile) Eq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderServiceProfile) Neq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderServiceProfile) Gt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderServiceProfile) Gte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderServiceProfile) Lt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderServiceProfile) Lte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderServiceProfile) In(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Contract_FieldPathArrayOfValues: NewContractFieldPathBuilder().ServiceProfile().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderServiceProfile) NotIn(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Contract_FieldPathArrayOfValues: NewContractFieldPathBuilder().ServiceProfile().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderServiceProfile) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewContractFieldPathBuilder().ServiceProfile().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderServiceProfile) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewContractFieldPathBuilder().ServiceProfile().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderServiceProfile) compare(op gotenfilter.CompareOperator, value string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                op,
+		Contract_FieldPathValue: NewContractFieldPathBuilder().ServiceProfile().WithValue(value),
+	})
+}
+
+type filterCndBuilderBundleProductId struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderBundleProductId) Eq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderBundleProductId) Neq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderBundleProductId) Gt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderBundleProductId) Gte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderBundleProductId) Lt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderBundleProductId) Lte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderBundleProductId) In(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Contract_FieldPathArrayOfValues: NewContractFieldPathBuilder().BundleProductId().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderBundleProductId) NotIn(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Contract_FieldPathArrayOfValues: NewContractFieldPathBuilder().BundleProductId().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderBundleProductId) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewContractFieldPathBuilder().BundleProductId().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderBundleProductId) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewContractFieldPathBuilder().BundleProductId().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderBundleProductId) compare(op gotenfilter.CompareOperator, value string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                op,
+		Contract_FieldPathValue: NewContractFieldPathBuilder().BundleProductId().WithValue(value),
+	})
+}
+
+type filterCndBuilderEsimSpn struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderEsimSpn) Eq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderEsimSpn) Neq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderEsimSpn) Gt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderEsimSpn) Gte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderEsimSpn) Lt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderEsimSpn) Lte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderEsimSpn) In(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Contract_FieldPathArrayOfValues: NewContractFieldPathBuilder().EsimSpn().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderEsimSpn) NotIn(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Contract_FieldPathArrayOfValues: NewContractFieldPathBuilder().EsimSpn().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderEsimSpn) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewContractFieldPathBuilder().EsimSpn().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderEsimSpn) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewContractFieldPathBuilder().EsimSpn().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderEsimSpn) compare(op gotenfilter.CompareOperator, value string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                op,
+		Contract_FieldPathValue: NewContractFieldPathBuilder().EsimSpn().WithValue(value),
 	})
 }
 

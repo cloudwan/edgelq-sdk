@@ -72,6 +72,15 @@ func (o *Contract) MakeDiffFieldMask(other *Contract) *Contract_FieldMask {
 	if o.GetRatePlan() != other.GetRatePlan() {
 		res.Paths = append(res.Paths, &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorRatePlan})
 	}
+	if o.GetServiceProfile() != other.GetServiceProfile() {
+		res.Paths = append(res.Paths, &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorServiceProfile})
+	}
+	if o.GetBundleProductId() != other.GetBundleProductId() {
+		res.Paths = append(res.Paths, &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorBundleProductId})
+	}
+	if o.GetEsimSpn() != other.GetEsimSpn() {
+		res.Paths = append(res.Paths, &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorEsimSpn})
+	}
 	if o.GetAccountReference() != other.GetAccountReference() {
 		res.Paths = append(res.Paths, &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorAccountReference})
 	}
@@ -161,6 +170,9 @@ func (o *Contract) Clone() *Contract {
 	}
 	result.Metadata = o.Metadata.Clone()
 	result.RatePlan = o.RatePlan
+	result.ServiceProfile = o.ServiceProfile
+	result.BundleProductId = o.BundleProductId
+	result.EsimSpn = o.EsimSpn
 	result.AccountReference = o.AccountReference
 	result.BundleCatalog = o.BundleCatalog
 	if o, ok := o.CarrierAccount.(*Contract_Transatel); ok {
@@ -250,6 +262,9 @@ func (o *Contract) Merge(source *Contract) {
 		o.Metadata.Merge(source.GetMetadata())
 	}
 	o.RatePlan = source.GetRatePlan()
+	o.ServiceProfile = source.GetServiceProfile()
+	o.BundleProductId = source.GetBundleProductId()
+	o.EsimSpn = source.GetEsimSpn()
 	o.AccountReference = source.GetAccountReference()
 	o.BundleCatalog = source.GetBundleCatalog()
 	if source, ok := source.GetCarrierAccount().(*Contract_Transatel); ok {

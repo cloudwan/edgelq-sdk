@@ -23,7 +23,7 @@ message SimCard {
   // Name of SimCard
   // When creating a new instance, this field is optional and if not provided,
   // it will be generated automatically. Last ID segment must conform to the
-  // following regex: \\d{19}
+  // following regex: \\d{19,20}
   string name = 1;
 
   // Metadata is an object with information like create, update and delete time
@@ -44,25 +44,52 @@ message SimCard {
 
   string rate_plan = 6;
 
+  // ServiceProfile is the carrier profile this subscription was asked for.
+  //
+  // Recorded for the same reason rate_plan is: it is what the carrier was told,
+  // and a later transition or an audit has nothing else to compare against. Set
+  // from the agreement's default, or from the batch staging the unit. Usually
+  // empty -- see Contract.service_profile for what a profile is and why asking
+  // for one is the exception rather than the rule.
+  //
+  // What the carrier actually applied is status.service_profile, which is not
+  // the same field and routinely holds a value while this one is blank.
+  string service_profile = 8;
+
+  // ExternalReference is our own label for this SIM, written to the carrier's
+  // record of it so that their console and their fleet search show what we
+  // call the thing rather than only an ICCID.
+  //
+  // Opaque here on purpose: this service does not decide what it means, and a
+  // caller that puts a device, a site or an order number in it is equally
+  // right. Capped at the 255 characters Transatel accepts, refused rather than
+  // truncated -- a label cut in half still matches nothing and is harder to
+  // notice than a rejected write.
+  //
+  // Written at activation, and on an active SIM by the update that changes it;
+  // status.external_reference is what the carrier actually holds.
+  string external_reference = 10;
+
   BundleRequest bundle_request = 9;
 
   Status status = 7;
 
   // BundleRequest asks for a bundle to be put on this SIM. Unset: none.
   //
-  // A request, not a standing wish: it is carried out once, when the SIM is
-  // activated or reactivated, and a new one -- a new id -- is how another
-  // bundle is asked for. It orders through Subscribe, so the result is a Bundle
-  // child of the SIM, FAILED if the carrier refused. A SIM that is already
-  // active takes no request; Subscribe is how it gets another bundle. See
-  // docs/bundles.md#bundle_request.
+  // A request, not a standing wish: it is carried out once, and a new one --
+  // a new id -- is how another bundle is asked for. On an active SIM it is
+  // carried out straight away, by the controller; on one not yet active, at
+  // activation or reactivation. It orders through Subscribe, so the result is
+  // a Bundle child of the SIM, FAILED if the carrier refused. status.terms says
+  // how far it has got. See docs/bundles.md#bundle_request.
   message BundleRequest {
     // Id names the request, and is what makes carrying it out idempotent:
     // the same id again asks for nothing new. Chosen by the caller.
     string id = 1;
 
     // ProductId is the carrier's product, from the catalogue of the Contract.
-    // Required.
+    // Empty: the Contract's bundle_product_id, and the request is refused when
+    // the Contract has none.
     string product_id = 2;
 
     OtherBundles other_bundles = 3;
@@ -91,6 +118,31 @@ message SimCard {
 
     string error = 2;
 
+    // What the carrier reports the subscription is on, as opposed to what it
+    // was asked for.
+    //
+    // These exist because the two can differ and nothing would otherwise say
+    // so. A tariff the carrier did not accept does not fail the activation; the
+    // subscription simply opens on something else, and the first sign is an
+    // invoice. Comparing rate_plan here against SimCard.rate_plan is the only
+    // check available, because no endpoint lists the tariffs an account may
+    // use.
+    //
+    // Blank until a transition or a read has actually asked the carrier. Blank
+    // is "not observed", never "the carrier reports nothing".
+    string rate_plan = 3;
+
+    string service_profile = 4;
+
+    // The carrier reports this subscription's options no longer match the ones
+    // its profile defines.
+    //
+    // Someone changed an option on the SIM directly instead of moving it to a
+    // different profile. Worth surfacing rather than repairing: the change was
+    // deliberate often enough, and undoing it silently would be worse than
+    // showing that the SIM is no longer standard.
+    bool service_profile_deviation = 5;
+
     // Carrier-observed number. The carrier's bundle API is keyed by it.
     // The first Subscribe reads it from the carrier and saves it. Empty until
     // then, and other bundle operations read it from the carrier meanwhile.
@@ -103,9 +155,13 @@ message SimCard {
     // Bundles are the record, this is a copy for readers of the SIM alone.
     repeated Bundle bundles = 7 [ (google.api.field_behavior) = OUTPUT_ONLY ];
 
+    Terms terms = 8;
+
     // Option values the carrier reports switched on. Among them the pricing
     // model: IOTC_REF_BUNDLES or IOTC_REF_PPU.
     repeated string options = 9;
+
+    ExternalReference external_reference = 10;
 
     // Bundle is one allowance the SIM holds, a view of a Bundle child that
     // the carrier has confirmed and has not ended. The times are RFC 3339 in
@@ -125,5 +181,87 @@ message SimCard {
 
       string next_renewal_time = 6;
     }
+
+    // Terms says whether the bundle this SIM asks for (bundle_request) is in
+    // place at the carrier.
+    //
+    // Separate from state because an activation succeeds when the subscription
+    // is active, and the bundle is ordered after it. On bundle pricing an
+    // active SIM without its bundle carries nothing, so a consumer waiting for
+    // connectivity waits for APPLIED, not for ACTIVE. The record of the order
+    // itself is the Bundle child it created, FAILED if the carrier refused.
+    message Terms {
+      State state = 1;
+
+      // The last failure, verbatim.
+      string error = 2;
+
+      int32 attempts = 3;
+
+      google.protobuf.Timestamp next_attempt_time = 4;
+
+      // The bundle request these terms are about.
+      string request_id = 5;
+
+      // The carrier's id of the subscription the request ordered, once it has.
+      string subscription_id = 6;
+
+      enum State {
+        STATE_UNSPECIFIED = 0;
+
+        // Not in place yet; the controller retries.
+        PENDING = 1;
+
+        // In place: a Bundle of this request exists and is not FAILED.
+        APPLIED = 2;
+
+        // Retrying cannot fix it -- an unknown product, a refusal, an order
+        // that would stack, a SIM on pay per use. Cleared by asking with a new
+        // request id.
+        FAILED = 3;
+      }
+    }
+
+    // ExternalReference says whether SimCard.external_reference is in place at
+    // the carrier, and what the carrier reports it to be.
+    //
+    // Its own state rather than a second meaning for terms, which is about the
+    // bundle: a label and an allowance fail for unrelated reasons, and sharing
+    // one state would leave a SIM whose bundle cannot be ordered with a label
+    // that is never written -- and an operator unable to tell which of the two
+    // the error belongs to.
+    message ExternalReference {
+      State state = 1;
+
+      // The last failure, verbatim.
+      string error = 2;
+
+      int32 attempts = 3;
+
+      google.protobuf.Timestamp next_attempt_time = 4;
+
+      // What the carrier reports the label is, as opposed to what it was asked
+      // for, in the same spirit as status.rate_plan above.
+      //
+      // Blank is "not observed", never "the carrier reports none": a label is
+      // only read when something has asked the carrier about this SIM.
+      string observed = 5;
+
+      enum State {
+        STATE_UNSPECIFIED = 0;
+
+        // Not in place yet; the controller retries.
+        PENDING = 1;
+
+        // In place: the carrier reports the label the SIM asks for.
+        APPLIED = 2;
+
+        // Retrying cannot fix it -- a label the carrier refuses, or a SIM it
+        // has no subscription for. Cleared by saving the label again.
+        FAILED = 3;
+      }
+    }
+
+    reserved 11;
   }
 }

@@ -73,13 +73,16 @@ const (
 	Contract_FieldPathSelectorName             Contract_FieldPathSelector = 0
 	Contract_FieldPathSelectorMetadata         Contract_FieldPathSelector = 1
 	Contract_FieldPathSelectorRatePlan         Contract_FieldPathSelector = 2
-	Contract_FieldPathSelectorAccountReference Contract_FieldPathSelector = 3
-	Contract_FieldPathSelectorBundleCatalog    Contract_FieldPathSelector = 4
-	Contract_FieldPathSelectorTransatel        Contract_FieldPathSelector = 5
-	Contract_FieldPathSelectorTransatelLegacy  Contract_FieldPathSelector = 6
-	Contract_FieldPathSelectorCisco            Contract_FieldPathSelector = 7
-	Contract_FieldPathSelectorCelona           Contract_FieldPathSelector = 8
-	Contract_FieldPathSelectorStatus           Contract_FieldPathSelector = 9
+	Contract_FieldPathSelectorServiceProfile   Contract_FieldPathSelector = 3
+	Contract_FieldPathSelectorBundleProductId  Contract_FieldPathSelector = 4
+	Contract_FieldPathSelectorEsimSpn          Contract_FieldPathSelector = 5
+	Contract_FieldPathSelectorAccountReference Contract_FieldPathSelector = 6
+	Contract_FieldPathSelectorBundleCatalog    Contract_FieldPathSelector = 7
+	Contract_FieldPathSelectorTransatel        Contract_FieldPathSelector = 8
+	Contract_FieldPathSelectorTransatelLegacy  Contract_FieldPathSelector = 9
+	Contract_FieldPathSelectorCisco            Contract_FieldPathSelector = 10
+	Contract_FieldPathSelectorCelona           Contract_FieldPathSelector = 11
+	Contract_FieldPathSelectorStatus           Contract_FieldPathSelector = 12
 )
 
 func (s Contract_FieldPathSelector) String() string {
@@ -90,6 +93,12 @@ func (s Contract_FieldPathSelector) String() string {
 		return "metadata"
 	case Contract_FieldPathSelectorRatePlan:
 		return "rate_plan"
+	case Contract_FieldPathSelectorServiceProfile:
+		return "service_profile"
+	case Contract_FieldPathSelectorBundleProductId:
+		return "bundle_product_id"
+	case Contract_FieldPathSelectorEsimSpn:
+		return "esim_spn"
 	case Contract_FieldPathSelectorAccountReference:
 		return "account_reference"
 	case Contract_FieldPathSelectorBundleCatalog:
@@ -121,6 +130,12 @@ func BuildContract_FieldPath(fp gotenobject.RawFieldPath) (Contract_FieldPath, e
 			return &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorMetadata}, nil
 		case "rate_plan", "ratePlan", "rate-plan":
 			return &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorRatePlan}, nil
+		case "service_profile", "serviceProfile", "service-profile":
+			return &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorServiceProfile}, nil
+		case "bundle_product_id", "bundleProductId", "bundle-product-id":
+			return &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorBundleProductId}, nil
+		case "esim_spn", "esimSpn", "esim-spn":
+			return &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorEsimSpn}, nil
 		case "account_reference", "accountReference", "account-reference":
 			return &Contract_FieldTerminalPath{selector: Contract_FieldPathSelectorAccountReference}, nil
 		case "bundle_catalog", "bundleCatalog", "bundle-catalog":
@@ -211,6 +226,12 @@ func (fp *Contract_FieldTerminalPath) Get(source *Contract) (values []interface{
 			}
 		case Contract_FieldPathSelectorRatePlan:
 			values = append(values, source.RatePlan)
+		case Contract_FieldPathSelectorServiceProfile:
+			values = append(values, source.ServiceProfile)
+		case Contract_FieldPathSelectorBundleProductId:
+			values = append(values, source.BundleProductId)
+		case Contract_FieldPathSelectorEsimSpn:
+			values = append(values, source.EsimSpn)
 		case Contract_FieldPathSelectorAccountReference:
 			values = append(values, source.AccountReference)
 		case Contract_FieldPathSelectorBundleCatalog:
@@ -265,6 +286,12 @@ func (fp *Contract_FieldTerminalPath) GetSingle(source *Contract) (interface{}, 
 		return res, res != nil
 	case Contract_FieldPathSelectorRatePlan:
 		return source.GetRatePlan(), source != nil
+	case Contract_FieldPathSelectorServiceProfile:
+		return source.GetServiceProfile(), source != nil
+	case Contract_FieldPathSelectorBundleProductId:
+		return source.GetBundleProductId(), source != nil
+	case Contract_FieldPathSelectorEsimSpn:
+		return source.GetEsimSpn(), source != nil
 	case Contract_FieldPathSelectorAccountReference:
 		return source.GetAccountReference(), source != nil
 	case Contract_FieldPathSelectorBundleCatalog:
@@ -334,6 +361,12 @@ func (fp *Contract_FieldTerminalPath) GetDefault() interface{} {
 		return (*meta.Meta)(nil)
 	case Contract_FieldPathSelectorRatePlan:
 		return ""
+	case Contract_FieldPathSelectorServiceProfile:
+		return ""
+	case Contract_FieldPathSelectorBundleProductId:
+		return ""
+	case Contract_FieldPathSelectorEsimSpn:
+		return ""
 	case Contract_FieldPathSelectorAccountReference:
 		return ""
 	case Contract_FieldPathSelectorBundleCatalog:
@@ -362,6 +395,12 @@ func (fp *Contract_FieldTerminalPath) ClearValue(item *Contract) {
 			item.Metadata = nil
 		case Contract_FieldPathSelectorRatePlan:
 			item.RatePlan = ""
+		case Contract_FieldPathSelectorServiceProfile:
+			item.ServiceProfile = ""
+		case Contract_FieldPathSelectorBundleProductId:
+			item.BundleProductId = ""
+		case Contract_FieldPathSelectorEsimSpn:
+			item.EsimSpn = ""
 		case Contract_FieldPathSelectorAccountReference:
 			item.AccountReference = ""
 		case Contract_FieldPathSelectorBundleCatalog:
@@ -398,6 +437,9 @@ func (fp *Contract_FieldTerminalPath) ClearValueRaw(item proto.Message) {
 func (fp *Contract_FieldTerminalPath) IsLeaf() bool {
 	return fp.selector == Contract_FieldPathSelectorName ||
 		fp.selector == Contract_FieldPathSelectorRatePlan ||
+		fp.selector == Contract_FieldPathSelectorServiceProfile ||
+		fp.selector == Contract_FieldPathSelectorBundleProductId ||
+		fp.selector == Contract_FieldPathSelectorEsimSpn ||
 		fp.selector == Contract_FieldPathSelectorAccountReference ||
 		fp.selector == Contract_FieldPathSelectorBundleCatalog ||
 		fp.selector == Contract_FieldPathSelectorTransatelLegacy ||
@@ -416,6 +458,12 @@ func (fp *Contract_FieldTerminalPath) WithIValue(value interface{}) Contract_Fie
 	case Contract_FieldPathSelectorMetadata:
 		return &Contract_FieldTerminalPathValue{Contract_FieldTerminalPath: *fp, value: value.(*meta.Meta)}
 	case Contract_FieldPathSelectorRatePlan:
+		return &Contract_FieldTerminalPathValue{Contract_FieldTerminalPath: *fp, value: value.(string)}
+	case Contract_FieldPathSelectorServiceProfile:
+		return &Contract_FieldTerminalPathValue{Contract_FieldTerminalPath: *fp, value: value.(string)}
+	case Contract_FieldPathSelectorBundleProductId:
+		return &Contract_FieldTerminalPathValue{Contract_FieldTerminalPath: *fp, value: value.(string)}
+	case Contract_FieldPathSelectorEsimSpn:
 		return &Contract_FieldTerminalPathValue{Contract_FieldTerminalPath: *fp, value: value.(string)}
 	case Contract_FieldPathSelectorAccountReference:
 		return &Contract_FieldTerminalPathValue{Contract_FieldTerminalPath: *fp, value: value.(string)}
@@ -448,6 +496,12 @@ func (fp *Contract_FieldTerminalPath) WithIArrayOfValues(values interface{}) Con
 	case Contract_FieldPathSelectorMetadata:
 		return &Contract_FieldTerminalPathArrayOfValues{Contract_FieldTerminalPath: *fp, values: values.([]*meta.Meta)}
 	case Contract_FieldPathSelectorRatePlan:
+		return &Contract_FieldTerminalPathArrayOfValues{Contract_FieldTerminalPath: *fp, values: values.([]string)}
+	case Contract_FieldPathSelectorServiceProfile:
+		return &Contract_FieldTerminalPathArrayOfValues{Contract_FieldTerminalPath: *fp, values: values.([]string)}
+	case Contract_FieldPathSelectorBundleProductId:
+		return &Contract_FieldTerminalPathArrayOfValues{Contract_FieldTerminalPath: *fp, values: values.([]string)}
+	case Contract_FieldPathSelectorEsimSpn:
 		return &Contract_FieldTerminalPathArrayOfValues{Contract_FieldTerminalPath: *fp, values: values.([]string)}
 	case Contract_FieldPathSelectorAccountReference:
 		return &Contract_FieldTerminalPathArrayOfValues{Contract_FieldTerminalPath: *fp, values: values.([]string)}
@@ -677,6 +731,18 @@ func (fpv *Contract_FieldTerminalPathValue) AsRatePlanValue() (string, bool) {
 	res, ok := fpv.value.(string)
 	return res, ok
 }
+func (fpv *Contract_FieldTerminalPathValue) AsServiceProfileValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
+func (fpv *Contract_FieldTerminalPathValue) AsBundleProductIdValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
+func (fpv *Contract_FieldTerminalPathValue) AsEsimSpnValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
 func (fpv *Contract_FieldTerminalPathValue) AsAccountReferenceValue() (string, bool) {
 	res, ok := fpv.value.(string)
 	return res, ok
@@ -718,6 +784,12 @@ func (fpv *Contract_FieldTerminalPathValue) SetTo(target **Contract) {
 		(*target).Metadata = fpv.value.(*meta.Meta)
 	case Contract_FieldPathSelectorRatePlan:
 		(*target).RatePlan = fpv.value.(string)
+	case Contract_FieldPathSelectorServiceProfile:
+		(*target).ServiceProfile = fpv.value.(string)
+	case Contract_FieldPathSelectorBundleProductId:
+		(*target).BundleProductId = fpv.value.(string)
+	case Contract_FieldPathSelectorEsimSpn:
+		(*target).EsimSpn = fpv.value.(string)
 	case Contract_FieldPathSelectorAccountReference:
 		(*target).AccountReference = fpv.value.(string)
 	case Contract_FieldPathSelectorBundleCatalog:
@@ -781,6 +853,36 @@ func (fpv *Contract_FieldTerminalPathValue) CompareWith(source *Contract) (int, 
 	case Contract_FieldPathSelectorRatePlan:
 		leftValue := fpv.value.(string)
 		rightValue := source.GetRatePlan()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case Contract_FieldPathSelectorServiceProfile:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetServiceProfile()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case Contract_FieldPathSelectorBundleProductId:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetBundleProductId()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case Contract_FieldPathSelectorEsimSpn:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetEsimSpn()
 		if (leftValue) == (rightValue) {
 			return 0, true
 		} else if (leftValue) < (rightValue) {
@@ -1090,6 +1192,18 @@ func (fpaov *Contract_FieldTerminalPathArrayOfValues) GetRawValues() (values []i
 		for _, v := range fpaov.values.([]string) {
 			values = append(values, v)
 		}
+	case Contract_FieldPathSelectorServiceProfile:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
+	case Contract_FieldPathSelectorBundleProductId:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
+	case Contract_FieldPathSelectorEsimSpn:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
 	case Contract_FieldPathSelectorAccountReference:
 		for _, v := range fpaov.values.([]string) {
 			values = append(values, v)
@@ -1130,6 +1244,18 @@ func (fpaov *Contract_FieldTerminalPathArrayOfValues) AsMetadataArrayOfValues() 
 	return res, ok
 }
 func (fpaov *Contract_FieldTerminalPathArrayOfValues) AsRatePlanArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+func (fpaov *Contract_FieldTerminalPathArrayOfValues) AsServiceProfileArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+func (fpaov *Contract_FieldTerminalPathArrayOfValues) AsBundleProductIdArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+func (fpaov *Contract_FieldTerminalPathArrayOfValues) AsEsimSpnArrayOfValues() ([]string, bool) {
 	res, ok := fpaov.values.([]string)
 	return res, ok
 }

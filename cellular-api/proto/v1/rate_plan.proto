@@ -1,0 +1,98 @@
+syntax = "proto3";
+
+package ntt.cellular_api.v1;
+
+import "google/api/resource.proto";
+import "goten-sdk/types/meta.proto";
+
+option go_package = "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/rate_plan;rate_plan";
+option java_multiple_files = true;
+option java_outer_classname = "RatePlanProto";
+option java_package = "com.ntt.cellular_api.pb.v1";
+
+// RatePlan Resource -- one tariff available under one contract.
+//
+// The tariff is what the carrier is told when a subscription is activated, and
+// until now it travelled as free text: typed into a staging profile, copied
+// onto a SimCard, and handed to Transatel unchecked. A wrong string is either
+// rejected at the carrier -- at the bench, with a box in somebody's hands -- or
+// accepted onto a tariff nobody chose, which is not visible until an invoice
+// arrives. Neither is discoverable from anything this platform stored, because
+// nothing here knew what the valid strings were.
+//
+// A child of Contract, because a plan is a line in one agreement. The same
+// plan name means different things, or nothing at all, on somebody else's
+// paper, and a global catalogue would let a project activate a SIM onto a
+// tariff its contract does not include.
+//
+// A catalogue, not a price list. What a plan costs, and how many of it a
+// customer has committed to buy, are commercial facts that belong with the
+// commitment rather than with the tariff -- they differ per customer for the
+// same plan, and they change without the plan changing.
+message RatePlan {
+  option (google.api.resource) = {
+    type : "cellular-api.edgelq.com/RatePlan"
+    pattern : "contracts/{contract}/ratePlans/{rate_plan}"
+  };
+
+  // Name of RatePlan
+  // When creating a new instance, this field is optional and if not provided,
+  // it will be generated automatically. Last ID segment must conform to the
+  // following regex: [a-z][a-z0-9\\-]{0,28}[a-z0-9]
+  string name = 1;
+
+  // Metadata is an object with information like create, update and delete time
+  // (for async deleted resources), has user labels/annotations, sharding
+  // information, multi-region syncing information and may have non-schema
+  // owners (useful for taking ownership of resources belonging to lower level
+  // services by higher ones).
+  goten.types.Meta metadata = 2;
+
+  string display_name = 3;
+
+  // What the tariff actually gives, in the words an operator choosing between
+  // two of them needs -- allowance, geography, throttling after the allowance.
+  // Free text on purpose: carriers describe these in terms that do not survive
+  // being reduced to a number, and a field that forced them to would be filled
+  // in wrongly rather than left empty.
+  string description = 4;
+
+  // The string the carrier is given, which is not necessarily this resource's
+  // id.
+  //
+  // Kept separate because the two answer to different people. The id is ours
+  // and appears in profiles, dashboards and audit logs, so it wants to be
+  // readable and stable; the carrier's code is theirs, and they rename and
+  // re-issue it without asking. Folding them together means either living with
+  // their spelling everywhere or silently changing what gets activated when a
+  // catalogue entry is tidied up.
+  //
+  // It is the tariff code, not a service pack. The distinction costs real money
+  // and the two look alike in a console: a pack names the services a SIM may
+  // use, a tariff names how it is charged, and only the tariff is what the
+  // activate body validates. A pack code here activates onto whatever tariff
+  // the account falls back to, and nothing reports that it happened.
+  //
+  // Required: a catalogue entry that cannot be activated is worse than no entry
+  // at all, because it passes validation and fails at the bench.
+  string carrier_code = 5;
+
+  State state = 6;
+
+  enum State {
+    STATE_UNSPECIFIED = 0;
+
+    // Offered: may be chosen for new subscriptions.
+    ACTIVE = 1;
+
+    // Withdrawn from the catalogue but still live on subscriptions that already
+    // have it.
+    //
+    // Deprecating rather than deleting is the whole reason this is a state. A
+    // plan that is no longer sold is still what somebody's SIM is billed on,
+    // and deleting the entry would leave the estate unable to explain its own
+    // invoices -- while blocking new use of it is exactly what withdrawing a
+    // tariff means.
+    DEPRECATED = 2;
+  }
+}

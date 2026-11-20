@@ -70,10 +70,11 @@ type Authentication_FieldPath interface {
 type Authentication_FieldPathSelector int32
 
 const (
-	Authentication_FieldPathSelectorPrincipal     Authentication_FieldPathSelector = 0
-	Authentication_FieldPathSelectorPrincipalType Authentication_FieldPathSelector = 1
-	Authentication_FieldPathSelectorUser          Authentication_FieldPathSelector = 2
-	Authentication_FieldPathSelectorImpersonation Authentication_FieldPathSelector = 3
+	Authentication_FieldPathSelectorPrincipal       Authentication_FieldPathSelector = 0
+	Authentication_FieldPathSelectorPrincipalType   Authentication_FieldPathSelector = 1
+	Authentication_FieldPathSelectorUser            Authentication_FieldPathSelector = 2
+	Authentication_FieldPathSelectorImpersonation   Authentication_FieldPathSelector = 3
+	Authentication_FieldPathSelectorUserTokenIssuer Authentication_FieldPathSelector = 4
 )
 
 func (s Authentication_FieldPathSelector) String() string {
@@ -86,6 +87,8 @@ func (s Authentication_FieldPathSelector) String() string {
 		return "user"
 	case Authentication_FieldPathSelectorImpersonation:
 		return "impersonation"
+	case Authentication_FieldPathSelectorUserTokenIssuer:
+		return "user_token_issuer"
 	default:
 		panic(fmt.Sprintf("Invalid selector for Authentication: %d", s))
 	}
@@ -105,6 +108,8 @@ func BuildAuthentication_FieldPath(fp gotenobject.RawFieldPath) (Authentication_
 			return &Authentication_FieldTerminalPath{selector: Authentication_FieldPathSelectorUser}, nil
 		case "impersonation":
 			return &Authentication_FieldTerminalPath{selector: Authentication_FieldPathSelectorImpersonation}, nil
+		case "user_token_issuer", "userTokenIssuer", "user-token-issuer":
+			return &Authentication_FieldTerminalPath{selector: Authentication_FieldPathSelectorUserTokenIssuer}, nil
 		}
 	} else {
 		switch fp[0] {
@@ -177,6 +182,8 @@ func (fp *Authentication_FieldTerminalPath) Get(source *Authentication) (values 
 			if source.Impersonation != nil {
 				values = append(values, source.Impersonation)
 			}
+		case Authentication_FieldPathSelectorUserTokenIssuer:
+			values = append(values, source.UserTokenIssuer)
 		default:
 			panic(fmt.Sprintf("Invalid selector for Authentication: %d", fp.selector))
 		}
@@ -201,6 +208,8 @@ func (fp *Authentication_FieldTerminalPath) GetSingle(source *Authentication) (i
 	case Authentication_FieldPathSelectorImpersonation:
 		res := source.GetImpersonation()
 		return res, res != nil
+	case Authentication_FieldPathSelectorUserTokenIssuer:
+		return source.GetUserTokenIssuer(), source != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for Authentication: %d", fp.selector))
 	}
@@ -221,6 +230,8 @@ func (fp *Authentication_FieldTerminalPath) GetDefault() interface{} {
 		return (*UserIdentity)(nil)
 	case Authentication_FieldPathSelectorImpersonation:
 		return (*UserImpersonation)(nil)
+	case Authentication_FieldPathSelectorUserTokenIssuer:
+		return ""
 	default:
 		panic(fmt.Sprintf("Invalid selector for Authentication: %d", fp.selector))
 	}
@@ -237,6 +248,8 @@ func (fp *Authentication_FieldTerminalPath) ClearValue(item *Authentication) {
 			item.User = nil
 		case Authentication_FieldPathSelectorImpersonation:
 			item.Impersonation = nil
+		case Authentication_FieldPathSelectorUserTokenIssuer:
+			item.UserTokenIssuer = ""
 		default:
 			panic(fmt.Sprintf("Invalid selector for Authentication: %d", fp.selector))
 		}
@@ -250,7 +263,8 @@ func (fp *Authentication_FieldTerminalPath) ClearValueRaw(item proto.Message) {
 // IsLeaf - whether field path is holds simple value
 func (fp *Authentication_FieldTerminalPath) IsLeaf() bool {
 	return fp.selector == Authentication_FieldPathSelectorPrincipal ||
-		fp.selector == Authentication_FieldPathSelectorPrincipalType
+		fp.selector == Authentication_FieldPathSelectorPrincipalType ||
+		fp.selector == Authentication_FieldPathSelectorUserTokenIssuer
 }
 
 func (fp *Authentication_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -267,6 +281,8 @@ func (fp *Authentication_FieldTerminalPath) WithIValue(value interface{}) Authen
 		return &Authentication_FieldTerminalPathValue{Authentication_FieldTerminalPath: *fp, value: value.(*UserIdentity)}
 	case Authentication_FieldPathSelectorImpersonation:
 		return &Authentication_FieldTerminalPathValue{Authentication_FieldTerminalPath: *fp, value: value.(*UserImpersonation)}
+	case Authentication_FieldPathSelectorUserTokenIssuer:
+		return &Authentication_FieldTerminalPathValue{Authentication_FieldTerminalPath: *fp, value: value.(string)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for Authentication: %d", fp.selector))
 	}
@@ -287,6 +303,8 @@ func (fp *Authentication_FieldTerminalPath) WithIArrayOfValues(values interface{
 		return &Authentication_FieldTerminalPathArrayOfValues{Authentication_FieldTerminalPath: *fp, values: values.([]*UserIdentity)}
 	case Authentication_FieldPathSelectorImpersonation:
 		return &Authentication_FieldTerminalPathArrayOfValues{Authentication_FieldTerminalPath: *fp, values: values.([]*UserImpersonation)}
+	case Authentication_FieldPathSelectorUserTokenIssuer:
+		return &Authentication_FieldTerminalPathArrayOfValues{Authentication_FieldTerminalPath: *fp, values: values.([]string)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for Authentication: %d", fp.selector))
 	}
@@ -488,6 +506,10 @@ func (fpv *Authentication_FieldTerminalPathValue) AsImpersonationValue() (*UserI
 	res, ok := fpv.value.(*UserImpersonation)
 	return res, ok
 }
+func (fpv *Authentication_FieldTerminalPathValue) AsUserTokenIssuerValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
 
 // SetTo stores value for selected field for object Authentication
 func (fpv *Authentication_FieldTerminalPathValue) SetTo(target **Authentication) {
@@ -503,6 +525,8 @@ func (fpv *Authentication_FieldTerminalPathValue) SetTo(target **Authentication)
 		(*target).User = fpv.value.(*UserIdentity)
 	case Authentication_FieldPathSelectorImpersonation:
 		(*target).Impersonation = fpv.value.(*UserImpersonation)
+	case Authentication_FieldPathSelectorUserTokenIssuer:
+		(*target).UserTokenIssuer = fpv.value.(string)
 	default:
 		panic(fmt.Sprintf("Invalid selector for Authentication: %d", fpv.selector))
 	}
@@ -540,6 +564,16 @@ func (fpv *Authentication_FieldTerminalPathValue) CompareWith(source *Authentica
 		return 0, false
 	case Authentication_FieldPathSelectorImpersonation:
 		return 0, false
+	case Authentication_FieldPathSelectorUserTokenIssuer:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetUserTokenIssuer()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
 	default:
 		panic(fmt.Sprintf("Invalid selector for Authentication: %d", fpv.selector))
 	}
@@ -748,6 +782,10 @@ func (fpaov *Authentication_FieldTerminalPathArrayOfValues) GetRawValues() (valu
 		for _, v := range fpaov.values.([]*UserImpersonation) {
 			values = append(values, v)
 		}
+	case Authentication_FieldPathSelectorUserTokenIssuer:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
 	}
 	return
 }
@@ -765,6 +803,10 @@ func (fpaov *Authentication_FieldTerminalPathArrayOfValues) AsUserArrayOfValues(
 }
 func (fpaov *Authentication_FieldTerminalPathArrayOfValues) AsImpersonationArrayOfValues() ([]*UserImpersonation, bool) {
 	res, ok := fpaov.values.([]*UserImpersonation)
+	return res, ok
+}
+func (fpaov *Authentication_FieldTerminalPathArrayOfValues) AsUserTokenIssuerArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
 	return res, ok
 }
 

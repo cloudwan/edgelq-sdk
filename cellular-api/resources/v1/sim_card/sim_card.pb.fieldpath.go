@@ -76,13 +76,15 @@ type SimCard_FieldPath interface {
 type SimCard_FieldPathSelector int32
 
 const (
-	SimCard_FieldPathSelectorName          SimCard_FieldPathSelector = 0
-	SimCard_FieldPathSelectorMetadata      SimCard_FieldPathSelector = 1
-	SimCard_FieldPathSelectorContract      SimCard_FieldPathSelector = 2
-	SimCard_FieldPathSelectorImsi          SimCard_FieldPathSelector = 3
-	SimCard_FieldPathSelectorRatePlan      SimCard_FieldPathSelector = 4
-	SimCard_FieldPathSelectorBundleRequest SimCard_FieldPathSelector = 5
-	SimCard_FieldPathSelectorStatus        SimCard_FieldPathSelector = 6
+	SimCard_FieldPathSelectorName              SimCard_FieldPathSelector = 0
+	SimCard_FieldPathSelectorMetadata          SimCard_FieldPathSelector = 1
+	SimCard_FieldPathSelectorContract          SimCard_FieldPathSelector = 2
+	SimCard_FieldPathSelectorImsi              SimCard_FieldPathSelector = 3
+	SimCard_FieldPathSelectorRatePlan          SimCard_FieldPathSelector = 4
+	SimCard_FieldPathSelectorServiceProfile    SimCard_FieldPathSelector = 5
+	SimCard_FieldPathSelectorExternalReference SimCard_FieldPathSelector = 6
+	SimCard_FieldPathSelectorBundleRequest     SimCard_FieldPathSelector = 7
+	SimCard_FieldPathSelectorStatus            SimCard_FieldPathSelector = 8
 )
 
 func (s SimCard_FieldPathSelector) String() string {
@@ -97,6 +99,10 @@ func (s SimCard_FieldPathSelector) String() string {
 		return "imsi"
 	case SimCard_FieldPathSelectorRatePlan:
 		return "rate_plan"
+	case SimCard_FieldPathSelectorServiceProfile:
+		return "service_profile"
+	case SimCard_FieldPathSelectorExternalReference:
+		return "external_reference"
 	case SimCard_FieldPathSelectorBundleRequest:
 		return "bundle_request"
 	case SimCard_FieldPathSelectorStatus:
@@ -122,6 +128,10 @@ func BuildSimCard_FieldPath(fp gotenobject.RawFieldPath) (SimCard_FieldPath, err
 			return &SimCard_FieldTerminalPath{selector: SimCard_FieldPathSelectorImsi}, nil
 		case "rate_plan", "ratePlan", "rate-plan":
 			return &SimCard_FieldTerminalPath{selector: SimCard_FieldPathSelectorRatePlan}, nil
+		case "service_profile", "serviceProfile", "service-profile":
+			return &SimCard_FieldTerminalPath{selector: SimCard_FieldPathSelectorServiceProfile}, nil
+		case "external_reference", "externalReference", "external-reference":
+			return &SimCard_FieldTerminalPath{selector: SimCard_FieldPathSelectorExternalReference}, nil
 		case "bundle_request", "bundleRequest", "bundle-request":
 			return &SimCard_FieldTerminalPath{selector: SimCard_FieldPathSelectorBundleRequest}, nil
 		case "status":
@@ -208,6 +218,10 @@ func (fp *SimCard_FieldTerminalPath) Get(source *SimCard) (values []interface{})
 			values = append(values, source.Imsi)
 		case SimCard_FieldPathSelectorRatePlan:
 			values = append(values, source.RatePlan)
+		case SimCard_FieldPathSelectorServiceProfile:
+			values = append(values, source.ServiceProfile)
+		case SimCard_FieldPathSelectorExternalReference:
+			values = append(values, source.ExternalReference)
 		case SimCard_FieldPathSelectorBundleRequest:
 			if source.BundleRequest != nil {
 				values = append(values, source.BundleRequest)
@@ -243,6 +257,10 @@ func (fp *SimCard_FieldTerminalPath) GetSingle(source *SimCard) (interface{}, bo
 		return source.GetImsi(), source != nil
 	case SimCard_FieldPathSelectorRatePlan:
 		return source.GetRatePlan(), source != nil
+	case SimCard_FieldPathSelectorServiceProfile:
+		return source.GetServiceProfile(), source != nil
+	case SimCard_FieldPathSelectorExternalReference:
+		return source.GetExternalReference(), source != nil
 	case SimCard_FieldPathSelectorBundleRequest:
 		res := source.GetBundleRequest()
 		return res, res != nil
@@ -271,6 +289,10 @@ func (fp *SimCard_FieldTerminalPath) GetDefault() interface{} {
 		return ""
 	case SimCard_FieldPathSelectorRatePlan:
 		return ""
+	case SimCard_FieldPathSelectorServiceProfile:
+		return ""
+	case SimCard_FieldPathSelectorExternalReference:
+		return ""
 	case SimCard_FieldPathSelectorBundleRequest:
 		return (*SimCard_BundleRequest)(nil)
 	case SimCard_FieldPathSelectorStatus:
@@ -293,6 +315,10 @@ func (fp *SimCard_FieldTerminalPath) ClearValue(item *SimCard) {
 			item.Imsi = ""
 		case SimCard_FieldPathSelectorRatePlan:
 			item.RatePlan = ""
+		case SimCard_FieldPathSelectorServiceProfile:
+			item.ServiceProfile = ""
+		case SimCard_FieldPathSelectorExternalReference:
+			item.ExternalReference = ""
 		case SimCard_FieldPathSelectorBundleRequest:
 			item.BundleRequest = nil
 		case SimCard_FieldPathSelectorStatus:
@@ -312,7 +338,9 @@ func (fp *SimCard_FieldTerminalPath) IsLeaf() bool {
 	return fp.selector == SimCard_FieldPathSelectorName ||
 		fp.selector == SimCard_FieldPathSelectorContract ||
 		fp.selector == SimCard_FieldPathSelectorImsi ||
-		fp.selector == SimCard_FieldPathSelectorRatePlan
+		fp.selector == SimCard_FieldPathSelectorRatePlan ||
+		fp.selector == SimCard_FieldPathSelectorServiceProfile ||
+		fp.selector == SimCard_FieldPathSelectorExternalReference
 }
 
 func (fp *SimCard_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -330,6 +358,10 @@ func (fp *SimCard_FieldTerminalPath) WithIValue(value interface{}) SimCard_Field
 	case SimCard_FieldPathSelectorImsi:
 		return &SimCard_FieldTerminalPathValue{SimCard_FieldTerminalPath: *fp, value: value.(string)}
 	case SimCard_FieldPathSelectorRatePlan:
+		return &SimCard_FieldTerminalPathValue{SimCard_FieldTerminalPath: *fp, value: value.(string)}
+	case SimCard_FieldPathSelectorServiceProfile:
+		return &SimCard_FieldTerminalPathValue{SimCard_FieldTerminalPath: *fp, value: value.(string)}
+	case SimCard_FieldPathSelectorExternalReference:
 		return &SimCard_FieldTerminalPathValue{SimCard_FieldTerminalPath: *fp, value: value.(string)}
 	case SimCard_FieldPathSelectorBundleRequest:
 		return &SimCard_FieldTerminalPathValue{SimCard_FieldTerminalPath: *fp, value: value.(*SimCard_BundleRequest)}
@@ -356,6 +388,10 @@ func (fp *SimCard_FieldTerminalPath) WithIArrayOfValues(values interface{}) SimC
 	case SimCard_FieldPathSelectorImsi:
 		return &SimCard_FieldTerminalPathArrayOfValues{SimCard_FieldTerminalPath: *fp, values: values.([]string)}
 	case SimCard_FieldPathSelectorRatePlan:
+		return &SimCard_FieldTerminalPathArrayOfValues{SimCard_FieldTerminalPath: *fp, values: values.([]string)}
+	case SimCard_FieldPathSelectorServiceProfile:
+		return &SimCard_FieldTerminalPathArrayOfValues{SimCard_FieldTerminalPath: *fp, values: values.([]string)}
+	case SimCard_FieldPathSelectorExternalReference:
 		return &SimCard_FieldTerminalPathArrayOfValues{SimCard_FieldTerminalPath: *fp, values: values.([]string)}
 	case SimCard_FieldPathSelectorBundleRequest:
 		return &SimCard_FieldTerminalPathArrayOfValues{SimCard_FieldTerminalPath: *fp, values: values.([]*SimCard_BundleRequest)}
@@ -579,6 +615,14 @@ func (fpv *SimCard_FieldTerminalPathValue) AsRatePlanValue() (string, bool) {
 	res, ok := fpv.value.(string)
 	return res, ok
 }
+func (fpv *SimCard_FieldTerminalPathValue) AsServiceProfileValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
+func (fpv *SimCard_FieldTerminalPathValue) AsExternalReferenceValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
 func (fpv *SimCard_FieldTerminalPathValue) AsBundleRequestValue() (*SimCard_BundleRequest, bool) {
 	res, ok := fpv.value.(*SimCard_BundleRequest)
 	return res, ok
@@ -604,6 +648,10 @@ func (fpv *SimCard_FieldTerminalPathValue) SetTo(target **SimCard) {
 		(*target).Imsi = fpv.value.(string)
 	case SimCard_FieldPathSelectorRatePlan:
 		(*target).RatePlan = fpv.value.(string)
+	case SimCard_FieldPathSelectorServiceProfile:
+		(*target).ServiceProfile = fpv.value.(string)
+	case SimCard_FieldPathSelectorExternalReference:
+		(*target).ExternalReference = fpv.value.(string)
 	case SimCard_FieldPathSelectorBundleRequest:
 		(*target).BundleRequest = fpv.value.(*SimCard_BundleRequest)
 	case SimCard_FieldPathSelectorStatus:
@@ -674,6 +722,26 @@ func (fpv *SimCard_FieldTerminalPathValue) CompareWith(source *SimCard) (int, bo
 	case SimCard_FieldPathSelectorRatePlan:
 		leftValue := fpv.value.(string)
 		rightValue := source.GetRatePlan()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case SimCard_FieldPathSelectorServiceProfile:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetServiceProfile()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case SimCard_FieldPathSelectorExternalReference:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetExternalReference()
 		if (leftValue) == (rightValue) {
 			return 0, true
 		} else if (leftValue) < (rightValue) {
@@ -911,6 +979,14 @@ func (fpaov *SimCard_FieldTerminalPathArrayOfValues) GetRawValues() (values []in
 		for _, v := range fpaov.values.([]string) {
 			values = append(values, v)
 		}
+	case SimCard_FieldPathSelectorServiceProfile:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
+	case SimCard_FieldPathSelectorExternalReference:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
 	case SimCard_FieldPathSelectorBundleRequest:
 		for _, v := range fpaov.values.([]*SimCard_BundleRequest) {
 			values = append(values, v)
@@ -939,6 +1015,14 @@ func (fpaov *SimCard_FieldTerminalPathArrayOfValues) AsImsiArrayOfValues() ([]st
 	return res, ok
 }
 func (fpaov *SimCard_FieldTerminalPathArrayOfValues) AsRatePlanArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+func (fpaov *SimCard_FieldTerminalPathArrayOfValues) AsServiceProfileArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+func (fpaov *SimCard_FieldTerminalPathArrayOfValues) AsExternalReferenceArrayOfValues() ([]string, bool) {
 	res, ok := fpaov.values.([]string)
 	return res, ok
 }
@@ -1510,11 +1594,16 @@ type SimCardStatus_FieldPath interface {
 type SimCardStatus_FieldPathSelector int32
 
 const (
-	SimCardStatus_FieldPathSelectorState   SimCardStatus_FieldPathSelector = 0
-	SimCardStatus_FieldPathSelectorError   SimCardStatus_FieldPathSelector = 1
-	SimCardStatus_FieldPathSelectorMsisdn  SimCardStatus_FieldPathSelector = 2
-	SimCardStatus_FieldPathSelectorBundles SimCardStatus_FieldPathSelector = 3
-	SimCardStatus_FieldPathSelectorOptions SimCardStatus_FieldPathSelector = 4
+	SimCardStatus_FieldPathSelectorState                   SimCardStatus_FieldPathSelector = 0
+	SimCardStatus_FieldPathSelectorError                   SimCardStatus_FieldPathSelector = 1
+	SimCardStatus_FieldPathSelectorRatePlan                SimCardStatus_FieldPathSelector = 2
+	SimCardStatus_FieldPathSelectorServiceProfile          SimCardStatus_FieldPathSelector = 3
+	SimCardStatus_FieldPathSelectorServiceProfileDeviation SimCardStatus_FieldPathSelector = 4
+	SimCardStatus_FieldPathSelectorMsisdn                  SimCardStatus_FieldPathSelector = 5
+	SimCardStatus_FieldPathSelectorBundles                 SimCardStatus_FieldPathSelector = 6
+	SimCardStatus_FieldPathSelectorTerms                   SimCardStatus_FieldPathSelector = 7
+	SimCardStatus_FieldPathSelectorOptions                 SimCardStatus_FieldPathSelector = 8
+	SimCardStatus_FieldPathSelectorExternalReference       SimCardStatus_FieldPathSelector = 9
 )
 
 func (s SimCardStatus_FieldPathSelector) String() string {
@@ -1523,12 +1612,22 @@ func (s SimCardStatus_FieldPathSelector) String() string {
 		return "state"
 	case SimCardStatus_FieldPathSelectorError:
 		return "error"
+	case SimCardStatus_FieldPathSelectorRatePlan:
+		return "rate_plan"
+	case SimCardStatus_FieldPathSelectorServiceProfile:
+		return "service_profile"
+	case SimCardStatus_FieldPathSelectorServiceProfileDeviation:
+		return "service_profile_deviation"
 	case SimCardStatus_FieldPathSelectorMsisdn:
 		return "msisdn"
 	case SimCardStatus_FieldPathSelectorBundles:
 		return "bundles"
+	case SimCardStatus_FieldPathSelectorTerms:
+		return "terms"
 	case SimCardStatus_FieldPathSelectorOptions:
 		return "options"
+	case SimCardStatus_FieldPathSelectorExternalReference:
+		return "external_reference"
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status: %d", s))
 	}
@@ -1544,12 +1643,22 @@ func BuildSimCardStatus_FieldPath(fp gotenobject.RawFieldPath) (SimCardStatus_Fi
 			return &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorState}, nil
 		case "error":
 			return &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorError}, nil
+		case "rate_plan", "ratePlan", "rate-plan":
+			return &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorRatePlan}, nil
+		case "service_profile", "serviceProfile", "service-profile":
+			return &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorServiceProfile}, nil
+		case "service_profile_deviation", "serviceProfileDeviation", "service-profile-deviation":
+			return &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorServiceProfileDeviation}, nil
 		case "msisdn":
 			return &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorMsisdn}, nil
 		case "bundles":
 			return &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorBundles}, nil
+		case "terms":
+			return &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorTerms}, nil
 		case "options":
 			return &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorOptions}, nil
+		case "external_reference", "externalReference", "external-reference":
+			return &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorExternalReference}, nil
 		}
 	} else {
 		switch fp[0] {
@@ -1558,6 +1667,18 @@ func BuildSimCardStatus_FieldPath(fp gotenobject.RawFieldPath) (SimCardStatus_Fi
 				return nil, err
 			} else {
 				return &SimCardStatus_FieldSubPath{selector: SimCardStatus_FieldPathSelectorBundles, subPath: subpath}, nil
+			}
+		case "terms":
+			if subpath, err := BuildSimCardStatusTerms_FieldPath(fp[1:]); err != nil {
+				return nil, err
+			} else {
+				return &SimCardStatus_FieldSubPath{selector: SimCardStatus_FieldPathSelectorTerms, subPath: subpath}, nil
+			}
+		case "external_reference", "externalReference", "external-reference":
+			if subpath, err := BuildSimCardStatusExternalReference_FieldPath(fp[1:]); err != nil {
+				return nil, err
+			} else {
+				return &SimCardStatus_FieldSubPath{selector: SimCardStatus_FieldPathSelectorExternalReference, subPath: subpath}, nil
 			}
 		}
 	}
@@ -1608,15 +1729,29 @@ func (fp *SimCardStatus_FieldTerminalPath) Get(source *SimCard_Status) (values [
 			values = append(values, source.State)
 		case SimCardStatus_FieldPathSelectorError:
 			values = append(values, source.Error)
+		case SimCardStatus_FieldPathSelectorRatePlan:
+			values = append(values, source.RatePlan)
+		case SimCardStatus_FieldPathSelectorServiceProfile:
+			values = append(values, source.ServiceProfile)
+		case SimCardStatus_FieldPathSelectorServiceProfileDeviation:
+			values = append(values, source.ServiceProfileDeviation)
 		case SimCardStatus_FieldPathSelectorMsisdn:
 			values = append(values, source.Msisdn)
 		case SimCardStatus_FieldPathSelectorBundles:
 			for _, value := range source.GetBundles() {
 				values = append(values, value)
 			}
+		case SimCardStatus_FieldPathSelectorTerms:
+			if source.Terms != nil {
+				values = append(values, source.Terms)
+			}
 		case SimCardStatus_FieldPathSelectorOptions:
 			for _, value := range source.GetOptions() {
 				values = append(values, value)
+			}
+		case SimCardStatus_FieldPathSelectorExternalReference:
+			if source.ExternalReference != nil {
+				values = append(values, source.ExternalReference)
 			}
 		default:
 			panic(fmt.Sprintf("Invalid selector for SimCard_Status: %d", fp.selector))
@@ -1636,13 +1771,25 @@ func (fp *SimCardStatus_FieldTerminalPath) GetSingle(source *SimCard_Status) (in
 		return source.GetState(), source != nil
 	case SimCardStatus_FieldPathSelectorError:
 		return source.GetError(), source != nil
+	case SimCardStatus_FieldPathSelectorRatePlan:
+		return source.GetRatePlan(), source != nil
+	case SimCardStatus_FieldPathSelectorServiceProfile:
+		return source.GetServiceProfile(), source != nil
+	case SimCardStatus_FieldPathSelectorServiceProfileDeviation:
+		return source.GetServiceProfileDeviation(), source != nil
 	case SimCardStatus_FieldPathSelectorMsisdn:
 		return source.GetMsisdn(), source != nil
 	case SimCardStatus_FieldPathSelectorBundles:
 		res := source.GetBundles()
 		return res, res != nil
+	case SimCardStatus_FieldPathSelectorTerms:
+		res := source.GetTerms()
+		return res, res != nil
 	case SimCardStatus_FieldPathSelectorOptions:
 		res := source.GetOptions()
+		return res, res != nil
+	case SimCardStatus_FieldPathSelectorExternalReference:
+		res := source.GetExternalReference()
 		return res, res != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status: %d", fp.selector))
@@ -1660,12 +1807,22 @@ func (fp *SimCardStatus_FieldTerminalPath) GetDefault() interface{} {
 		return carrier.SimState_SIM_STATE_UNSPECIFIED
 	case SimCardStatus_FieldPathSelectorError:
 		return ""
+	case SimCardStatus_FieldPathSelectorRatePlan:
+		return ""
+	case SimCardStatus_FieldPathSelectorServiceProfile:
+		return ""
+	case SimCardStatus_FieldPathSelectorServiceProfileDeviation:
+		return false
 	case SimCardStatus_FieldPathSelectorMsisdn:
 		return ""
 	case SimCardStatus_FieldPathSelectorBundles:
 		return ([]*SimCard_Status_Bundle)(nil)
+	case SimCardStatus_FieldPathSelectorTerms:
+		return (*SimCard_Status_Terms)(nil)
 	case SimCardStatus_FieldPathSelectorOptions:
 		return ([]string)(nil)
+	case SimCardStatus_FieldPathSelectorExternalReference:
+		return (*SimCard_Status_ExternalReference)(nil)
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status: %d", fp.selector))
 	}
@@ -1678,12 +1835,22 @@ func (fp *SimCardStatus_FieldTerminalPath) ClearValue(item *SimCard_Status) {
 			item.State = carrier.SimState_SIM_STATE_UNSPECIFIED
 		case SimCardStatus_FieldPathSelectorError:
 			item.Error = ""
+		case SimCardStatus_FieldPathSelectorRatePlan:
+			item.RatePlan = ""
+		case SimCardStatus_FieldPathSelectorServiceProfile:
+			item.ServiceProfile = ""
+		case SimCardStatus_FieldPathSelectorServiceProfileDeviation:
+			item.ServiceProfileDeviation = false
 		case SimCardStatus_FieldPathSelectorMsisdn:
 			item.Msisdn = ""
 		case SimCardStatus_FieldPathSelectorBundles:
 			item.Bundles = nil
+		case SimCardStatus_FieldPathSelectorTerms:
+			item.Terms = nil
 		case SimCardStatus_FieldPathSelectorOptions:
 			item.Options = nil
+		case SimCardStatus_FieldPathSelectorExternalReference:
+			item.ExternalReference = nil
 		default:
 			panic(fmt.Sprintf("Invalid selector for SimCard_Status: %d", fp.selector))
 		}
@@ -1698,6 +1865,9 @@ func (fp *SimCardStatus_FieldTerminalPath) ClearValueRaw(item proto.Message) {
 func (fp *SimCardStatus_FieldTerminalPath) IsLeaf() bool {
 	return fp.selector == SimCardStatus_FieldPathSelectorState ||
 		fp.selector == SimCardStatus_FieldPathSelectorError ||
+		fp.selector == SimCardStatus_FieldPathSelectorRatePlan ||
+		fp.selector == SimCardStatus_FieldPathSelectorServiceProfile ||
+		fp.selector == SimCardStatus_FieldPathSelectorServiceProfileDeviation ||
 		fp.selector == SimCardStatus_FieldPathSelectorMsisdn ||
 		fp.selector == SimCardStatus_FieldPathSelectorOptions
 }
@@ -1712,12 +1882,22 @@ func (fp *SimCardStatus_FieldTerminalPath) WithIValue(value interface{}) SimCard
 		return &SimCardStatus_FieldTerminalPathValue{SimCardStatus_FieldTerminalPath: *fp, value: value.(carrier.SimState)}
 	case SimCardStatus_FieldPathSelectorError:
 		return &SimCardStatus_FieldTerminalPathValue{SimCardStatus_FieldTerminalPath: *fp, value: value.(string)}
+	case SimCardStatus_FieldPathSelectorRatePlan:
+		return &SimCardStatus_FieldTerminalPathValue{SimCardStatus_FieldTerminalPath: *fp, value: value.(string)}
+	case SimCardStatus_FieldPathSelectorServiceProfile:
+		return &SimCardStatus_FieldTerminalPathValue{SimCardStatus_FieldTerminalPath: *fp, value: value.(string)}
+	case SimCardStatus_FieldPathSelectorServiceProfileDeviation:
+		return &SimCardStatus_FieldTerminalPathValue{SimCardStatus_FieldTerminalPath: *fp, value: value.(bool)}
 	case SimCardStatus_FieldPathSelectorMsisdn:
 		return &SimCardStatus_FieldTerminalPathValue{SimCardStatus_FieldTerminalPath: *fp, value: value.(string)}
 	case SimCardStatus_FieldPathSelectorBundles:
 		return &SimCardStatus_FieldTerminalPathValue{SimCardStatus_FieldTerminalPath: *fp, value: value.([]*SimCard_Status_Bundle)}
+	case SimCardStatus_FieldPathSelectorTerms:
+		return &SimCardStatus_FieldTerminalPathValue{SimCardStatus_FieldTerminalPath: *fp, value: value.(*SimCard_Status_Terms)}
 	case SimCardStatus_FieldPathSelectorOptions:
 		return &SimCardStatus_FieldTerminalPathValue{SimCardStatus_FieldTerminalPath: *fp, value: value.([]string)}
+	case SimCardStatus_FieldPathSelectorExternalReference:
+		return &SimCardStatus_FieldTerminalPathValue{SimCardStatus_FieldTerminalPath: *fp, value: value.(*SimCard_Status_ExternalReference)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status: %d", fp.selector))
 	}
@@ -1734,12 +1914,22 @@ func (fp *SimCardStatus_FieldTerminalPath) WithIArrayOfValues(values interface{}
 		return &SimCardStatus_FieldTerminalPathArrayOfValues{SimCardStatus_FieldTerminalPath: *fp, values: values.([]carrier.SimState)}
 	case SimCardStatus_FieldPathSelectorError:
 		return &SimCardStatus_FieldTerminalPathArrayOfValues{SimCardStatus_FieldTerminalPath: *fp, values: values.([]string)}
+	case SimCardStatus_FieldPathSelectorRatePlan:
+		return &SimCardStatus_FieldTerminalPathArrayOfValues{SimCardStatus_FieldTerminalPath: *fp, values: values.([]string)}
+	case SimCardStatus_FieldPathSelectorServiceProfile:
+		return &SimCardStatus_FieldTerminalPathArrayOfValues{SimCardStatus_FieldTerminalPath: *fp, values: values.([]string)}
+	case SimCardStatus_FieldPathSelectorServiceProfileDeviation:
+		return &SimCardStatus_FieldTerminalPathArrayOfValues{SimCardStatus_FieldTerminalPath: *fp, values: values.([]bool)}
 	case SimCardStatus_FieldPathSelectorMsisdn:
 		return &SimCardStatus_FieldTerminalPathArrayOfValues{SimCardStatus_FieldTerminalPath: *fp, values: values.([]string)}
 	case SimCardStatus_FieldPathSelectorBundles:
 		return &SimCardStatus_FieldTerminalPathArrayOfValues{SimCardStatus_FieldTerminalPath: *fp, values: values.([][]*SimCard_Status_Bundle)}
+	case SimCardStatus_FieldPathSelectorTerms:
+		return &SimCardStatus_FieldTerminalPathArrayOfValues{SimCardStatus_FieldTerminalPath: *fp, values: values.([]*SimCard_Status_Terms)}
 	case SimCardStatus_FieldPathSelectorOptions:
 		return &SimCardStatus_FieldTerminalPathArrayOfValues{SimCardStatus_FieldTerminalPath: *fp, values: values.([][]string)}
+	case SimCardStatus_FieldPathSelectorExternalReference:
+		return &SimCardStatus_FieldTerminalPathArrayOfValues{SimCardStatus_FieldTerminalPath: *fp, values: values.([]*SimCard_Status_ExternalReference)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status: %d", fp.selector))
 	}
@@ -1779,6 +1969,14 @@ func (fps *SimCardStatus_FieldSubPath) AsBundlesSubPath() (SimCardStatusBundle_F
 	res, ok := fps.subPath.(SimCardStatusBundle_FieldPath)
 	return res, ok
 }
+func (fps *SimCardStatus_FieldSubPath) AsTermsSubPath() (SimCardStatusTerms_FieldPath, bool) {
+	res, ok := fps.subPath.(SimCardStatusTerms_FieldPath)
+	return res, ok
+}
+func (fps *SimCardStatus_FieldSubPath) AsExternalReferenceSubPath() (SimCardStatusExternalReference_FieldPath, bool) {
+	res, ok := fps.subPath.(SimCardStatusExternalReference_FieldPath)
+	return res, ok
+}
 
 // String returns path representation in proto convention
 func (fps *SimCardStatus_FieldSubPath) String() string {
@@ -1797,6 +1995,10 @@ func (fps *SimCardStatus_FieldSubPath) Get(source *SimCard_Status) (values []int
 		for _, item := range source.GetBundles() {
 			values = append(values, fps.subPath.GetRaw(item)...)
 		}
+	case SimCardStatus_FieldPathSelectorTerms:
+		values = append(values, fps.subPath.GetRaw(source.GetTerms())...)
+	case SimCardStatus_FieldPathSelectorExternalReference:
+		values = append(values, fps.subPath.GetRaw(source.GetExternalReference())...)
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status: %d", fps.selector))
 	}
@@ -1815,6 +2017,16 @@ func (fps *SimCardStatus_FieldSubPath) GetSingle(source *SimCard_Status) (interf
 			return nil, false
 		}
 		return fps.subPath.GetSingleRaw(source.GetBundles()[0])
+	case SimCardStatus_FieldPathSelectorTerms:
+		if source.GetTerms() == nil {
+			return nil, false
+		}
+		return fps.subPath.GetSingleRaw(source.GetTerms())
+	case SimCardStatus_FieldPathSelectorExternalReference:
+		if source.GetExternalReference() == nil {
+			return nil, false
+		}
+		return fps.subPath.GetSingleRaw(source.GetExternalReference())
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status: %d", fps.selector))
 	}
@@ -1836,6 +2048,10 @@ func (fps *SimCardStatus_FieldSubPath) ClearValue(item *SimCard_Status) {
 			for _, subItem := range item.Bundles {
 				fps.subPath.ClearValueRaw(subItem)
 			}
+		case SimCardStatus_FieldPathSelectorTerms:
+			fps.subPath.ClearValueRaw(item.Terms)
+		case SimCardStatus_FieldPathSelectorExternalReference:
+			fps.subPath.ClearValueRaw(item.ExternalReference)
 		default:
 			panic(fmt.Sprintf("Invalid selector for SimCard_Status: %d", fps.selector))
 		}
@@ -1928,6 +2144,18 @@ func (fpv *SimCardStatus_FieldTerminalPathValue) AsErrorValue() (string, bool) {
 	res, ok := fpv.value.(string)
 	return res, ok
 }
+func (fpv *SimCardStatus_FieldTerminalPathValue) AsRatePlanValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
+func (fpv *SimCardStatus_FieldTerminalPathValue) AsServiceProfileValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
+func (fpv *SimCardStatus_FieldTerminalPathValue) AsServiceProfileDeviationValue() (bool, bool) {
+	res, ok := fpv.value.(bool)
+	return res, ok
+}
 func (fpv *SimCardStatus_FieldTerminalPathValue) AsMsisdnValue() (string, bool) {
 	res, ok := fpv.value.(string)
 	return res, ok
@@ -1936,8 +2164,16 @@ func (fpv *SimCardStatus_FieldTerminalPathValue) AsBundlesValue() ([]*SimCard_St
 	res, ok := fpv.value.([]*SimCard_Status_Bundle)
 	return res, ok
 }
+func (fpv *SimCardStatus_FieldTerminalPathValue) AsTermsValue() (*SimCard_Status_Terms, bool) {
+	res, ok := fpv.value.(*SimCard_Status_Terms)
+	return res, ok
+}
 func (fpv *SimCardStatus_FieldTerminalPathValue) AsOptionsValue() ([]string, bool) {
 	res, ok := fpv.value.([]string)
+	return res, ok
+}
+func (fpv *SimCardStatus_FieldTerminalPathValue) AsExternalReferenceValue() (*SimCard_Status_ExternalReference, bool) {
+	res, ok := fpv.value.(*SimCard_Status_ExternalReference)
 	return res, ok
 }
 
@@ -1951,12 +2187,22 @@ func (fpv *SimCardStatus_FieldTerminalPathValue) SetTo(target **SimCard_Status) 
 		(*target).State = fpv.value.(carrier.SimState)
 	case SimCardStatus_FieldPathSelectorError:
 		(*target).Error = fpv.value.(string)
+	case SimCardStatus_FieldPathSelectorRatePlan:
+		(*target).RatePlan = fpv.value.(string)
+	case SimCardStatus_FieldPathSelectorServiceProfile:
+		(*target).ServiceProfile = fpv.value.(string)
+	case SimCardStatus_FieldPathSelectorServiceProfileDeviation:
+		(*target).ServiceProfileDeviation = fpv.value.(bool)
 	case SimCardStatus_FieldPathSelectorMsisdn:
 		(*target).Msisdn = fpv.value.(string)
 	case SimCardStatus_FieldPathSelectorBundles:
 		(*target).Bundles = fpv.value.([]*SimCard_Status_Bundle)
+	case SimCardStatus_FieldPathSelectorTerms:
+		(*target).Terms = fpv.value.(*SimCard_Status_Terms)
 	case SimCardStatus_FieldPathSelectorOptions:
 		(*target).Options = fpv.value.([]string)
+	case SimCardStatus_FieldPathSelectorExternalReference:
+		(*target).ExternalReference = fpv.value.(*SimCard_Status_ExternalReference)
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status: %d", fpv.selector))
 	}
@@ -1990,6 +2236,36 @@ func (fpv *SimCardStatus_FieldTerminalPathValue) CompareWith(source *SimCard_Sta
 		} else {
 			return 1, true
 		}
+	case SimCardStatus_FieldPathSelectorRatePlan:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetRatePlan()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case SimCardStatus_FieldPathSelectorServiceProfile:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetServiceProfile()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case SimCardStatus_FieldPathSelectorServiceProfileDeviation:
+		leftValue := fpv.value.(bool)
+		rightValue := source.GetServiceProfileDeviation()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if !(leftValue) && (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
 	case SimCardStatus_FieldPathSelectorMsisdn:
 		leftValue := fpv.value.(string)
 		rightValue := source.GetMsisdn()
@@ -2002,7 +2278,11 @@ func (fpv *SimCardStatus_FieldTerminalPathValue) CompareWith(source *SimCard_Sta
 		}
 	case SimCardStatus_FieldPathSelectorBundles:
 		return 0, false
+	case SimCardStatus_FieldPathSelectorTerms:
+		return 0, false
 	case SimCardStatus_FieldPathSelectorOptions:
+		return 0, false
+	case SimCardStatus_FieldPathSelectorExternalReference:
 		return 0, false
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status: %d", fpv.selector))
@@ -2024,6 +2304,14 @@ func (fpvs *SimCardStatus_FieldSubPathValue) AsBundlesPathValue() (SimCardStatus
 	res, ok := fpvs.subPathValue.(SimCardStatusBundle_FieldPathValue)
 	return res, ok
 }
+func (fpvs *SimCardStatus_FieldSubPathValue) AsTermsPathValue() (SimCardStatusTerms_FieldPathValue, bool) {
+	res, ok := fpvs.subPathValue.(SimCardStatusTerms_FieldPathValue)
+	return res, ok
+}
+func (fpvs *SimCardStatus_FieldSubPathValue) AsExternalReferencePathValue() (SimCardStatusExternalReference_FieldPathValue, bool) {
+	res, ok := fpvs.subPathValue.(SimCardStatusExternalReference_FieldPathValue)
+	return res, ok
+}
 
 func (fpvs *SimCardStatus_FieldSubPathValue) SetTo(target **SimCard_Status) {
 	if *target == nil {
@@ -2032,6 +2320,10 @@ func (fpvs *SimCardStatus_FieldSubPathValue) SetTo(target **SimCard_Status) {
 	switch fpvs.Selector() {
 	case SimCardStatus_FieldPathSelectorBundles:
 		panic("FieldPath setter is unsupported for array subpaths")
+	case SimCardStatus_FieldPathSelectorTerms:
+		fpvs.subPathValue.(SimCardStatusTerms_FieldPathValue).SetTo(&(*target).Terms)
+	case SimCardStatus_FieldPathSelectorExternalReference:
+		fpvs.subPathValue.(SimCardStatusExternalReference_FieldPathValue).SetTo(&(*target).ExternalReference)
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status: %d", fpvs.Selector()))
 	}
@@ -2050,6 +2342,10 @@ func (fpvs *SimCardStatus_FieldSubPathValue) CompareWith(source *SimCard_Status)
 	switch fpvs.Selector() {
 	case SimCardStatus_FieldPathSelectorBundles:
 		return 0, false // repeated field
+	case SimCardStatus_FieldPathSelectorTerms:
+		return fpvs.subPathValue.(SimCardStatusTerms_FieldPathValue).CompareWith(source.GetTerms())
+	case SimCardStatus_FieldPathSelectorExternalReference:
+		return fpvs.subPathValue.(SimCardStatusExternalReference_FieldPathValue).CompareWith(source.GetExternalReference())
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status: %d", fpvs.Selector()))
 	}
@@ -2144,12 +2440,24 @@ func (fpaivs *SimCardStatus_FieldSubPathArrayItemValue) AsBundlesPathItemValue()
 	res, ok := fpaivs.subPathItemValue.(SimCardStatusBundle_FieldPathArrayItemValue)
 	return res, ok
 }
+func (fpaivs *SimCardStatus_FieldSubPathArrayItemValue) AsTermsPathItemValue() (SimCardStatusTerms_FieldPathArrayItemValue, bool) {
+	res, ok := fpaivs.subPathItemValue.(SimCardStatusTerms_FieldPathArrayItemValue)
+	return res, ok
+}
+func (fpaivs *SimCardStatus_FieldSubPathArrayItemValue) AsExternalReferencePathItemValue() (SimCardStatusExternalReference_FieldPathArrayItemValue, bool) {
+	res, ok := fpaivs.subPathItemValue.(SimCardStatusExternalReference_FieldPathArrayItemValue)
+	return res, ok
+}
 
 // Contains returns a boolean indicating if value that is being held is present in given 'Status'
 func (fpaivs *SimCardStatus_FieldSubPathArrayItemValue) ContainsValue(source *SimCard_Status) bool {
 	switch fpaivs.Selector() {
 	case SimCardStatus_FieldPathSelectorBundles:
 		return false // repeated/map field
+	case SimCardStatus_FieldPathSelectorTerms:
+		return fpaivs.subPathItemValue.(SimCardStatusTerms_FieldPathArrayItemValue).ContainsValue(source.GetTerms())
+	case SimCardStatus_FieldPathSelectorExternalReference:
+		return fpaivs.subPathItemValue.(SimCardStatusExternalReference_FieldPathArrayItemValue).ContainsValue(source.GetExternalReference())
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status: %d", fpaivs.Selector()))
 	}
@@ -2198,6 +2506,18 @@ func (fpaov *SimCardStatus_FieldTerminalPathArrayOfValues) GetRawValues() (value
 		for _, v := range fpaov.values.([]string) {
 			values = append(values, v)
 		}
+	case SimCardStatus_FieldPathSelectorRatePlan:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
+	case SimCardStatus_FieldPathSelectorServiceProfile:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
+	case SimCardStatus_FieldPathSelectorServiceProfileDeviation:
+		for _, v := range fpaov.values.([]bool) {
+			values = append(values, v)
+		}
 	case SimCardStatus_FieldPathSelectorMsisdn:
 		for _, v := range fpaov.values.([]string) {
 			values = append(values, v)
@@ -2206,8 +2526,16 @@ func (fpaov *SimCardStatus_FieldTerminalPathArrayOfValues) GetRawValues() (value
 		for _, v := range fpaov.values.([][]*SimCard_Status_Bundle) {
 			values = append(values, v)
 		}
+	case SimCardStatus_FieldPathSelectorTerms:
+		for _, v := range fpaov.values.([]*SimCard_Status_Terms) {
+			values = append(values, v)
+		}
 	case SimCardStatus_FieldPathSelectorOptions:
 		for _, v := range fpaov.values.([][]string) {
+			values = append(values, v)
+		}
+	case SimCardStatus_FieldPathSelectorExternalReference:
+		for _, v := range fpaov.values.([]*SimCard_Status_ExternalReference) {
 			values = append(values, v)
 		}
 	}
@@ -2221,6 +2549,18 @@ func (fpaov *SimCardStatus_FieldTerminalPathArrayOfValues) AsErrorArrayOfValues(
 	res, ok := fpaov.values.([]string)
 	return res, ok
 }
+func (fpaov *SimCardStatus_FieldTerminalPathArrayOfValues) AsRatePlanArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+func (fpaov *SimCardStatus_FieldTerminalPathArrayOfValues) AsServiceProfileArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+func (fpaov *SimCardStatus_FieldTerminalPathArrayOfValues) AsServiceProfileDeviationArrayOfValues() ([]bool, bool) {
+	res, ok := fpaov.values.([]bool)
+	return res, ok
+}
 func (fpaov *SimCardStatus_FieldTerminalPathArrayOfValues) AsMsisdnArrayOfValues() ([]string, bool) {
 	res, ok := fpaov.values.([]string)
 	return res, ok
@@ -2229,8 +2569,16 @@ func (fpaov *SimCardStatus_FieldTerminalPathArrayOfValues) AsBundlesArrayOfValue
 	res, ok := fpaov.values.([][]*SimCard_Status_Bundle)
 	return res, ok
 }
+func (fpaov *SimCardStatus_FieldTerminalPathArrayOfValues) AsTermsArrayOfValues() ([]*SimCard_Status_Terms, bool) {
+	res, ok := fpaov.values.([]*SimCard_Status_Terms)
+	return res, ok
+}
 func (fpaov *SimCardStatus_FieldTerminalPathArrayOfValues) AsOptionsArrayOfValues() ([][]string, bool) {
 	res, ok := fpaov.values.([][]string)
+	return res, ok
+}
+func (fpaov *SimCardStatus_FieldTerminalPathArrayOfValues) AsExternalReferenceArrayOfValues() ([]*SimCard_Status_ExternalReference, bool) {
+	res, ok := fpaov.values.([]*SimCard_Status_ExternalReference)
 	return res, ok
 }
 
@@ -2246,6 +2594,14 @@ func (fpsaov *SimCardStatus_FieldSubPathArrayOfValues) GetRawValues() []interfac
 }
 func (fpsaov *SimCardStatus_FieldSubPathArrayOfValues) AsBundlesPathArrayOfValues() (SimCardStatusBundle_FieldPathArrayOfValues, bool) {
 	res, ok := fpsaov.subPathArrayOfValues.(SimCardStatusBundle_FieldPathArrayOfValues)
+	return res, ok
+}
+func (fpsaov *SimCardStatus_FieldSubPathArrayOfValues) AsTermsPathArrayOfValues() (SimCardStatusTerms_FieldPathArrayOfValues, bool) {
+	res, ok := fpsaov.subPathArrayOfValues.(SimCardStatusTerms_FieldPathArrayOfValues)
+	return res, ok
+}
+func (fpsaov *SimCardStatus_FieldSubPathArrayOfValues) AsExternalReferencePathArrayOfValues() (SimCardStatusExternalReference_FieldPathArrayOfValues, bool) {
+	res, ok := fpsaov.subPathArrayOfValues.(SimCardStatusExternalReference_FieldPathArrayOfValues)
 	return res, ok
 }
 
@@ -2834,6 +3190,1166 @@ func (fpaov *SimCardStatusBundle_FieldTerminalPathArrayOfValues) AsExpirationTim
 	return res, ok
 }
 func (fpaov *SimCardStatusBundle_FieldTerminalPathArrayOfValues) AsNextRenewalTimeArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+
+// FieldPath provides implementation to handle
+// https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/field_mask.proto
+type SimCardStatusTerms_FieldPath interface {
+	gotenobject.FieldPath
+	Selector() SimCardStatusTerms_FieldPathSelector
+	Get(source *SimCard_Status_Terms) []interface{}
+	GetSingle(source *SimCard_Status_Terms) (interface{}, bool)
+	ClearValue(item *SimCard_Status_Terms)
+
+	// Those methods build corresponding SimCardStatusTerms_FieldPathValue
+	// (or array of values) and holds passed value. Panics if injected type is incorrect.
+	WithIValue(value interface{}) SimCardStatusTerms_FieldPathValue
+	WithIArrayOfValues(values interface{}) SimCardStatusTerms_FieldPathArrayOfValues
+	WithIArrayItemValue(value interface{}) SimCardStatusTerms_FieldPathArrayItemValue
+}
+
+type SimCardStatusTerms_FieldPathSelector int32
+
+const (
+	SimCardStatusTerms_FieldPathSelectorState           SimCardStatusTerms_FieldPathSelector = 0
+	SimCardStatusTerms_FieldPathSelectorError           SimCardStatusTerms_FieldPathSelector = 1
+	SimCardStatusTerms_FieldPathSelectorAttempts        SimCardStatusTerms_FieldPathSelector = 2
+	SimCardStatusTerms_FieldPathSelectorNextAttemptTime SimCardStatusTerms_FieldPathSelector = 3
+	SimCardStatusTerms_FieldPathSelectorRequestId       SimCardStatusTerms_FieldPathSelector = 4
+	SimCardStatusTerms_FieldPathSelectorSubscriptionId  SimCardStatusTerms_FieldPathSelector = 5
+)
+
+func (s SimCardStatusTerms_FieldPathSelector) String() string {
+	switch s {
+	case SimCardStatusTerms_FieldPathSelectorState:
+		return "state"
+	case SimCardStatusTerms_FieldPathSelectorError:
+		return "error"
+	case SimCardStatusTerms_FieldPathSelectorAttempts:
+		return "attempts"
+	case SimCardStatusTerms_FieldPathSelectorNextAttemptTime:
+		return "next_attempt_time"
+	case SimCardStatusTerms_FieldPathSelectorRequestId:
+		return "request_id"
+	case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
+		return "subscription_id"
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", s))
+	}
+}
+
+func BuildSimCardStatusTerms_FieldPath(fp gotenobject.RawFieldPath) (SimCardStatusTerms_FieldPath, error) {
+	if len(fp) == 0 {
+		return nil, status.Error(codes.InvalidArgument, "empty field path for object SimCard_Status_Terms")
+	}
+	if len(fp) == 1 {
+		switch fp[0] {
+		case "state":
+			return &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorState}, nil
+		case "error":
+			return &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorError}, nil
+		case "attempts":
+			return &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorAttempts}, nil
+		case "next_attempt_time", "nextAttemptTime", "next-attempt-time":
+			return &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorNextAttemptTime}, nil
+		case "request_id", "requestId", "request-id":
+			return &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorRequestId}, nil
+		case "subscription_id", "subscriptionId", "subscription-id":
+			return &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorSubscriptionId}, nil
+		}
+	}
+	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object SimCard_Status_Terms", fp)
+}
+
+func ParseSimCardStatusTerms_FieldPath(rawField string) (SimCardStatusTerms_FieldPath, error) {
+	fp, err := gotenobject.ParseRawFieldPath(rawField)
+	if err != nil {
+		return nil, err
+	}
+	return BuildSimCardStatusTerms_FieldPath(fp)
+}
+
+func MustParseSimCardStatusTerms_FieldPath(rawField string) SimCardStatusTerms_FieldPath {
+	fp, err := ParseSimCardStatusTerms_FieldPath(rawField)
+	if err != nil {
+		panic(err)
+	}
+	return fp
+}
+
+type SimCardStatusTerms_FieldTerminalPath struct {
+	selector SimCardStatusTerms_FieldPathSelector
+}
+
+var _ SimCardStatusTerms_FieldPath = (*SimCardStatusTerms_FieldTerminalPath)(nil)
+
+func (fp *SimCardStatusTerms_FieldTerminalPath) Selector() SimCardStatusTerms_FieldPathSelector {
+	return fp.selector
+}
+
+// String returns path representation in proto convention
+func (fp *SimCardStatusTerms_FieldTerminalPath) String() string {
+	return fp.selector.String()
+}
+
+// JSONString returns path representation is JSON convention
+func (fp *SimCardStatusTerms_FieldTerminalPath) JSONString() string {
+	return strcase.ToLowerCamel(fp.String())
+}
+
+// Get returns all values pointed by specific field from source SimCard_Status_Terms
+func (fp *SimCardStatusTerms_FieldTerminalPath) Get(source *SimCard_Status_Terms) (values []interface{}) {
+	if source != nil {
+		switch fp.selector {
+		case SimCardStatusTerms_FieldPathSelectorState:
+			values = append(values, source.State)
+		case SimCardStatusTerms_FieldPathSelectorError:
+			values = append(values, source.Error)
+		case SimCardStatusTerms_FieldPathSelectorAttempts:
+			values = append(values, source.Attempts)
+		case SimCardStatusTerms_FieldPathSelectorNextAttemptTime:
+			if source.NextAttemptTime != nil {
+				values = append(values, source.NextAttemptTime)
+			}
+		case SimCardStatusTerms_FieldPathSelectorRequestId:
+			values = append(values, source.RequestId)
+		case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
+			values = append(values, source.SubscriptionId)
+		default:
+			panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fp.selector))
+		}
+	}
+	return
+}
+
+func (fp *SimCardStatusTerms_FieldTerminalPath) GetRaw(source proto.Message) []interface{} {
+	return fp.Get(source.(*SimCard_Status_Terms))
+}
+
+// GetSingle returns value pointed by specific field of from source SimCard_Status_Terms
+func (fp *SimCardStatusTerms_FieldTerminalPath) GetSingle(source *SimCard_Status_Terms) (interface{}, bool) {
+	switch fp.selector {
+	case SimCardStatusTerms_FieldPathSelectorState:
+		return source.GetState(), source != nil
+	case SimCardStatusTerms_FieldPathSelectorError:
+		return source.GetError(), source != nil
+	case SimCardStatusTerms_FieldPathSelectorAttempts:
+		return source.GetAttempts(), source != nil
+	case SimCardStatusTerms_FieldPathSelectorNextAttemptTime:
+		res := source.GetNextAttemptTime()
+		return res, res != nil
+	case SimCardStatusTerms_FieldPathSelectorRequestId:
+		return source.GetRequestId(), source != nil
+	case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
+		return source.GetSubscriptionId(), source != nil
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fp.selector))
+	}
+}
+
+func (fp *SimCardStatusTerms_FieldTerminalPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
+	return fp.GetSingle(source.(*SimCard_Status_Terms))
+}
+
+// GetDefault returns a default value of the field type
+func (fp *SimCardStatusTerms_FieldTerminalPath) GetDefault() interface{} {
+	switch fp.selector {
+	case SimCardStatusTerms_FieldPathSelectorState:
+		return SimCard_Status_Terms_STATE_UNSPECIFIED
+	case SimCardStatusTerms_FieldPathSelectorError:
+		return ""
+	case SimCardStatusTerms_FieldPathSelectorAttempts:
+		return int32(0)
+	case SimCardStatusTerms_FieldPathSelectorNextAttemptTime:
+		return (*timestamppb.Timestamp)(nil)
+	case SimCardStatusTerms_FieldPathSelectorRequestId:
+		return ""
+	case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
+		return ""
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fp.selector))
+	}
+}
+
+func (fp *SimCardStatusTerms_FieldTerminalPath) ClearValue(item *SimCard_Status_Terms) {
+	if item != nil {
+		switch fp.selector {
+		case SimCardStatusTerms_FieldPathSelectorState:
+			item.State = SimCard_Status_Terms_STATE_UNSPECIFIED
+		case SimCardStatusTerms_FieldPathSelectorError:
+			item.Error = ""
+		case SimCardStatusTerms_FieldPathSelectorAttempts:
+			item.Attempts = int32(0)
+		case SimCardStatusTerms_FieldPathSelectorNextAttemptTime:
+			item.NextAttemptTime = nil
+		case SimCardStatusTerms_FieldPathSelectorRequestId:
+			item.RequestId = ""
+		case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
+			item.SubscriptionId = ""
+		default:
+			panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fp.selector))
+		}
+	}
+}
+
+func (fp *SimCardStatusTerms_FieldTerminalPath) ClearValueRaw(item proto.Message) {
+	fp.ClearValue(item.(*SimCard_Status_Terms))
+}
+
+// IsLeaf - whether field path is holds simple value
+func (fp *SimCardStatusTerms_FieldTerminalPath) IsLeaf() bool {
+	return fp.selector == SimCardStatusTerms_FieldPathSelectorState ||
+		fp.selector == SimCardStatusTerms_FieldPathSelectorError ||
+		fp.selector == SimCardStatusTerms_FieldPathSelectorAttempts ||
+		fp.selector == SimCardStatusTerms_FieldPathSelectorNextAttemptTime ||
+		fp.selector == SimCardStatusTerms_FieldPathSelectorRequestId ||
+		fp.selector == SimCardStatusTerms_FieldPathSelectorSubscriptionId
+}
+
+func (fp *SimCardStatusTerms_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
+	return []gotenobject.FieldPath{fp}
+}
+
+func (fp *SimCardStatusTerms_FieldTerminalPath) WithIValue(value interface{}) SimCardStatusTerms_FieldPathValue {
+	switch fp.selector {
+	case SimCardStatusTerms_FieldPathSelectorState:
+		return &SimCardStatusTerms_FieldTerminalPathValue{SimCardStatusTerms_FieldTerminalPath: *fp, value: value.(SimCard_Status_Terms_State)}
+	case SimCardStatusTerms_FieldPathSelectorError:
+		return &SimCardStatusTerms_FieldTerminalPathValue{SimCardStatusTerms_FieldTerminalPath: *fp, value: value.(string)}
+	case SimCardStatusTerms_FieldPathSelectorAttempts:
+		return &SimCardStatusTerms_FieldTerminalPathValue{SimCardStatusTerms_FieldTerminalPath: *fp, value: value.(int32)}
+	case SimCardStatusTerms_FieldPathSelectorNextAttemptTime:
+		return &SimCardStatusTerms_FieldTerminalPathValue{SimCardStatusTerms_FieldTerminalPath: *fp, value: value.(*timestamppb.Timestamp)}
+	case SimCardStatusTerms_FieldPathSelectorRequestId:
+		return &SimCardStatusTerms_FieldTerminalPathValue{SimCardStatusTerms_FieldTerminalPath: *fp, value: value.(string)}
+	case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
+		return &SimCardStatusTerms_FieldTerminalPathValue{SimCardStatusTerms_FieldTerminalPath: *fp, value: value.(string)}
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fp.selector))
+	}
+}
+
+func (fp *SimCardStatusTerms_FieldTerminalPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
+	return fp.WithIValue(value)
+}
+
+func (fp *SimCardStatusTerms_FieldTerminalPath) WithIArrayOfValues(values interface{}) SimCardStatusTerms_FieldPathArrayOfValues {
+	fpaov := &SimCardStatusTerms_FieldTerminalPathArrayOfValues{SimCardStatusTerms_FieldTerminalPath: *fp}
+	switch fp.selector {
+	case SimCardStatusTerms_FieldPathSelectorState:
+		return &SimCardStatusTerms_FieldTerminalPathArrayOfValues{SimCardStatusTerms_FieldTerminalPath: *fp, values: values.([]SimCard_Status_Terms_State)}
+	case SimCardStatusTerms_FieldPathSelectorError:
+		return &SimCardStatusTerms_FieldTerminalPathArrayOfValues{SimCardStatusTerms_FieldTerminalPath: *fp, values: values.([]string)}
+	case SimCardStatusTerms_FieldPathSelectorAttempts:
+		return &SimCardStatusTerms_FieldTerminalPathArrayOfValues{SimCardStatusTerms_FieldTerminalPath: *fp, values: values.([]int32)}
+	case SimCardStatusTerms_FieldPathSelectorNextAttemptTime:
+		return &SimCardStatusTerms_FieldTerminalPathArrayOfValues{SimCardStatusTerms_FieldTerminalPath: *fp, values: values.([]*timestamppb.Timestamp)}
+	case SimCardStatusTerms_FieldPathSelectorRequestId:
+		return &SimCardStatusTerms_FieldTerminalPathArrayOfValues{SimCardStatusTerms_FieldTerminalPath: *fp, values: values.([]string)}
+	case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
+		return &SimCardStatusTerms_FieldTerminalPathArrayOfValues{SimCardStatusTerms_FieldTerminalPath: *fp, values: values.([]string)}
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fp.selector))
+	}
+	return fpaov
+}
+
+func (fp *SimCardStatusTerms_FieldTerminalPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
+	return fp.WithIArrayOfValues(values)
+}
+
+func (fp *SimCardStatusTerms_FieldTerminalPath) WithIArrayItemValue(value interface{}) SimCardStatusTerms_FieldPathArrayItemValue {
+	switch fp.selector {
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fp.selector))
+	}
+}
+
+func (fp *SimCardStatusTerms_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
+	return fp.WithIArrayItemValue(value)
+}
+
+// SimCardStatusTerms_FieldPathValue allows storing values for Terms fields according to their type
+type SimCardStatusTerms_FieldPathValue interface {
+	SimCardStatusTerms_FieldPath
+	gotenobject.FieldPathValue
+	SetTo(target **SimCard_Status_Terms)
+	CompareWith(*SimCard_Status_Terms) (cmp int, comparable bool)
+}
+
+func ParseSimCardStatusTerms_FieldPathValue(pathStr, valueStr string) (SimCardStatusTerms_FieldPathValue, error) {
+	fp, err := ParseSimCardStatusTerms_FieldPath(pathStr)
+	if err != nil {
+		return nil, err
+	}
+	fpv, err := gotenobject.ParseFieldPathValue(fp, valueStr)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "error parsing Terms field path value from %s: %v", valueStr, err)
+	}
+	return fpv.(SimCardStatusTerms_FieldPathValue), nil
+}
+
+func MustParseSimCardStatusTerms_FieldPathValue(pathStr, valueStr string) SimCardStatusTerms_FieldPathValue {
+	fpv, err := ParseSimCardStatusTerms_FieldPathValue(pathStr, valueStr)
+	if err != nil {
+		panic(err)
+	}
+	return fpv
+}
+
+type SimCardStatusTerms_FieldTerminalPathValue struct {
+	SimCardStatusTerms_FieldTerminalPath
+	value interface{}
+}
+
+var _ SimCardStatusTerms_FieldPathValue = (*SimCardStatusTerms_FieldTerminalPathValue)(nil)
+
+// GetRawValue returns raw value stored under selected path for 'Terms' as interface{}
+func (fpv *SimCardStatusTerms_FieldTerminalPathValue) GetRawValue() interface{} {
+	return fpv.value
+}
+func (fpv *SimCardStatusTerms_FieldTerminalPathValue) AsStateValue() (SimCard_Status_Terms_State, bool) {
+	res, ok := fpv.value.(SimCard_Status_Terms_State)
+	return res, ok
+}
+func (fpv *SimCardStatusTerms_FieldTerminalPathValue) AsErrorValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
+func (fpv *SimCardStatusTerms_FieldTerminalPathValue) AsAttemptsValue() (int32, bool) {
+	res, ok := fpv.value.(int32)
+	return res, ok
+}
+func (fpv *SimCardStatusTerms_FieldTerminalPathValue) AsNextAttemptTimeValue() (*timestamppb.Timestamp, bool) {
+	res, ok := fpv.value.(*timestamppb.Timestamp)
+	return res, ok
+}
+func (fpv *SimCardStatusTerms_FieldTerminalPathValue) AsRequestIdValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
+func (fpv *SimCardStatusTerms_FieldTerminalPathValue) AsSubscriptionIdValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
+
+// SetTo stores value for selected field for object Terms
+func (fpv *SimCardStatusTerms_FieldTerminalPathValue) SetTo(target **SimCard_Status_Terms) {
+	if *target == nil {
+		*target = new(SimCard_Status_Terms)
+	}
+	switch fpv.selector {
+	case SimCardStatusTerms_FieldPathSelectorState:
+		(*target).State = fpv.value.(SimCard_Status_Terms_State)
+	case SimCardStatusTerms_FieldPathSelectorError:
+		(*target).Error = fpv.value.(string)
+	case SimCardStatusTerms_FieldPathSelectorAttempts:
+		(*target).Attempts = fpv.value.(int32)
+	case SimCardStatusTerms_FieldPathSelectorNextAttemptTime:
+		(*target).NextAttemptTime = fpv.value.(*timestamppb.Timestamp)
+	case SimCardStatusTerms_FieldPathSelectorRequestId:
+		(*target).RequestId = fpv.value.(string)
+	case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
+		(*target).SubscriptionId = fpv.value.(string)
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fpv.selector))
+	}
+}
+
+func (fpv *SimCardStatusTerms_FieldTerminalPathValue) SetToRaw(target proto.Message) {
+	typedObject := target.(*SimCard_Status_Terms)
+	fpv.SetTo(&typedObject)
+}
+
+// CompareWith compares value in the 'SimCardStatusTerms_FieldTerminalPathValue' with the value under path in 'SimCard_Status_Terms'.
+func (fpv *SimCardStatusTerms_FieldTerminalPathValue) CompareWith(source *SimCard_Status_Terms) (int, bool) {
+	switch fpv.selector {
+	case SimCardStatusTerms_FieldPathSelectorState:
+		leftValue := fpv.value.(SimCard_Status_Terms_State)
+		rightValue := source.GetState()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case SimCardStatusTerms_FieldPathSelectorError:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetError()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case SimCardStatusTerms_FieldPathSelectorAttempts:
+		leftValue := fpv.value.(int32)
+		rightValue := source.GetAttempts()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case SimCardStatusTerms_FieldPathSelectorNextAttemptTime:
+		leftValue := fpv.value.(*timestamppb.Timestamp)
+		rightValue := source.GetNextAttemptTime()
+		if leftValue == nil {
+			if rightValue != nil {
+				return -1, true
+			}
+			return 0, true
+		}
+		if rightValue == nil {
+			return 1, true
+		}
+		if leftValue.AsTime().Equal(rightValue.AsTime()) {
+			return 0, true
+		} else if leftValue.AsTime().Before(rightValue.AsTime()) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case SimCardStatusTerms_FieldPathSelectorRequestId:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetRequestId()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetSubscriptionId()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fpv.selector))
+	}
+}
+
+func (fpv *SimCardStatusTerms_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
+	return fpv.CompareWith(source.(*SimCard_Status_Terms))
+}
+
+// SimCardStatusTerms_FieldPathArrayItemValue allows storing single item in Path-specific values for Terms according to their type
+// Present only for array (repeated) types.
+type SimCardStatusTerms_FieldPathArrayItemValue interface {
+	gotenobject.FieldPathArrayItemValue
+	SimCardStatusTerms_FieldPath
+	ContainsValue(*SimCard_Status_Terms) bool
+}
+
+// ParseSimCardStatusTerms_FieldPathArrayItemValue parses string and JSON-encoded value to its Value
+func ParseSimCardStatusTerms_FieldPathArrayItemValue(pathStr, valueStr string) (SimCardStatusTerms_FieldPathArrayItemValue, error) {
+	fp, err := ParseSimCardStatusTerms_FieldPath(pathStr)
+	if err != nil {
+		return nil, err
+	}
+	fpaiv, err := gotenobject.ParseFieldPathArrayItemValue(fp, valueStr)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "error parsing Terms field path array item value from %s: %v", valueStr, err)
+	}
+	return fpaiv.(SimCardStatusTerms_FieldPathArrayItemValue), nil
+}
+
+func MustParseSimCardStatusTerms_FieldPathArrayItemValue(pathStr, valueStr string) SimCardStatusTerms_FieldPathArrayItemValue {
+	fpaiv, err := ParseSimCardStatusTerms_FieldPathArrayItemValue(pathStr, valueStr)
+	if err != nil {
+		panic(err)
+	}
+	return fpaiv
+}
+
+type SimCardStatusTerms_FieldTerminalPathArrayItemValue struct {
+	SimCardStatusTerms_FieldTerminalPath
+	value interface{}
+}
+
+var _ SimCardStatusTerms_FieldPathArrayItemValue = (*SimCardStatusTerms_FieldTerminalPathArrayItemValue)(nil)
+
+// GetRawValue returns stored element value for array in object SimCard_Status_Terms as interface{}
+func (fpaiv *SimCardStatusTerms_FieldTerminalPathArrayItemValue) GetRawItemValue() interface{} {
+	return fpaiv.value
+}
+
+func (fpaiv *SimCardStatusTerms_FieldTerminalPathArrayItemValue) GetSingle(source *SimCard_Status_Terms) (interface{}, bool) {
+	return nil, false
+}
+
+func (fpaiv *SimCardStatusTerms_FieldTerminalPathArrayItemValue) GetSingleRaw(source proto.Message) (interface{}, bool) {
+	return fpaiv.GetSingle(source.(*SimCard_Status_Terms))
+}
+
+// Contains returns a boolean indicating if value that is being held is present in given 'Terms'
+func (fpaiv *SimCardStatusTerms_FieldTerminalPathArrayItemValue) ContainsValue(source *SimCard_Status_Terms) bool {
+	slice := fpaiv.SimCardStatusTerms_FieldTerminalPath.Get(source)
+	for _, v := range slice {
+		if asProtoMsg, ok := fpaiv.value.(proto.Message); ok {
+			if proto.Equal(asProtoMsg, v.(proto.Message)) {
+				return true
+			}
+		} else if reflect.DeepEqual(v, fpaiv.value) {
+			return true
+		}
+	}
+	return false
+}
+
+// SimCardStatusTerms_FieldPathArrayOfValues allows storing slice of values for Terms fields according to their type
+type SimCardStatusTerms_FieldPathArrayOfValues interface {
+	gotenobject.FieldPathArrayOfValues
+	SimCardStatusTerms_FieldPath
+}
+
+func ParseSimCardStatusTerms_FieldPathArrayOfValues(pathStr, valuesStr string) (SimCardStatusTerms_FieldPathArrayOfValues, error) {
+	fp, err := ParseSimCardStatusTerms_FieldPath(pathStr)
+	if err != nil {
+		return nil, err
+	}
+	fpaov, err := gotenobject.ParseFieldPathArrayOfValues(fp, valuesStr)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "error parsing Terms field path array of values from %s: %v", valuesStr, err)
+	}
+	return fpaov.(SimCardStatusTerms_FieldPathArrayOfValues), nil
+}
+
+func MustParseSimCardStatusTerms_FieldPathArrayOfValues(pathStr, valuesStr string) SimCardStatusTerms_FieldPathArrayOfValues {
+	fpaov, err := ParseSimCardStatusTerms_FieldPathArrayOfValues(pathStr, valuesStr)
+	if err != nil {
+		panic(err)
+	}
+	return fpaov
+}
+
+type SimCardStatusTerms_FieldTerminalPathArrayOfValues struct {
+	SimCardStatusTerms_FieldTerminalPath
+	values interface{}
+}
+
+var _ SimCardStatusTerms_FieldPathArrayOfValues = (*SimCardStatusTerms_FieldTerminalPathArrayOfValues)(nil)
+
+func (fpaov *SimCardStatusTerms_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
+	switch fpaov.selector {
+	case SimCardStatusTerms_FieldPathSelectorState:
+		for _, v := range fpaov.values.([]SimCard_Status_Terms_State) {
+			values = append(values, v)
+		}
+	case SimCardStatusTerms_FieldPathSelectorError:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
+	case SimCardStatusTerms_FieldPathSelectorAttempts:
+		for _, v := range fpaov.values.([]int32) {
+			values = append(values, v)
+		}
+	case SimCardStatusTerms_FieldPathSelectorNextAttemptTime:
+		for _, v := range fpaov.values.([]*timestamppb.Timestamp) {
+			values = append(values, v)
+		}
+	case SimCardStatusTerms_FieldPathSelectorRequestId:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
+	case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
+	}
+	return
+}
+func (fpaov *SimCardStatusTerms_FieldTerminalPathArrayOfValues) AsStateArrayOfValues() ([]SimCard_Status_Terms_State, bool) {
+	res, ok := fpaov.values.([]SimCard_Status_Terms_State)
+	return res, ok
+}
+func (fpaov *SimCardStatusTerms_FieldTerminalPathArrayOfValues) AsErrorArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+func (fpaov *SimCardStatusTerms_FieldTerminalPathArrayOfValues) AsAttemptsArrayOfValues() ([]int32, bool) {
+	res, ok := fpaov.values.([]int32)
+	return res, ok
+}
+func (fpaov *SimCardStatusTerms_FieldTerminalPathArrayOfValues) AsNextAttemptTimeArrayOfValues() ([]*timestamppb.Timestamp, bool) {
+	res, ok := fpaov.values.([]*timestamppb.Timestamp)
+	return res, ok
+}
+func (fpaov *SimCardStatusTerms_FieldTerminalPathArrayOfValues) AsRequestIdArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+func (fpaov *SimCardStatusTerms_FieldTerminalPathArrayOfValues) AsSubscriptionIdArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+
+// FieldPath provides implementation to handle
+// https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/field_mask.proto
+type SimCardStatusExternalReference_FieldPath interface {
+	gotenobject.FieldPath
+	Selector() SimCardStatusExternalReference_FieldPathSelector
+	Get(source *SimCard_Status_ExternalReference) []interface{}
+	GetSingle(source *SimCard_Status_ExternalReference) (interface{}, bool)
+	ClearValue(item *SimCard_Status_ExternalReference)
+
+	// Those methods build corresponding SimCardStatusExternalReference_FieldPathValue
+	// (or array of values) and holds passed value. Panics if injected type is incorrect.
+	WithIValue(value interface{}) SimCardStatusExternalReference_FieldPathValue
+	WithIArrayOfValues(values interface{}) SimCardStatusExternalReference_FieldPathArrayOfValues
+	WithIArrayItemValue(value interface{}) SimCardStatusExternalReference_FieldPathArrayItemValue
+}
+
+type SimCardStatusExternalReference_FieldPathSelector int32
+
+const (
+	SimCardStatusExternalReference_FieldPathSelectorState           SimCardStatusExternalReference_FieldPathSelector = 0
+	SimCardStatusExternalReference_FieldPathSelectorError           SimCardStatusExternalReference_FieldPathSelector = 1
+	SimCardStatusExternalReference_FieldPathSelectorAttempts        SimCardStatusExternalReference_FieldPathSelector = 2
+	SimCardStatusExternalReference_FieldPathSelectorNextAttemptTime SimCardStatusExternalReference_FieldPathSelector = 3
+	SimCardStatusExternalReference_FieldPathSelectorObserved        SimCardStatusExternalReference_FieldPathSelector = 4
+)
+
+func (s SimCardStatusExternalReference_FieldPathSelector) String() string {
+	switch s {
+	case SimCardStatusExternalReference_FieldPathSelectorState:
+		return "state"
+	case SimCardStatusExternalReference_FieldPathSelectorError:
+		return "error"
+	case SimCardStatusExternalReference_FieldPathSelectorAttempts:
+		return "attempts"
+	case SimCardStatusExternalReference_FieldPathSelectorNextAttemptTime:
+		return "next_attempt_time"
+	case SimCardStatusExternalReference_FieldPathSelectorObserved:
+		return "observed"
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_ExternalReference: %d", s))
+	}
+}
+
+func BuildSimCardStatusExternalReference_FieldPath(fp gotenobject.RawFieldPath) (SimCardStatusExternalReference_FieldPath, error) {
+	if len(fp) == 0 {
+		return nil, status.Error(codes.InvalidArgument, "empty field path for object SimCard_Status_ExternalReference")
+	}
+	if len(fp) == 1 {
+		switch fp[0] {
+		case "state":
+			return &SimCardStatusExternalReference_FieldTerminalPath{selector: SimCardStatusExternalReference_FieldPathSelectorState}, nil
+		case "error":
+			return &SimCardStatusExternalReference_FieldTerminalPath{selector: SimCardStatusExternalReference_FieldPathSelectorError}, nil
+		case "attempts":
+			return &SimCardStatusExternalReference_FieldTerminalPath{selector: SimCardStatusExternalReference_FieldPathSelectorAttempts}, nil
+		case "next_attempt_time", "nextAttemptTime", "next-attempt-time":
+			return &SimCardStatusExternalReference_FieldTerminalPath{selector: SimCardStatusExternalReference_FieldPathSelectorNextAttemptTime}, nil
+		case "observed":
+			return &SimCardStatusExternalReference_FieldTerminalPath{selector: SimCardStatusExternalReference_FieldPathSelectorObserved}, nil
+		}
+	}
+	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object SimCard_Status_ExternalReference", fp)
+}
+
+func ParseSimCardStatusExternalReference_FieldPath(rawField string) (SimCardStatusExternalReference_FieldPath, error) {
+	fp, err := gotenobject.ParseRawFieldPath(rawField)
+	if err != nil {
+		return nil, err
+	}
+	return BuildSimCardStatusExternalReference_FieldPath(fp)
+}
+
+func MustParseSimCardStatusExternalReference_FieldPath(rawField string) SimCardStatusExternalReference_FieldPath {
+	fp, err := ParseSimCardStatusExternalReference_FieldPath(rawField)
+	if err != nil {
+		panic(err)
+	}
+	return fp
+}
+
+type SimCardStatusExternalReference_FieldTerminalPath struct {
+	selector SimCardStatusExternalReference_FieldPathSelector
+}
+
+var _ SimCardStatusExternalReference_FieldPath = (*SimCardStatusExternalReference_FieldTerminalPath)(nil)
+
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) Selector() SimCardStatusExternalReference_FieldPathSelector {
+	return fp.selector
+}
+
+// String returns path representation in proto convention
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) String() string {
+	return fp.selector.String()
+}
+
+// JSONString returns path representation is JSON convention
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) JSONString() string {
+	return strcase.ToLowerCamel(fp.String())
+}
+
+// Get returns all values pointed by specific field from source SimCard_Status_ExternalReference
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) Get(source *SimCard_Status_ExternalReference) (values []interface{}) {
+	if source != nil {
+		switch fp.selector {
+		case SimCardStatusExternalReference_FieldPathSelectorState:
+			values = append(values, source.State)
+		case SimCardStatusExternalReference_FieldPathSelectorError:
+			values = append(values, source.Error)
+		case SimCardStatusExternalReference_FieldPathSelectorAttempts:
+			values = append(values, source.Attempts)
+		case SimCardStatusExternalReference_FieldPathSelectorNextAttemptTime:
+			if source.NextAttemptTime != nil {
+				values = append(values, source.NextAttemptTime)
+			}
+		case SimCardStatusExternalReference_FieldPathSelectorObserved:
+			values = append(values, source.Observed)
+		default:
+			panic(fmt.Sprintf("Invalid selector for SimCard_Status_ExternalReference: %d", fp.selector))
+		}
+	}
+	return
+}
+
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) GetRaw(source proto.Message) []interface{} {
+	return fp.Get(source.(*SimCard_Status_ExternalReference))
+}
+
+// GetSingle returns value pointed by specific field of from source SimCard_Status_ExternalReference
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) GetSingle(source *SimCard_Status_ExternalReference) (interface{}, bool) {
+	switch fp.selector {
+	case SimCardStatusExternalReference_FieldPathSelectorState:
+		return source.GetState(), source != nil
+	case SimCardStatusExternalReference_FieldPathSelectorError:
+		return source.GetError(), source != nil
+	case SimCardStatusExternalReference_FieldPathSelectorAttempts:
+		return source.GetAttempts(), source != nil
+	case SimCardStatusExternalReference_FieldPathSelectorNextAttemptTime:
+		res := source.GetNextAttemptTime()
+		return res, res != nil
+	case SimCardStatusExternalReference_FieldPathSelectorObserved:
+		return source.GetObserved(), source != nil
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_ExternalReference: %d", fp.selector))
+	}
+}
+
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
+	return fp.GetSingle(source.(*SimCard_Status_ExternalReference))
+}
+
+// GetDefault returns a default value of the field type
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) GetDefault() interface{} {
+	switch fp.selector {
+	case SimCardStatusExternalReference_FieldPathSelectorState:
+		return SimCard_Status_ExternalReference_STATE_UNSPECIFIED
+	case SimCardStatusExternalReference_FieldPathSelectorError:
+		return ""
+	case SimCardStatusExternalReference_FieldPathSelectorAttempts:
+		return int32(0)
+	case SimCardStatusExternalReference_FieldPathSelectorNextAttemptTime:
+		return (*timestamppb.Timestamp)(nil)
+	case SimCardStatusExternalReference_FieldPathSelectorObserved:
+		return ""
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_ExternalReference: %d", fp.selector))
+	}
+}
+
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) ClearValue(item *SimCard_Status_ExternalReference) {
+	if item != nil {
+		switch fp.selector {
+		case SimCardStatusExternalReference_FieldPathSelectorState:
+			item.State = SimCard_Status_ExternalReference_STATE_UNSPECIFIED
+		case SimCardStatusExternalReference_FieldPathSelectorError:
+			item.Error = ""
+		case SimCardStatusExternalReference_FieldPathSelectorAttempts:
+			item.Attempts = int32(0)
+		case SimCardStatusExternalReference_FieldPathSelectorNextAttemptTime:
+			item.NextAttemptTime = nil
+		case SimCardStatusExternalReference_FieldPathSelectorObserved:
+			item.Observed = ""
+		default:
+			panic(fmt.Sprintf("Invalid selector for SimCard_Status_ExternalReference: %d", fp.selector))
+		}
+	}
+}
+
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) ClearValueRaw(item proto.Message) {
+	fp.ClearValue(item.(*SimCard_Status_ExternalReference))
+}
+
+// IsLeaf - whether field path is holds simple value
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) IsLeaf() bool {
+	return fp.selector == SimCardStatusExternalReference_FieldPathSelectorState ||
+		fp.selector == SimCardStatusExternalReference_FieldPathSelectorError ||
+		fp.selector == SimCardStatusExternalReference_FieldPathSelectorAttempts ||
+		fp.selector == SimCardStatusExternalReference_FieldPathSelectorNextAttemptTime ||
+		fp.selector == SimCardStatusExternalReference_FieldPathSelectorObserved
+}
+
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
+	return []gotenobject.FieldPath{fp}
+}
+
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) WithIValue(value interface{}) SimCardStatusExternalReference_FieldPathValue {
+	switch fp.selector {
+	case SimCardStatusExternalReference_FieldPathSelectorState:
+		return &SimCardStatusExternalReference_FieldTerminalPathValue{SimCardStatusExternalReference_FieldTerminalPath: *fp, value: value.(SimCard_Status_ExternalReference_State)}
+	case SimCardStatusExternalReference_FieldPathSelectorError:
+		return &SimCardStatusExternalReference_FieldTerminalPathValue{SimCardStatusExternalReference_FieldTerminalPath: *fp, value: value.(string)}
+	case SimCardStatusExternalReference_FieldPathSelectorAttempts:
+		return &SimCardStatusExternalReference_FieldTerminalPathValue{SimCardStatusExternalReference_FieldTerminalPath: *fp, value: value.(int32)}
+	case SimCardStatusExternalReference_FieldPathSelectorNextAttemptTime:
+		return &SimCardStatusExternalReference_FieldTerminalPathValue{SimCardStatusExternalReference_FieldTerminalPath: *fp, value: value.(*timestamppb.Timestamp)}
+	case SimCardStatusExternalReference_FieldPathSelectorObserved:
+		return &SimCardStatusExternalReference_FieldTerminalPathValue{SimCardStatusExternalReference_FieldTerminalPath: *fp, value: value.(string)}
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_ExternalReference: %d", fp.selector))
+	}
+}
+
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
+	return fp.WithIValue(value)
+}
+
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) WithIArrayOfValues(values interface{}) SimCardStatusExternalReference_FieldPathArrayOfValues {
+	fpaov := &SimCardStatusExternalReference_FieldTerminalPathArrayOfValues{SimCardStatusExternalReference_FieldTerminalPath: *fp}
+	switch fp.selector {
+	case SimCardStatusExternalReference_FieldPathSelectorState:
+		return &SimCardStatusExternalReference_FieldTerminalPathArrayOfValues{SimCardStatusExternalReference_FieldTerminalPath: *fp, values: values.([]SimCard_Status_ExternalReference_State)}
+	case SimCardStatusExternalReference_FieldPathSelectorError:
+		return &SimCardStatusExternalReference_FieldTerminalPathArrayOfValues{SimCardStatusExternalReference_FieldTerminalPath: *fp, values: values.([]string)}
+	case SimCardStatusExternalReference_FieldPathSelectorAttempts:
+		return &SimCardStatusExternalReference_FieldTerminalPathArrayOfValues{SimCardStatusExternalReference_FieldTerminalPath: *fp, values: values.([]int32)}
+	case SimCardStatusExternalReference_FieldPathSelectorNextAttemptTime:
+		return &SimCardStatusExternalReference_FieldTerminalPathArrayOfValues{SimCardStatusExternalReference_FieldTerminalPath: *fp, values: values.([]*timestamppb.Timestamp)}
+	case SimCardStatusExternalReference_FieldPathSelectorObserved:
+		return &SimCardStatusExternalReference_FieldTerminalPathArrayOfValues{SimCardStatusExternalReference_FieldTerminalPath: *fp, values: values.([]string)}
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_ExternalReference: %d", fp.selector))
+	}
+	return fpaov
+}
+
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
+	return fp.WithIArrayOfValues(values)
+}
+
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) WithIArrayItemValue(value interface{}) SimCardStatusExternalReference_FieldPathArrayItemValue {
+	switch fp.selector {
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_ExternalReference: %d", fp.selector))
+	}
+}
+
+func (fp *SimCardStatusExternalReference_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
+	return fp.WithIArrayItemValue(value)
+}
+
+// SimCardStatusExternalReference_FieldPathValue allows storing values for ExternalReference fields according to their type
+type SimCardStatusExternalReference_FieldPathValue interface {
+	SimCardStatusExternalReference_FieldPath
+	gotenobject.FieldPathValue
+	SetTo(target **SimCard_Status_ExternalReference)
+	CompareWith(*SimCard_Status_ExternalReference) (cmp int, comparable bool)
+}
+
+func ParseSimCardStatusExternalReference_FieldPathValue(pathStr, valueStr string) (SimCardStatusExternalReference_FieldPathValue, error) {
+	fp, err := ParseSimCardStatusExternalReference_FieldPath(pathStr)
+	if err != nil {
+		return nil, err
+	}
+	fpv, err := gotenobject.ParseFieldPathValue(fp, valueStr)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "error parsing ExternalReference field path value from %s: %v", valueStr, err)
+	}
+	return fpv.(SimCardStatusExternalReference_FieldPathValue), nil
+}
+
+func MustParseSimCardStatusExternalReference_FieldPathValue(pathStr, valueStr string) SimCardStatusExternalReference_FieldPathValue {
+	fpv, err := ParseSimCardStatusExternalReference_FieldPathValue(pathStr, valueStr)
+	if err != nil {
+		panic(err)
+	}
+	return fpv
+}
+
+type SimCardStatusExternalReference_FieldTerminalPathValue struct {
+	SimCardStatusExternalReference_FieldTerminalPath
+	value interface{}
+}
+
+var _ SimCardStatusExternalReference_FieldPathValue = (*SimCardStatusExternalReference_FieldTerminalPathValue)(nil)
+
+// GetRawValue returns raw value stored under selected path for 'ExternalReference' as interface{}
+func (fpv *SimCardStatusExternalReference_FieldTerminalPathValue) GetRawValue() interface{} {
+	return fpv.value
+}
+func (fpv *SimCardStatusExternalReference_FieldTerminalPathValue) AsStateValue() (SimCard_Status_ExternalReference_State, bool) {
+	res, ok := fpv.value.(SimCard_Status_ExternalReference_State)
+	return res, ok
+}
+func (fpv *SimCardStatusExternalReference_FieldTerminalPathValue) AsErrorValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
+func (fpv *SimCardStatusExternalReference_FieldTerminalPathValue) AsAttemptsValue() (int32, bool) {
+	res, ok := fpv.value.(int32)
+	return res, ok
+}
+func (fpv *SimCardStatusExternalReference_FieldTerminalPathValue) AsNextAttemptTimeValue() (*timestamppb.Timestamp, bool) {
+	res, ok := fpv.value.(*timestamppb.Timestamp)
+	return res, ok
+}
+func (fpv *SimCardStatusExternalReference_FieldTerminalPathValue) AsObservedValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
+
+// SetTo stores value for selected field for object ExternalReference
+func (fpv *SimCardStatusExternalReference_FieldTerminalPathValue) SetTo(target **SimCard_Status_ExternalReference) {
+	if *target == nil {
+		*target = new(SimCard_Status_ExternalReference)
+	}
+	switch fpv.selector {
+	case SimCardStatusExternalReference_FieldPathSelectorState:
+		(*target).State = fpv.value.(SimCard_Status_ExternalReference_State)
+	case SimCardStatusExternalReference_FieldPathSelectorError:
+		(*target).Error = fpv.value.(string)
+	case SimCardStatusExternalReference_FieldPathSelectorAttempts:
+		(*target).Attempts = fpv.value.(int32)
+	case SimCardStatusExternalReference_FieldPathSelectorNextAttemptTime:
+		(*target).NextAttemptTime = fpv.value.(*timestamppb.Timestamp)
+	case SimCardStatusExternalReference_FieldPathSelectorObserved:
+		(*target).Observed = fpv.value.(string)
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_ExternalReference: %d", fpv.selector))
+	}
+}
+
+func (fpv *SimCardStatusExternalReference_FieldTerminalPathValue) SetToRaw(target proto.Message) {
+	typedObject := target.(*SimCard_Status_ExternalReference)
+	fpv.SetTo(&typedObject)
+}
+
+// CompareWith compares value in the 'SimCardStatusExternalReference_FieldTerminalPathValue' with the value under path in 'SimCard_Status_ExternalReference'.
+func (fpv *SimCardStatusExternalReference_FieldTerminalPathValue) CompareWith(source *SimCard_Status_ExternalReference) (int, bool) {
+	switch fpv.selector {
+	case SimCardStatusExternalReference_FieldPathSelectorState:
+		leftValue := fpv.value.(SimCard_Status_ExternalReference_State)
+		rightValue := source.GetState()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case SimCardStatusExternalReference_FieldPathSelectorError:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetError()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case SimCardStatusExternalReference_FieldPathSelectorAttempts:
+		leftValue := fpv.value.(int32)
+		rightValue := source.GetAttempts()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case SimCardStatusExternalReference_FieldPathSelectorNextAttemptTime:
+		leftValue := fpv.value.(*timestamppb.Timestamp)
+		rightValue := source.GetNextAttemptTime()
+		if leftValue == nil {
+			if rightValue != nil {
+				return -1, true
+			}
+			return 0, true
+		}
+		if rightValue == nil {
+			return 1, true
+		}
+		if leftValue.AsTime().Equal(rightValue.AsTime()) {
+			return 0, true
+		} else if leftValue.AsTime().Before(rightValue.AsTime()) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case SimCardStatusExternalReference_FieldPathSelectorObserved:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetObserved()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	default:
+		panic(fmt.Sprintf("Invalid selector for SimCard_Status_ExternalReference: %d", fpv.selector))
+	}
+}
+
+func (fpv *SimCardStatusExternalReference_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
+	return fpv.CompareWith(source.(*SimCard_Status_ExternalReference))
+}
+
+// SimCardStatusExternalReference_FieldPathArrayItemValue allows storing single item in Path-specific values for ExternalReference according to their type
+// Present only for array (repeated) types.
+type SimCardStatusExternalReference_FieldPathArrayItemValue interface {
+	gotenobject.FieldPathArrayItemValue
+	SimCardStatusExternalReference_FieldPath
+	ContainsValue(*SimCard_Status_ExternalReference) bool
+}
+
+// ParseSimCardStatusExternalReference_FieldPathArrayItemValue parses string and JSON-encoded value to its Value
+func ParseSimCardStatusExternalReference_FieldPathArrayItemValue(pathStr, valueStr string) (SimCardStatusExternalReference_FieldPathArrayItemValue, error) {
+	fp, err := ParseSimCardStatusExternalReference_FieldPath(pathStr)
+	if err != nil {
+		return nil, err
+	}
+	fpaiv, err := gotenobject.ParseFieldPathArrayItemValue(fp, valueStr)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "error parsing ExternalReference field path array item value from %s: %v", valueStr, err)
+	}
+	return fpaiv.(SimCardStatusExternalReference_FieldPathArrayItemValue), nil
+}
+
+func MustParseSimCardStatusExternalReference_FieldPathArrayItemValue(pathStr, valueStr string) SimCardStatusExternalReference_FieldPathArrayItemValue {
+	fpaiv, err := ParseSimCardStatusExternalReference_FieldPathArrayItemValue(pathStr, valueStr)
+	if err != nil {
+		panic(err)
+	}
+	return fpaiv
+}
+
+type SimCardStatusExternalReference_FieldTerminalPathArrayItemValue struct {
+	SimCardStatusExternalReference_FieldTerminalPath
+	value interface{}
+}
+
+var _ SimCardStatusExternalReference_FieldPathArrayItemValue = (*SimCardStatusExternalReference_FieldTerminalPathArrayItemValue)(nil)
+
+// GetRawValue returns stored element value for array in object SimCard_Status_ExternalReference as interface{}
+func (fpaiv *SimCardStatusExternalReference_FieldTerminalPathArrayItemValue) GetRawItemValue() interface{} {
+	return fpaiv.value
+}
+
+func (fpaiv *SimCardStatusExternalReference_FieldTerminalPathArrayItemValue) GetSingle(source *SimCard_Status_ExternalReference) (interface{}, bool) {
+	return nil, false
+}
+
+func (fpaiv *SimCardStatusExternalReference_FieldTerminalPathArrayItemValue) GetSingleRaw(source proto.Message) (interface{}, bool) {
+	return fpaiv.GetSingle(source.(*SimCard_Status_ExternalReference))
+}
+
+// Contains returns a boolean indicating if value that is being held is present in given 'ExternalReference'
+func (fpaiv *SimCardStatusExternalReference_FieldTerminalPathArrayItemValue) ContainsValue(source *SimCard_Status_ExternalReference) bool {
+	slice := fpaiv.SimCardStatusExternalReference_FieldTerminalPath.Get(source)
+	for _, v := range slice {
+		if asProtoMsg, ok := fpaiv.value.(proto.Message); ok {
+			if proto.Equal(asProtoMsg, v.(proto.Message)) {
+				return true
+			}
+		} else if reflect.DeepEqual(v, fpaiv.value) {
+			return true
+		}
+	}
+	return false
+}
+
+// SimCardStatusExternalReference_FieldPathArrayOfValues allows storing slice of values for ExternalReference fields according to their type
+type SimCardStatusExternalReference_FieldPathArrayOfValues interface {
+	gotenobject.FieldPathArrayOfValues
+	SimCardStatusExternalReference_FieldPath
+}
+
+func ParseSimCardStatusExternalReference_FieldPathArrayOfValues(pathStr, valuesStr string) (SimCardStatusExternalReference_FieldPathArrayOfValues, error) {
+	fp, err := ParseSimCardStatusExternalReference_FieldPath(pathStr)
+	if err != nil {
+		return nil, err
+	}
+	fpaov, err := gotenobject.ParseFieldPathArrayOfValues(fp, valuesStr)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "error parsing ExternalReference field path array of values from %s: %v", valuesStr, err)
+	}
+	return fpaov.(SimCardStatusExternalReference_FieldPathArrayOfValues), nil
+}
+
+func MustParseSimCardStatusExternalReference_FieldPathArrayOfValues(pathStr, valuesStr string) SimCardStatusExternalReference_FieldPathArrayOfValues {
+	fpaov, err := ParseSimCardStatusExternalReference_FieldPathArrayOfValues(pathStr, valuesStr)
+	if err != nil {
+		panic(err)
+	}
+	return fpaov
+}
+
+type SimCardStatusExternalReference_FieldTerminalPathArrayOfValues struct {
+	SimCardStatusExternalReference_FieldTerminalPath
+	values interface{}
+}
+
+var _ SimCardStatusExternalReference_FieldPathArrayOfValues = (*SimCardStatusExternalReference_FieldTerminalPathArrayOfValues)(nil)
+
+func (fpaov *SimCardStatusExternalReference_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
+	switch fpaov.selector {
+	case SimCardStatusExternalReference_FieldPathSelectorState:
+		for _, v := range fpaov.values.([]SimCard_Status_ExternalReference_State) {
+			values = append(values, v)
+		}
+	case SimCardStatusExternalReference_FieldPathSelectorError:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
+	case SimCardStatusExternalReference_FieldPathSelectorAttempts:
+		for _, v := range fpaov.values.([]int32) {
+			values = append(values, v)
+		}
+	case SimCardStatusExternalReference_FieldPathSelectorNextAttemptTime:
+		for _, v := range fpaov.values.([]*timestamppb.Timestamp) {
+			values = append(values, v)
+		}
+	case SimCardStatusExternalReference_FieldPathSelectorObserved:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
+	}
+	return
+}
+func (fpaov *SimCardStatusExternalReference_FieldTerminalPathArrayOfValues) AsStateArrayOfValues() ([]SimCard_Status_ExternalReference_State, bool) {
+	res, ok := fpaov.values.([]SimCard_Status_ExternalReference_State)
+	return res, ok
+}
+func (fpaov *SimCardStatusExternalReference_FieldTerminalPathArrayOfValues) AsErrorArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+func (fpaov *SimCardStatusExternalReference_FieldTerminalPathArrayOfValues) AsAttemptsArrayOfValues() ([]int32, bool) {
+	res, ok := fpaov.values.([]int32)
+	return res, ok
+}
+func (fpaov *SimCardStatusExternalReference_FieldTerminalPathArrayOfValues) AsNextAttemptTimeArrayOfValues() ([]*timestamppb.Timestamp, bool) {
+	res, ok := fpaov.values.([]*timestamppb.Timestamp)
+	return res, ok
+}
+func (fpaov *SimCardStatusExternalReference_FieldTerminalPathArrayOfValues) AsObservedArrayOfValues() ([]string, bool) {
 	res, ok := fpaov.values.([]string)
 	return res, ok
 }

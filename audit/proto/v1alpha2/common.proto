@@ -25,6 +25,11 @@ message Authentication {
   // Present only when the provider asserts that another account signed in and
   // impersonates the user. Impersonation grants the signed-in account nothing.
   UserImpersonation impersonation = 4;
+
+  // iss of the user token that authenticated the request: the issuer of its
+  // provider or one of the provider's additional access-token issuers. Absent
+  // for service accounts and anonymous requests.
+  string user_token_issuer = 5;
 }
 
 // Provider account recorded in an audit entry.

@@ -13,10 +13,12 @@ import (
 import (
 	bundle_client "github.com/cloudwan/edgelq-sdk/cellular-api/client/v1/bundle"
 	contract_client "github.com/cloudwan/edgelq-sdk/cellular-api/client/v1/contract"
+	rate_plan_client "github.com/cloudwan/edgelq-sdk/cellular-api/client/v1/rate_plan"
 	sim_card_client "github.com/cloudwan/edgelq-sdk/cellular-api/client/v1/sim_card"
 	sim_card_stock_client "github.com/cloudwan/edgelq-sdk/cellular-api/client/v1/sim_card_stock"
 	bundle "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/bundle"
 	contract "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/contract"
+	rate_plan "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/rate_plan"
 	sim_card "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/sim_card"
 	sim_card_stock "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/sim_card_stock"
 )
@@ -33,6 +35,8 @@ var (
 	_ = &bundle_client.GetBundleRequest{}
 	_ = &contract.Contract{}
 	_ = &contract_client.GetContractRequest{}
+	_ = &rate_plan.RatePlan{}
+	_ = &rate_plan_client.GetRatePlanRequest{}
 	_ = &sim_card.SimCard{}
 	_ = &sim_card_client.GetSimCardRequest{}
 	_ = &sim_card_stock.SimCardStock{}
@@ -67,6 +71,7 @@ func (d *CellularApiDescriptor) AllResourceDescriptors() []gotenresource.Descrip
 	return []gotenresource.Descriptor{
 		bundle.GetDescriptor(),
 		contract.GetDescriptor(),
+		rate_plan.GetDescriptor(),
 		sim_card.GetDescriptor(),
 		sim_card_stock.GetDescriptor(),
 	}
@@ -76,6 +81,7 @@ func (d *CellularApiDescriptor) AllApiDescriptors() []gotenclient.ApiDescriptor 
 	return []gotenclient.ApiDescriptor{
 		bundle_client.GetBundleServiceDescriptor(),
 		contract_client.GetContractServiceDescriptor(),
+		rate_plan_client.GetRatePlanServiceDescriptor(),
 		sim_card_client.GetSimCardServiceDescriptor(),
 		sim_card_stock_client.GetSimCardStockServiceDescriptor(),
 	}

@@ -43,6 +43,8 @@ var (
 	deleteSimCardStockDescriptor    *DeleteSimCardStockDescriptor
 	allocateDescriptor              *AllocateDescriptor
 	deallocateDescriptor            *DeallocateDescriptor
+	getEsimProfileDescriptor        *GetEsimProfileDescriptor
+	releaseEsimProfileDescriptor    *ReleaseEsimProfileDescriptor
 )
 
 type GetSimCardStockDescriptor struct{}
@@ -2112,6 +2114,404 @@ func GetDeallocateDescriptor() *DeallocateDescriptor {
 	return deallocateDescriptor
 }
 
+type GetEsimProfileDescriptor struct{}
+
+type GetEsimProfileDescriptorClientMsgHandle struct{}
+
+type GetEsimProfileDescriptorServerMsgHandle struct{}
+
+func (d *GetEsimProfileDescriptor) NewEmptyClientMsg() proto.Message {
+	return &GetEsimProfileRequest{}
+}
+
+func (d *GetEsimProfileDescriptor) NewEmptyServerMsg() proto.Message {
+	return &EsimProfile{}
+}
+
+func (d *GetEsimProfileDescriptor) IsUnary() bool {
+	return true
+}
+
+func (d *GetEsimProfileDescriptor) IsClientStream() bool {
+	return false
+}
+
+func (d *GetEsimProfileDescriptor) IsServerStream() bool {
+	return false
+}
+
+func (d *GetEsimProfileDescriptor) IsCollection() bool {
+	return false
+}
+
+func (d *GetEsimProfileDescriptor) IsPlural() bool {
+	return false
+}
+
+func (d *GetEsimProfileDescriptor) HasResource() bool {
+	return true
+}
+
+func (d *GetEsimProfileDescriptor) RequestHasResourceBody() bool {
+	return false
+}
+
+func (d *GetEsimProfileDescriptor) GetVerb() string {
+	return "getEsimProfile"
+}
+
+func (d *GetEsimProfileDescriptor) GetMethodName() string {
+	return "GetEsimProfile"
+}
+
+func (d *GetEsimProfileDescriptor) GetFullMethodName() string {
+	return "/ntt.cellular_api.v1.SimCardStockService/GetEsimProfile"
+}
+
+func (d *GetEsimProfileDescriptor) GetProtoPkgName() string {
+	return "ntt.cellular_api.v1"
+}
+
+func (d *GetEsimProfileDescriptor) GetApiName() string {
+	return "SimCardStockService"
+}
+
+func (d *GetEsimProfileDescriptor) GetServiceDomain() string {
+	return "cellular-api.edgelq.com"
+}
+
+func (d *GetEsimProfileDescriptor) GetServiceVersion() string {
+	return "v1"
+}
+
+func (d *GetEsimProfileDescriptor) GetApiDescriptor() gotenclient.ApiDescriptor {
+	return simCardStockServiceDescriptor
+}
+
+func (d *GetEsimProfileDescriptor) GetResourceDescriptor() gotenresource.Descriptor {
+	return sim_card_stock.GetDescriptor()
+}
+
+func (d *GetEsimProfileDescriptor) GetClientMsgReflectHandle() gotenclient.MethodMsgHandle {
+	return &GetEsimProfileDescriptorClientMsgHandle{}
+}
+
+func (d *GetEsimProfileDescriptor) GetServerMsgReflectHandle() gotenclient.MethodMsgHandle {
+	return &GetEsimProfileDescriptorServerMsgHandle{}
+}
+
+func (h *GetEsimProfileDescriptorClientMsgHandle) ExtractResourceName(msg proto.Message) gotenresource.Name {
+	typedMsg := msg.(*GetEsimProfileRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceName(*GetEsimProfileRequest) *sim_card_stock.Name
+	})
+	if ok {
+		return override.OverrideExtractResourceName(typedMsg)
+	}
+	{
+		if name := typedMsg.GetName(); name != nil {
+			return name
+		}
+	}
+	return (*sim_card_stock.Name)(nil)
+}
+
+func (h *GetEsimProfileDescriptorClientMsgHandle) ExtractResourceNames(msg proto.Message) gotenresource.NameList {
+	typedMsg := msg.(*GetEsimProfileRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceNames(*GetEsimProfileRequest) []*sim_card_stock.Name
+	})
+	if ok {
+		return sim_card_stock.SimCardStockNameList(override.OverrideExtractResourceNames(typedMsg))
+	}
+	return nil
+}
+
+func (h *GetEsimProfileDescriptorClientMsgHandle) ExtractCollectionName(msg proto.Message) gotenresource.Name {
+	return nil
+}
+
+func (h *GetEsimProfileDescriptorClientMsgHandle) ExtractResourceBody(msg proto.Message) gotenresource.Resource {
+	typedMsg := msg.(*GetEsimProfileRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBody(*GetEsimProfileRequest) *sim_card_stock.SimCardStock
+	})
+	if ok {
+		return override.OverrideExtractResourceBody(typedMsg)
+	}
+	return nil
+}
+
+func (h *GetEsimProfileDescriptorClientMsgHandle) ExtractResourceBodies(msg proto.Message) gotenresource.ResourceList {
+	typedMsg := msg.(*GetEsimProfileRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBodies(*GetEsimProfileRequest) []*sim_card_stock.SimCardStock
+	})
+	if ok {
+		return sim_card_stock.SimCardStockList(override.OverrideExtractResourceBodies(typedMsg))
+	}
+	return nil
+}
+
+func (h *GetEsimProfileDescriptorServerMsgHandle) ExtractResourceName(msg proto.Message) gotenresource.Name {
+	typedMsg := msg.(*EsimProfile)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceName(*EsimProfile) *sim_card_stock.Name
+	})
+	if ok {
+		return override.OverrideExtractResourceName(typedMsg)
+	}
+	return nil
+}
+
+func (h *GetEsimProfileDescriptorServerMsgHandle) ExtractResourceNames(msg proto.Message) gotenresource.NameList {
+	typedMsg := msg.(*EsimProfile)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceNames(*EsimProfile) []*sim_card_stock.Name
+	})
+	if ok {
+		return sim_card_stock.SimCardStockNameList(override.OverrideExtractResourceNames(typedMsg))
+	}
+	return nil
+}
+
+func (h *GetEsimProfileDescriptorServerMsgHandle) ExtractCollectionName(msg proto.Message) gotenresource.Name {
+	return nil
+}
+
+func (h *GetEsimProfileDescriptorServerMsgHandle) ExtractResourceBody(msg proto.Message) gotenresource.Resource {
+	typedMsg := msg.(*EsimProfile)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBody(*EsimProfile) *sim_card_stock.SimCardStock
+	})
+	if ok {
+		return override.OverrideExtractResourceBody(typedMsg)
+	}
+	return nil
+}
+
+func (h *GetEsimProfileDescriptorServerMsgHandle) ExtractResourceBodies(msg proto.Message) gotenresource.ResourceList {
+	typedMsg := msg.(*EsimProfile)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBodies(*EsimProfile) []*sim_card_stock.SimCardStock
+	})
+	if ok {
+		return sim_card_stock.SimCardStockList(override.OverrideExtractResourceBodies(typedMsg))
+	}
+	return nil
+}
+
+func GetGetEsimProfileDescriptor() *GetEsimProfileDescriptor {
+	return getEsimProfileDescriptor
+}
+
+type ReleaseEsimProfileDescriptor struct{}
+
+type ReleaseEsimProfileDescriptorClientMsgHandle struct{}
+
+type ReleaseEsimProfileDescriptorServerMsgHandle struct{}
+
+func (d *ReleaseEsimProfileDescriptor) NewEmptyClientMsg() proto.Message {
+	return &ReleaseEsimProfileRequest{}
+}
+
+func (d *ReleaseEsimProfileDescriptor) NewEmptyServerMsg() proto.Message {
+	return &EsimProfile{}
+}
+
+func (d *ReleaseEsimProfileDescriptor) IsUnary() bool {
+	return true
+}
+
+func (d *ReleaseEsimProfileDescriptor) IsClientStream() bool {
+	return false
+}
+
+func (d *ReleaseEsimProfileDescriptor) IsServerStream() bool {
+	return false
+}
+
+func (d *ReleaseEsimProfileDescriptor) IsCollection() bool {
+	return false
+}
+
+func (d *ReleaseEsimProfileDescriptor) IsPlural() bool {
+	return false
+}
+
+func (d *ReleaseEsimProfileDescriptor) HasResource() bool {
+	return true
+}
+
+func (d *ReleaseEsimProfileDescriptor) RequestHasResourceBody() bool {
+	return false
+}
+
+func (d *ReleaseEsimProfileDescriptor) GetVerb() string {
+	return "releaseEsimProfile"
+}
+
+func (d *ReleaseEsimProfileDescriptor) GetMethodName() string {
+	return "ReleaseEsimProfile"
+}
+
+func (d *ReleaseEsimProfileDescriptor) GetFullMethodName() string {
+	return "/ntt.cellular_api.v1.SimCardStockService/ReleaseEsimProfile"
+}
+
+func (d *ReleaseEsimProfileDescriptor) GetProtoPkgName() string {
+	return "ntt.cellular_api.v1"
+}
+
+func (d *ReleaseEsimProfileDescriptor) GetApiName() string {
+	return "SimCardStockService"
+}
+
+func (d *ReleaseEsimProfileDescriptor) GetServiceDomain() string {
+	return "cellular-api.edgelq.com"
+}
+
+func (d *ReleaseEsimProfileDescriptor) GetServiceVersion() string {
+	return "v1"
+}
+
+func (d *ReleaseEsimProfileDescriptor) GetApiDescriptor() gotenclient.ApiDescriptor {
+	return simCardStockServiceDescriptor
+}
+
+func (d *ReleaseEsimProfileDescriptor) GetResourceDescriptor() gotenresource.Descriptor {
+	return sim_card_stock.GetDescriptor()
+}
+
+func (d *ReleaseEsimProfileDescriptor) GetClientMsgReflectHandle() gotenclient.MethodMsgHandle {
+	return &ReleaseEsimProfileDescriptorClientMsgHandle{}
+}
+
+func (d *ReleaseEsimProfileDescriptor) GetServerMsgReflectHandle() gotenclient.MethodMsgHandle {
+	return &ReleaseEsimProfileDescriptorServerMsgHandle{}
+}
+
+func (h *ReleaseEsimProfileDescriptorClientMsgHandle) ExtractResourceName(msg proto.Message) gotenresource.Name {
+	typedMsg := msg.(*ReleaseEsimProfileRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceName(*ReleaseEsimProfileRequest) *sim_card_stock.Name
+	})
+	if ok {
+		return override.OverrideExtractResourceName(typedMsg)
+	}
+	{
+		if name := typedMsg.GetName(); name != nil {
+			return name
+		}
+	}
+	return (*sim_card_stock.Name)(nil)
+}
+
+func (h *ReleaseEsimProfileDescriptorClientMsgHandle) ExtractResourceNames(msg proto.Message) gotenresource.NameList {
+	typedMsg := msg.(*ReleaseEsimProfileRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceNames(*ReleaseEsimProfileRequest) []*sim_card_stock.Name
+	})
+	if ok {
+		return sim_card_stock.SimCardStockNameList(override.OverrideExtractResourceNames(typedMsg))
+	}
+	return nil
+}
+
+func (h *ReleaseEsimProfileDescriptorClientMsgHandle) ExtractCollectionName(msg proto.Message) gotenresource.Name {
+	return nil
+}
+
+func (h *ReleaseEsimProfileDescriptorClientMsgHandle) ExtractResourceBody(msg proto.Message) gotenresource.Resource {
+	typedMsg := msg.(*ReleaseEsimProfileRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBody(*ReleaseEsimProfileRequest) *sim_card_stock.SimCardStock
+	})
+	if ok {
+		return override.OverrideExtractResourceBody(typedMsg)
+	}
+	return nil
+}
+
+func (h *ReleaseEsimProfileDescriptorClientMsgHandle) ExtractResourceBodies(msg proto.Message) gotenresource.ResourceList {
+	typedMsg := msg.(*ReleaseEsimProfileRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBodies(*ReleaseEsimProfileRequest) []*sim_card_stock.SimCardStock
+	})
+	if ok {
+		return sim_card_stock.SimCardStockList(override.OverrideExtractResourceBodies(typedMsg))
+	}
+	return nil
+}
+
+func (h *ReleaseEsimProfileDescriptorServerMsgHandle) ExtractResourceName(msg proto.Message) gotenresource.Name {
+	typedMsg := msg.(*EsimProfile)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceName(*EsimProfile) *sim_card_stock.Name
+	})
+	if ok {
+		return override.OverrideExtractResourceName(typedMsg)
+	}
+	return nil
+}
+
+func (h *ReleaseEsimProfileDescriptorServerMsgHandle) ExtractResourceNames(msg proto.Message) gotenresource.NameList {
+	typedMsg := msg.(*EsimProfile)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceNames(*EsimProfile) []*sim_card_stock.Name
+	})
+	if ok {
+		return sim_card_stock.SimCardStockNameList(override.OverrideExtractResourceNames(typedMsg))
+	}
+	return nil
+}
+
+func (h *ReleaseEsimProfileDescriptorServerMsgHandle) ExtractCollectionName(msg proto.Message) gotenresource.Name {
+	return nil
+}
+
+func (h *ReleaseEsimProfileDescriptorServerMsgHandle) ExtractResourceBody(msg proto.Message) gotenresource.Resource {
+	typedMsg := msg.(*EsimProfile)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBody(*EsimProfile) *sim_card_stock.SimCardStock
+	})
+	if ok {
+		return override.OverrideExtractResourceBody(typedMsg)
+	}
+	return nil
+}
+
+func (h *ReleaseEsimProfileDescriptorServerMsgHandle) ExtractResourceBodies(msg proto.Message) gotenresource.ResourceList {
+	typedMsg := msg.(*EsimProfile)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBodies(*EsimProfile) []*sim_card_stock.SimCardStock
+	})
+	if ok {
+		return sim_card_stock.SimCardStockList(override.OverrideExtractResourceBodies(typedMsg))
+	}
+	return nil
+}
+
+func GetReleaseEsimProfileDescriptor() *ReleaseEsimProfileDescriptor {
+	return releaseEsimProfileDescriptor
+}
+
 type SimCardStockServiceDescriptor struct{}
 
 func (d *SimCardStockServiceDescriptor) AllMethodDescriptors() []gotenclient.MethodDescriptor {
@@ -2126,6 +2526,8 @@ func (d *SimCardStockServiceDescriptor) AllMethodDescriptors() []gotenclient.Met
 		deleteSimCardStockDescriptor,
 		allocateDescriptor,
 		deallocateDescriptor,
+		getEsimProfileDescriptor,
+		releaseEsimProfileDescriptor,
 	}
 }
 
@@ -2165,6 +2567,8 @@ func initDescriptors() {
 	deleteSimCardStockDescriptor = &DeleteSimCardStockDescriptor{}
 	allocateDescriptor = &AllocateDescriptor{}
 	deallocateDescriptor = &DeallocateDescriptor{}
+	getEsimProfileDescriptor = &GetEsimProfileDescriptor{}
+	releaseEsimProfileDescriptor = &ReleaseEsimProfileDescriptor{}
 	gotenclient.GetRegistry().RegisterApiDescriptor(simCardStockServiceDescriptor)
 	gotenclient.GetRegistry().RegisterMethodDescriptor(getSimCardStockDescriptor)
 	gotenclient.GetRegistry().RegisterMethodDescriptor(batchGetSimCardStocksDescriptor)
@@ -2176,6 +2580,8 @@ func initDescriptors() {
 	gotenclient.GetRegistry().RegisterMethodDescriptor(deleteSimCardStockDescriptor)
 	gotenclient.GetRegistry().RegisterMethodDescriptor(allocateDescriptor)
 	gotenclient.GetRegistry().RegisterMethodDescriptor(deallocateDescriptor)
+	gotenclient.GetRegistry().RegisterMethodDescriptor(getEsimProfileDescriptor)
+	gotenclient.GetRegistry().RegisterMethodDescriptor(releaseEsimProfileDescriptor)
 }
 
 func init() {

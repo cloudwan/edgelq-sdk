@@ -59,6 +59,8 @@ type SimCardStockServiceClient interface {
 	DeleteSimCardStock(ctx context.Context, in *DeleteSimCardStockRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	Allocate(ctx context.Context, in *AllocateRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	Deallocate(ctx context.Context, in *DeallocateRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	GetEsimProfile(ctx context.Context, in *GetEsimProfileRequest, opts ...grpc.CallOption) (*EsimProfile, error)
+	ReleaseEsimProfile(ctx context.Context, in *ReleaseEsimProfileRequest, opts ...grpc.CallOption) (*EsimProfile, error)
 }
 
 type client struct {
@@ -209,6 +211,24 @@ func (c *client) Allocate(ctx context.Context, in *AllocateRequest, opts ...grpc
 func (c *client) Deallocate(ctx context.Context, in *DeallocateRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, "/ntt.cellular_api.v1.SimCardStockService/Deallocate", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *client) GetEsimProfile(ctx context.Context, in *GetEsimProfileRequest, opts ...grpc.CallOption) (*EsimProfile, error) {
+	out := new(EsimProfile)
+	err := c.cc.Invoke(ctx, "/ntt.cellular_api.v1.SimCardStockService/GetEsimProfile", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *client) ReleaseEsimProfile(ctx context.Context, in *ReleaseEsimProfileRequest, opts ...grpc.CallOption) (*EsimProfile, error) {
+	out := new(EsimProfile)
+	err := c.cc.Invoke(ctx, "/ntt.cellular_api.v1.SimCardStockService/ReleaseEsimProfile", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
