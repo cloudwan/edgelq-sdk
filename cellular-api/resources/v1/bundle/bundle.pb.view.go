@@ -13,6 +13,7 @@ import (
 
 // proto imports
 import (
+	common "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/common"
 	sim_card "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/sim_card"
 	meta "github.com/cloudwan/goten-sdk/types/meta"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -27,6 +28,7 @@ var (
 
 // make sure we're using proto imports
 var (
+	_ = &common.DataAllowance{}
 	_ = &sim_card.SimCard{}
 	_ = &timestamppb.Timestamp{}
 	_ = &meta.Meta{}

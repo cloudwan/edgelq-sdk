@@ -7,6 +7,7 @@ package sim_card
 // proto imports
 import (
 	carrier "github.com/cloudwan/edgelq-sdk/cellular-api/carrier"
+	common "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/common"
 	contract "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/contract"
 	iam_iam_common "github.com/cloudwan/edgelq-sdk/iam/resources/v1/common"
 	iam_organization "github.com/cloudwan/edgelq-sdk/iam/resources/v1/organization"
@@ -24,6 +25,7 @@ import (
 // make sure we're using proto imports
 var (
 	_ = &carrier.TransatelAccount{}
+	_ = &common.DataAllowance{}
 	_ = &contract.Contract{}
 	_ = &iam_iam_common.PCR{}
 	_ = &iam_organization.Organization{}
@@ -1009,6 +1011,10 @@ func (SimCardPathSelectorStatus) Bundles() SimCardPathSelectorStatusBundles {
 	return SimCardPathSelectorStatusBundles{}
 }
 
+func (SimCardPathSelectorStatus) BundlesReadTime() SimCardPathSelectorStatusBundlesReadTime {
+	return SimCardPathSelectorStatusBundlesReadTime{}
+}
+
 func (SimCardPathSelectorStatus) Terms() SimCardPathSelectorStatusTerms {
 	return SimCardPathSelectorStatusTerms{}
 }
@@ -1168,6 +1174,22 @@ func (SimCardPathSelectorStatusBundles) NextRenewalTime() SimCardPathSelectorSta
 	return SimCardPathSelectorStatusBundlesNextRenewalTime{}
 }
 
+func (SimCardPathSelectorStatusBundles) Renews() SimCardPathSelectorStatusBundlesRenews {
+	return SimCardPathSelectorStatusBundlesRenews{}
+}
+
+func (SimCardPathSelectorStatusBundles) PeriodStartTime() SimCardPathSelectorStatusBundlesPeriodStartTime {
+	return SimCardPathSelectorStatusBundlesPeriodStartTime{}
+}
+
+func (SimCardPathSelectorStatusBundles) DataBalance() SimCardPathSelectorStatusBundlesDataBalance {
+	return SimCardPathSelectorStatusBundlesDataBalance{}
+}
+
+func (SimCardPathSelectorStatusBundles) DataAllowance() SimCardPathSelectorStatusBundlesDataAllowance {
+	return SimCardPathSelectorStatusBundlesDataAllowance{}
+}
+
 type SimCardPathSelectorStatusBundlesProductId struct{}
 
 func (SimCardPathSelectorStatusBundlesProductId) FieldPath() *SimCard_FieldSubPath {
@@ -1267,6 +1289,196 @@ func (s SimCardPathSelectorStatusBundlesNextRenewalTime) WithValue(value string)
 }
 
 func (s SimCardPathSelectorStatusBundlesNextRenewalTime) WithArrayOfValues(values []string) *SimCard_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCard_FieldSubPathArrayOfValues)
+}
+
+type SimCardPathSelectorStatusBundlesRenews struct{}
+
+func (SimCardPathSelectorStatusBundlesRenews) FieldPath() *SimCard_FieldSubPath {
+	return &SimCard_FieldSubPath{
+		selector: SimCard_FieldPathSelectorStatus,
+		subPath:  NewSimCardStatusFieldPathBuilder().Bundles().Renews().FieldPath(),
+	}
+}
+
+func (s SimCardPathSelectorStatusBundlesRenews) WithValue(value bool) *SimCard_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCard_FieldSubPathValue)
+}
+
+func (s SimCardPathSelectorStatusBundlesRenews) WithArrayOfValues(values []bool) *SimCard_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCard_FieldSubPathArrayOfValues)
+}
+
+type SimCardPathSelectorStatusBundlesPeriodStartTime struct{}
+
+func (SimCardPathSelectorStatusBundlesPeriodStartTime) FieldPath() *SimCard_FieldSubPath {
+	return &SimCard_FieldSubPath{
+		selector: SimCard_FieldPathSelectorStatus,
+		subPath:  NewSimCardStatusFieldPathBuilder().Bundles().PeriodStartTime().FieldPath(),
+	}
+}
+
+func (s SimCardPathSelectorStatusBundlesPeriodStartTime) WithValue(value string) *SimCard_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCard_FieldSubPathValue)
+}
+
+func (s SimCardPathSelectorStatusBundlesPeriodStartTime) WithArrayOfValues(values []string) *SimCard_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCard_FieldSubPathArrayOfValues)
+}
+
+type SimCardPathSelectorStatusBundlesDataBalance struct{}
+
+func (SimCardPathSelectorStatusBundlesDataBalance) FieldPath() *SimCard_FieldSubPath {
+	return &SimCard_FieldSubPath{
+		selector: SimCard_FieldPathSelectorStatus,
+		subPath:  NewSimCardStatusFieldPathBuilder().Bundles().DataBalance().FieldPath(),
+	}
+}
+
+func (s SimCardPathSelectorStatusBundlesDataBalance) WithValue(value *SimCard_Status_DataBalance) *SimCard_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCard_FieldSubPathValue)
+}
+
+func (s SimCardPathSelectorStatusBundlesDataBalance) WithArrayOfValues(values []*SimCard_Status_DataBalance) *SimCard_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCard_FieldSubPathArrayOfValues)
+}
+
+func (SimCardPathSelectorStatusBundlesDataBalance) Unlimited() SimCardPathSelectorStatusBundlesDataBalanceUnlimited {
+	return SimCardPathSelectorStatusBundlesDataBalanceUnlimited{}
+}
+
+func (SimCardPathSelectorStatusBundlesDataBalance) RemainingBytes() SimCardPathSelectorStatusBundlesDataBalanceRemainingBytes {
+	return SimCardPathSelectorStatusBundlesDataBalanceRemainingBytes{}
+}
+
+func (SimCardPathSelectorStatusBundlesDataBalance) InitialBytes() SimCardPathSelectorStatusBundlesDataBalanceInitialBytes {
+	return SimCardPathSelectorStatusBundlesDataBalanceInitialBytes{}
+}
+
+type SimCardPathSelectorStatusBundlesDataBalanceUnlimited struct{}
+
+func (SimCardPathSelectorStatusBundlesDataBalanceUnlimited) FieldPath() *SimCard_FieldSubPath {
+	return &SimCard_FieldSubPath{
+		selector: SimCard_FieldPathSelectorStatus,
+		subPath:  NewSimCardStatusFieldPathBuilder().Bundles().DataBalance().Unlimited().FieldPath(),
+	}
+}
+
+func (s SimCardPathSelectorStatusBundlesDataBalanceUnlimited) WithValue(value bool) *SimCard_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCard_FieldSubPathValue)
+}
+
+func (s SimCardPathSelectorStatusBundlesDataBalanceUnlimited) WithArrayOfValues(values []bool) *SimCard_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCard_FieldSubPathArrayOfValues)
+}
+
+type SimCardPathSelectorStatusBundlesDataBalanceRemainingBytes struct{}
+
+func (SimCardPathSelectorStatusBundlesDataBalanceRemainingBytes) FieldPath() *SimCard_FieldSubPath {
+	return &SimCard_FieldSubPath{
+		selector: SimCard_FieldPathSelectorStatus,
+		subPath:  NewSimCardStatusFieldPathBuilder().Bundles().DataBalance().RemainingBytes().FieldPath(),
+	}
+}
+
+func (s SimCardPathSelectorStatusBundlesDataBalanceRemainingBytes) WithValue(value int64) *SimCard_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCard_FieldSubPathValue)
+}
+
+func (s SimCardPathSelectorStatusBundlesDataBalanceRemainingBytes) WithArrayOfValues(values []int64) *SimCard_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCard_FieldSubPathArrayOfValues)
+}
+
+type SimCardPathSelectorStatusBundlesDataBalanceInitialBytes struct{}
+
+func (SimCardPathSelectorStatusBundlesDataBalanceInitialBytes) FieldPath() *SimCard_FieldSubPath {
+	return &SimCard_FieldSubPath{
+		selector: SimCard_FieldPathSelectorStatus,
+		subPath:  NewSimCardStatusFieldPathBuilder().Bundles().DataBalance().InitialBytes().FieldPath(),
+	}
+}
+
+func (s SimCardPathSelectorStatusBundlesDataBalanceInitialBytes) WithValue(value int64) *SimCard_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCard_FieldSubPathValue)
+}
+
+func (s SimCardPathSelectorStatusBundlesDataBalanceInitialBytes) WithArrayOfValues(values []int64) *SimCard_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCard_FieldSubPathArrayOfValues)
+}
+
+type SimCardPathSelectorStatusBundlesDataAllowance struct{}
+
+func (SimCardPathSelectorStatusBundlesDataAllowance) FieldPath() *SimCard_FieldSubPath {
+	return &SimCard_FieldSubPath{
+		selector: SimCard_FieldPathSelectorStatus,
+		subPath:  NewSimCardStatusFieldPathBuilder().Bundles().DataAllowance().FieldPath(),
+	}
+}
+
+func (s SimCardPathSelectorStatusBundlesDataAllowance) WithValue(value *common.DataAllowance) *SimCard_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCard_FieldSubPathValue)
+}
+
+func (s SimCardPathSelectorStatusBundlesDataAllowance) WithArrayOfValues(values []*common.DataAllowance) *SimCard_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCard_FieldSubPathArrayOfValues)
+}
+
+func (SimCardPathSelectorStatusBundlesDataAllowance) Bytes() SimCardPathSelectorStatusBundlesDataAllowanceBytes {
+	return SimCardPathSelectorStatusBundlesDataAllowanceBytes{}
+}
+
+func (SimCardPathSelectorStatusBundlesDataAllowance) Unlimited() SimCardPathSelectorStatusBundlesDataAllowanceUnlimited {
+	return SimCardPathSelectorStatusBundlesDataAllowanceUnlimited{}
+}
+
+type SimCardPathSelectorStatusBundlesDataAllowanceBytes struct{}
+
+func (SimCardPathSelectorStatusBundlesDataAllowanceBytes) FieldPath() *SimCard_FieldSubPath {
+	return &SimCard_FieldSubPath{
+		selector: SimCard_FieldPathSelectorStatus,
+		subPath:  NewSimCardStatusFieldPathBuilder().Bundles().DataAllowance().Bytes().FieldPath(),
+	}
+}
+
+func (s SimCardPathSelectorStatusBundlesDataAllowanceBytes) WithValue(value int64) *SimCard_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCard_FieldSubPathValue)
+}
+
+func (s SimCardPathSelectorStatusBundlesDataAllowanceBytes) WithArrayOfValues(values []int64) *SimCard_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCard_FieldSubPathArrayOfValues)
+}
+
+type SimCardPathSelectorStatusBundlesDataAllowanceUnlimited struct{}
+
+func (SimCardPathSelectorStatusBundlesDataAllowanceUnlimited) FieldPath() *SimCard_FieldSubPath {
+	return &SimCard_FieldSubPath{
+		selector: SimCard_FieldPathSelectorStatus,
+		subPath:  NewSimCardStatusFieldPathBuilder().Bundles().DataAllowance().Unlimited().FieldPath(),
+	}
+}
+
+func (s SimCardPathSelectorStatusBundlesDataAllowanceUnlimited) WithValue(value bool) *SimCard_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCard_FieldSubPathValue)
+}
+
+func (s SimCardPathSelectorStatusBundlesDataAllowanceUnlimited) WithArrayOfValues(values []bool) *SimCard_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCard_FieldSubPathArrayOfValues)
+}
+
+type SimCardPathSelectorStatusBundlesReadTime struct{}
+
+func (SimCardPathSelectorStatusBundlesReadTime) FieldPath() *SimCard_FieldSubPath {
+	return &SimCard_FieldSubPath{
+		selector: SimCard_FieldPathSelectorStatus,
+		subPath:  NewSimCardStatusFieldPathBuilder().BundlesReadTime().FieldPath(),
+	}
+}
+
+func (s SimCardPathSelectorStatusBundlesReadTime) WithValue(value *timestamppb.Timestamp) *SimCard_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCard_FieldSubPathValue)
+}
+
+func (s SimCardPathSelectorStatusBundlesReadTime) WithArrayOfValues(values []*timestamppb.Timestamp) *SimCard_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*SimCard_FieldSubPathArrayOfValues)
 }
 
@@ -1656,6 +1868,9 @@ func (SimCardStatusFieldPathBuilder) Msisdn() SimCard_StatusPathSelectorMsisdn {
 func (SimCardStatusFieldPathBuilder) Bundles() SimCard_StatusPathSelectorBundles {
 	return SimCard_StatusPathSelectorBundles{}
 }
+func (SimCardStatusFieldPathBuilder) BundlesReadTime() SimCard_StatusPathSelectorBundlesReadTime {
+	return SimCard_StatusPathSelectorBundlesReadTime{}
+}
 func (SimCardStatusFieldPathBuilder) Terms() SimCard_StatusPathSelectorTerms {
 	return SimCard_StatusPathSelectorTerms{}
 }
@@ -1807,6 +2022,22 @@ func (SimCard_StatusPathSelectorBundles) NextRenewalTime() SimCard_StatusPathSel
 	return SimCard_StatusPathSelectorBundlesNextRenewalTime{}
 }
 
+func (SimCard_StatusPathSelectorBundles) Renews() SimCard_StatusPathSelectorBundlesRenews {
+	return SimCard_StatusPathSelectorBundlesRenews{}
+}
+
+func (SimCard_StatusPathSelectorBundles) PeriodStartTime() SimCard_StatusPathSelectorBundlesPeriodStartTime {
+	return SimCard_StatusPathSelectorBundlesPeriodStartTime{}
+}
+
+func (SimCard_StatusPathSelectorBundles) DataBalance() SimCard_StatusPathSelectorBundlesDataBalance {
+	return SimCard_StatusPathSelectorBundlesDataBalance{}
+}
+
+func (SimCard_StatusPathSelectorBundles) DataAllowance() SimCard_StatusPathSelectorBundlesDataAllowance {
+	return SimCard_StatusPathSelectorBundlesDataAllowance{}
+}
+
 type SimCard_StatusPathSelectorBundlesProductId struct{}
 
 func (SimCard_StatusPathSelectorBundlesProductId) FieldPath() *SimCardStatus_FieldSubPath {
@@ -1907,6 +2138,193 @@ func (s SimCard_StatusPathSelectorBundlesNextRenewalTime) WithValue(value string
 
 func (s SimCard_StatusPathSelectorBundlesNextRenewalTime) WithArrayOfValues(values []string) *SimCardStatus_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatus_FieldSubPathArrayOfValues)
+}
+
+type SimCard_StatusPathSelectorBundlesRenews struct{}
+
+func (SimCard_StatusPathSelectorBundlesRenews) FieldPath() *SimCardStatus_FieldSubPath {
+	return &SimCardStatus_FieldSubPath{
+		selector: SimCardStatus_FieldPathSelectorBundles,
+		subPath:  NewSimCardStatusBundleFieldPathBuilder().Renews().FieldPath(),
+	}
+}
+
+func (s SimCard_StatusPathSelectorBundlesRenews) WithValue(value bool) *SimCardStatus_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatus_FieldSubPathValue)
+}
+
+func (s SimCard_StatusPathSelectorBundlesRenews) WithArrayOfValues(values []bool) *SimCardStatus_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatus_FieldSubPathArrayOfValues)
+}
+
+type SimCard_StatusPathSelectorBundlesPeriodStartTime struct{}
+
+func (SimCard_StatusPathSelectorBundlesPeriodStartTime) FieldPath() *SimCardStatus_FieldSubPath {
+	return &SimCardStatus_FieldSubPath{
+		selector: SimCardStatus_FieldPathSelectorBundles,
+		subPath:  NewSimCardStatusBundleFieldPathBuilder().PeriodStartTime().FieldPath(),
+	}
+}
+
+func (s SimCard_StatusPathSelectorBundlesPeriodStartTime) WithValue(value string) *SimCardStatus_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatus_FieldSubPathValue)
+}
+
+func (s SimCard_StatusPathSelectorBundlesPeriodStartTime) WithArrayOfValues(values []string) *SimCardStatus_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatus_FieldSubPathArrayOfValues)
+}
+
+type SimCard_StatusPathSelectorBundlesDataBalance struct{}
+
+func (SimCard_StatusPathSelectorBundlesDataBalance) FieldPath() *SimCardStatus_FieldSubPath {
+	return &SimCardStatus_FieldSubPath{
+		selector: SimCardStatus_FieldPathSelectorBundles,
+		subPath:  NewSimCardStatusBundleFieldPathBuilder().DataBalance().FieldPath(),
+	}
+}
+
+func (s SimCard_StatusPathSelectorBundlesDataBalance) WithValue(value *SimCard_Status_DataBalance) *SimCardStatus_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatus_FieldSubPathValue)
+}
+
+func (s SimCard_StatusPathSelectorBundlesDataBalance) WithArrayOfValues(values []*SimCard_Status_DataBalance) *SimCardStatus_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatus_FieldSubPathArrayOfValues)
+}
+
+func (SimCard_StatusPathSelectorBundlesDataBalance) Unlimited() SimCard_StatusPathSelectorBundlesDataBalanceUnlimited {
+	return SimCard_StatusPathSelectorBundlesDataBalanceUnlimited{}
+}
+
+func (SimCard_StatusPathSelectorBundlesDataBalance) RemainingBytes() SimCard_StatusPathSelectorBundlesDataBalanceRemainingBytes {
+	return SimCard_StatusPathSelectorBundlesDataBalanceRemainingBytes{}
+}
+
+func (SimCard_StatusPathSelectorBundlesDataBalance) InitialBytes() SimCard_StatusPathSelectorBundlesDataBalanceInitialBytes {
+	return SimCard_StatusPathSelectorBundlesDataBalanceInitialBytes{}
+}
+
+type SimCard_StatusPathSelectorBundlesDataBalanceUnlimited struct{}
+
+func (SimCard_StatusPathSelectorBundlesDataBalanceUnlimited) FieldPath() *SimCardStatus_FieldSubPath {
+	return &SimCardStatus_FieldSubPath{
+		selector: SimCardStatus_FieldPathSelectorBundles,
+		subPath:  NewSimCardStatusBundleFieldPathBuilder().DataBalance().Unlimited().FieldPath(),
+	}
+}
+
+func (s SimCard_StatusPathSelectorBundlesDataBalanceUnlimited) WithValue(value bool) *SimCardStatus_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatus_FieldSubPathValue)
+}
+
+func (s SimCard_StatusPathSelectorBundlesDataBalanceUnlimited) WithArrayOfValues(values []bool) *SimCardStatus_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatus_FieldSubPathArrayOfValues)
+}
+
+type SimCard_StatusPathSelectorBundlesDataBalanceRemainingBytes struct{}
+
+func (SimCard_StatusPathSelectorBundlesDataBalanceRemainingBytes) FieldPath() *SimCardStatus_FieldSubPath {
+	return &SimCardStatus_FieldSubPath{
+		selector: SimCardStatus_FieldPathSelectorBundles,
+		subPath:  NewSimCardStatusBundleFieldPathBuilder().DataBalance().RemainingBytes().FieldPath(),
+	}
+}
+
+func (s SimCard_StatusPathSelectorBundlesDataBalanceRemainingBytes) WithValue(value int64) *SimCardStatus_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatus_FieldSubPathValue)
+}
+
+func (s SimCard_StatusPathSelectorBundlesDataBalanceRemainingBytes) WithArrayOfValues(values []int64) *SimCardStatus_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatus_FieldSubPathArrayOfValues)
+}
+
+type SimCard_StatusPathSelectorBundlesDataBalanceInitialBytes struct{}
+
+func (SimCard_StatusPathSelectorBundlesDataBalanceInitialBytes) FieldPath() *SimCardStatus_FieldSubPath {
+	return &SimCardStatus_FieldSubPath{
+		selector: SimCardStatus_FieldPathSelectorBundles,
+		subPath:  NewSimCardStatusBundleFieldPathBuilder().DataBalance().InitialBytes().FieldPath(),
+	}
+}
+
+func (s SimCard_StatusPathSelectorBundlesDataBalanceInitialBytes) WithValue(value int64) *SimCardStatus_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatus_FieldSubPathValue)
+}
+
+func (s SimCard_StatusPathSelectorBundlesDataBalanceInitialBytes) WithArrayOfValues(values []int64) *SimCardStatus_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatus_FieldSubPathArrayOfValues)
+}
+
+type SimCard_StatusPathSelectorBundlesDataAllowance struct{}
+
+func (SimCard_StatusPathSelectorBundlesDataAllowance) FieldPath() *SimCardStatus_FieldSubPath {
+	return &SimCardStatus_FieldSubPath{
+		selector: SimCardStatus_FieldPathSelectorBundles,
+		subPath:  NewSimCardStatusBundleFieldPathBuilder().DataAllowance().FieldPath(),
+	}
+}
+
+func (s SimCard_StatusPathSelectorBundlesDataAllowance) WithValue(value *common.DataAllowance) *SimCardStatus_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatus_FieldSubPathValue)
+}
+
+func (s SimCard_StatusPathSelectorBundlesDataAllowance) WithArrayOfValues(values []*common.DataAllowance) *SimCardStatus_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatus_FieldSubPathArrayOfValues)
+}
+
+func (SimCard_StatusPathSelectorBundlesDataAllowance) Bytes() SimCard_StatusPathSelectorBundlesDataAllowanceBytes {
+	return SimCard_StatusPathSelectorBundlesDataAllowanceBytes{}
+}
+
+func (SimCard_StatusPathSelectorBundlesDataAllowance) Unlimited() SimCard_StatusPathSelectorBundlesDataAllowanceUnlimited {
+	return SimCard_StatusPathSelectorBundlesDataAllowanceUnlimited{}
+}
+
+type SimCard_StatusPathSelectorBundlesDataAllowanceBytes struct{}
+
+func (SimCard_StatusPathSelectorBundlesDataAllowanceBytes) FieldPath() *SimCardStatus_FieldSubPath {
+	return &SimCardStatus_FieldSubPath{
+		selector: SimCardStatus_FieldPathSelectorBundles,
+		subPath:  NewSimCardStatusBundleFieldPathBuilder().DataAllowance().Bytes().FieldPath(),
+	}
+}
+
+func (s SimCard_StatusPathSelectorBundlesDataAllowanceBytes) WithValue(value int64) *SimCardStatus_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatus_FieldSubPathValue)
+}
+
+func (s SimCard_StatusPathSelectorBundlesDataAllowanceBytes) WithArrayOfValues(values []int64) *SimCardStatus_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatus_FieldSubPathArrayOfValues)
+}
+
+type SimCard_StatusPathSelectorBundlesDataAllowanceUnlimited struct{}
+
+func (SimCard_StatusPathSelectorBundlesDataAllowanceUnlimited) FieldPath() *SimCardStatus_FieldSubPath {
+	return &SimCardStatus_FieldSubPath{
+		selector: SimCardStatus_FieldPathSelectorBundles,
+		subPath:  NewSimCardStatusBundleFieldPathBuilder().DataAllowance().Unlimited().FieldPath(),
+	}
+}
+
+func (s SimCard_StatusPathSelectorBundlesDataAllowanceUnlimited) WithValue(value bool) *SimCardStatus_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatus_FieldSubPathValue)
+}
+
+func (s SimCard_StatusPathSelectorBundlesDataAllowanceUnlimited) WithArrayOfValues(values []bool) *SimCardStatus_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatus_FieldSubPathArrayOfValues)
+}
+
+type SimCard_StatusPathSelectorBundlesReadTime struct{}
+
+func (SimCard_StatusPathSelectorBundlesReadTime) FieldPath() *SimCardStatus_FieldTerminalPath {
+	return &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorBundlesReadTime}
+}
+
+func (s SimCard_StatusPathSelectorBundlesReadTime) WithValue(value *timestamppb.Timestamp) *SimCardStatus_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatus_FieldTerminalPathValue)
+}
+
+func (s SimCard_StatusPathSelectorBundlesReadTime) WithArrayOfValues(values []*timestamppb.Timestamp) *SimCardStatus_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatus_FieldTerminalPathArrayOfValues)
 }
 
 type SimCard_StatusPathSelectorTerms struct{}
@@ -2218,6 +2636,63 @@ func (s SimCard_StatusPathSelectorExternalReferenceObserved) WithArrayOfValues(v
 	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatus_FieldSubPathArrayOfValues)
 }
 
+type SimCardStatusDataBalanceFieldPathBuilder struct{}
+
+func NewSimCardStatusDataBalanceFieldPathBuilder() SimCardStatusDataBalanceFieldPathBuilder {
+	return SimCardStatusDataBalanceFieldPathBuilder{}
+}
+func (SimCardStatusDataBalanceFieldPathBuilder) Unlimited() SimCard_Status_DataBalancePathSelectorUnlimited {
+	return SimCard_Status_DataBalancePathSelectorUnlimited{}
+}
+func (SimCardStatusDataBalanceFieldPathBuilder) RemainingBytes() SimCard_Status_DataBalancePathSelectorRemainingBytes {
+	return SimCard_Status_DataBalancePathSelectorRemainingBytes{}
+}
+func (SimCardStatusDataBalanceFieldPathBuilder) InitialBytes() SimCard_Status_DataBalancePathSelectorInitialBytes {
+	return SimCard_Status_DataBalancePathSelectorInitialBytes{}
+}
+
+type SimCard_Status_DataBalancePathSelectorUnlimited struct{}
+
+func (SimCard_Status_DataBalancePathSelectorUnlimited) FieldPath() *SimCardStatusDataBalance_FieldTerminalPath {
+	return &SimCardStatusDataBalance_FieldTerminalPath{selector: SimCardStatusDataBalance_FieldPathSelectorUnlimited}
+}
+
+func (s SimCard_Status_DataBalancePathSelectorUnlimited) WithValue(value bool) *SimCardStatusDataBalance_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatusDataBalance_FieldTerminalPathValue)
+}
+
+func (s SimCard_Status_DataBalancePathSelectorUnlimited) WithArrayOfValues(values []bool) *SimCardStatusDataBalance_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatusDataBalance_FieldTerminalPathArrayOfValues)
+}
+
+type SimCard_Status_DataBalancePathSelectorRemainingBytes struct{}
+
+func (SimCard_Status_DataBalancePathSelectorRemainingBytes) FieldPath() *SimCardStatusDataBalance_FieldTerminalPath {
+	return &SimCardStatusDataBalance_FieldTerminalPath{selector: SimCardStatusDataBalance_FieldPathSelectorRemainingBytes}
+}
+
+func (s SimCard_Status_DataBalancePathSelectorRemainingBytes) WithValue(value int64) *SimCardStatusDataBalance_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatusDataBalance_FieldTerminalPathValue)
+}
+
+func (s SimCard_Status_DataBalancePathSelectorRemainingBytes) WithArrayOfValues(values []int64) *SimCardStatusDataBalance_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatusDataBalance_FieldTerminalPathArrayOfValues)
+}
+
+type SimCard_Status_DataBalancePathSelectorInitialBytes struct{}
+
+func (SimCard_Status_DataBalancePathSelectorInitialBytes) FieldPath() *SimCardStatusDataBalance_FieldTerminalPath {
+	return &SimCardStatusDataBalance_FieldTerminalPath{selector: SimCardStatusDataBalance_FieldPathSelectorInitialBytes}
+}
+
+func (s SimCard_Status_DataBalancePathSelectorInitialBytes) WithValue(value int64) *SimCardStatusDataBalance_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatusDataBalance_FieldTerminalPathValue)
+}
+
+func (s SimCard_Status_DataBalancePathSelectorInitialBytes) WithArrayOfValues(values []int64) *SimCardStatusDataBalance_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatusDataBalance_FieldTerminalPathArrayOfValues)
+}
+
 type SimCardStatusBundleFieldPathBuilder struct{}
 
 func NewSimCardStatusBundleFieldPathBuilder() SimCardStatusBundleFieldPathBuilder {
@@ -2240,6 +2715,18 @@ func (SimCardStatusBundleFieldPathBuilder) ExpirationTime() SimCard_Status_Bundl
 }
 func (SimCardStatusBundleFieldPathBuilder) NextRenewalTime() SimCard_Status_BundlePathSelectorNextRenewalTime {
 	return SimCard_Status_BundlePathSelectorNextRenewalTime{}
+}
+func (SimCardStatusBundleFieldPathBuilder) Renews() SimCard_Status_BundlePathSelectorRenews {
+	return SimCard_Status_BundlePathSelectorRenews{}
+}
+func (SimCardStatusBundleFieldPathBuilder) PeriodStartTime() SimCard_Status_BundlePathSelectorPeriodStartTime {
+	return SimCard_Status_BundlePathSelectorPeriodStartTime{}
+}
+func (SimCardStatusBundleFieldPathBuilder) DataBalance() SimCard_Status_BundlePathSelectorDataBalance {
+	return SimCard_Status_BundlePathSelectorDataBalance{}
+}
+func (SimCardStatusBundleFieldPathBuilder) DataAllowance() SimCard_Status_BundlePathSelectorDataAllowance {
+	return SimCard_Status_BundlePathSelectorDataAllowance{}
 }
 
 type SimCard_Status_BundlePathSelectorProductId struct{}
@@ -2324,6 +2811,199 @@ func (s SimCard_Status_BundlePathSelectorNextRenewalTime) WithValue(value string
 
 func (s SimCard_Status_BundlePathSelectorNextRenewalTime) WithArrayOfValues(values []string) *SimCardStatusBundle_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatusBundle_FieldTerminalPathArrayOfValues)
+}
+
+type SimCard_Status_BundlePathSelectorRenews struct{}
+
+func (SimCard_Status_BundlePathSelectorRenews) FieldPath() *SimCardStatusBundle_FieldTerminalPath {
+	return &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorRenews}
+}
+
+func (s SimCard_Status_BundlePathSelectorRenews) WithValue(value bool) *SimCardStatusBundle_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatusBundle_FieldTerminalPathValue)
+}
+
+func (s SimCard_Status_BundlePathSelectorRenews) WithArrayOfValues(values []bool) *SimCardStatusBundle_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatusBundle_FieldTerminalPathArrayOfValues)
+}
+
+type SimCard_Status_BundlePathSelectorPeriodStartTime struct{}
+
+func (SimCard_Status_BundlePathSelectorPeriodStartTime) FieldPath() *SimCardStatusBundle_FieldTerminalPath {
+	return &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorPeriodStartTime}
+}
+
+func (s SimCard_Status_BundlePathSelectorPeriodStartTime) WithValue(value string) *SimCardStatusBundle_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatusBundle_FieldTerminalPathValue)
+}
+
+func (s SimCard_Status_BundlePathSelectorPeriodStartTime) WithArrayOfValues(values []string) *SimCardStatusBundle_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatusBundle_FieldTerminalPathArrayOfValues)
+}
+
+type SimCard_Status_BundlePathSelectorDataBalance struct{}
+
+func (SimCard_Status_BundlePathSelectorDataBalance) FieldPath() *SimCardStatusBundle_FieldTerminalPath {
+	return &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorDataBalance}
+}
+
+func (s SimCard_Status_BundlePathSelectorDataBalance) WithValue(value *SimCard_Status_DataBalance) *SimCardStatusBundle_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatusBundle_FieldTerminalPathValue)
+}
+
+func (s SimCard_Status_BundlePathSelectorDataBalance) WithArrayOfValues(values []*SimCard_Status_DataBalance) *SimCardStatusBundle_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatusBundle_FieldTerminalPathArrayOfValues)
+}
+
+func (SimCard_Status_BundlePathSelectorDataBalance) WithSubPath(subPath SimCardStatusDataBalance_FieldPath) *SimCardStatusBundle_FieldSubPath {
+	return &SimCardStatusBundle_FieldSubPath{selector: SimCardStatusBundle_FieldPathSelectorDataBalance, subPath: subPath}
+}
+
+func (s SimCard_Status_BundlePathSelectorDataBalance) WithSubValue(subPathValue SimCardStatusDataBalance_FieldPathValue) *SimCardStatusBundle_FieldSubPathValue {
+	return &SimCardStatusBundle_FieldSubPathValue{SimCardStatusBundle_FieldPath: s.WithSubPath(subPathValue), subPathValue: subPathValue}
+}
+
+func (s SimCard_Status_BundlePathSelectorDataBalance) WithSubArrayOfValues(subPathArrayOfValues SimCardStatusDataBalance_FieldPathArrayOfValues) *SimCardStatusBundle_FieldSubPathArrayOfValues {
+	return &SimCardStatusBundle_FieldSubPathArrayOfValues{SimCardStatusBundle_FieldPath: s.WithSubPath(subPathArrayOfValues), subPathArrayOfValues: subPathArrayOfValues}
+}
+
+func (s SimCard_Status_BundlePathSelectorDataBalance) WithSubArrayItemValue(subPathArrayItemValue SimCardStatusDataBalance_FieldPathArrayItemValue) *SimCardStatusBundle_FieldSubPathArrayItemValue {
+	return &SimCardStatusBundle_FieldSubPathArrayItemValue{SimCardStatusBundle_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
+}
+
+func (SimCard_Status_BundlePathSelectorDataBalance) Unlimited() SimCard_Status_BundlePathSelectorDataBalanceUnlimited {
+	return SimCard_Status_BundlePathSelectorDataBalanceUnlimited{}
+}
+
+func (SimCard_Status_BundlePathSelectorDataBalance) RemainingBytes() SimCard_Status_BundlePathSelectorDataBalanceRemainingBytes {
+	return SimCard_Status_BundlePathSelectorDataBalanceRemainingBytes{}
+}
+
+func (SimCard_Status_BundlePathSelectorDataBalance) InitialBytes() SimCard_Status_BundlePathSelectorDataBalanceInitialBytes {
+	return SimCard_Status_BundlePathSelectorDataBalanceInitialBytes{}
+}
+
+type SimCard_Status_BundlePathSelectorDataBalanceUnlimited struct{}
+
+func (SimCard_Status_BundlePathSelectorDataBalanceUnlimited) FieldPath() *SimCardStatusBundle_FieldSubPath {
+	return &SimCardStatusBundle_FieldSubPath{
+		selector: SimCardStatusBundle_FieldPathSelectorDataBalance,
+		subPath:  NewSimCardStatusDataBalanceFieldPathBuilder().Unlimited().FieldPath(),
+	}
+}
+
+func (s SimCard_Status_BundlePathSelectorDataBalanceUnlimited) WithValue(value bool) *SimCardStatusBundle_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatusBundle_FieldSubPathValue)
+}
+
+func (s SimCard_Status_BundlePathSelectorDataBalanceUnlimited) WithArrayOfValues(values []bool) *SimCardStatusBundle_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatusBundle_FieldSubPathArrayOfValues)
+}
+
+type SimCard_Status_BundlePathSelectorDataBalanceRemainingBytes struct{}
+
+func (SimCard_Status_BundlePathSelectorDataBalanceRemainingBytes) FieldPath() *SimCardStatusBundle_FieldSubPath {
+	return &SimCardStatusBundle_FieldSubPath{
+		selector: SimCardStatusBundle_FieldPathSelectorDataBalance,
+		subPath:  NewSimCardStatusDataBalanceFieldPathBuilder().RemainingBytes().FieldPath(),
+	}
+}
+
+func (s SimCard_Status_BundlePathSelectorDataBalanceRemainingBytes) WithValue(value int64) *SimCardStatusBundle_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatusBundle_FieldSubPathValue)
+}
+
+func (s SimCard_Status_BundlePathSelectorDataBalanceRemainingBytes) WithArrayOfValues(values []int64) *SimCardStatusBundle_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatusBundle_FieldSubPathArrayOfValues)
+}
+
+type SimCard_Status_BundlePathSelectorDataBalanceInitialBytes struct{}
+
+func (SimCard_Status_BundlePathSelectorDataBalanceInitialBytes) FieldPath() *SimCardStatusBundle_FieldSubPath {
+	return &SimCardStatusBundle_FieldSubPath{
+		selector: SimCardStatusBundle_FieldPathSelectorDataBalance,
+		subPath:  NewSimCardStatusDataBalanceFieldPathBuilder().InitialBytes().FieldPath(),
+	}
+}
+
+func (s SimCard_Status_BundlePathSelectorDataBalanceInitialBytes) WithValue(value int64) *SimCardStatusBundle_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatusBundle_FieldSubPathValue)
+}
+
+func (s SimCard_Status_BundlePathSelectorDataBalanceInitialBytes) WithArrayOfValues(values []int64) *SimCardStatusBundle_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatusBundle_FieldSubPathArrayOfValues)
+}
+
+type SimCard_Status_BundlePathSelectorDataAllowance struct{}
+
+func (SimCard_Status_BundlePathSelectorDataAllowance) FieldPath() *SimCardStatusBundle_FieldTerminalPath {
+	return &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorDataAllowance}
+}
+
+func (s SimCard_Status_BundlePathSelectorDataAllowance) WithValue(value *common.DataAllowance) *SimCardStatusBundle_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatusBundle_FieldTerminalPathValue)
+}
+
+func (s SimCard_Status_BundlePathSelectorDataAllowance) WithArrayOfValues(values []*common.DataAllowance) *SimCardStatusBundle_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatusBundle_FieldTerminalPathArrayOfValues)
+}
+
+func (SimCard_Status_BundlePathSelectorDataAllowance) WithSubPath(subPath common.DataAllowance_FieldPath) *SimCardStatusBundle_FieldSubPath {
+	return &SimCardStatusBundle_FieldSubPath{selector: SimCardStatusBundle_FieldPathSelectorDataAllowance, subPath: subPath}
+}
+
+func (s SimCard_Status_BundlePathSelectorDataAllowance) WithSubValue(subPathValue common.DataAllowance_FieldPathValue) *SimCardStatusBundle_FieldSubPathValue {
+	return &SimCardStatusBundle_FieldSubPathValue{SimCardStatusBundle_FieldPath: s.WithSubPath(subPathValue), subPathValue: subPathValue}
+}
+
+func (s SimCard_Status_BundlePathSelectorDataAllowance) WithSubArrayOfValues(subPathArrayOfValues common.DataAllowance_FieldPathArrayOfValues) *SimCardStatusBundle_FieldSubPathArrayOfValues {
+	return &SimCardStatusBundle_FieldSubPathArrayOfValues{SimCardStatusBundle_FieldPath: s.WithSubPath(subPathArrayOfValues), subPathArrayOfValues: subPathArrayOfValues}
+}
+
+func (s SimCard_Status_BundlePathSelectorDataAllowance) WithSubArrayItemValue(subPathArrayItemValue common.DataAllowance_FieldPathArrayItemValue) *SimCardStatusBundle_FieldSubPathArrayItemValue {
+	return &SimCardStatusBundle_FieldSubPathArrayItemValue{SimCardStatusBundle_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
+}
+
+func (SimCard_Status_BundlePathSelectorDataAllowance) Bytes() SimCard_Status_BundlePathSelectorDataAllowanceBytes {
+	return SimCard_Status_BundlePathSelectorDataAllowanceBytes{}
+}
+
+func (SimCard_Status_BundlePathSelectorDataAllowance) Unlimited() SimCard_Status_BundlePathSelectorDataAllowanceUnlimited {
+	return SimCard_Status_BundlePathSelectorDataAllowanceUnlimited{}
+}
+
+type SimCard_Status_BundlePathSelectorDataAllowanceBytes struct{}
+
+func (SimCard_Status_BundlePathSelectorDataAllowanceBytes) FieldPath() *SimCardStatusBundle_FieldSubPath {
+	return &SimCardStatusBundle_FieldSubPath{
+		selector: SimCardStatusBundle_FieldPathSelectorDataAllowance,
+		subPath:  common.NewDataAllowanceFieldPathBuilder().Bytes().FieldPath(),
+	}
+}
+
+func (s SimCard_Status_BundlePathSelectorDataAllowanceBytes) WithValue(value int64) *SimCardStatusBundle_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatusBundle_FieldSubPathValue)
+}
+
+func (s SimCard_Status_BundlePathSelectorDataAllowanceBytes) WithArrayOfValues(values []int64) *SimCardStatusBundle_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatusBundle_FieldSubPathArrayOfValues)
+}
+
+type SimCard_Status_BundlePathSelectorDataAllowanceUnlimited struct{}
+
+func (SimCard_Status_BundlePathSelectorDataAllowanceUnlimited) FieldPath() *SimCardStatusBundle_FieldSubPath {
+	return &SimCardStatusBundle_FieldSubPath{
+		selector: SimCardStatusBundle_FieldPathSelectorDataAllowance,
+		subPath:  common.NewDataAllowanceFieldPathBuilder().Unlimited().FieldPath(),
+	}
+}
+
+func (s SimCard_Status_BundlePathSelectorDataAllowanceUnlimited) WithValue(value bool) *SimCardStatusBundle_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatusBundle_FieldSubPathValue)
+}
+
+func (s SimCard_Status_BundlePathSelectorDataAllowanceUnlimited) WithArrayOfValues(values []bool) *SimCardStatusBundle_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatusBundle_FieldSubPathArrayOfValues)
 }
 
 type SimCardStatusTermsFieldPathBuilder struct{}

@@ -20,6 +20,7 @@ import (
 // proto imports
 import (
 	carrier "github.com/cloudwan/edgelq-sdk/cellular-api/carrier"
+	common "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/common"
 	contract "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/contract"
 	iam_project "github.com/cloudwan/edgelq-sdk/iam/resources/v1/project"
 	meta "github.com/cloudwan/goten-sdk/types/meta"
@@ -43,6 +44,7 @@ var (
 // make sure we're using proto imports
 var (
 	_ = &carrier.TransatelAccount{}
+	_ = &common.DataAllowance{}
 	_ = &contract.Contract{}
 	_ = &iam_project.ProjectFeatureConfig{}
 	_ = &timestamppb.Timestamp{}
@@ -636,6 +638,7 @@ func FullSimCard_Status_FieldMask() *SimCard_Status_FieldMask {
 	res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorServiceProfileDeviation})
 	res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorMsisdn})
 	res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorBundles})
+	res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorBundlesReadTime})
 	res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorTerms})
 	res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorOptions})
 	res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorExternalReference})
@@ -657,7 +660,7 @@ func (fieldMask *SimCard_Status_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 10)
+	presentSelectors := make([]bool, 11)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*SimCardStatus_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -687,7 +690,7 @@ func (fieldMask *SimCard_Status_FieldMask) Reset() {
 
 func (fieldMask *SimCard_Status_FieldMask) Subtract(other *SimCard_Status_FieldMask) *SimCard_Status_FieldMask {
 	result := &SimCard_Status_FieldMask{}
-	removedSelectors := make([]bool, 10)
+	removedSelectors := make([]bool, 11)
 	otherSubMasks := map[SimCardStatus_FieldPathSelector]gotenobject.FieldMask{
 		SimCardStatus_FieldPathSelectorBundles:           &SimCard_Status_Bundle_FieldMask{},
 		SimCardStatus_FieldPathSelectorTerms:             &SimCard_Status_Terms_FieldMask{},
@@ -899,6 +902,8 @@ func (fieldMask *SimCard_Status_FieldMask) Project(source *SimCard_Status) *SimC
 			case SimCardStatus_FieldPathSelectorBundles:
 				result.Bundles = source.Bundles
 				wholeBundlesAccepted = true
+			case SimCardStatus_FieldPathSelectorBundlesReadTime:
+				result.BundlesReadTime = source.BundlesReadTime
 			case SimCardStatus_FieldPathSelectorTerms:
 				result.Terms = source.Terms
 				wholeTermsAccepted = true
@@ -944,6 +949,243 @@ func (fieldMask *SimCard_Status_FieldMask) PathsCount() int {
 	return len(fieldMask.Paths)
 }
 
+type SimCard_Status_DataBalance_FieldMask struct {
+	Paths []SimCardStatusDataBalance_FieldPath
+}
+
+func FullSimCard_Status_DataBalance_FieldMask() *SimCard_Status_DataBalance_FieldMask {
+	res := &SimCard_Status_DataBalance_FieldMask{}
+	res.Paths = append(res.Paths, &SimCardStatusDataBalance_FieldTerminalPath{selector: SimCardStatusDataBalance_FieldPathSelectorUnlimited})
+	res.Paths = append(res.Paths, &SimCardStatusDataBalance_FieldTerminalPath{selector: SimCardStatusDataBalance_FieldPathSelectorRemainingBytes})
+	res.Paths = append(res.Paths, &SimCardStatusDataBalance_FieldTerminalPath{selector: SimCardStatusDataBalance_FieldPathSelectorInitialBytes})
+	return res
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) String() string {
+	if fieldMask == nil {
+		return "<nil>"
+	}
+	pathsStr := make([]string, 0, len(fieldMask.Paths))
+	for _, path := range fieldMask.Paths {
+		pathsStr = append(pathsStr, path.String())
+	}
+	return strings.Join(pathsStr, ", ")
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) IsFull() bool {
+	if fieldMask == nil {
+		return false
+	}
+	presentSelectors := make([]bool, 3)
+	for _, path := range fieldMask.Paths {
+		if asFinal, ok := path.(*SimCardStatusDataBalance_FieldTerminalPath); ok {
+			presentSelectors[int(asFinal.selector)] = true
+		}
+	}
+	for _, flag := range presentSelectors {
+		if !flag {
+			return false
+		}
+	}
+	return true
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) ProtoReflect() preflect.Message {
+	return gotenobject.MakeFieldMaskReflection(fieldMask, func(raw string) (gotenobject.FieldPath, error) {
+		return ParseSimCardStatusDataBalance_FieldPath(raw)
+	})
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) ProtoMessage() {}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) Reset() {
+	if fieldMask != nil {
+		fieldMask.Paths = nil
+	}
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) Subtract(other *SimCard_Status_DataBalance_FieldMask) *SimCard_Status_DataBalance_FieldMask {
+	result := &SimCard_Status_DataBalance_FieldMask{}
+	removedSelectors := make([]bool, 3)
+
+	for _, path := range other.GetPaths() {
+		switch tp := path.(type) {
+		case *SimCardStatusDataBalance_FieldTerminalPath:
+			removedSelectors[int(tp.selector)] = true
+		}
+	}
+	for _, path := range fieldMask.GetPaths() {
+		if !removedSelectors[int(path.Selector())] {
+			result.Paths = append(result.Paths, path)
+		}
+	}
+
+	if len(result.Paths) == 0 {
+		return nil
+	}
+	return result
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) SubtractRaw(other gotenobject.FieldMask) gotenobject.FieldMask {
+	return fieldMask.Subtract(other.(*SimCard_Status_DataBalance_FieldMask))
+}
+
+// FilterInputFields generates copy of field paths with output_only field paths removed
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) FilterInputFields() *SimCard_Status_DataBalance_FieldMask {
+	result := &SimCard_Status_DataBalance_FieldMask{}
+	result.Paths = append(result.Paths, fieldMask.Paths...)
+	return result
+}
+
+// ToFieldMask is used for proto conversions
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) ToProtoFieldMask() *googlefieldmaskpb.FieldMask {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	for _, path := range fieldMask.Paths {
+		protoFieldMask.Paths = append(protoFieldMask.Paths, path.String())
+	}
+	return protoFieldMask
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) FromProtoFieldMask(protoFieldMask *googlefieldmaskpb.FieldMask) error {
+	if fieldMask == nil {
+		return status.Error(codes.Internal, "target field mask is nil")
+	}
+	fieldMask.Paths = make([]SimCardStatusDataBalance_FieldPath, 0, len(protoFieldMask.Paths))
+	for _, strPath := range protoFieldMask.Paths {
+		path, err := ParseSimCardStatusDataBalance_FieldPath(strPath)
+		if gotenobject.IsReservedFieldPath(err) {
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		fieldMask.Paths = append(fieldMask.Paths, path)
+	}
+	return nil
+}
+
+// implement methods required by customType
+func (fieldMask SimCard_Status_DataBalance_FieldMask) Marshal() ([]byte, error) {
+	protoFieldMask := fieldMask.ToProtoFieldMask()
+	return proto.Marshal(protoFieldMask)
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) Unmarshal(data []byte) error {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	if err := proto.Unmarshal(data, protoFieldMask); err != nil {
+		return err
+	}
+	if err := fieldMask.FromProtoFieldMask(protoFieldMask); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) Size() int {
+	return proto.Size(fieldMask.ToProtoFieldMask())
+}
+
+func (fieldMask SimCard_Status_DataBalance_FieldMask) MarshalJSON() ([]byte, error) {
+	return json.Marshal(fieldMask.ToProtoFieldMask())
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) UnmarshalJSON(data []byte) error {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	if err := json.Unmarshal(data, protoFieldMask); err != nil {
+		return err
+	}
+	if err := fieldMask.FromProtoFieldMask(protoFieldMask); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) AppendPath(path SimCardStatusDataBalance_FieldPath) {
+	fieldMask.Paths = append(fieldMask.Paths, path)
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) AppendRawPath(path gotenobject.FieldPath) {
+	fieldMask.Paths = append(fieldMask.Paths, path.(SimCardStatusDataBalance_FieldPath))
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) GetPaths() []SimCardStatusDataBalance_FieldPath {
+	if fieldMask == nil {
+		return nil
+	}
+	return fieldMask.Paths
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) GetRawPaths() []gotenobject.FieldPath {
+	if fieldMask == nil {
+		return nil
+	}
+	rawPaths := make([]gotenobject.FieldPath, 0, len(fieldMask.Paths))
+	for _, path := range fieldMask.Paths {
+		rawPaths = append(rawPaths, path)
+	}
+	return rawPaths
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) SetFromCliFlag(raw string) error {
+	path, err := ParseSimCardStatusDataBalance_FieldPath(raw)
+	if err != nil {
+		return err
+	}
+	fieldMask.Paths = append(fieldMask.Paths, path)
+	return nil
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) Set(target, source *SimCard_Status_DataBalance) {
+	for _, path := range fieldMask.Paths {
+		val, _ := path.GetSingle(source)
+		// if val is nil, then field does not exist in source, skip
+		// otherwise, process (can still reflect.ValueOf(val).IsNil!)
+		if val != nil {
+			path.WithIValue(val).SetTo(&target)
+		}
+	}
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) SetRaw(target, source gotenobject.GotenObjectExt) {
+	fieldMask.Set(target.(*SimCard_Status_DataBalance), source.(*SimCard_Status_DataBalance))
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) Project(source *SimCard_Status_DataBalance) *SimCard_Status_DataBalance {
+	if source == nil {
+		return nil
+	}
+	if fieldMask == nil {
+		return source
+	}
+	result := &SimCard_Status_DataBalance{}
+
+	for _, p := range fieldMask.Paths {
+		switch tp := p.(type) {
+		case *SimCardStatusDataBalance_FieldTerminalPath:
+			switch tp.selector {
+			case SimCardStatusDataBalance_FieldPathSelectorUnlimited:
+				result.Unlimited = source.Unlimited
+			case SimCardStatusDataBalance_FieldPathSelectorRemainingBytes:
+				result.RemainingBytes = source.RemainingBytes
+			case SimCardStatusDataBalance_FieldPathSelectorInitialBytes:
+				result.InitialBytes = source.InitialBytes
+			}
+		}
+	}
+	return result
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) ProjectRaw(source gotenobject.GotenObjectExt) gotenobject.GotenObjectExt {
+	return fieldMask.Project(source.(*SimCard_Status_DataBalance))
+}
+
+func (fieldMask *SimCard_Status_DataBalance_FieldMask) PathsCount() int {
+	if fieldMask == nil {
+		return 0
+	}
+	return len(fieldMask.Paths)
+}
+
 type SimCard_Status_Bundle_FieldMask struct {
 	Paths []SimCardStatusBundle_FieldPath
 }
@@ -956,6 +1198,10 @@ func FullSimCard_Status_Bundle_FieldMask() *SimCard_Status_Bundle_FieldMask {
 	res.Paths = append(res.Paths, &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorActivationTime})
 	res.Paths = append(res.Paths, &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorExpirationTime})
 	res.Paths = append(res.Paths, &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorNextRenewalTime})
+	res.Paths = append(res.Paths, &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorRenews})
+	res.Paths = append(res.Paths, &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorPeriodStartTime})
+	res.Paths = append(res.Paths, &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorDataBalance})
+	res.Paths = append(res.Paths, &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorDataAllowance})
 	return res
 }
 
@@ -974,7 +1220,7 @@ func (fieldMask *SimCard_Status_Bundle_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 6)
+	presentSelectors := make([]bool, 10)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*SimCardStatusBundle_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -1004,17 +1250,47 @@ func (fieldMask *SimCard_Status_Bundle_FieldMask) Reset() {
 
 func (fieldMask *SimCard_Status_Bundle_FieldMask) Subtract(other *SimCard_Status_Bundle_FieldMask) *SimCard_Status_Bundle_FieldMask {
 	result := &SimCard_Status_Bundle_FieldMask{}
-	removedSelectors := make([]bool, 6)
+	removedSelectors := make([]bool, 10)
+	otherSubMasks := map[SimCardStatusBundle_FieldPathSelector]gotenobject.FieldMask{
+		SimCardStatusBundle_FieldPathSelectorDataBalance:   &SimCard_Status_DataBalance_FieldMask{},
+		SimCardStatusBundle_FieldPathSelectorDataAllowance: &common.DataAllowance_FieldMask{},
+	}
+	mySubMasks := map[SimCardStatusBundle_FieldPathSelector]gotenobject.FieldMask{
+		SimCardStatusBundle_FieldPathSelectorDataBalance:   &SimCard_Status_DataBalance_FieldMask{},
+		SimCardStatusBundle_FieldPathSelectorDataAllowance: &common.DataAllowance_FieldMask{},
+	}
 
 	for _, path := range other.GetPaths() {
 		switch tp := path.(type) {
 		case *SimCardStatusBundle_FieldTerminalPath:
 			removedSelectors[int(tp.selector)] = true
+		case *SimCardStatusBundle_FieldSubPath:
+			otherSubMasks[tp.selector].AppendRawPath(tp.subPath)
 		}
 	}
 	for _, path := range fieldMask.GetPaths() {
 		if !removedSelectors[int(path.Selector())] {
-			result.Paths = append(result.Paths, path)
+			if otherSubMask := otherSubMasks[path.Selector()]; otherSubMask != nil && otherSubMask.PathsCount() > 0 {
+				if tp, ok := path.(*SimCardStatusBundle_FieldTerminalPath); ok {
+					switch tp.selector {
+					case SimCardStatusBundle_FieldPathSelectorDataBalance:
+						mySubMasks[SimCardStatusBundle_FieldPathSelectorDataBalance] = FullSimCard_Status_DataBalance_FieldMask()
+					case SimCardStatusBundle_FieldPathSelectorDataAllowance:
+						mySubMasks[SimCardStatusBundle_FieldPathSelectorDataAllowance] = common.FullDataAllowance_FieldMask()
+					}
+				} else if tp, ok := path.(*SimCardStatusBundle_FieldSubPath); ok {
+					mySubMasks[tp.selector].AppendRawPath(tp.subPath)
+				}
+			} else {
+				result.Paths = append(result.Paths, path)
+			}
+		}
+	}
+	for selector, mySubMask := range mySubMasks {
+		if mySubMask.PathsCount() > 0 {
+			for _, allowedPath := range mySubMask.SubtractRaw(otherSubMasks[selector]).GetRawPaths() {
+				result.Paths = append(result.Paths, &SimCardStatusBundle_FieldSubPath{selector: selector, subPath: allowedPath})
+			}
 		}
 	}
 
@@ -1156,6 +1432,10 @@ func (fieldMask *SimCard_Status_Bundle_FieldMask) Project(source *SimCard_Status
 		return source
 	}
 	result := &SimCard_Status_Bundle{}
+	dataBalanceMask := &SimCard_Status_DataBalance_FieldMask{}
+	wholeDataBalanceAccepted := false
+	dataAllowanceMask := &common.DataAllowance_FieldMask{}
+	wholeDataAllowanceAccepted := false
 
 	for _, p := range fieldMask.Paths {
 		switch tp := p.(type) {
@@ -1173,8 +1453,31 @@ func (fieldMask *SimCard_Status_Bundle_FieldMask) Project(source *SimCard_Status
 				result.ExpirationTime = source.ExpirationTime
 			case SimCardStatusBundle_FieldPathSelectorNextRenewalTime:
 				result.NextRenewalTime = source.NextRenewalTime
+			case SimCardStatusBundle_FieldPathSelectorRenews:
+				result.Renews = source.Renews
+			case SimCardStatusBundle_FieldPathSelectorPeriodStartTime:
+				result.PeriodStartTime = source.PeriodStartTime
+			case SimCardStatusBundle_FieldPathSelectorDataBalance:
+				result.DataBalance = source.DataBalance
+				wholeDataBalanceAccepted = true
+			case SimCardStatusBundle_FieldPathSelectorDataAllowance:
+				result.DataAllowance = source.DataAllowance
+				wholeDataAllowanceAccepted = true
+			}
+		case *SimCardStatusBundle_FieldSubPath:
+			switch tp.selector {
+			case SimCardStatusBundle_FieldPathSelectorDataBalance:
+				dataBalanceMask.AppendPath(tp.subPath.(SimCardStatusDataBalance_FieldPath))
+			case SimCardStatusBundle_FieldPathSelectorDataAllowance:
+				dataAllowanceMask.AppendPath(tp.subPath.(common.DataAllowance_FieldPath))
 			}
 		}
+	}
+	if wholeDataBalanceAccepted == false && len(dataBalanceMask.Paths) > 0 {
+		result.DataBalance = dataBalanceMask.Project(source.GetDataBalance())
+	}
+	if wholeDataAllowanceAccepted == false && len(dataAllowanceMask.Paths) > 0 {
+		result.DataAllowance = dataAllowanceMask.Project(source.GetDataAllowance())
 	}
 	return result
 }

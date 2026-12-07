@@ -16,6 +16,7 @@ import (
 
 // proto imports
 import (
+	common "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/common"
 	sim_card "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/sim_card"
 	meta "github.com/cloudwan/goten-sdk/types/meta"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -34,6 +35,7 @@ var (
 
 // make sure we're using proto imports
 var (
+	_ = &common.DataAllowance{}
 	_ = &sim_card.SimCard{}
 	_ = &timestamppb.Timestamp{}
 	_ = &meta.Meta{}
@@ -160,7 +162,7 @@ func (o *Bundle) Merge(source *Bundle) {
 	}
 	if source.GetDataAllowance() != nil {
 		if o.DataAllowance == nil {
-			o.DataAllowance = new(Bundle_DataAllowance)
+			o.DataAllowance = new(common.DataAllowance)
 		}
 		o.DataAllowance.Merge(source.GetDataAllowance())
 	}
@@ -365,105 +367,4 @@ func (o *Bundle_Status) Merge(source *Bundle_Status) {
 
 func (o *Bundle_Status) MergeRaw(source gotenobject.GotenObjectExt) {
 	o.Merge(source.(*Bundle_Status))
-}
-
-func (o *Bundle_DataAllowance) GotenObjectExt() {}
-
-func (o *Bundle_DataAllowance) MakeFullFieldMask() *Bundle_DataAllowance_FieldMask {
-	return FullBundle_DataAllowance_FieldMask()
-}
-
-func (o *Bundle_DataAllowance) MakeRawFullFieldMask() gotenobject.FieldMask {
-	return FullBundle_DataAllowance_FieldMask()
-}
-
-func (o *Bundle_DataAllowance) MakeDiffFieldMask(other *Bundle_DataAllowance) *Bundle_DataAllowance_FieldMask {
-	if o == nil && other == nil {
-		return &Bundle_DataAllowance_FieldMask{}
-	}
-	if o == nil || other == nil {
-		return FullBundle_DataAllowance_FieldMask()
-	}
-
-	res := &Bundle_DataAllowance_FieldMask{}
-	{
-		_, leftSelected := o.Limit.(*Bundle_DataAllowance_Bytes)
-		_, rightSelected := other.Limit.(*Bundle_DataAllowance_Bytes)
-		if leftSelected == rightSelected {
-			if o.GetBytes() != other.GetBytes() {
-				res.Paths = append(res.Paths, &BundleDataAllowance_FieldTerminalPath{selector: BundleDataAllowance_FieldPathSelectorBytes})
-			}
-		} else {
-			res.Paths = append(res.Paths, &BundleDataAllowance_FieldTerminalPath{selector: BundleDataAllowance_FieldPathSelectorBytes})
-		}
-	}
-	{
-		_, leftSelected := o.Limit.(*Bundle_DataAllowance_Unlimited)
-		_, rightSelected := other.Limit.(*Bundle_DataAllowance_Unlimited)
-		if leftSelected == rightSelected {
-			if o.GetUnlimited() != other.GetUnlimited() {
-				res.Paths = append(res.Paths, &BundleDataAllowance_FieldTerminalPath{selector: BundleDataAllowance_FieldPathSelectorUnlimited})
-			}
-		} else {
-			res.Paths = append(res.Paths, &BundleDataAllowance_FieldTerminalPath{selector: BundleDataAllowance_FieldPathSelectorUnlimited})
-		}
-	}
-	return res
-}
-
-func (o *Bundle_DataAllowance) MakeRawDiffFieldMask(other gotenobject.GotenObjectExt) gotenobject.FieldMask {
-	return o.MakeDiffFieldMask(other.(*Bundle_DataAllowance))
-}
-
-func (o *Bundle_DataAllowance) Clone() *Bundle_DataAllowance {
-	if o == nil {
-		return nil
-	}
-	result := &Bundle_DataAllowance{}
-	if o, ok := o.Limit.(*Bundle_DataAllowance_Bytes); ok {
-		result.Limit = (*Bundle_DataAllowance_Bytes)(nil)
-		if o != nil {
-			result.Limit = &Bundle_DataAllowance_Bytes{}
-			result := result.Limit.(*Bundle_DataAllowance_Bytes)
-			result.Bytes = o.Bytes
-		}
-	}
-	if o, ok := o.Limit.(*Bundle_DataAllowance_Unlimited); ok {
-		result.Limit = (*Bundle_DataAllowance_Unlimited)(nil)
-		if o != nil {
-			result.Limit = &Bundle_DataAllowance_Unlimited{}
-			result := result.Limit.(*Bundle_DataAllowance_Unlimited)
-			result.Unlimited = o.Unlimited
-		}
-	}
-	return result
-}
-
-func (o *Bundle_DataAllowance) CloneRaw() gotenobject.GotenObjectExt {
-	return o.Clone()
-}
-
-func (o *Bundle_DataAllowance) Merge(source *Bundle_DataAllowance) {
-	if source, ok := source.GetLimit().(*Bundle_DataAllowance_Bytes); ok {
-		if dstOneOf, ok := o.Limit.(*Bundle_DataAllowance_Bytes); !ok || dstOneOf == nil {
-			o.Limit = &Bundle_DataAllowance_Bytes{}
-		}
-		if source != nil {
-			o := o.Limit.(*Bundle_DataAllowance_Bytes)
-			o.Bytes = source.Bytes
-		}
-	}
-	if source, ok := source.GetLimit().(*Bundle_DataAllowance_Unlimited); ok {
-		if dstOneOf, ok := o.Limit.(*Bundle_DataAllowance_Unlimited); !ok || dstOneOf == nil {
-			o.Limit = &Bundle_DataAllowance_Unlimited{}
-		}
-		if source != nil {
-			o := o.Limit.(*Bundle_DataAllowance_Unlimited)
-			o.Unlimited = source.Unlimited
-		}
-	}
-}
-
-func (o *Bundle_DataAllowance) MergeRaw(source gotenobject.GotenObjectExt) {
-	o.Merge(source.(*Bundle_DataAllowance))
 }

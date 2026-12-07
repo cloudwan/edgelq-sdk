@@ -23,6 +23,7 @@ import (
 
 // proto imports
 import (
+	common "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/common"
 	sim_card "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/sim_card"
 	meta "github.com/cloudwan/goten-sdk/types/meta"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -48,6 +49,7 @@ var (
 
 // make sure we're using proto imports
 var (
+	_ = &common.DataAllowance{}
 	_ = &sim_card.SimCard{}
 	_ = &timestamppb.Timestamp{}
 	_ = &meta.Meta{}
@@ -133,7 +135,7 @@ func BuildBundle_FieldPath(fp gotenobject.RawFieldPath) (Bundle_FieldPath, error
 				return &Bundle_FieldSubPath{selector: Bundle_FieldPathSelectorStatus, subPath: subpath}, nil
 			}
 		case "data_allowance", "dataAllowance", "data-allowance":
-			if subpath, err := BuildBundleDataAllowance_FieldPath(fp[1:]); err != nil {
+			if subpath, err := common.BuildDataAllowance_FieldPath(fp[1:]); err != nil {
 				return nil, err
 			} else {
 				return &Bundle_FieldSubPath{selector: Bundle_FieldPathSelectorDataAllowance, subPath: subpath}, nil
@@ -256,7 +258,7 @@ func (fp *Bundle_FieldTerminalPath) GetDefault() interface{} {
 	case Bundle_FieldPathSelectorStatus:
 		return (*Bundle_Status)(nil)
 	case Bundle_FieldPathSelectorDataAllowance:
-		return (*Bundle_DataAllowance)(nil)
+		return (*common.DataAllowance)(nil)
 	default:
 		panic(fmt.Sprintf("Invalid selector for Bundle: %d", fp.selector))
 	}
@@ -311,7 +313,7 @@ func (fp *Bundle_FieldTerminalPath) WithIValue(value interface{}) Bundle_FieldPa
 	case Bundle_FieldPathSelectorStatus:
 		return &Bundle_FieldTerminalPathValue{Bundle_FieldTerminalPath: *fp, value: value.(*Bundle_Status)}
 	case Bundle_FieldPathSelectorDataAllowance:
-		return &Bundle_FieldTerminalPathValue{Bundle_FieldTerminalPath: *fp, value: value.(*Bundle_DataAllowance)}
+		return &Bundle_FieldTerminalPathValue{Bundle_FieldTerminalPath: *fp, value: value.(*common.DataAllowance)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for Bundle: %d", fp.selector))
 	}
@@ -335,7 +337,7 @@ func (fp *Bundle_FieldTerminalPath) WithIArrayOfValues(values interface{}) Bundl
 	case Bundle_FieldPathSelectorStatus:
 		return &Bundle_FieldTerminalPathArrayOfValues{Bundle_FieldTerminalPath: *fp, values: values.([]*Bundle_Status)}
 	case Bundle_FieldPathSelectorDataAllowance:
-		return &Bundle_FieldTerminalPathArrayOfValues{Bundle_FieldTerminalPath: *fp, values: values.([]*Bundle_DataAllowance)}
+		return &Bundle_FieldTerminalPathArrayOfValues{Bundle_FieldTerminalPath: *fp, values: values.([]*common.DataAllowance)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for Bundle: %d", fp.selector))
 	}
@@ -375,8 +377,8 @@ func (fps *Bundle_FieldSubPath) AsStatusSubPath() (BundleStatus_FieldPath, bool)
 	res, ok := fps.subPath.(BundleStatus_FieldPath)
 	return res, ok
 }
-func (fps *Bundle_FieldSubPath) AsDataAllowanceSubPath() (BundleDataAllowance_FieldPath, bool) {
-	res, ok := fps.subPath.(BundleDataAllowance_FieldPath)
+func (fps *Bundle_FieldSubPath) AsDataAllowanceSubPath() (common.DataAllowance_FieldPath, bool) {
+	res, ok := fps.subPath.(common.DataAllowance_FieldPath)
 	return res, ok
 }
 
@@ -554,8 +556,8 @@ func (fpv *Bundle_FieldTerminalPathValue) AsStatusValue() (*Bundle_Status, bool)
 	res, ok := fpv.value.(*Bundle_Status)
 	return res, ok
 }
-func (fpv *Bundle_FieldTerminalPathValue) AsDataAllowanceValue() (*Bundle_DataAllowance, bool) {
-	res, ok := fpv.value.(*Bundle_DataAllowance)
+func (fpv *Bundle_FieldTerminalPathValue) AsDataAllowanceValue() (*common.DataAllowance, bool) {
+	res, ok := fpv.value.(*common.DataAllowance)
 	return res, ok
 }
 
@@ -576,7 +578,7 @@ func (fpv *Bundle_FieldTerminalPathValue) SetTo(target **Bundle) {
 	case Bundle_FieldPathSelectorStatus:
 		(*target).Status = fpv.value.(*Bundle_Status)
 	case Bundle_FieldPathSelectorDataAllowance:
-		(*target).DataAllowance = fpv.value.(*Bundle_DataAllowance)
+		(*target).DataAllowance = fpv.value.(*common.DataAllowance)
 	default:
 		panic(fmt.Sprintf("Invalid selector for Bundle: %d", fpv.selector))
 	}
@@ -659,8 +661,8 @@ func (fpvs *Bundle_FieldSubPathValue) AsStatusPathValue() (BundleStatus_FieldPat
 	res, ok := fpvs.subPathValue.(BundleStatus_FieldPathValue)
 	return res, ok
 }
-func (fpvs *Bundle_FieldSubPathValue) AsDataAllowancePathValue() (BundleDataAllowance_FieldPathValue, bool) {
-	res, ok := fpvs.subPathValue.(BundleDataAllowance_FieldPathValue)
+func (fpvs *Bundle_FieldSubPathValue) AsDataAllowancePathValue() (common.DataAllowance_FieldPathValue, bool) {
+	res, ok := fpvs.subPathValue.(common.DataAllowance_FieldPathValue)
 	return res, ok
 }
 
@@ -674,7 +676,7 @@ func (fpvs *Bundle_FieldSubPathValue) SetTo(target **Bundle) {
 	case Bundle_FieldPathSelectorStatus:
 		fpvs.subPathValue.(BundleStatus_FieldPathValue).SetTo(&(*target).Status)
 	case Bundle_FieldPathSelectorDataAllowance:
-		fpvs.subPathValue.(BundleDataAllowance_FieldPathValue).SetTo(&(*target).DataAllowance)
+		fpvs.subPathValue.(common.DataAllowance_FieldPathValue).SetTo(&(*target).DataAllowance)
 	default:
 		panic(fmt.Sprintf("Invalid selector for Bundle: %d", fpvs.Selector()))
 	}
@@ -696,7 +698,7 @@ func (fpvs *Bundle_FieldSubPathValue) CompareWith(source *Bundle) (int, bool) {
 	case Bundle_FieldPathSelectorStatus:
 		return fpvs.subPathValue.(BundleStatus_FieldPathValue).CompareWith(source.GetStatus())
 	case Bundle_FieldPathSelectorDataAllowance:
-		return fpvs.subPathValue.(BundleDataAllowance_FieldPathValue).CompareWith(source.GetDataAllowance())
+		return fpvs.subPathValue.(common.DataAllowance_FieldPathValue).CompareWith(source.GetDataAllowance())
 	default:
 		panic(fmt.Sprintf("Invalid selector for Bundle: %d", fpvs.Selector()))
 	}
@@ -787,8 +789,8 @@ func (fpaivs *Bundle_FieldSubPathArrayItemValue) AsStatusPathItemValue() (Bundle
 	res, ok := fpaivs.subPathItemValue.(BundleStatus_FieldPathArrayItemValue)
 	return res, ok
 }
-func (fpaivs *Bundle_FieldSubPathArrayItemValue) AsDataAllowancePathItemValue() (BundleDataAllowance_FieldPathArrayItemValue, bool) {
-	res, ok := fpaivs.subPathItemValue.(BundleDataAllowance_FieldPathArrayItemValue)
+func (fpaivs *Bundle_FieldSubPathArrayItemValue) AsDataAllowancePathItemValue() (common.DataAllowance_FieldPathArrayItemValue, bool) {
+	res, ok := fpaivs.subPathItemValue.(common.DataAllowance_FieldPathArrayItemValue)
 	return res, ok
 }
 
@@ -800,7 +802,7 @@ func (fpaivs *Bundle_FieldSubPathArrayItemValue) ContainsValue(source *Bundle) b
 	case Bundle_FieldPathSelectorStatus:
 		return fpaivs.subPathItemValue.(BundleStatus_FieldPathArrayItemValue).ContainsValue(source.GetStatus())
 	case Bundle_FieldPathSelectorDataAllowance:
-		return fpaivs.subPathItemValue.(BundleDataAllowance_FieldPathArrayItemValue).ContainsValue(source.GetDataAllowance())
+		return fpaivs.subPathItemValue.(common.DataAllowance_FieldPathArrayItemValue).ContainsValue(source.GetDataAllowance())
 	default:
 		panic(fmt.Sprintf("Invalid selector for Bundle: %d", fpaivs.Selector()))
 	}
@@ -862,7 +864,7 @@ func (fpaov *Bundle_FieldTerminalPathArrayOfValues) GetRawValues() (values []int
 			values = append(values, v)
 		}
 	case Bundle_FieldPathSelectorDataAllowance:
-		for _, v := range fpaov.values.([]*Bundle_DataAllowance) {
+		for _, v := range fpaov.values.([]*common.DataAllowance) {
 			values = append(values, v)
 		}
 	}
@@ -888,8 +890,8 @@ func (fpaov *Bundle_FieldTerminalPathArrayOfValues) AsStatusArrayOfValues() ([]*
 	res, ok := fpaov.values.([]*Bundle_Status)
 	return res, ok
 }
-func (fpaov *Bundle_FieldTerminalPathArrayOfValues) AsDataAllowanceArrayOfValues() ([]*Bundle_DataAllowance, bool) {
-	res, ok := fpaov.values.([]*Bundle_DataAllowance)
+func (fpaov *Bundle_FieldTerminalPathArrayOfValues) AsDataAllowanceArrayOfValues() ([]*common.DataAllowance, bool) {
+	res, ok := fpaov.values.([]*common.DataAllowance)
 	return res, ok
 }
 
@@ -911,8 +913,8 @@ func (fpsaov *Bundle_FieldSubPathArrayOfValues) AsStatusPathArrayOfValues() (Bun
 	res, ok := fpsaov.subPathArrayOfValues.(BundleStatus_FieldPathArrayOfValues)
 	return res, ok
 }
-func (fpsaov *Bundle_FieldSubPathArrayOfValues) AsDataAllowancePathArrayOfValues() (BundleDataAllowance_FieldPathArrayOfValues, bool) {
-	res, ok := fpsaov.subPathArrayOfValues.(BundleDataAllowance_FieldPathArrayOfValues)
+func (fpsaov *Bundle_FieldSubPathArrayOfValues) AsDataAllowancePathArrayOfValues() (common.DataAllowance_FieldPathArrayOfValues, bool) {
+	res, ok := fpsaov.subPathArrayOfValues.(common.DataAllowance_FieldPathArrayOfValues)
 	return res, ok
 }
 
@@ -2405,456 +2407,5 @@ func (fpsaov *BundleStatus_FieldSubPathArrayOfValues) GetRawValues() []interface
 }
 func (fpsaov *BundleStatus_FieldSubPathArrayOfValues) AsRecurrencePathArrayOfValues() (BundleRecurrence_FieldPathArrayOfValues, bool) {
 	res, ok := fpsaov.subPathArrayOfValues.(BundleRecurrence_FieldPathArrayOfValues)
-	return res, ok
-}
-
-// FieldPath provides implementation to handle
-// https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/field_mask.proto
-type BundleDataAllowance_FieldPath interface {
-	gotenobject.FieldPath
-	Selector() BundleDataAllowance_FieldPathSelector
-	Get(source *Bundle_DataAllowance) []interface{}
-	GetSingle(source *Bundle_DataAllowance) (interface{}, bool)
-	ClearValue(item *Bundle_DataAllowance)
-
-	// Those methods build corresponding BundleDataAllowance_FieldPathValue
-	// (or array of values) and holds passed value. Panics if injected type is incorrect.
-	WithIValue(value interface{}) BundleDataAllowance_FieldPathValue
-	WithIArrayOfValues(values interface{}) BundleDataAllowance_FieldPathArrayOfValues
-	WithIArrayItemValue(value interface{}) BundleDataAllowance_FieldPathArrayItemValue
-}
-
-type BundleDataAllowance_FieldPathSelector int32
-
-const (
-	BundleDataAllowance_FieldPathSelectorBytes     BundleDataAllowance_FieldPathSelector = 0
-	BundleDataAllowance_FieldPathSelectorUnlimited BundleDataAllowance_FieldPathSelector = 1
-)
-
-func (s BundleDataAllowance_FieldPathSelector) String() string {
-	switch s {
-	case BundleDataAllowance_FieldPathSelectorBytes:
-		return "bytes"
-	case BundleDataAllowance_FieldPathSelectorUnlimited:
-		return "unlimited"
-	default:
-		panic(fmt.Sprintf("Invalid selector for Bundle_DataAllowance: %d", s))
-	}
-}
-
-func BuildBundleDataAllowance_FieldPath(fp gotenobject.RawFieldPath) (BundleDataAllowance_FieldPath, error) {
-	if len(fp) == 0 {
-		return nil, status.Error(codes.InvalidArgument, "empty field path for object Bundle_DataAllowance")
-	}
-	if len(fp) == 1 {
-		switch fp[0] {
-		case "bytes":
-			return &BundleDataAllowance_FieldTerminalPath{selector: BundleDataAllowance_FieldPathSelectorBytes}, nil
-		case "unlimited":
-			return &BundleDataAllowance_FieldTerminalPath{selector: BundleDataAllowance_FieldPathSelectorUnlimited}, nil
-		}
-	}
-	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object Bundle_DataAllowance", fp)
-}
-
-func ParseBundleDataAllowance_FieldPath(rawField string) (BundleDataAllowance_FieldPath, error) {
-	fp, err := gotenobject.ParseRawFieldPath(rawField)
-	if err != nil {
-		return nil, err
-	}
-	return BuildBundleDataAllowance_FieldPath(fp)
-}
-
-func MustParseBundleDataAllowance_FieldPath(rawField string) BundleDataAllowance_FieldPath {
-	fp, err := ParseBundleDataAllowance_FieldPath(rawField)
-	if err != nil {
-		panic(err)
-	}
-	return fp
-}
-
-type BundleDataAllowance_FieldTerminalPath struct {
-	selector BundleDataAllowance_FieldPathSelector
-}
-
-var _ BundleDataAllowance_FieldPath = (*BundleDataAllowance_FieldTerminalPath)(nil)
-
-func (fp *BundleDataAllowance_FieldTerminalPath) Selector() BundleDataAllowance_FieldPathSelector {
-	return fp.selector
-}
-
-// String returns path representation in proto convention
-func (fp *BundleDataAllowance_FieldTerminalPath) String() string {
-	return fp.selector.String()
-}
-
-// JSONString returns path representation is JSON convention
-func (fp *BundleDataAllowance_FieldTerminalPath) JSONString() string {
-	return strcase.ToLowerCamel(fp.String())
-}
-
-// Get returns all values pointed by specific field from source Bundle_DataAllowance
-func (fp *BundleDataAllowance_FieldTerminalPath) Get(source *Bundle_DataAllowance) (values []interface{}) {
-	if source != nil {
-		switch fp.selector {
-		case BundleDataAllowance_FieldPathSelectorBytes:
-			if source, ok := source.Limit.(*Bundle_DataAllowance_Bytes); ok && source != nil {
-				values = append(values, source.Bytes)
-			}
-		case BundleDataAllowance_FieldPathSelectorUnlimited:
-			if source, ok := source.Limit.(*Bundle_DataAllowance_Unlimited); ok && source != nil {
-				values = append(values, source.Unlimited)
-			}
-		default:
-			panic(fmt.Sprintf("Invalid selector for Bundle_DataAllowance: %d", fp.selector))
-		}
-	}
-	return
-}
-
-func (fp *BundleDataAllowance_FieldTerminalPath) GetRaw(source proto.Message) []interface{} {
-	return fp.Get(source.(*Bundle_DataAllowance))
-}
-
-// GetSingle returns value pointed by specific field of from source Bundle_DataAllowance
-func (fp *BundleDataAllowance_FieldTerminalPath) GetSingle(source *Bundle_DataAllowance) (interface{}, bool) {
-	switch fp.selector {
-	case BundleDataAllowance_FieldPathSelectorBytes:
-		// if object nil or oneof not active, return "default" type with false flag.
-		if source == nil {
-			return source.GetBytes(), false
-		}
-		_, oneOfSelected := source.Limit.(*Bundle_DataAllowance_Bytes)
-		if !oneOfSelected {
-			return source.GetBytes(), false // to return "type" information
-		}
-		return source.GetBytes(), source != nil
-	case BundleDataAllowance_FieldPathSelectorUnlimited:
-		// if object nil or oneof not active, return "default" type with false flag.
-		if source == nil {
-			return source.GetUnlimited(), false
-		}
-		_, oneOfSelected := source.Limit.(*Bundle_DataAllowance_Unlimited)
-		if !oneOfSelected {
-			return source.GetUnlimited(), false // to return "type" information
-		}
-		return source.GetUnlimited(), source != nil
-	default:
-		panic(fmt.Sprintf("Invalid selector for Bundle_DataAllowance: %d", fp.selector))
-	}
-}
-
-func (fp *BundleDataAllowance_FieldTerminalPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fp.GetSingle(source.(*Bundle_DataAllowance))
-}
-
-// GetDefault returns a default value of the field type
-func (fp *BundleDataAllowance_FieldTerminalPath) GetDefault() interface{} {
-	switch fp.selector {
-	case BundleDataAllowance_FieldPathSelectorBytes:
-		return int64(0)
-	case BundleDataAllowance_FieldPathSelectorUnlimited:
-		return false
-	default:
-		panic(fmt.Sprintf("Invalid selector for Bundle_DataAllowance: %d", fp.selector))
-	}
-}
-
-func (fp *BundleDataAllowance_FieldTerminalPath) ClearValue(item *Bundle_DataAllowance) {
-	if item != nil {
-		switch fp.selector {
-		case BundleDataAllowance_FieldPathSelectorBytes:
-			if item, ok := item.Limit.(*Bundle_DataAllowance_Bytes); ok {
-				item.Bytes = int64(0)
-			}
-		case BundleDataAllowance_FieldPathSelectorUnlimited:
-			if item, ok := item.Limit.(*Bundle_DataAllowance_Unlimited); ok {
-				item.Unlimited = false
-			}
-		default:
-			panic(fmt.Sprintf("Invalid selector for Bundle_DataAllowance: %d", fp.selector))
-		}
-	}
-}
-
-func (fp *BundleDataAllowance_FieldTerminalPath) ClearValueRaw(item proto.Message) {
-	fp.ClearValue(item.(*Bundle_DataAllowance))
-}
-
-// IsLeaf - whether field path is holds simple value
-func (fp *BundleDataAllowance_FieldTerminalPath) IsLeaf() bool {
-	return fp.selector == BundleDataAllowance_FieldPathSelectorBytes ||
-		fp.selector == BundleDataAllowance_FieldPathSelectorUnlimited
-}
-
-func (fp *BundleDataAllowance_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
-	return []gotenobject.FieldPath{fp}
-}
-
-func (fp *BundleDataAllowance_FieldTerminalPath) WithIValue(value interface{}) BundleDataAllowance_FieldPathValue {
-	switch fp.selector {
-	case BundleDataAllowance_FieldPathSelectorBytes:
-		return &BundleDataAllowance_FieldTerminalPathValue{BundleDataAllowance_FieldTerminalPath: *fp, value: value.(int64)}
-	case BundleDataAllowance_FieldPathSelectorUnlimited:
-		return &BundleDataAllowance_FieldTerminalPathValue{BundleDataAllowance_FieldTerminalPath: *fp, value: value.(bool)}
-	default:
-		panic(fmt.Sprintf("Invalid selector for Bundle_DataAllowance: %d", fp.selector))
-	}
-}
-
-func (fp *BundleDataAllowance_FieldTerminalPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
-	return fp.WithIValue(value)
-}
-
-func (fp *BundleDataAllowance_FieldTerminalPath) WithIArrayOfValues(values interface{}) BundleDataAllowance_FieldPathArrayOfValues {
-	fpaov := &BundleDataAllowance_FieldTerminalPathArrayOfValues{BundleDataAllowance_FieldTerminalPath: *fp}
-	switch fp.selector {
-	case BundleDataAllowance_FieldPathSelectorBytes:
-		return &BundleDataAllowance_FieldTerminalPathArrayOfValues{BundleDataAllowance_FieldTerminalPath: *fp, values: values.([]int64)}
-	case BundleDataAllowance_FieldPathSelectorUnlimited:
-		return &BundleDataAllowance_FieldTerminalPathArrayOfValues{BundleDataAllowance_FieldTerminalPath: *fp, values: values.([]bool)}
-	default:
-		panic(fmt.Sprintf("Invalid selector for Bundle_DataAllowance: %d", fp.selector))
-	}
-	return fpaov
-}
-
-func (fp *BundleDataAllowance_FieldTerminalPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
-	return fp.WithIArrayOfValues(values)
-}
-
-func (fp *BundleDataAllowance_FieldTerminalPath) WithIArrayItemValue(value interface{}) BundleDataAllowance_FieldPathArrayItemValue {
-	switch fp.selector {
-	default:
-		panic(fmt.Sprintf("Invalid selector for Bundle_DataAllowance: %d", fp.selector))
-	}
-}
-
-func (fp *BundleDataAllowance_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
-	return fp.WithIArrayItemValue(value)
-}
-
-// BundleDataAllowance_FieldPathValue allows storing values for DataAllowance fields according to their type
-type BundleDataAllowance_FieldPathValue interface {
-	BundleDataAllowance_FieldPath
-	gotenobject.FieldPathValue
-	SetTo(target **Bundle_DataAllowance)
-	CompareWith(*Bundle_DataAllowance) (cmp int, comparable bool)
-}
-
-func ParseBundleDataAllowance_FieldPathValue(pathStr, valueStr string) (BundleDataAllowance_FieldPathValue, error) {
-	fp, err := ParseBundleDataAllowance_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpv, err := gotenobject.ParseFieldPathValue(fp, valueStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing DataAllowance field path value from %s: %v", valueStr, err)
-	}
-	return fpv.(BundleDataAllowance_FieldPathValue), nil
-}
-
-func MustParseBundleDataAllowance_FieldPathValue(pathStr, valueStr string) BundleDataAllowance_FieldPathValue {
-	fpv, err := ParseBundleDataAllowance_FieldPathValue(pathStr, valueStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpv
-}
-
-type BundleDataAllowance_FieldTerminalPathValue struct {
-	BundleDataAllowance_FieldTerminalPath
-	value interface{}
-}
-
-var _ BundleDataAllowance_FieldPathValue = (*BundleDataAllowance_FieldTerminalPathValue)(nil)
-
-// GetRawValue returns raw value stored under selected path for 'DataAllowance' as interface{}
-func (fpv *BundleDataAllowance_FieldTerminalPathValue) GetRawValue() interface{} {
-	return fpv.value
-}
-func (fpv *BundleDataAllowance_FieldTerminalPathValue) AsBytesValue() (int64, bool) {
-	res, ok := fpv.value.(int64)
-	return res, ok
-}
-func (fpv *BundleDataAllowance_FieldTerminalPathValue) AsUnlimitedValue() (bool, bool) {
-	res, ok := fpv.value.(bool)
-	return res, ok
-}
-
-// SetTo stores value for selected field for object DataAllowance
-func (fpv *BundleDataAllowance_FieldTerminalPathValue) SetTo(target **Bundle_DataAllowance) {
-	if *target == nil {
-		*target = new(Bundle_DataAllowance)
-	}
-	switch fpv.selector {
-	case BundleDataAllowance_FieldPathSelectorBytes:
-		if _, ok := (*target).Limit.(*Bundle_DataAllowance_Bytes); !ok {
-			(*target).Limit = &Bundle_DataAllowance_Bytes{}
-		}
-		(*target).Limit.(*Bundle_DataAllowance_Bytes).Bytes = fpv.value.(int64)
-	case BundleDataAllowance_FieldPathSelectorUnlimited:
-		if _, ok := (*target).Limit.(*Bundle_DataAllowance_Unlimited); !ok {
-			(*target).Limit = &Bundle_DataAllowance_Unlimited{}
-		}
-		(*target).Limit.(*Bundle_DataAllowance_Unlimited).Unlimited = fpv.value.(bool)
-	default:
-		panic(fmt.Sprintf("Invalid selector for Bundle_DataAllowance: %d", fpv.selector))
-	}
-}
-
-func (fpv *BundleDataAllowance_FieldTerminalPathValue) SetToRaw(target proto.Message) {
-	typedObject := target.(*Bundle_DataAllowance)
-	fpv.SetTo(&typedObject)
-}
-
-// CompareWith compares value in the 'BundleDataAllowance_FieldTerminalPathValue' with the value under path in 'Bundle_DataAllowance'.
-func (fpv *BundleDataAllowance_FieldTerminalPathValue) CompareWith(source *Bundle_DataAllowance) (int, bool) {
-	switch fpv.selector {
-	case BundleDataAllowance_FieldPathSelectorBytes:
-		leftValue := fpv.value.(int64)
-		rightValue := source.GetBytes()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case BundleDataAllowance_FieldPathSelectorUnlimited:
-		leftValue := fpv.value.(bool)
-		rightValue := source.GetUnlimited()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if !(leftValue) && (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	default:
-		panic(fmt.Sprintf("Invalid selector for Bundle_DataAllowance: %d", fpv.selector))
-	}
-}
-
-func (fpv *BundleDataAllowance_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
-	return fpv.CompareWith(source.(*Bundle_DataAllowance))
-}
-
-// BundleDataAllowance_FieldPathArrayItemValue allows storing single item in Path-specific values for DataAllowance according to their type
-// Present only for array (repeated) types.
-type BundleDataAllowance_FieldPathArrayItemValue interface {
-	gotenobject.FieldPathArrayItemValue
-	BundleDataAllowance_FieldPath
-	ContainsValue(*Bundle_DataAllowance) bool
-}
-
-// ParseBundleDataAllowance_FieldPathArrayItemValue parses string and JSON-encoded value to its Value
-func ParseBundleDataAllowance_FieldPathArrayItemValue(pathStr, valueStr string) (BundleDataAllowance_FieldPathArrayItemValue, error) {
-	fp, err := ParseBundleDataAllowance_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpaiv, err := gotenobject.ParseFieldPathArrayItemValue(fp, valueStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing DataAllowance field path array item value from %s: %v", valueStr, err)
-	}
-	return fpaiv.(BundleDataAllowance_FieldPathArrayItemValue), nil
-}
-
-func MustParseBundleDataAllowance_FieldPathArrayItemValue(pathStr, valueStr string) BundleDataAllowance_FieldPathArrayItemValue {
-	fpaiv, err := ParseBundleDataAllowance_FieldPathArrayItemValue(pathStr, valueStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpaiv
-}
-
-type BundleDataAllowance_FieldTerminalPathArrayItemValue struct {
-	BundleDataAllowance_FieldTerminalPath
-	value interface{}
-}
-
-var _ BundleDataAllowance_FieldPathArrayItemValue = (*BundleDataAllowance_FieldTerminalPathArrayItemValue)(nil)
-
-// GetRawValue returns stored element value for array in object Bundle_DataAllowance as interface{}
-func (fpaiv *BundleDataAllowance_FieldTerminalPathArrayItemValue) GetRawItemValue() interface{} {
-	return fpaiv.value
-}
-
-func (fpaiv *BundleDataAllowance_FieldTerminalPathArrayItemValue) GetSingle(source *Bundle_DataAllowance) (interface{}, bool) {
-	return nil, false
-}
-
-func (fpaiv *BundleDataAllowance_FieldTerminalPathArrayItemValue) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fpaiv.GetSingle(source.(*Bundle_DataAllowance))
-}
-
-// Contains returns a boolean indicating if value that is being held is present in given 'DataAllowance'
-func (fpaiv *BundleDataAllowance_FieldTerminalPathArrayItemValue) ContainsValue(source *Bundle_DataAllowance) bool {
-	slice := fpaiv.BundleDataAllowance_FieldTerminalPath.Get(source)
-	for _, v := range slice {
-		if asProtoMsg, ok := fpaiv.value.(proto.Message); ok {
-			if proto.Equal(asProtoMsg, v.(proto.Message)) {
-				return true
-			}
-		} else if reflect.DeepEqual(v, fpaiv.value) {
-			return true
-		}
-	}
-	return false
-}
-
-// BundleDataAllowance_FieldPathArrayOfValues allows storing slice of values for DataAllowance fields according to their type
-type BundleDataAllowance_FieldPathArrayOfValues interface {
-	gotenobject.FieldPathArrayOfValues
-	BundleDataAllowance_FieldPath
-}
-
-func ParseBundleDataAllowance_FieldPathArrayOfValues(pathStr, valuesStr string) (BundleDataAllowance_FieldPathArrayOfValues, error) {
-	fp, err := ParseBundleDataAllowance_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpaov, err := gotenobject.ParseFieldPathArrayOfValues(fp, valuesStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing DataAllowance field path array of values from %s: %v", valuesStr, err)
-	}
-	return fpaov.(BundleDataAllowance_FieldPathArrayOfValues), nil
-}
-
-func MustParseBundleDataAllowance_FieldPathArrayOfValues(pathStr, valuesStr string) BundleDataAllowance_FieldPathArrayOfValues {
-	fpaov, err := ParseBundleDataAllowance_FieldPathArrayOfValues(pathStr, valuesStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpaov
-}
-
-type BundleDataAllowance_FieldTerminalPathArrayOfValues struct {
-	BundleDataAllowance_FieldTerminalPath
-	values interface{}
-}
-
-var _ BundleDataAllowance_FieldPathArrayOfValues = (*BundleDataAllowance_FieldTerminalPathArrayOfValues)(nil)
-
-func (fpaov *BundleDataAllowance_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
-	switch fpaov.selector {
-	case BundleDataAllowance_FieldPathSelectorBytes:
-		for _, v := range fpaov.values.([]int64) {
-			values = append(values, v)
-		}
-	case BundleDataAllowance_FieldPathSelectorUnlimited:
-		for _, v := range fpaov.values.([]bool) {
-			values = append(values, v)
-		}
-	}
-	return
-}
-func (fpaov *BundleDataAllowance_FieldTerminalPathArrayOfValues) AsBytesArrayOfValues() ([]int64, bool) {
-	res, ok := fpaov.values.([]int64)
-	return res, ok
-}
-func (fpaov *BundleDataAllowance_FieldTerminalPathArrayOfValues) AsUnlimitedArrayOfValues() ([]bool, bool) {
-	res, ok := fpaov.values.([]bool)
 	return res, ok
 }

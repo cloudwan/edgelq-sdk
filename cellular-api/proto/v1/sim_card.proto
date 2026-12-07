@@ -3,6 +3,7 @@ syntax = "proto3";
 package ntt.cellular_api.v1;
 
 import "edgelq-sdk/cellular-api/carrier/carrier.proto";
+import "edgelq-sdk/cellular-api/proto/v1/common.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 import "google/protobuf/timestamp.proto";
@@ -148,12 +149,15 @@ message SimCard {
     // then, and other bundle operations read it from the carrier meanwhile.
     string msisdn = 6 [ (google.api.field_behavior) = OUTPUT_ONLY ];
 
-    // What the SIM holds: the Bundle children that have a carrier id and are
-    // not TERMINATED, in the order of their names. During a switch, both the
-    // product being replaced and the one scheduled to replace it. Every write
-    // of a Bundle saves it, in the same transaction where there is one; the
-    // Bundles are the record, this is a copy for readers of the SIM alone.
+    // The bundles the carrier listed at bundles_read_time, except the
+    // terminated ones, in the carrier's order, followed by the ones that
+    // Subscribe ordered since. Replaced at each read.
     repeated Bundle bundles = 7 [ (google.api.field_behavior) = OUTPUT_ONLY ];
+
+    // When the carrier was last read for the SIM's bundles. Unset until the
+    // first read, and on a TERMINATED SIM, which is not read.
+    google.protobuf.Timestamp bundles_read_time = 12
+        [ (google.api.field_behavior) = OUTPUT_ONLY ];
 
     Terms terms = 8;
 
@@ -163,16 +167,34 @@ message SimCard {
 
     ExternalReference external_reference = 10;
 
-    // Bundle is one allowance the SIM holds, a view of a Bundle child that
-    // the carrier has confirmed and has not ended. The times are RFC 3339 in
-    // UTC, empty when the carrier gave none.
+    // DataBalance is the data left in a bundle's current period and what the
+    // period started with, in bytes.
+    message DataBalance {
+      // The balance has no data limit. remaining_bytes and initial_bytes are
+      // 0.
+      bool unlimited = 1;
+
+      // Bytes left in the period.
+      int64 remaining_bytes = 2;
+
+      // Bytes the period started with. 0 when the carrier gave none.
+      int64 initial_bytes = 3;
+    }
+
+    // Bundle is one bundle the SIM holds, as the carrier listed it at
+    // bundles_read_time, or one that Subscribe ordered since, which holds only
+    // product_id and subscription_id until a read lists it. The times are
+    // RFC 3339 in UTC, empty when the carrier gave none.
     message Bundle {
       string product_id = 1;
 
       // The carrier's id of the bundle, Bundle.status.carrier_subscription_id.
       string subscription_id = 2;
 
-      // Bundle.status.state, for example ACTIVE or SCHEDULED.
+      // The bundle's status at the read, named as in Bundle.State, for
+      // example ACTIVE or SCHEDULED, or STATE_UNSPECIFIED for a status this
+      // service does not know. Empty on a bundle that Subscribe ordered since
+      // the read.
       string status = 3;
 
       string activation_time = 4;
@@ -180,6 +202,22 @@ message SimCard {
       string expiration_time = 5;
 
       string next_renewal_time = 6;
+
+      // The bundle starts a new period at next_renewal_time. A bundle whose
+      // renewal is cancelled keeps its next_renewal_time and does not renew.
+      bool renews = 7;
+
+      // The start of the current period, which data_balance is of.
+      string period_start_time = 8;
+
+      // The data balance of the bundle's current period. Unset on a bundle
+      // that Subscribe ordered since the read, and when the carrier gave no
+      // single balance for the period.
+      DataBalance data_balance = 9;
+
+      // The data each period of the bundle's product grants. Unset when the
+      // carrier gave none.
+      DataAllowance data_allowance = 10;
     }
 
     // Terms says whether the bundle this SIM asks for (bundle_request) is in

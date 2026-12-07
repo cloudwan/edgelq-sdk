@@ -12,6 +12,7 @@ import (
 // proto imports
 import (
 	carrier "github.com/cloudwan/edgelq-sdk/cellular-api/carrier"
+	common "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/common"
 	contract "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/contract"
 	sim_card "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/sim_card"
 	iam_iam_common "github.com/cloudwan/edgelq-sdk/iam/resources/v1/common"
@@ -36,6 +37,7 @@ var (
 // make sure we're using proto imports
 var (
 	_ = &carrier.TransatelAccount{}
+	_ = &common.DataAllowance{}
 	_ = &contract.Contract{}
 	_ = &sim_card.SimCard{}
 	_ = &iam_iam_common.PCR{}
@@ -3393,37 +3395,37 @@ type filterCndBuilderDataAllowance struct {
 	builder *FilterBuilder
 }
 
-func (b *filterCndBuilderDataAllowance) Eq(value *Bundle_DataAllowance) *FilterBuilder {
+func (b *filterCndBuilderDataAllowance) Eq(value *common.DataAllowance) *FilterBuilder {
 	return b.compare(gotenfilter.Eq, value)
 }
 
-func (b *filterCndBuilderDataAllowance) Neq(value *Bundle_DataAllowance) *FilterBuilder {
+func (b *filterCndBuilderDataAllowance) Neq(value *common.DataAllowance) *FilterBuilder {
 	return b.compare(gotenfilter.Neq, value)
 }
 
-func (b *filterCndBuilderDataAllowance) Gt(value *Bundle_DataAllowance) *FilterBuilder {
+func (b *filterCndBuilderDataAllowance) Gt(value *common.DataAllowance) *FilterBuilder {
 	return b.compare(gotenfilter.Gt, value)
 }
 
-func (b *filterCndBuilderDataAllowance) Gte(value *Bundle_DataAllowance) *FilterBuilder {
+func (b *filterCndBuilderDataAllowance) Gte(value *common.DataAllowance) *FilterBuilder {
 	return b.compare(gotenfilter.Gte, value)
 }
 
-func (b *filterCndBuilderDataAllowance) Lt(value *Bundle_DataAllowance) *FilterBuilder {
+func (b *filterCndBuilderDataAllowance) Lt(value *common.DataAllowance) *FilterBuilder {
 	return b.compare(gotenfilter.Lt, value)
 }
 
-func (b *filterCndBuilderDataAllowance) Lte(value *Bundle_DataAllowance) *FilterBuilder {
+func (b *filterCndBuilderDataAllowance) Lte(value *common.DataAllowance) *FilterBuilder {
 	return b.compare(gotenfilter.Lte, value)
 }
 
-func (b *filterCndBuilderDataAllowance) In(values []*Bundle_DataAllowance) *FilterBuilder {
+func (b *filterCndBuilderDataAllowance) In(values []*common.DataAllowance) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIn{
 		Bundle_FieldPathArrayOfValues: NewBundleFieldPathBuilder().DataAllowance().WithArrayOfValues(values),
 	})
 }
 
-func (b *filterCndBuilderDataAllowance) NotIn(values []*Bundle_DataAllowance) *FilterBuilder {
+func (b *filterCndBuilderDataAllowance) NotIn(values []*common.DataAllowance) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionNotIn{
 		Bundle_FieldPathArrayOfValues: NewBundleFieldPathBuilder().DataAllowance().WithArrayOfValues(values),
 	})
@@ -3441,7 +3443,7 @@ func (b *filterCndBuilderDataAllowance) IsNan() *FilterBuilder {
 	})
 }
 
-func (b *filterCndBuilderDataAllowance) compare(op gotenfilter.CompareOperator, value *Bundle_DataAllowance) *FilterBuilder {
+func (b *filterCndBuilderDataAllowance) compare(op gotenfilter.CompareOperator, value *common.DataAllowance) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:              op,
 		Bundle_FieldPathValue: NewBundleFieldPathBuilder().DataAllowance().WithValue(value),

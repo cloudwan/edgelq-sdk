@@ -12,6 +12,7 @@ import (
 // proto imports
 import (
 	carrier "github.com/cloudwan/edgelq-sdk/cellular-api/carrier"
+	common "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/common"
 	contract "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/contract"
 	sim_card "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/sim_card"
 	iam_iam_common "github.com/cloudwan/edgelq-sdk/iam/resources/v1/common"
@@ -36,6 +37,7 @@ var (
 // make sure we're using proto imports
 var (
 	_ = &carrier.TransatelAccount{}
+	_ = &common.DataAllowance{}
 	_ = &contract.Contract{}
 	_ = &sim_card.SimCard{}
 	_ = &iam_iam_common.PCR{}

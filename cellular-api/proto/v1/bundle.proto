@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package ntt.cellular_api.v1;
 
+import "edgelq-sdk/cellular-api/proto/v1/common.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 import "google/protobuf/timestamp.proto";
@@ -114,19 +115,6 @@ message Bundle {
 
     // When the status last changed.
     google.protobuf.Timestamp update_time = 9;
-  }
-
-  // DataAllowance is the data the product grants per period, as the product
-  // definition states it. It is nominal and is not the balance: a carrier
-  // modification of the balance does not change it.
-  message DataAllowance {
-    oneof limit {
-      // The allowance in bytes. Transatel states it in KB of 1024 bytes.
-      int64 bytes = 1;
-
-      // The product sets no limit on data.
-      bool unlimited = 2;
-    }
   }
 
   // Kind mirrors the category of the product in the carrier catalogue.

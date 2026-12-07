@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package ntt.cellular_api.v1;
+
+option go_package = "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/common";
+option java_multiple_files = true;
+option java_outer_classname = "CommonProto";
+option java_package = "com.ntt.cellular_api.pb.v1";
+
+// DataAllowance is the data a carrier product grants each period, as the
+// product is defined. It is not a balance: a change the carrier makes to a
+// SIM's balance does not change it.
+message DataAllowance {
+  oneof limit {
+    // The allowance in bytes.
+    int64 bytes = 1;
+
+    // The product sets no limit on data.
+    bool unlimited = 2;
+  }
+}

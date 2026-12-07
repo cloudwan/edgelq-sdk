@@ -262,15 +262,11 @@ message HeldBundle {
 
   string expiration_time = 6;
 
-  // Set on a recurring bundle that will renew.
   string next_renewal_time = 7;
 
-  // recurring is a product that renews rather than a one-off. ending is a
-  // recurring one in its last period, its renewal cancelled -- which is also
-  // how a product being switched away from looks until the switch.
-  bool recurring = 8;
-
-  bool ending = 9;
+  // The bundle starts a new period at next_renewal_time. A bundle whose
+  // renewal is cancelled keeps its next_renewal_time and does not renew.
+  bool renews = 11;
 
   // What the bundle meters and what is left of each.
   //
@@ -278,6 +274,8 @@ message HeldBundle {
   // that has not started. Never read as nothing left: a spent bundle says so
   // with a balance of 0.
   repeated BundleBalance balances = 10;
+
+  reserved 8, 9;
 }
 
 // A request message of the GetBundles method.

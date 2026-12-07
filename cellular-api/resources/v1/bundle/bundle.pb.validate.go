@@ -20,6 +20,7 @@ import (
 
 // proto imports
 import (
+	common "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/common"
 	sim_card "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/sim_card"
 	meta "github.com/cloudwan/goten-sdk/types/meta"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -40,6 +41,7 @@ var (
 
 // make sure we're using proto imports
 var (
+	_ = &common.DataAllowance{}
 	_ = &sim_card.SimCard{}
 	_ = &timestamppb.Timestamp{}
 	_ = &meta.Meta{}
@@ -86,21 +88,6 @@ func (obj *Bundle_Status) GotenValidate() error {
 		if err := subobj.GotenValidate(); err != nil {
 			return gotenvalidate.NewValidationError("Status", "recurrence", obj.Recurrence, "nested object validation failed", err)
 		}
-	}
-	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
-		return cvobj.GotenCustomValidate()
-	}
-	return nil
-}
-func (obj *Bundle_DataAllowance) GotenValidate() error {
-	if obj == nil {
-		return nil
-	}
-	switch opt := obj.Limit.(type) {
-	case *Bundle_DataAllowance_Bytes:
-	case *Bundle_DataAllowance_Unlimited:
-	default:
-		_ = opt
 	}
 	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
 		return cvobj.GotenCustomValidate()

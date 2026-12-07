@@ -7,6 +7,7 @@ package bundle
 // proto imports
 import (
 	carrier "github.com/cloudwan/edgelq-sdk/cellular-api/carrier"
+	common "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/common"
 	contract "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/contract"
 	sim_card "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/sim_card"
 	iam_iam_common "github.com/cloudwan/edgelq-sdk/iam/resources/v1/common"
@@ -25,6 +26,7 @@ import (
 // make sure we're using proto imports
 var (
 	_ = &carrier.TransatelAccount{}
+	_ = &common.DataAllowance{}
 	_ = &contract.Contract{}
 	_ = &sim_card.SimCard{}
 	_ = &iam_iam_common.PCR{}
@@ -1097,27 +1099,27 @@ func (BundlePathSelectorDataAllowance) FieldPath() *Bundle_FieldTerminalPath {
 	return &Bundle_FieldTerminalPath{selector: Bundle_FieldPathSelectorDataAllowance}
 }
 
-func (s BundlePathSelectorDataAllowance) WithValue(value *Bundle_DataAllowance) *Bundle_FieldTerminalPathValue {
+func (s BundlePathSelectorDataAllowance) WithValue(value *common.DataAllowance) *Bundle_FieldTerminalPathValue {
 	return s.FieldPath().WithIValue(value).(*Bundle_FieldTerminalPathValue)
 }
 
-func (s BundlePathSelectorDataAllowance) WithArrayOfValues(values []*Bundle_DataAllowance) *Bundle_FieldTerminalPathArrayOfValues {
+func (s BundlePathSelectorDataAllowance) WithArrayOfValues(values []*common.DataAllowance) *Bundle_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*Bundle_FieldTerminalPathArrayOfValues)
 }
 
-func (BundlePathSelectorDataAllowance) WithSubPath(subPath BundleDataAllowance_FieldPath) *Bundle_FieldSubPath {
+func (BundlePathSelectorDataAllowance) WithSubPath(subPath common.DataAllowance_FieldPath) *Bundle_FieldSubPath {
 	return &Bundle_FieldSubPath{selector: Bundle_FieldPathSelectorDataAllowance, subPath: subPath}
 }
 
-func (s BundlePathSelectorDataAllowance) WithSubValue(subPathValue BundleDataAllowance_FieldPathValue) *Bundle_FieldSubPathValue {
+func (s BundlePathSelectorDataAllowance) WithSubValue(subPathValue common.DataAllowance_FieldPathValue) *Bundle_FieldSubPathValue {
 	return &Bundle_FieldSubPathValue{Bundle_FieldPath: s.WithSubPath(subPathValue), subPathValue: subPathValue}
 }
 
-func (s BundlePathSelectorDataAllowance) WithSubArrayOfValues(subPathArrayOfValues BundleDataAllowance_FieldPathArrayOfValues) *Bundle_FieldSubPathArrayOfValues {
+func (s BundlePathSelectorDataAllowance) WithSubArrayOfValues(subPathArrayOfValues common.DataAllowance_FieldPathArrayOfValues) *Bundle_FieldSubPathArrayOfValues {
 	return &Bundle_FieldSubPathArrayOfValues{Bundle_FieldPath: s.WithSubPath(subPathArrayOfValues), subPathArrayOfValues: subPathArrayOfValues}
 }
 
-func (s BundlePathSelectorDataAllowance) WithSubArrayItemValue(subPathArrayItemValue BundleDataAllowance_FieldPathArrayItemValue) *Bundle_FieldSubPathArrayItemValue {
+func (s BundlePathSelectorDataAllowance) WithSubArrayItemValue(subPathArrayItemValue common.DataAllowance_FieldPathArrayItemValue) *Bundle_FieldSubPathArrayItemValue {
 	return &Bundle_FieldSubPathArrayItemValue{Bundle_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
 }
 
@@ -1134,7 +1136,7 @@ type BundlePathSelectorDataAllowanceBytes struct{}
 func (BundlePathSelectorDataAllowanceBytes) FieldPath() *Bundle_FieldSubPath {
 	return &Bundle_FieldSubPath{
 		selector: Bundle_FieldPathSelectorDataAllowance,
-		subPath:  NewBundleDataAllowanceFieldPathBuilder().Bytes().FieldPath(),
+		subPath:  common.NewDataAllowanceFieldPathBuilder().Bytes().FieldPath(),
 	}
 }
 
@@ -1151,7 +1153,7 @@ type BundlePathSelectorDataAllowanceUnlimited struct{}
 func (BundlePathSelectorDataAllowanceUnlimited) FieldPath() *Bundle_FieldSubPath {
 	return &Bundle_FieldSubPath{
 		selector: Bundle_FieldPathSelectorDataAllowance,
-		subPath:  NewBundleDataAllowanceFieldPathBuilder().Unlimited().FieldPath(),
+		subPath:  common.NewDataAllowanceFieldPathBuilder().Unlimited().FieldPath(),
 	}
 }
 
@@ -1494,44 +1496,4 @@ func (s Bundle_StatusPathSelectorUpdateTime) WithValue(value *timestamppb.Timest
 
 func (s Bundle_StatusPathSelectorUpdateTime) WithArrayOfValues(values []*timestamppb.Timestamp) *BundleStatus_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*BundleStatus_FieldTerminalPathArrayOfValues)
-}
-
-type BundleDataAllowanceFieldPathBuilder struct{}
-
-func NewBundleDataAllowanceFieldPathBuilder() BundleDataAllowanceFieldPathBuilder {
-	return BundleDataAllowanceFieldPathBuilder{}
-}
-func (BundleDataAllowanceFieldPathBuilder) Bytes() Bundle_DataAllowancePathSelectorBytes {
-	return Bundle_DataAllowancePathSelectorBytes{}
-}
-func (BundleDataAllowanceFieldPathBuilder) Unlimited() Bundle_DataAllowancePathSelectorUnlimited {
-	return Bundle_DataAllowancePathSelectorUnlimited{}
-}
-
-type Bundle_DataAllowancePathSelectorBytes struct{}
-
-func (Bundle_DataAllowancePathSelectorBytes) FieldPath() *BundleDataAllowance_FieldTerminalPath {
-	return &BundleDataAllowance_FieldTerminalPath{selector: BundleDataAllowance_FieldPathSelectorBytes}
-}
-
-func (s Bundle_DataAllowancePathSelectorBytes) WithValue(value int64) *BundleDataAllowance_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*BundleDataAllowance_FieldTerminalPathValue)
-}
-
-func (s Bundle_DataAllowancePathSelectorBytes) WithArrayOfValues(values []int64) *BundleDataAllowance_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*BundleDataAllowance_FieldTerminalPathArrayOfValues)
-}
-
-type Bundle_DataAllowancePathSelectorUnlimited struct{}
-
-func (Bundle_DataAllowancePathSelectorUnlimited) FieldPath() *BundleDataAllowance_FieldTerminalPath {
-	return &BundleDataAllowance_FieldTerminalPath{selector: BundleDataAllowance_FieldPathSelectorUnlimited}
-}
-
-func (s Bundle_DataAllowancePathSelectorUnlimited) WithValue(value bool) *BundleDataAllowance_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*BundleDataAllowance_FieldTerminalPathValue)
-}
-
-func (s Bundle_DataAllowancePathSelectorUnlimited) WithArrayOfValues(values []bool) *BundleDataAllowance_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*BundleDataAllowance_FieldTerminalPathArrayOfValues)
 }

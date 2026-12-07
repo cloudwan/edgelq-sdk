@@ -12,6 +12,7 @@ import (
 // proto imports
 import (
 	carrier "github.com/cloudwan/edgelq-sdk/cellular-api/carrier"
+	common "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/common"
 	contract "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/contract"
 	iam_iam_common "github.com/cloudwan/edgelq-sdk/iam/resources/v1/common"
 	iam_organization "github.com/cloudwan/edgelq-sdk/iam/resources/v1/organization"
@@ -35,6 +36,7 @@ var (
 // make sure we're using proto imports
 var (
 	_ = &carrier.TransatelAccount{}
+	_ = &common.DataAllowance{}
 	_ = &contract.Contract{}
 	_ = &iam_iam_common.PCR{}
 	_ = &iam_organization.Organization{}
@@ -3096,6 +3098,10 @@ func (b *filterCndBuilderStatus) Bundles() *filterCndBuilderStatusBundles {
 	return &filterCndBuilderStatusBundles{builder: b.builder}
 }
 
+func (b *filterCndBuilderStatus) BundlesReadTime() *filterCndBuilderStatusBundlesReadTime {
+	return &filterCndBuilderStatusBundlesReadTime{builder: b.builder}
+}
+
 func (b *filterCndBuilderStatus) Terms() *filterCndBuilderStatusTerms {
 	return &filterCndBuilderStatusTerms{builder: b.builder}
 }
@@ -3579,6 +3585,22 @@ func (b *filterCndBuilderStatusBundles) NextRenewalTime() *filterCndBuilderStatu
 	return &filterCndBuilderStatusBundlesNextRenewalTime{builder: b.builder}
 }
 
+func (b *filterCndBuilderStatusBundles) Renews() *filterCndBuilderStatusBundlesRenews {
+	return &filterCndBuilderStatusBundlesRenews{builder: b.builder}
+}
+
+func (b *filterCndBuilderStatusBundles) PeriodStartTime() *filterCndBuilderStatusBundlesPeriodStartTime {
+	return &filterCndBuilderStatusBundlesPeriodStartTime{builder: b.builder}
+}
+
+func (b *filterCndBuilderStatusBundles) DataBalance() *filterCndBuilderStatusBundlesDataBalance {
+	return &filterCndBuilderStatusBundlesDataBalance{builder: b.builder}
+}
+
+func (b *filterCndBuilderStatusBundles) DataAllowance() *filterCndBuilderStatusBundlesDataAllowance {
+	return &filterCndBuilderStatusBundlesDataAllowance{builder: b.builder}
+}
+
 type filterCndBuilderStatusBundlesProductId struct {
 	builder *FilterBuilder
 }
@@ -3930,6 +3952,616 @@ func (b *filterCndBuilderStatusBundlesNextRenewalTime) compare(op gotenfilter.Co
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:               op,
 		SimCard_FieldPathValue: NewSimCardFieldPathBuilder().Status().Bundles().NextRenewalTime().WithValue(value),
+	})
+}
+
+type filterCndBuilderStatusBundlesRenews struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderStatusBundlesRenews) Eq(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesRenews) Neq(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesRenews) Gt(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesRenews) Gte(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesRenews) Lt(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesRenews) Lte(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesRenews) In(values []bool) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().Renews().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesRenews) NotIn(values []bool) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().Renews().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesRenews) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().Renews().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesRenews) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().Renews().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesRenews) compare(op gotenfilter.CompareOperator, value bool) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:               op,
+		SimCard_FieldPathValue: NewSimCardFieldPathBuilder().Status().Bundles().Renews().WithValue(value),
+	})
+}
+
+type filterCndBuilderStatusBundlesPeriodStartTime struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderStatusBundlesPeriodStartTime) Eq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesPeriodStartTime) Neq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesPeriodStartTime) Gt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesPeriodStartTime) Gte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesPeriodStartTime) Lt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesPeriodStartTime) Lte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesPeriodStartTime) In(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().PeriodStartTime().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesPeriodStartTime) NotIn(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().PeriodStartTime().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesPeriodStartTime) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().PeriodStartTime().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesPeriodStartTime) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().PeriodStartTime().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesPeriodStartTime) compare(op gotenfilter.CompareOperator, value string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:               op,
+		SimCard_FieldPathValue: NewSimCardFieldPathBuilder().Status().Bundles().PeriodStartTime().WithValue(value),
+	})
+}
+
+type filterCndBuilderStatusBundlesDataBalance struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalance) Eq(value *SimCard_Status_DataBalance) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalance) Neq(value *SimCard_Status_DataBalance) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalance) Gt(value *SimCard_Status_DataBalance) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalance) Gte(value *SimCard_Status_DataBalance) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalance) Lt(value *SimCard_Status_DataBalance) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalance) Lte(value *SimCard_Status_DataBalance) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalance) In(values []*SimCard_Status_DataBalance) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalance) NotIn(values []*SimCard_Status_DataBalance) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalance) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalance) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalance) compare(op gotenfilter.CompareOperator, value *SimCard_Status_DataBalance) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:               op,
+		SimCard_FieldPathValue: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().WithValue(value),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalance) Unlimited() *filterCndBuilderStatusBundlesDataBalanceUnlimited {
+	return &filterCndBuilderStatusBundlesDataBalanceUnlimited{builder: b.builder}
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalance) RemainingBytes() *filterCndBuilderStatusBundlesDataBalanceRemainingBytes {
+	return &filterCndBuilderStatusBundlesDataBalanceRemainingBytes{builder: b.builder}
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalance) InitialBytes() *filterCndBuilderStatusBundlesDataBalanceInitialBytes {
+	return &filterCndBuilderStatusBundlesDataBalanceInitialBytes{builder: b.builder}
+}
+
+type filterCndBuilderStatusBundlesDataBalanceUnlimited struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceUnlimited) Eq(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceUnlimited) Neq(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceUnlimited) Gt(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceUnlimited) Gte(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceUnlimited) Lt(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceUnlimited) Lte(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceUnlimited) In(values []bool) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().Unlimited().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceUnlimited) NotIn(values []bool) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().Unlimited().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceUnlimited) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().Unlimited().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceUnlimited) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().Unlimited().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceUnlimited) compare(op gotenfilter.CompareOperator, value bool) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:               op,
+		SimCard_FieldPathValue: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().Unlimited().WithValue(value),
+	})
+}
+
+type filterCndBuilderStatusBundlesDataBalanceRemainingBytes struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceRemainingBytes) Eq(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceRemainingBytes) Neq(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceRemainingBytes) Gt(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceRemainingBytes) Gte(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceRemainingBytes) Lt(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceRemainingBytes) Lte(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceRemainingBytes) In(values []int64) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().RemainingBytes().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceRemainingBytes) NotIn(values []int64) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().RemainingBytes().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceRemainingBytes) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().RemainingBytes().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceRemainingBytes) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().RemainingBytes().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceRemainingBytes) compare(op gotenfilter.CompareOperator, value int64) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:               op,
+		SimCard_FieldPathValue: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().RemainingBytes().WithValue(value),
+	})
+}
+
+type filterCndBuilderStatusBundlesDataBalanceInitialBytes struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceInitialBytes) Eq(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceInitialBytes) Neq(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceInitialBytes) Gt(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceInitialBytes) Gte(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceInitialBytes) Lt(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceInitialBytes) Lte(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceInitialBytes) In(values []int64) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().InitialBytes().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceInitialBytes) NotIn(values []int64) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().InitialBytes().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceInitialBytes) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().InitialBytes().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceInitialBytes) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().InitialBytes().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataBalanceInitialBytes) compare(op gotenfilter.CompareOperator, value int64) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:               op,
+		SimCard_FieldPathValue: NewSimCardFieldPathBuilder().Status().Bundles().DataBalance().InitialBytes().WithValue(value),
+	})
+}
+
+type filterCndBuilderStatusBundlesDataAllowance struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowance) Eq(value *common.DataAllowance) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowance) Neq(value *common.DataAllowance) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowance) Gt(value *common.DataAllowance) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowance) Gte(value *common.DataAllowance) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowance) Lt(value *common.DataAllowance) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowance) Lte(value *common.DataAllowance) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowance) In(values []*common.DataAllowance) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().DataAllowance().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowance) NotIn(values []*common.DataAllowance) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().DataAllowance().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowance) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().DataAllowance().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowance) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().DataAllowance().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowance) compare(op gotenfilter.CompareOperator, value *common.DataAllowance) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:               op,
+		SimCard_FieldPathValue: NewSimCardFieldPathBuilder().Status().Bundles().DataAllowance().WithValue(value),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowance) Bytes() *filterCndBuilderStatusBundlesDataAllowanceBytes {
+	return &filterCndBuilderStatusBundlesDataAllowanceBytes{builder: b.builder}
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowance) Unlimited() *filterCndBuilderStatusBundlesDataAllowanceUnlimited {
+	return &filterCndBuilderStatusBundlesDataAllowanceUnlimited{builder: b.builder}
+}
+
+type filterCndBuilderStatusBundlesDataAllowanceBytes struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceBytes) Eq(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceBytes) Neq(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceBytes) Gt(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceBytes) Gte(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceBytes) Lt(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceBytes) Lte(value int64) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceBytes) In(values []int64) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().DataAllowance().Bytes().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceBytes) NotIn(values []int64) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().DataAllowance().Bytes().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceBytes) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().DataAllowance().Bytes().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceBytes) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().DataAllowance().Bytes().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceBytes) compare(op gotenfilter.CompareOperator, value int64) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:               op,
+		SimCard_FieldPathValue: NewSimCardFieldPathBuilder().Status().Bundles().DataAllowance().Bytes().WithValue(value),
+	})
+}
+
+type filterCndBuilderStatusBundlesDataAllowanceUnlimited struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceUnlimited) Eq(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceUnlimited) Neq(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceUnlimited) Gt(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceUnlimited) Gte(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceUnlimited) Lt(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceUnlimited) Lte(value bool) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceUnlimited) In(values []bool) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().DataAllowance().Unlimited().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceUnlimited) NotIn(values []bool) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Bundles().DataAllowance().Unlimited().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceUnlimited) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().DataAllowance().Unlimited().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceUnlimited) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Bundles().DataAllowance().Unlimited().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesDataAllowanceUnlimited) compare(op gotenfilter.CompareOperator, value bool) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:               op,
+		SimCard_FieldPathValue: NewSimCardFieldPathBuilder().Status().Bundles().DataAllowance().Unlimited().WithValue(value),
+	})
+}
+
+type filterCndBuilderStatusBundlesReadTime struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderStatusBundlesReadTime) Eq(value *timestamppb.Timestamp) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesReadTime) Neq(value *timestamppb.Timestamp) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderStatusBundlesReadTime) Gt(value *timestamppb.Timestamp) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesReadTime) Gte(value *timestamppb.Timestamp) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesReadTime) Lt(value *timestamppb.Timestamp) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderStatusBundlesReadTime) Lte(value *timestamppb.Timestamp) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderStatusBundlesReadTime) In(values []*timestamppb.Timestamp) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().BundlesReadTime().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesReadTime) NotIn(values []*timestamppb.Timestamp) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().BundlesReadTime().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesReadTime) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewSimCardFieldPathBuilder().Status().BundlesReadTime().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesReadTime) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewSimCardFieldPathBuilder().Status().BundlesReadTime().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusBundlesReadTime) compare(op gotenfilter.CompareOperator, value *timestamppb.Timestamp) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:               op,
+		SimCard_FieldPathValue: NewSimCardFieldPathBuilder().Status().BundlesReadTime().WithValue(value),
 	})
 }
 

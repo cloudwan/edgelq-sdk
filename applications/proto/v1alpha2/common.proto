@@ -208,7 +208,9 @@ message SecurityContext {
 // container in the pod.
 message Volume {
   // Volume's name.
-  // Must be a DNS_LABEL and unique within the pod.
+  // Must be set and unique within the pod. Volume mounts refer to a volume by
+  // this name. Unlike Kubernetes it is not required to be a DNS_LABEL, any
+  // non-empty string is accepted.
   string name = 1;
 
   // HostPath represents a pre-existing file or directory on the host
@@ -234,8 +236,9 @@ message VolumeMount {
   // Defaults to false.
   bool read_only = 2;
 
-  // Path within the container at which the volume should be mounted.  Must
-  // not contain ':'.
+  // Path within the container at which the volume should be mounted. For
+  // host_volume_mounts it is the path on the host at which the volume is
+  // created.
   string mount_path = 3;
 
   // Path within the volume from which the container's volume should be mounted.

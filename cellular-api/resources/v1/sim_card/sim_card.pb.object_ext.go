@@ -17,6 +17,7 @@ import (
 // proto imports
 import (
 	carrier "github.com/cloudwan/edgelq-sdk/cellular-api/carrier"
+	common "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/common"
 	contract "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/contract"
 	iam_project "github.com/cloudwan/edgelq-sdk/iam/resources/v1/project"
 	meta "github.com/cloudwan/goten-sdk/types/meta"
@@ -37,6 +38,7 @@ var (
 // make sure we're using proto imports
 var (
 	_ = &carrier.TransatelAccount{}
+	_ = &common.DataAllowance{}
 	_ = &contract.Contract{}
 	_ = &iam_project.ProjectFeatureConfig{}
 	_ = &timestamppb.Timestamp{}
@@ -328,6 +330,9 @@ func (o *SimCard_Status) MakeDiffFieldMask(other *SimCard_Status) *SimCard_Statu
 	} else {
 		res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorBundles})
 	}
+	if !proto.Equal(o.GetBundlesReadTime(), other.GetBundlesReadTime()) {
+		res.Paths = append(res.Paths, &SimCardStatus_FieldTerminalPath{selector: SimCardStatus_FieldPathSelectorBundlesReadTime})
+	}
 	{
 		subMask := o.GetTerms().MakeDiffFieldMask(other.GetTerms())
 		if subMask.IsFull() {
@@ -382,6 +387,7 @@ func (o *SimCard_Status) Clone() *SimCard_Status {
 	for i, sourceValue := range o.Bundles {
 		result.Bundles[i] = sourceValue.Clone()
 	}
+	result.BundlesReadTime = proto.Clone(o.BundlesReadTime).(*timestamppb.Timestamp)
 	result.Terms = o.Terms.Clone()
 	result.Options = make([]string, len(o.Options))
 	for i, sourceValue := range o.Options {
@@ -420,6 +426,12 @@ func (o *SimCard_Status) Merge(source *SimCard_Status) {
 		}
 	}
 
+	if source.GetBundlesReadTime() != nil {
+		if o.BundlesReadTime == nil {
+			o.BundlesReadTime = new(timestamppb.Timestamp)
+		}
+		proto.Merge(o.BundlesReadTime, source.GetBundlesReadTime())
+	}
 	if source.GetTerms() != nil {
 		if o.Terms == nil {
 			o.Terms = new(SimCard_Status_Terms)
@@ -451,6 +463,66 @@ func (o *SimCard_Status) Merge(source *SimCard_Status) {
 
 func (o *SimCard_Status) MergeRaw(source gotenobject.GotenObjectExt) {
 	o.Merge(source.(*SimCard_Status))
+}
+
+func (o *SimCard_Status_DataBalance) GotenObjectExt() {}
+
+func (o *SimCard_Status_DataBalance) MakeFullFieldMask() *SimCard_Status_DataBalance_FieldMask {
+	return FullSimCard_Status_DataBalance_FieldMask()
+}
+
+func (o *SimCard_Status_DataBalance) MakeRawFullFieldMask() gotenobject.FieldMask {
+	return FullSimCard_Status_DataBalance_FieldMask()
+}
+
+func (o *SimCard_Status_DataBalance) MakeDiffFieldMask(other *SimCard_Status_DataBalance) *SimCard_Status_DataBalance_FieldMask {
+	if o == nil && other == nil {
+		return &SimCard_Status_DataBalance_FieldMask{}
+	}
+	if o == nil || other == nil {
+		return FullSimCard_Status_DataBalance_FieldMask()
+	}
+
+	res := &SimCard_Status_DataBalance_FieldMask{}
+	if o.GetUnlimited() != other.GetUnlimited() {
+		res.Paths = append(res.Paths, &SimCardStatusDataBalance_FieldTerminalPath{selector: SimCardStatusDataBalance_FieldPathSelectorUnlimited})
+	}
+	if o.GetRemainingBytes() != other.GetRemainingBytes() {
+		res.Paths = append(res.Paths, &SimCardStatusDataBalance_FieldTerminalPath{selector: SimCardStatusDataBalance_FieldPathSelectorRemainingBytes})
+	}
+	if o.GetInitialBytes() != other.GetInitialBytes() {
+		res.Paths = append(res.Paths, &SimCardStatusDataBalance_FieldTerminalPath{selector: SimCardStatusDataBalance_FieldPathSelectorInitialBytes})
+	}
+	return res
+}
+
+func (o *SimCard_Status_DataBalance) MakeRawDiffFieldMask(other gotenobject.GotenObjectExt) gotenobject.FieldMask {
+	return o.MakeDiffFieldMask(other.(*SimCard_Status_DataBalance))
+}
+
+func (o *SimCard_Status_DataBalance) Clone() *SimCard_Status_DataBalance {
+	if o == nil {
+		return nil
+	}
+	result := &SimCard_Status_DataBalance{}
+	result.Unlimited = o.Unlimited
+	result.RemainingBytes = o.RemainingBytes
+	result.InitialBytes = o.InitialBytes
+	return result
+}
+
+func (o *SimCard_Status_DataBalance) CloneRaw() gotenobject.GotenObjectExt {
+	return o.Clone()
+}
+
+func (o *SimCard_Status_DataBalance) Merge(source *SimCard_Status_DataBalance) {
+	o.Unlimited = source.GetUnlimited()
+	o.RemainingBytes = source.GetRemainingBytes()
+	o.InitialBytes = source.GetInitialBytes()
+}
+
+func (o *SimCard_Status_DataBalance) MergeRaw(source gotenobject.GotenObjectExt) {
+	o.Merge(source.(*SimCard_Status_DataBalance))
 }
 
 func (o *SimCard_Status_Bundle) GotenObjectExt() {}
@@ -490,6 +562,32 @@ func (o *SimCard_Status_Bundle) MakeDiffFieldMask(other *SimCard_Status_Bundle) 
 	if o.GetNextRenewalTime() != other.GetNextRenewalTime() {
 		res.Paths = append(res.Paths, &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorNextRenewalTime})
 	}
+	if o.GetRenews() != other.GetRenews() {
+		res.Paths = append(res.Paths, &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorRenews})
+	}
+	if o.GetPeriodStartTime() != other.GetPeriodStartTime() {
+		res.Paths = append(res.Paths, &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorPeriodStartTime})
+	}
+	{
+		subMask := o.GetDataBalance().MakeDiffFieldMask(other.GetDataBalance())
+		if subMask.IsFull() {
+			res.Paths = append(res.Paths, &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorDataBalance})
+		} else {
+			for _, subpath := range subMask.Paths {
+				res.Paths = append(res.Paths, &SimCardStatusBundle_FieldSubPath{selector: SimCardStatusBundle_FieldPathSelectorDataBalance, subPath: subpath})
+			}
+		}
+	}
+	{
+		subMask := o.GetDataAllowance().MakeDiffFieldMask(other.GetDataAllowance())
+		if subMask.IsFull() {
+			res.Paths = append(res.Paths, &SimCardStatusBundle_FieldTerminalPath{selector: SimCardStatusBundle_FieldPathSelectorDataAllowance})
+		} else {
+			for _, subpath := range subMask.Paths {
+				res.Paths = append(res.Paths, &SimCardStatusBundle_FieldSubPath{selector: SimCardStatusBundle_FieldPathSelectorDataAllowance, subPath: subpath})
+			}
+		}
+	}
 	return res
 }
 
@@ -508,6 +606,10 @@ func (o *SimCard_Status_Bundle) Clone() *SimCard_Status_Bundle {
 	result.ActivationTime = o.ActivationTime
 	result.ExpirationTime = o.ExpirationTime
 	result.NextRenewalTime = o.NextRenewalTime
+	result.Renews = o.Renews
+	result.PeriodStartTime = o.PeriodStartTime
+	result.DataBalance = o.DataBalance.Clone()
+	result.DataAllowance = o.DataAllowance.Clone()
 	return result
 }
 
@@ -522,6 +624,20 @@ func (o *SimCard_Status_Bundle) Merge(source *SimCard_Status_Bundle) {
 	o.ActivationTime = source.GetActivationTime()
 	o.ExpirationTime = source.GetExpirationTime()
 	o.NextRenewalTime = source.GetNextRenewalTime()
+	o.Renews = source.GetRenews()
+	o.PeriodStartTime = source.GetPeriodStartTime()
+	if source.GetDataBalance() != nil {
+		if o.DataBalance == nil {
+			o.DataBalance = new(SimCard_Status_DataBalance)
+		}
+		o.DataBalance.Merge(source.GetDataBalance())
+	}
+	if source.GetDataAllowance() != nil {
+		if o.DataAllowance == nil {
+			o.DataAllowance = new(common.DataAllowance)
+		}
+		o.DataAllowance.Merge(source.GetDataAllowance())
+	}
 }
 
 func (o *SimCard_Status_Bundle) MergeRaw(source gotenobject.GotenObjectExt) {

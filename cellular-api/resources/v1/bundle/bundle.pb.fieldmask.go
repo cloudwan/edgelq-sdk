@@ -19,6 +19,7 @@ import (
 
 // proto imports
 import (
+	common "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/common"
 	sim_card "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/sim_card"
 	meta "github.com/cloudwan/goten-sdk/types/meta"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -40,6 +41,7 @@ var (
 
 // make sure we're using proto imports
 var (
+	_ = &common.DataAllowance{}
 	_ = &sim_card.SimCard{}
 	_ = &timestamppb.Timestamp{}
 	_ = &meta.Meta{}
@@ -109,12 +111,12 @@ func (fieldMask *Bundle_FieldMask) Subtract(other *Bundle_FieldMask) *Bundle_Fie
 	otherSubMasks := map[Bundle_FieldPathSelector]gotenobject.FieldMask{
 		Bundle_FieldPathSelectorMetadata:      &meta.Meta_FieldMask{},
 		Bundle_FieldPathSelectorStatus:        &Bundle_Status_FieldMask{},
-		Bundle_FieldPathSelectorDataAllowance: &Bundle_DataAllowance_FieldMask{},
+		Bundle_FieldPathSelectorDataAllowance: &common.DataAllowance_FieldMask{},
 	}
 	mySubMasks := map[Bundle_FieldPathSelector]gotenobject.FieldMask{
 		Bundle_FieldPathSelectorMetadata:      &meta.Meta_FieldMask{},
 		Bundle_FieldPathSelectorStatus:        &Bundle_Status_FieldMask{},
-		Bundle_FieldPathSelectorDataAllowance: &Bundle_DataAllowance_FieldMask{},
+		Bundle_FieldPathSelectorDataAllowance: &common.DataAllowance_FieldMask{},
 	}
 
 	for _, path := range other.GetPaths() {
@@ -135,7 +137,7 @@ func (fieldMask *Bundle_FieldMask) Subtract(other *Bundle_FieldMask) *Bundle_Fie
 					case Bundle_FieldPathSelectorStatus:
 						mySubMasks[Bundle_FieldPathSelectorStatus] = FullBundle_Status_FieldMask()
 					case Bundle_FieldPathSelectorDataAllowance:
-						mySubMasks[Bundle_FieldPathSelectorDataAllowance] = FullBundle_DataAllowance_FieldMask()
+						mySubMasks[Bundle_FieldPathSelectorDataAllowance] = common.FullDataAllowance_FieldMask()
 					}
 				} else if tp, ok := path.(*Bundle_FieldSubPath); ok {
 					mySubMasks[tp.selector].AppendRawPath(tp.subPath)
@@ -313,7 +315,7 @@ func (fieldMask *Bundle_FieldMask) Project(source *Bundle) *Bundle {
 	wholeMetadataAccepted := false
 	statusMask := &Bundle_Status_FieldMask{}
 	wholeStatusAccepted := false
-	dataAllowanceMask := &Bundle_DataAllowance_FieldMask{}
+	dataAllowanceMask := &common.DataAllowance_FieldMask{}
 	wholeDataAllowanceAccepted := false
 
 	for _, p := range fieldMask.Paths {
@@ -343,7 +345,7 @@ func (fieldMask *Bundle_FieldMask) Project(source *Bundle) *Bundle {
 			case Bundle_FieldPathSelectorStatus:
 				statusMask.AppendPath(tp.subPath.(BundleStatus_FieldPath))
 			case Bundle_FieldPathSelectorDataAllowance:
-				dataAllowanceMask.AppendPath(tp.subPath.(BundleDataAllowance_FieldPath))
+				dataAllowanceMask.AppendPath(tp.subPath.(common.DataAllowance_FieldPath))
 			}
 		}
 	}
@@ -896,248 +898,6 @@ func (fieldMask *Bundle_Status_FieldMask) ProjectRaw(source gotenobject.GotenObj
 }
 
 func (fieldMask *Bundle_Status_FieldMask) PathsCount() int {
-	if fieldMask == nil {
-		return 0
-	}
-	return len(fieldMask.Paths)
-}
-
-type Bundle_DataAllowance_FieldMask struct {
-	Paths []BundleDataAllowance_FieldPath
-}
-
-func FullBundle_DataAllowance_FieldMask() *Bundle_DataAllowance_FieldMask {
-	res := &Bundle_DataAllowance_FieldMask{}
-	res.Paths = append(res.Paths, &BundleDataAllowance_FieldTerminalPath{selector: BundleDataAllowance_FieldPathSelectorBytes})
-	res.Paths = append(res.Paths, &BundleDataAllowance_FieldTerminalPath{selector: BundleDataAllowance_FieldPathSelectorUnlimited})
-	return res
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) String() string {
-	if fieldMask == nil {
-		return "<nil>"
-	}
-	pathsStr := make([]string, 0, len(fieldMask.Paths))
-	for _, path := range fieldMask.Paths {
-		pathsStr = append(pathsStr, path.String())
-	}
-	return strings.Join(pathsStr, ", ")
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) IsFull() bool {
-	if fieldMask == nil {
-		return false
-	}
-	presentSelectors := make([]bool, 2)
-	for _, path := range fieldMask.Paths {
-		if asFinal, ok := path.(*BundleDataAllowance_FieldTerminalPath); ok {
-			presentSelectors[int(asFinal.selector)] = true
-		}
-	}
-	for _, flag := range presentSelectors {
-		if !flag {
-			return false
-		}
-	}
-	return true
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) ProtoReflect() preflect.Message {
-	return gotenobject.MakeFieldMaskReflection(fieldMask, func(raw string) (gotenobject.FieldPath, error) {
-		return ParseBundleDataAllowance_FieldPath(raw)
-	})
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) ProtoMessage() {}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) Reset() {
-	if fieldMask != nil {
-		fieldMask.Paths = nil
-	}
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) Subtract(other *Bundle_DataAllowance_FieldMask) *Bundle_DataAllowance_FieldMask {
-	result := &Bundle_DataAllowance_FieldMask{}
-	removedSelectors := make([]bool, 2)
-
-	for _, path := range other.GetPaths() {
-		switch tp := path.(type) {
-		case *BundleDataAllowance_FieldTerminalPath:
-			removedSelectors[int(tp.selector)] = true
-		}
-	}
-	for _, path := range fieldMask.GetPaths() {
-		if !removedSelectors[int(path.Selector())] {
-			result.Paths = append(result.Paths, path)
-		}
-	}
-
-	if len(result.Paths) == 0 {
-		return nil
-	}
-	return result
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) SubtractRaw(other gotenobject.FieldMask) gotenobject.FieldMask {
-	return fieldMask.Subtract(other.(*Bundle_DataAllowance_FieldMask))
-}
-
-// FilterInputFields generates copy of field paths with output_only field paths removed
-func (fieldMask *Bundle_DataAllowance_FieldMask) FilterInputFields() *Bundle_DataAllowance_FieldMask {
-	result := &Bundle_DataAllowance_FieldMask{}
-	result.Paths = append(result.Paths, fieldMask.Paths...)
-	return result
-}
-
-// ToFieldMask is used for proto conversions
-func (fieldMask *Bundle_DataAllowance_FieldMask) ToProtoFieldMask() *googlefieldmaskpb.FieldMask {
-	protoFieldMask := &googlefieldmaskpb.FieldMask{}
-	for _, path := range fieldMask.Paths {
-		protoFieldMask.Paths = append(protoFieldMask.Paths, path.String())
-	}
-	return protoFieldMask
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) FromProtoFieldMask(protoFieldMask *googlefieldmaskpb.FieldMask) error {
-	if fieldMask == nil {
-		return status.Error(codes.Internal, "target field mask is nil")
-	}
-	fieldMask.Paths = make([]BundleDataAllowance_FieldPath, 0, len(protoFieldMask.Paths))
-	for _, strPath := range protoFieldMask.Paths {
-		path, err := ParseBundleDataAllowance_FieldPath(strPath)
-		if gotenobject.IsReservedFieldPath(err) {
-			continue
-		}
-		if err != nil {
-			return err
-		}
-		fieldMask.Paths = append(fieldMask.Paths, path)
-	}
-	return nil
-}
-
-// implement methods required by customType
-func (fieldMask Bundle_DataAllowance_FieldMask) Marshal() ([]byte, error) {
-	protoFieldMask := fieldMask.ToProtoFieldMask()
-	return proto.Marshal(protoFieldMask)
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) Unmarshal(data []byte) error {
-	protoFieldMask := &googlefieldmaskpb.FieldMask{}
-	if err := proto.Unmarshal(data, protoFieldMask); err != nil {
-		return err
-	}
-	if err := fieldMask.FromProtoFieldMask(protoFieldMask); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) Size() int {
-	return proto.Size(fieldMask.ToProtoFieldMask())
-}
-
-func (fieldMask Bundle_DataAllowance_FieldMask) MarshalJSON() ([]byte, error) {
-	return json.Marshal(fieldMask.ToProtoFieldMask())
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) UnmarshalJSON(data []byte) error {
-	protoFieldMask := &googlefieldmaskpb.FieldMask{}
-	if err := json.Unmarshal(data, protoFieldMask); err != nil {
-		return err
-	}
-	if err := fieldMask.FromProtoFieldMask(protoFieldMask); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) AppendPath(path BundleDataAllowance_FieldPath) {
-	fieldMask.Paths = append(fieldMask.Paths, path)
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) AppendRawPath(path gotenobject.FieldPath) {
-	fieldMask.Paths = append(fieldMask.Paths, path.(BundleDataAllowance_FieldPath))
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) GetPaths() []BundleDataAllowance_FieldPath {
-	if fieldMask == nil {
-		return nil
-	}
-	return fieldMask.Paths
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) GetRawPaths() []gotenobject.FieldPath {
-	if fieldMask == nil {
-		return nil
-	}
-	rawPaths := make([]gotenobject.FieldPath, 0, len(fieldMask.Paths))
-	for _, path := range fieldMask.Paths {
-		rawPaths = append(rawPaths, path)
-	}
-	return rawPaths
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) SetFromCliFlag(raw string) error {
-	path, err := ParseBundleDataAllowance_FieldPath(raw)
-	if err != nil {
-		return err
-	}
-	fieldMask.Paths = append(fieldMask.Paths, path)
-	return nil
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) Set(target, source *Bundle_DataAllowance) {
-	for _, path := range fieldMask.Paths {
-		val, _ := path.GetSingle(source)
-		// if val is nil, then field does not exist in source, skip
-		// otherwise, process (can still reflect.ValueOf(val).IsNil!)
-		if val != nil {
-			path.WithIValue(val).SetTo(&target)
-		}
-	}
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) SetRaw(target, source gotenobject.GotenObjectExt) {
-	fieldMask.Set(target.(*Bundle_DataAllowance), source.(*Bundle_DataAllowance))
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) Project(source *Bundle_DataAllowance) *Bundle_DataAllowance {
-	if source == nil {
-		return nil
-	}
-	if fieldMask == nil {
-		return source
-	}
-	result := &Bundle_DataAllowance{}
-
-	for _, p := range fieldMask.Paths {
-		switch tp := p.(type) {
-		case *BundleDataAllowance_FieldTerminalPath:
-			switch tp.selector {
-			case BundleDataAllowance_FieldPathSelectorBytes:
-				if source, ok := source.Limit.(*Bundle_DataAllowance_Bytes); ok {
-					result.Limit = &Bundle_DataAllowance_Bytes{
-						Bytes: source.Bytes,
-					}
-				}
-			case BundleDataAllowance_FieldPathSelectorUnlimited:
-				if source, ok := source.Limit.(*Bundle_DataAllowance_Unlimited); ok {
-					result.Limit = &Bundle_DataAllowance_Unlimited{
-						Unlimited: source.Unlimited,
-					}
-				}
-			}
-		}
-	}
-	return result
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) ProjectRaw(source gotenobject.GotenObjectExt) gotenobject.GotenObjectExt {
-	return fieldMask.Project(source.(*Bundle_DataAllowance))
-}
-
-func (fieldMask *Bundle_DataAllowance_FieldMask) PathsCount() int {
 	if fieldMask == nil {
 		return 0
 	}
