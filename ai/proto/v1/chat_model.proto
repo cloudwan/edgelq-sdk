@@ -2,7 +2,6 @@ syntax = "proto3";
 
 package ntt.ai.v1;
 
-import "edgelq-sdk/ai/proto/v1/common.proto";
 import "google/api/resource.proto";
 import "google/type/money.proto";
 import "goten-sdk/types/meta.proto";
@@ -54,8 +53,6 @@ message ChatModel {
   // and can be continued by selecting a non-retired model.
   bool retired = 10;
 
-  ReasoningConfig reasoning = 11;
-
   message OpenAICompatible {
     string api_key = 1;
 
@@ -68,16 +65,19 @@ message ChatModel {
     // Optional: OpenAI organization ID
     string organization = 4;
 
+    // Optional: Azure-specific endpoint (e.g.,
+    // https://myresource.openai.azure.com)
+    string azure_endpoint = 5;
+
+    // Optional: Azure API version (e.g., "2024-06-01")
+    string azure_api_version = 6;
+
     // Maximum output tokens
     int32 max_output_tokens = 7;
 
     // Optional: route requests through proxies to an OpenAI-compatible endpoint
     // reachable from this device.
     string device = 8;
-
-    reserved 5, 6;
-
-    reserved "azure_endpoint", "azure_api_version";
   }
 
   message Anthropic {
@@ -151,22 +151,6 @@ message ChatModel {
 
     // Cost for output tokens per 1M tokens.
     google.type.Money output_per_million = 5;
-  }
-
-  // Reasoning configuration for this deployment.
-  message ReasoningConfig {
-    bool disabled = 1;
-
-    ReasoningLevel default_level = 2;
-
-    repeated ReasoningLevel supported_levels = 3;
-
-    // When true, the model rejects replayed thinking blocks with an error if
-    // the request prefix (such as tool definitions) changes between turns, so
-    // prior thinking blocks are stripped across tools_hash mismatches. When
-    // false, same-provider thinking blocks are replayed across tool and model
-    // changes and the provider handles any mismatch server-side.
-    bool require_prefix_match = 4;
   }
 
   reserved 3;

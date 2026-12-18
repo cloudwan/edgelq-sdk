@@ -11,6 +11,7 @@ import (
 // proto imports
 import (
 	capability_template_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/capability_template"
+	chat_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/chat"
 	chat_model_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/chat_model"
 	connector_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/connector"
 	connector_user_token_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/connector_user_token"
@@ -62,6 +63,7 @@ var (
 type AIClient interface {
 	capability_template_client.CapabilityTemplateServiceClient
 	chat_model_client.ChatModelServiceClient
+	chat_client.ChatServiceClient
 	connector_client.ConnectorServiceClient
 	connector_user_token_client.ConnectorUserTokenServiceClient
 	conversation_feedback_client.ConversationFeedbackServiceClient
@@ -76,6 +78,7 @@ type AIClient interface {
 type aiClient struct {
 	capability_template_client.CapabilityTemplateServiceClient
 	chat_model_client.ChatModelServiceClient
+	chat_client.ChatServiceClient
 	connector_client.ConnectorServiceClient
 	connector_user_token_client.ConnectorUserTokenServiceClient
 	conversation_feedback_client.ConversationFeedbackServiceClient
@@ -91,6 +94,7 @@ func NewAIClient(cc grpc.ClientConnInterface) AIClient {
 	return &aiClient{
 		CapabilityTemplateServiceClient:   capability_template_client.NewCapabilityTemplateServiceClient(cc),
 		ChatModelServiceClient:            chat_model_client.NewChatModelServiceClient(cc),
+		ChatServiceClient:                 chat_client.NewChatServiceClient(cc),
 		ConnectorServiceClient:            connector_client.NewConnectorServiceClient(cc),
 		ConnectorUserTokenServiceClient:   connector_user_token_client.NewConnectorUserTokenServiceClient(cc),
 		ConversationFeedbackServiceClient: conversation_feedback_client.NewConversationFeedbackServiceClient(cc),

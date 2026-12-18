@@ -11,8 +11,6 @@ import (
 
 // proto imports
 import (
-	common_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/common"
-	connector "github.com/cloudwan/edgelq-sdk/ai/resources/v1/connector"
 	api "github.com/cloudwan/edgelq-sdk/common/api"
 	devices_device "github.com/cloudwan/edgelq-sdk/devices/resources/v1/device"
 	devices_project "github.com/cloudwan/edgelq-sdk/devices/resources/v1/project"
@@ -48,8 +46,6 @@ var (
 
 // make sure we're using proto imports
 var (
-	_ = &common_client.Message{}
-	_ = &connector.Connector{}
 	_ = &api.HealthCheckSpec{}
 	_ = &devices_device.Device{}
 	_ = &devices_project.Project{}
@@ -282,10 +278,6 @@ func (b *filterCndBuilder) Cost() *filterCndBuilderCost {
 
 func (b *filterCndBuilder) Retired() *filterCndBuilderRetired {
 	return &filterCndBuilderRetired{builder: b.builder}
-}
-
-func (b *filterCndBuilder) Reasoning() *filterCndBuilderReasoning {
-	return &filterCndBuilderReasoning{builder: b.builder}
 }
 
 type filterCndBuilderName struct {
@@ -2884,6 +2876,14 @@ func (b *filterCndBuilderOpenaiCompatible) Organization() *filterCndBuilderOpena
 	return &filterCndBuilderOpenaiCompatibleOrganization{builder: b.builder}
 }
 
+func (b *filterCndBuilderOpenaiCompatible) AzureEndpoint() *filterCndBuilderOpenaiCompatibleAzureEndpoint {
+	return &filterCndBuilderOpenaiCompatibleAzureEndpoint{builder: b.builder}
+}
+
+func (b *filterCndBuilderOpenaiCompatible) AzureApiVersion() *filterCndBuilderOpenaiCompatibleAzureApiVersion {
+	return &filterCndBuilderOpenaiCompatibleAzureApiVersion{builder: b.builder}
+}
+
 func (b *filterCndBuilderOpenaiCompatible) MaxOutputTokens() *filterCndBuilderOpenaiCompatibleMaxOutputTokens {
 	return &filterCndBuilderOpenaiCompatibleMaxOutputTokens{builder: b.builder}
 }
@@ -3125,6 +3125,124 @@ func (b *filterCndBuilderOpenaiCompatibleOrganization) compare(op gotenfilter.Co
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                 op,
 		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().OpenaiCompatible().Organization().WithValue(value),
+	})
+}
+
+type filterCndBuilderOpenaiCompatibleAzureEndpoint struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureEndpoint) Eq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureEndpoint) Neq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureEndpoint) Gt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureEndpoint) Gte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureEndpoint) Lt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureEndpoint) Lte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureEndpoint) In(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().OpenaiCompatible().AzureEndpoint().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureEndpoint) NotIn(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().OpenaiCompatible().AzureEndpoint().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureEndpoint) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewChatModelFieldPathBuilder().OpenaiCompatible().AzureEndpoint().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureEndpoint) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewChatModelFieldPathBuilder().OpenaiCompatible().AzureEndpoint().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureEndpoint) compare(op gotenfilter.CompareOperator, value string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                 op,
+		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().OpenaiCompatible().AzureEndpoint().WithValue(value),
+	})
+}
+
+type filterCndBuilderOpenaiCompatibleAzureApiVersion struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureApiVersion) Eq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureApiVersion) Neq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureApiVersion) Gt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureApiVersion) Gte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureApiVersion) Lt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureApiVersion) Lte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureApiVersion) In(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().OpenaiCompatible().AzureApiVersion().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureApiVersion) NotIn(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().OpenaiCompatible().AzureApiVersion().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureApiVersion) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewChatModelFieldPathBuilder().OpenaiCompatible().AzureApiVersion().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureApiVersion) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewChatModelFieldPathBuilder().OpenaiCompatible().AzureApiVersion().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderOpenaiCompatibleAzureApiVersion) compare(op gotenfilter.CompareOperator, value string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                 op,
+		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().OpenaiCompatible().AzureApiVersion().WithValue(value),
 	})
 }
 
@@ -4357,350 +4475,5 @@ func (b *filterCndBuilderRetired) compare(op gotenfilter.CompareOperator, value 
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                 op,
 		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Retired().WithValue(value),
-	})
-}
-
-type filterCndBuilderReasoning struct {
-	builder *FilterBuilder
-}
-
-func (b *filterCndBuilderReasoning) Eq(value *ChatModel_ReasoningConfig) *FilterBuilder {
-	return b.compare(gotenfilter.Eq, value)
-}
-
-func (b *filterCndBuilderReasoning) Neq(value *ChatModel_ReasoningConfig) *FilterBuilder {
-	return b.compare(gotenfilter.Neq, value)
-}
-
-func (b *filterCndBuilderReasoning) Gt(value *ChatModel_ReasoningConfig) *FilterBuilder {
-	return b.compare(gotenfilter.Gt, value)
-}
-
-func (b *filterCndBuilderReasoning) Gte(value *ChatModel_ReasoningConfig) *FilterBuilder {
-	return b.compare(gotenfilter.Gte, value)
-}
-
-func (b *filterCndBuilderReasoning) Lt(value *ChatModel_ReasoningConfig) *FilterBuilder {
-	return b.compare(gotenfilter.Lt, value)
-}
-
-func (b *filterCndBuilderReasoning) Lte(value *ChatModel_ReasoningConfig) *FilterBuilder {
-	return b.compare(gotenfilter.Lte, value)
-}
-
-func (b *filterCndBuilderReasoning) In(values []*ChatModel_ReasoningConfig) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Reasoning().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderReasoning) NotIn(values []*ChatModel_ReasoningConfig) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionNotIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Reasoning().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderReasoning) IsNull() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewChatModelFieldPathBuilder().Reasoning().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderReasoning) IsNan() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewChatModelFieldPathBuilder().Reasoning().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderReasoning) compare(op gotenfilter.CompareOperator, value *ChatModel_ReasoningConfig) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionCompare{
-		Operator:                 op,
-		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Reasoning().WithValue(value),
-	})
-}
-
-func (b *filterCndBuilderReasoning) Disabled() *filterCndBuilderReasoningDisabled {
-	return &filterCndBuilderReasoningDisabled{builder: b.builder}
-}
-
-func (b *filterCndBuilderReasoning) DefaultLevel() *filterCndBuilderReasoningDefaultLevel {
-	return &filterCndBuilderReasoningDefaultLevel{builder: b.builder}
-}
-
-func (b *filterCndBuilderReasoning) SupportedLevels() *filterCndBuilderReasoningSupportedLevels {
-	return &filterCndBuilderReasoningSupportedLevels{builder: b.builder}
-}
-
-func (b *filterCndBuilderReasoning) RequirePrefixMatch() *filterCndBuilderReasoningRequirePrefixMatch {
-	return &filterCndBuilderReasoningRequirePrefixMatch{builder: b.builder}
-}
-
-type filterCndBuilderReasoningDisabled struct {
-	builder *FilterBuilder
-}
-
-func (b *filterCndBuilderReasoningDisabled) Eq(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Eq, value)
-}
-
-func (b *filterCndBuilderReasoningDisabled) Neq(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Neq, value)
-}
-
-func (b *filterCndBuilderReasoningDisabled) Gt(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Gt, value)
-}
-
-func (b *filterCndBuilderReasoningDisabled) Gte(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Gte, value)
-}
-
-func (b *filterCndBuilderReasoningDisabled) Lt(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Lt, value)
-}
-
-func (b *filterCndBuilderReasoningDisabled) Lte(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Lte, value)
-}
-
-func (b *filterCndBuilderReasoningDisabled) In(values []bool) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Reasoning().Disabled().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderReasoningDisabled) NotIn(values []bool) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionNotIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Reasoning().Disabled().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderReasoningDisabled) IsNull() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewChatModelFieldPathBuilder().Reasoning().Disabled().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderReasoningDisabled) IsNan() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewChatModelFieldPathBuilder().Reasoning().Disabled().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderReasoningDisabled) compare(op gotenfilter.CompareOperator, value bool) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionCompare{
-		Operator:                 op,
-		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Reasoning().Disabled().WithValue(value),
-	})
-}
-
-type filterCndBuilderReasoningDefaultLevel struct {
-	builder *FilterBuilder
-}
-
-func (b *filterCndBuilderReasoningDefaultLevel) Eq(value common_client.ReasoningLevel) *FilterBuilder {
-	return b.compare(gotenfilter.Eq, value)
-}
-
-func (b *filterCndBuilderReasoningDefaultLevel) Neq(value common_client.ReasoningLevel) *FilterBuilder {
-	return b.compare(gotenfilter.Neq, value)
-}
-
-func (b *filterCndBuilderReasoningDefaultLevel) Gt(value common_client.ReasoningLevel) *FilterBuilder {
-	return b.compare(gotenfilter.Gt, value)
-}
-
-func (b *filterCndBuilderReasoningDefaultLevel) Gte(value common_client.ReasoningLevel) *FilterBuilder {
-	return b.compare(gotenfilter.Gte, value)
-}
-
-func (b *filterCndBuilderReasoningDefaultLevel) Lt(value common_client.ReasoningLevel) *FilterBuilder {
-	return b.compare(gotenfilter.Lt, value)
-}
-
-func (b *filterCndBuilderReasoningDefaultLevel) Lte(value common_client.ReasoningLevel) *FilterBuilder {
-	return b.compare(gotenfilter.Lte, value)
-}
-
-func (b *filterCndBuilderReasoningDefaultLevel) In(values []common_client.ReasoningLevel) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Reasoning().DefaultLevel().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderReasoningDefaultLevel) NotIn(values []common_client.ReasoningLevel) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionNotIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Reasoning().DefaultLevel().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderReasoningDefaultLevel) IsNull() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewChatModelFieldPathBuilder().Reasoning().DefaultLevel().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderReasoningDefaultLevel) IsNan() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewChatModelFieldPathBuilder().Reasoning().DefaultLevel().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderReasoningDefaultLevel) compare(op gotenfilter.CompareOperator, value common_client.ReasoningLevel) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionCompare{
-		Operator:                 op,
-		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Reasoning().DefaultLevel().WithValue(value),
-	})
-}
-
-type filterCndBuilderReasoningSupportedLevels struct {
-	builder *FilterBuilder
-}
-
-func (b *filterCndBuilderReasoningSupportedLevels) Eq(value []common_client.ReasoningLevel) *FilterBuilder {
-	return b.compare(gotenfilter.Eq, value)
-}
-
-func (b *filterCndBuilderReasoningSupportedLevels) Neq(value []common_client.ReasoningLevel) *FilterBuilder {
-	return b.compare(gotenfilter.Neq, value)
-}
-
-func (b *filterCndBuilderReasoningSupportedLevels) Gt(value []common_client.ReasoningLevel) *FilterBuilder {
-	return b.compare(gotenfilter.Gt, value)
-}
-
-func (b *filterCndBuilderReasoningSupportedLevels) Gte(value []common_client.ReasoningLevel) *FilterBuilder {
-	return b.compare(gotenfilter.Gte, value)
-}
-
-func (b *filterCndBuilderReasoningSupportedLevels) Lt(value []common_client.ReasoningLevel) *FilterBuilder {
-	return b.compare(gotenfilter.Lt, value)
-}
-
-func (b *filterCndBuilderReasoningSupportedLevels) Lte(value []common_client.ReasoningLevel) *FilterBuilder {
-	return b.compare(gotenfilter.Lte, value)
-}
-
-func (b *filterCndBuilderReasoningSupportedLevels) In(values [][]common_client.ReasoningLevel) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Reasoning().SupportedLevels().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderReasoningSupportedLevels) NotIn(values [][]common_client.ReasoningLevel) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionNotIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Reasoning().SupportedLevels().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderReasoningSupportedLevels) IsNull() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewChatModelFieldPathBuilder().Reasoning().SupportedLevels().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderReasoningSupportedLevels) IsNan() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewChatModelFieldPathBuilder().Reasoning().SupportedLevels().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderReasoningSupportedLevels) Contains(value common_client.ReasoningLevel) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionContains{
-		Type:      gotenresource.ConditionContainsTypeValue,
-		FieldPath: NewChatModelFieldPathBuilder().Reasoning().SupportedLevels().FieldPath(),
-		Value:     NewChatModelFieldPathBuilder().Reasoning().SupportedLevels().WithItemValue(value),
-	})
-}
-
-func (b *filterCndBuilderReasoningSupportedLevels) ContainsAnyOf(values []common_client.ReasoningLevel) *FilterBuilder {
-	pathSelector := NewChatModelFieldPathBuilder().Reasoning().SupportedLevels()
-	itemValues := make([]ChatModel_FieldPathArrayItemValue, 0, len(values))
-	for _, value := range values {
-		itemValues = append(itemValues, pathSelector.WithItemValue(value))
-	}
-	return b.builder.addCond(&FilterConditionContains{
-		Type:      gotenresource.ConditionContainsTypeAny,
-		FieldPath: NewChatModelFieldPathBuilder().Reasoning().SupportedLevels().FieldPath(),
-		Values:    itemValues,
-	})
-}
-
-func (b *filterCndBuilderReasoningSupportedLevels) ContainsAll(values []common_client.ReasoningLevel) *FilterBuilder {
-	pathSelector := NewChatModelFieldPathBuilder().Reasoning().SupportedLevels()
-	itemValues := make([]ChatModel_FieldPathArrayItemValue, 0, len(values))
-	for _, value := range values {
-		itemValues = append(itemValues, pathSelector.WithItemValue(value))
-	}
-	return b.builder.addCond(&FilterConditionContains{
-		Type:      gotenresource.ConditionContainsTypeAll,
-		FieldPath: NewChatModelFieldPathBuilder().Reasoning().SupportedLevels().FieldPath(),
-		Values:    itemValues,
-	})
-}
-
-func (b *filterCndBuilderReasoningSupportedLevels) compare(op gotenfilter.CompareOperator, value []common_client.ReasoningLevel) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionCompare{
-		Operator:                 op,
-		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Reasoning().SupportedLevels().WithValue(value),
-	})
-}
-
-type filterCndBuilderReasoningRequirePrefixMatch struct {
-	builder *FilterBuilder
-}
-
-func (b *filterCndBuilderReasoningRequirePrefixMatch) Eq(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Eq, value)
-}
-
-func (b *filterCndBuilderReasoningRequirePrefixMatch) Neq(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Neq, value)
-}
-
-func (b *filterCndBuilderReasoningRequirePrefixMatch) Gt(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Gt, value)
-}
-
-func (b *filterCndBuilderReasoningRequirePrefixMatch) Gte(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Gte, value)
-}
-
-func (b *filterCndBuilderReasoningRequirePrefixMatch) Lt(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Lt, value)
-}
-
-func (b *filterCndBuilderReasoningRequirePrefixMatch) Lte(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Lte, value)
-}
-
-func (b *filterCndBuilderReasoningRequirePrefixMatch) In(values []bool) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Reasoning().RequirePrefixMatch().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderReasoningRequirePrefixMatch) NotIn(values []bool) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionNotIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Reasoning().RequirePrefixMatch().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderReasoningRequirePrefixMatch) IsNull() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewChatModelFieldPathBuilder().Reasoning().RequirePrefixMatch().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderReasoningRequirePrefixMatch) IsNan() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewChatModelFieldPathBuilder().Reasoning().RequirePrefixMatch().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderReasoningRequirePrefixMatch) compare(op gotenfilter.CompareOperator, value bool) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionCompare{
-		Operator:                 op,
-		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Reasoning().RequirePrefixMatch().WithValue(value),
 	})
 }

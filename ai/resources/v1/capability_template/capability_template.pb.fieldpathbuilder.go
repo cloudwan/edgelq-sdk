@@ -893,6 +893,10 @@ func (CapabilityTemplatePathSelectorRagConfig) RetrievalLimits() CapabilityTempl
 	return CapabilityTemplatePathSelectorRagConfigRetrievalLimits{}
 }
 
+func (CapabilityTemplatePathSelectorRagConfig) UseAzureNativeRag() CapabilityTemplatePathSelectorRagConfigUseAzureNativeRag {
+	return CapabilityTemplatePathSelectorRagConfigUseAzureNativeRag{}
+}
+
 type CapabilityTemplatePathSelectorRagConfigSearchIndices struct{}
 
 func (CapabilityTemplatePathSelectorRagConfigSearchIndices) FieldPath() *CapabilityTemplate_FieldSubPath {
@@ -1113,6 +1117,23 @@ func (s CapabilityTemplatePathSelectorRagConfigRetrievalLimitsRequireCitations) 
 }
 
 func (s CapabilityTemplatePathSelectorRagConfigRetrievalLimitsRequireCitations) WithArrayOfValues(values []bool) *CapabilityTemplate_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*CapabilityTemplate_FieldSubPathArrayOfValues)
+}
+
+type CapabilityTemplatePathSelectorRagConfigUseAzureNativeRag struct{}
+
+func (CapabilityTemplatePathSelectorRagConfigUseAzureNativeRag) FieldPath() *CapabilityTemplate_FieldSubPath {
+	return &CapabilityTemplate_FieldSubPath{
+		selector: CapabilityTemplate_FieldPathSelectorRagConfig,
+		subPath:  NewRAGConfigFieldPathBuilder().UseAzureNativeRag().FieldPath(),
+	}
+}
+
+func (s CapabilityTemplatePathSelectorRagConfigUseAzureNativeRag) WithValue(value bool) *CapabilityTemplate_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*CapabilityTemplate_FieldSubPathValue)
+}
+
+func (s CapabilityTemplatePathSelectorRagConfigUseAzureNativeRag) WithArrayOfValues(values []bool) *CapabilityTemplate_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*CapabilityTemplate_FieldSubPathArrayOfValues)
 }
 
@@ -1698,6 +1719,9 @@ func (RAGConfigFieldPathBuilder) IndexingPolicy() RAGConfigPathSelectorIndexingP
 func (RAGConfigFieldPathBuilder) RetrievalLimits() RAGConfigPathSelectorRetrievalLimits {
 	return RAGConfigPathSelectorRetrievalLimits{}
 }
+func (RAGConfigFieldPathBuilder) UseAzureNativeRag() RAGConfigPathSelectorUseAzureNativeRag {
+	return RAGConfigPathSelectorUseAzureNativeRag{}
+}
 
 type RAGConfigPathSelectorSearchIndices struct{}
 
@@ -1943,6 +1967,20 @@ func (s RAGConfigPathSelectorRetrievalLimitsRequireCitations) WithValue(value bo
 
 func (s RAGConfigPathSelectorRetrievalLimitsRequireCitations) WithArrayOfValues(values []bool) *RAGConfig_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*RAGConfig_FieldSubPathArrayOfValues)
+}
+
+type RAGConfigPathSelectorUseAzureNativeRag struct{}
+
+func (RAGConfigPathSelectorUseAzureNativeRag) FieldPath() *RAGConfig_FieldTerminalPath {
+	return &RAGConfig_FieldTerminalPath{selector: RAGConfig_FieldPathSelectorUseAzureNativeRag}
+}
+
+func (s RAGConfigPathSelectorUseAzureNativeRag) WithValue(value bool) *RAGConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*RAGConfig_FieldTerminalPathValue)
+}
+
+func (s RAGConfigPathSelectorUseAzureNativeRag) WithArrayOfValues(values []bool) *RAGConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*RAGConfig_FieldTerminalPathArrayOfValues)
 }
 
 type IndexingPolicyFieldPathBuilder struct{}

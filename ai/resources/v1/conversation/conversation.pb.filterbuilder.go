@@ -306,10 +306,6 @@ func (b *filterCndBuilder) CapabilityTemplate() *filterCndBuilderCapabilityTempl
 	return &filterCndBuilderCapabilityTemplate{builder: b.builder}
 }
 
-func (b *filterCndBuilder) ResolvedSystemPrompt() *filterCndBuilderResolvedSystemPrompt {
-	return &filterCndBuilderResolvedSystemPrompt{builder: b.builder}
-}
-
 type filterCndBuilderName struct {
 	builder *FilterBuilder
 }
@@ -2885,14 +2881,6 @@ func (b *filterCndBuilderTurns) ErrorDetails() *filterCndBuilderTurnsErrorDetail
 	return &filterCndBuilderTurnsErrorDetails{builder: b.builder}
 }
 
-func (b *filterCndBuilderTurns) StopDetails() *filterCndBuilderTurnsStopDetails {
-	return &filterCndBuilderTurnsStopDetails{builder: b.builder}
-}
-
-func (b *filterCndBuilderTurns) ToolsHash() *filterCndBuilderTurnsToolsHash {
-	return &filterCndBuilderTurnsToolsHash{builder: b.builder}
-}
-
 type filterCndBuilderTurnsTurnNumber struct {
 	builder *FilterBuilder
 }
@@ -3167,12 +3155,28 @@ func (b *filterCndBuilderTurnsConfig) Model() *filterCndBuilderTurnsConfigModel 
 	return &filterCndBuilderTurnsConfigModel{builder: b.builder}
 }
 
+func (b *filterCndBuilderTurnsConfig) ModelUsed() *filterCndBuilderTurnsConfigModelUsed {
+	return &filterCndBuilderTurnsConfigModelUsed{builder: b.builder}
+}
+
+func (b *filterCndBuilderTurnsConfig) Temperature() *filterCndBuilderTurnsConfigTemperature {
+	return &filterCndBuilderTurnsConfigTemperature{builder: b.builder}
+}
+
 func (b *filterCndBuilderTurnsConfig) MaxTokens() *filterCndBuilderTurnsConfigMaxTokens {
 	return &filterCndBuilderTurnsConfigMaxTokens{builder: b.builder}
 }
 
 func (b *filterCndBuilderTurnsConfig) ReasoningLevel() *filterCndBuilderTurnsConfigReasoningLevel {
 	return &filterCndBuilderTurnsConfigReasoningLevel{builder: b.builder}
+}
+
+func (b *filterCndBuilderTurnsConfig) CapabilityTemplate() *filterCndBuilderTurnsConfigCapabilityTemplate {
+	return &filterCndBuilderTurnsConfigCapabilityTemplate{builder: b.builder}
+}
+
+func (b *filterCndBuilderTurnsConfig) Connectors() *filterCndBuilderTurnsConfigConnectors {
+	return &filterCndBuilderTurnsConfigConnectors{builder: b.builder}
 }
 
 type filterCndBuilderTurnsConfigModel struct {
@@ -3231,6 +3235,124 @@ func (b *filterCndBuilderTurnsConfigModel) compare(op gotenfilter.CompareOperato
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                    op,
 		Conversation_FieldPathValue: NewConversationFieldPathBuilder().Turns().Config().Model().WithValue(value),
+	})
+}
+
+type filterCndBuilderTurnsConfigModelUsed struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderTurnsConfigModelUsed) Eq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderTurnsConfigModelUsed) Neq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderTurnsConfigModelUsed) Gt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderTurnsConfigModelUsed) Gte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderTurnsConfigModelUsed) Lt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderTurnsConfigModelUsed) Lte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderTurnsConfigModelUsed) In(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().Turns().Config().ModelUsed().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigModelUsed) NotIn(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().Turns().Config().ModelUsed().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigModelUsed) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewConversationFieldPathBuilder().Turns().Config().ModelUsed().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigModelUsed) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewConversationFieldPathBuilder().Turns().Config().ModelUsed().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigModelUsed) compare(op gotenfilter.CompareOperator, value string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                    op,
+		Conversation_FieldPathValue: NewConversationFieldPathBuilder().Turns().Config().ModelUsed().WithValue(value),
+	})
+}
+
+type filterCndBuilderTurnsConfigTemperature struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderTurnsConfigTemperature) Eq(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderTurnsConfigTemperature) Neq(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderTurnsConfigTemperature) Gt(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderTurnsConfigTemperature) Gte(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderTurnsConfigTemperature) Lt(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderTurnsConfigTemperature) Lte(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderTurnsConfigTemperature) In(values []float32) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().Turns().Config().Temperature().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigTemperature) NotIn(values []float32) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().Turns().Config().Temperature().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigTemperature) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewConversationFieldPathBuilder().Turns().Config().Temperature().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigTemperature) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewConversationFieldPathBuilder().Turns().Config().Temperature().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigTemperature) compare(op gotenfilter.CompareOperator, value float32) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                    op,
+		Conversation_FieldPathValue: NewConversationFieldPathBuilder().Turns().Config().Temperature().WithValue(value),
 	})
 }
 
@@ -3349,6 +3471,124 @@ func (b *filterCndBuilderTurnsConfigReasoningLevel) compare(op gotenfilter.Compa
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                    op,
 		Conversation_FieldPathValue: NewConversationFieldPathBuilder().Turns().Config().ReasoningLevel().WithValue(value),
+	})
+}
+
+type filterCndBuilderTurnsConfigCapabilityTemplate struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderTurnsConfigCapabilityTemplate) Eq(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderTurnsConfigCapabilityTemplate) Neq(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderTurnsConfigCapabilityTemplate) Gt(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderTurnsConfigCapabilityTemplate) Gte(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderTurnsConfigCapabilityTemplate) Lt(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderTurnsConfigCapabilityTemplate) Lte(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderTurnsConfigCapabilityTemplate) In(values []*capability_template.Name) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().Turns().Config().CapabilityTemplate().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigCapabilityTemplate) NotIn(values []*capability_template.Name) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().Turns().Config().CapabilityTemplate().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigCapabilityTemplate) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewConversationFieldPathBuilder().Turns().Config().CapabilityTemplate().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigCapabilityTemplate) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewConversationFieldPathBuilder().Turns().Config().CapabilityTemplate().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigCapabilityTemplate) compare(op gotenfilter.CompareOperator, value *capability_template.Name) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                    op,
+		Conversation_FieldPathValue: NewConversationFieldPathBuilder().Turns().Config().CapabilityTemplate().WithValue(value),
+	})
+}
+
+type filterCndBuilderTurnsConfigConnectors struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderTurnsConfigConnectors) Eq(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderTurnsConfigConnectors) Neq(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderTurnsConfigConnectors) Gt(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderTurnsConfigConnectors) Gte(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderTurnsConfigConnectors) Lt(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderTurnsConfigConnectors) Lte(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderTurnsConfigConnectors) In(values []*common_client.ConnectorsList) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().Turns().Config().Connectors().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigConnectors) NotIn(values []*common_client.ConnectorsList) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().Turns().Config().Connectors().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigConnectors) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewConversationFieldPathBuilder().Turns().Config().Connectors().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigConnectors) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewConversationFieldPathBuilder().Turns().Config().Connectors().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderTurnsConfigConnectors) compare(op gotenfilter.CompareOperator, value *common_client.ConnectorsList) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                    op,
+		Conversation_FieldPathValue: NewConversationFieldPathBuilder().Turns().Config().Connectors().WithValue(value),
 	})
 }
 
@@ -4026,124 +4266,6 @@ func (b *filterCndBuilderTurnsErrorDetails) compare(op gotenfilter.CompareOperat
 	})
 }
 
-type filterCndBuilderTurnsStopDetails struct {
-	builder *FilterBuilder
-}
-
-func (b *filterCndBuilderTurnsStopDetails) Eq(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Eq, value)
-}
-
-func (b *filterCndBuilderTurnsStopDetails) Neq(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Neq, value)
-}
-
-func (b *filterCndBuilderTurnsStopDetails) Gt(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Gt, value)
-}
-
-func (b *filterCndBuilderTurnsStopDetails) Gte(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Gte, value)
-}
-
-func (b *filterCndBuilderTurnsStopDetails) Lt(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Lt, value)
-}
-
-func (b *filterCndBuilderTurnsStopDetails) Lte(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Lte, value)
-}
-
-func (b *filterCndBuilderTurnsStopDetails) In(values []*common_client.StopDetails) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIn{
-		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().Turns().StopDetails().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderTurnsStopDetails) NotIn(values []*common_client.StopDetails) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionNotIn{
-		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().Turns().StopDetails().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderTurnsStopDetails) IsNull() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewConversationFieldPathBuilder().Turns().StopDetails().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderTurnsStopDetails) IsNan() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewConversationFieldPathBuilder().Turns().StopDetails().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderTurnsStopDetails) compare(op gotenfilter.CompareOperator, value *common_client.StopDetails) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionCompare{
-		Operator:                    op,
-		Conversation_FieldPathValue: NewConversationFieldPathBuilder().Turns().StopDetails().WithValue(value),
-	})
-}
-
-type filterCndBuilderTurnsToolsHash struct {
-	builder *FilterBuilder
-}
-
-func (b *filterCndBuilderTurnsToolsHash) Eq(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Eq, value)
-}
-
-func (b *filterCndBuilderTurnsToolsHash) Neq(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Neq, value)
-}
-
-func (b *filterCndBuilderTurnsToolsHash) Gt(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Gt, value)
-}
-
-func (b *filterCndBuilderTurnsToolsHash) Gte(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Gte, value)
-}
-
-func (b *filterCndBuilderTurnsToolsHash) Lt(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Lt, value)
-}
-
-func (b *filterCndBuilderTurnsToolsHash) Lte(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Lte, value)
-}
-
-func (b *filterCndBuilderTurnsToolsHash) In(values []string) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIn{
-		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().Turns().ToolsHash().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderTurnsToolsHash) NotIn(values []string) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionNotIn{
-		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().Turns().ToolsHash().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderTurnsToolsHash) IsNull() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewConversationFieldPathBuilder().Turns().ToolsHash().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderTurnsToolsHash) IsNan() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewConversationFieldPathBuilder().Turns().ToolsHash().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderTurnsToolsHash) compare(op gotenfilter.CompareOperator, value string) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionCompare{
-		Operator:                    op,
-		Conversation_FieldPathValue: NewConversationFieldPathBuilder().Turns().ToolsHash().WithValue(value),
-	})
-}
-
 type filterCndBuilderUsageByModel struct {
 	builder *FilterBuilder
 }
@@ -4398,14 +4520,6 @@ func (b *filterCndBuilderFailedTurns) ReplacedTurnNumber() *filterCndBuilderFail
 
 func (b *filterCndBuilderFailedTurns) ErrorDetails() *filterCndBuilderFailedTurnsErrorDetails {
 	return &filterCndBuilderFailedTurnsErrorDetails{builder: b.builder}
-}
-
-func (b *filterCndBuilderFailedTurns) StopDetails() *filterCndBuilderFailedTurnsStopDetails {
-	return &filterCndBuilderFailedTurnsStopDetails{builder: b.builder}
-}
-
-func (b *filterCndBuilderFailedTurns) ToolsHash() *filterCndBuilderFailedTurnsToolsHash {
-	return &filterCndBuilderFailedTurnsToolsHash{builder: b.builder}
 }
 
 type filterCndBuilderFailedTurnsTurnNumber struct {
@@ -4682,12 +4796,28 @@ func (b *filterCndBuilderFailedTurnsConfig) Model() *filterCndBuilderFailedTurns
 	return &filterCndBuilderFailedTurnsConfigModel{builder: b.builder}
 }
 
+func (b *filterCndBuilderFailedTurnsConfig) ModelUsed() *filterCndBuilderFailedTurnsConfigModelUsed {
+	return &filterCndBuilderFailedTurnsConfigModelUsed{builder: b.builder}
+}
+
+func (b *filterCndBuilderFailedTurnsConfig) Temperature() *filterCndBuilderFailedTurnsConfigTemperature {
+	return &filterCndBuilderFailedTurnsConfigTemperature{builder: b.builder}
+}
+
 func (b *filterCndBuilderFailedTurnsConfig) MaxTokens() *filterCndBuilderFailedTurnsConfigMaxTokens {
 	return &filterCndBuilderFailedTurnsConfigMaxTokens{builder: b.builder}
 }
 
 func (b *filterCndBuilderFailedTurnsConfig) ReasoningLevel() *filterCndBuilderFailedTurnsConfigReasoningLevel {
 	return &filterCndBuilderFailedTurnsConfigReasoningLevel{builder: b.builder}
+}
+
+func (b *filterCndBuilderFailedTurnsConfig) CapabilityTemplate() *filterCndBuilderFailedTurnsConfigCapabilityTemplate {
+	return &filterCndBuilderFailedTurnsConfigCapabilityTemplate{builder: b.builder}
+}
+
+func (b *filterCndBuilderFailedTurnsConfig) Connectors() *filterCndBuilderFailedTurnsConfigConnectors {
+	return &filterCndBuilderFailedTurnsConfigConnectors{builder: b.builder}
 }
 
 type filterCndBuilderFailedTurnsConfigModel struct {
@@ -4746,6 +4876,124 @@ func (b *filterCndBuilderFailedTurnsConfigModel) compare(op gotenfilter.CompareO
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                    op,
 		Conversation_FieldPathValue: NewConversationFieldPathBuilder().FailedTurns().Config().Model().WithValue(value),
+	})
+}
+
+type filterCndBuilderFailedTurnsConfigModelUsed struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderFailedTurnsConfigModelUsed) Eq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigModelUsed) Neq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigModelUsed) Gt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigModelUsed) Gte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigModelUsed) Lt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigModelUsed) Lte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigModelUsed) In(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().FailedTurns().Config().ModelUsed().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigModelUsed) NotIn(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().FailedTurns().Config().ModelUsed().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigModelUsed) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewConversationFieldPathBuilder().FailedTurns().Config().ModelUsed().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigModelUsed) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewConversationFieldPathBuilder().FailedTurns().Config().ModelUsed().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigModelUsed) compare(op gotenfilter.CompareOperator, value string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                    op,
+		Conversation_FieldPathValue: NewConversationFieldPathBuilder().FailedTurns().Config().ModelUsed().WithValue(value),
+	})
+}
+
+type filterCndBuilderFailedTurnsConfigTemperature struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderFailedTurnsConfigTemperature) Eq(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigTemperature) Neq(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigTemperature) Gt(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigTemperature) Gte(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigTemperature) Lt(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigTemperature) Lte(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigTemperature) In(values []float32) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().FailedTurns().Config().Temperature().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigTemperature) NotIn(values []float32) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().FailedTurns().Config().Temperature().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigTemperature) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewConversationFieldPathBuilder().FailedTurns().Config().Temperature().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigTemperature) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewConversationFieldPathBuilder().FailedTurns().Config().Temperature().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigTemperature) compare(op gotenfilter.CompareOperator, value float32) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                    op,
+		Conversation_FieldPathValue: NewConversationFieldPathBuilder().FailedTurns().Config().Temperature().WithValue(value),
 	})
 }
 
@@ -4864,6 +5112,124 @@ func (b *filterCndBuilderFailedTurnsConfigReasoningLevel) compare(op gotenfilter
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                    op,
 		Conversation_FieldPathValue: NewConversationFieldPathBuilder().FailedTurns().Config().ReasoningLevel().WithValue(value),
+	})
+}
+
+type filterCndBuilderFailedTurnsConfigCapabilityTemplate struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderFailedTurnsConfigCapabilityTemplate) Eq(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigCapabilityTemplate) Neq(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigCapabilityTemplate) Gt(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigCapabilityTemplate) Gte(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigCapabilityTemplate) Lt(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigCapabilityTemplate) Lte(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigCapabilityTemplate) In(values []*capability_template.Name) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().FailedTurns().Config().CapabilityTemplate().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigCapabilityTemplate) NotIn(values []*capability_template.Name) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().FailedTurns().Config().CapabilityTemplate().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigCapabilityTemplate) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewConversationFieldPathBuilder().FailedTurns().Config().CapabilityTemplate().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigCapabilityTemplate) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewConversationFieldPathBuilder().FailedTurns().Config().CapabilityTemplate().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigCapabilityTemplate) compare(op gotenfilter.CompareOperator, value *capability_template.Name) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                    op,
+		Conversation_FieldPathValue: NewConversationFieldPathBuilder().FailedTurns().Config().CapabilityTemplate().WithValue(value),
+	})
+}
+
+type filterCndBuilderFailedTurnsConfigConnectors struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderFailedTurnsConfigConnectors) Eq(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigConnectors) Neq(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigConnectors) Gt(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigConnectors) Gte(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigConnectors) Lt(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigConnectors) Lte(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderFailedTurnsConfigConnectors) In(values []*common_client.ConnectorsList) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().FailedTurns().Config().Connectors().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigConnectors) NotIn(values []*common_client.ConnectorsList) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().FailedTurns().Config().Connectors().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigConnectors) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewConversationFieldPathBuilder().FailedTurns().Config().Connectors().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigConnectors) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewConversationFieldPathBuilder().FailedTurns().Config().Connectors().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderFailedTurnsConfigConnectors) compare(op gotenfilter.CompareOperator, value *common_client.ConnectorsList) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                    op,
+		Conversation_FieldPathValue: NewConversationFieldPathBuilder().FailedTurns().Config().Connectors().WithValue(value),
 	})
 }
 
@@ -5541,124 +5907,6 @@ func (b *filterCndBuilderFailedTurnsErrorDetails) compare(op gotenfilter.Compare
 	})
 }
 
-type filterCndBuilderFailedTurnsStopDetails struct {
-	builder *FilterBuilder
-}
-
-func (b *filterCndBuilderFailedTurnsStopDetails) Eq(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Eq, value)
-}
-
-func (b *filterCndBuilderFailedTurnsStopDetails) Neq(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Neq, value)
-}
-
-func (b *filterCndBuilderFailedTurnsStopDetails) Gt(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Gt, value)
-}
-
-func (b *filterCndBuilderFailedTurnsStopDetails) Gte(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Gte, value)
-}
-
-func (b *filterCndBuilderFailedTurnsStopDetails) Lt(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Lt, value)
-}
-
-func (b *filterCndBuilderFailedTurnsStopDetails) Lte(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Lte, value)
-}
-
-func (b *filterCndBuilderFailedTurnsStopDetails) In(values []*common_client.StopDetails) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIn{
-		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().FailedTurns().StopDetails().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderFailedTurnsStopDetails) NotIn(values []*common_client.StopDetails) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionNotIn{
-		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().FailedTurns().StopDetails().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderFailedTurnsStopDetails) IsNull() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewConversationFieldPathBuilder().FailedTurns().StopDetails().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderFailedTurnsStopDetails) IsNan() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewConversationFieldPathBuilder().FailedTurns().StopDetails().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderFailedTurnsStopDetails) compare(op gotenfilter.CompareOperator, value *common_client.StopDetails) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionCompare{
-		Operator:                    op,
-		Conversation_FieldPathValue: NewConversationFieldPathBuilder().FailedTurns().StopDetails().WithValue(value),
-	})
-}
-
-type filterCndBuilderFailedTurnsToolsHash struct {
-	builder *FilterBuilder
-}
-
-func (b *filterCndBuilderFailedTurnsToolsHash) Eq(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Eq, value)
-}
-
-func (b *filterCndBuilderFailedTurnsToolsHash) Neq(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Neq, value)
-}
-
-func (b *filterCndBuilderFailedTurnsToolsHash) Gt(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Gt, value)
-}
-
-func (b *filterCndBuilderFailedTurnsToolsHash) Gte(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Gte, value)
-}
-
-func (b *filterCndBuilderFailedTurnsToolsHash) Lt(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Lt, value)
-}
-
-func (b *filterCndBuilderFailedTurnsToolsHash) Lte(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Lte, value)
-}
-
-func (b *filterCndBuilderFailedTurnsToolsHash) In(values []string) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIn{
-		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().FailedTurns().ToolsHash().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderFailedTurnsToolsHash) NotIn(values []string) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionNotIn{
-		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().FailedTurns().ToolsHash().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderFailedTurnsToolsHash) IsNull() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewConversationFieldPathBuilder().FailedTurns().ToolsHash().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderFailedTurnsToolsHash) IsNan() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewConversationFieldPathBuilder().FailedTurns().ToolsHash().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderFailedTurnsToolsHash) compare(op gotenfilter.CompareOperator, value string) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionCompare{
-		Operator:                    op,
-		Conversation_FieldPathValue: NewConversationFieldPathBuilder().FailedTurns().ToolsHash().WithValue(value),
-	})
-}
-
 type filterCndBuilderReplacedTurnGroups struct {
 	builder *FilterBuilder
 }
@@ -6023,14 +6271,6 @@ func (b *filterCndBuilderReplacedTurnGroupsTurns) ErrorDetails() *filterCndBuild
 	return &filterCndBuilderReplacedTurnGroupsTurnsErrorDetails{builder: b.builder}
 }
 
-func (b *filterCndBuilderReplacedTurnGroupsTurns) StopDetails() *filterCndBuilderReplacedTurnGroupsTurnsStopDetails {
-	return &filterCndBuilderReplacedTurnGroupsTurnsStopDetails{builder: b.builder}
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurns) ToolsHash() *filterCndBuilderReplacedTurnGroupsTurnsToolsHash {
-	return &filterCndBuilderReplacedTurnGroupsTurnsToolsHash{builder: b.builder}
-}
-
 type filterCndBuilderReplacedTurnGroupsTurnsTurnNumber struct {
 	builder *FilterBuilder
 }
@@ -6305,12 +6545,28 @@ func (b *filterCndBuilderReplacedTurnGroupsTurnsConfig) Model() *filterCndBuilde
 	return &filterCndBuilderReplacedTurnGroupsTurnsConfigModel{builder: b.builder}
 }
 
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfig) ModelUsed() *filterCndBuilderReplacedTurnGroupsTurnsConfigModelUsed {
+	return &filterCndBuilderReplacedTurnGroupsTurnsConfigModelUsed{builder: b.builder}
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfig) Temperature() *filterCndBuilderReplacedTurnGroupsTurnsConfigTemperature {
+	return &filterCndBuilderReplacedTurnGroupsTurnsConfigTemperature{builder: b.builder}
+}
+
 func (b *filterCndBuilderReplacedTurnGroupsTurnsConfig) MaxTokens() *filterCndBuilderReplacedTurnGroupsTurnsConfigMaxTokens {
 	return &filterCndBuilderReplacedTurnGroupsTurnsConfigMaxTokens{builder: b.builder}
 }
 
 func (b *filterCndBuilderReplacedTurnGroupsTurnsConfig) ReasoningLevel() *filterCndBuilderReplacedTurnGroupsTurnsConfigReasoningLevel {
 	return &filterCndBuilderReplacedTurnGroupsTurnsConfigReasoningLevel{builder: b.builder}
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfig) CapabilityTemplate() *filterCndBuilderReplacedTurnGroupsTurnsConfigCapabilityTemplate {
+	return &filterCndBuilderReplacedTurnGroupsTurnsConfigCapabilityTemplate{builder: b.builder}
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfig) Connectors() *filterCndBuilderReplacedTurnGroupsTurnsConfigConnectors {
+	return &filterCndBuilderReplacedTurnGroupsTurnsConfigConnectors{builder: b.builder}
 }
 
 type filterCndBuilderReplacedTurnGroupsTurnsConfigModel struct {
@@ -6369,6 +6625,124 @@ func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigModel) compare(op gotenfil
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                    op,
 		Conversation_FieldPathValue: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().Model().WithValue(value),
+	})
+}
+
+type filterCndBuilderReplacedTurnGroupsTurnsConfigModelUsed struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigModelUsed) Eq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigModelUsed) Neq(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigModelUsed) Gt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigModelUsed) Gte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigModelUsed) Lt(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigModelUsed) Lte(value string) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigModelUsed) In(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().ModelUsed().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigModelUsed) NotIn(values []string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().ModelUsed().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigModelUsed) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().ModelUsed().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigModelUsed) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().ModelUsed().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigModelUsed) compare(op gotenfilter.CompareOperator, value string) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                    op,
+		Conversation_FieldPathValue: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().ModelUsed().WithValue(value),
+	})
+}
+
+type filterCndBuilderReplacedTurnGroupsTurnsConfigTemperature struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigTemperature) Eq(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigTemperature) Neq(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigTemperature) Gt(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigTemperature) Gte(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigTemperature) Lt(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigTemperature) Lte(value float32) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigTemperature) In(values []float32) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().Temperature().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigTemperature) NotIn(values []float32) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().Temperature().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigTemperature) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().Temperature().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigTemperature) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().Temperature().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigTemperature) compare(op gotenfilter.CompareOperator, value float32) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                    op,
+		Conversation_FieldPathValue: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().Temperature().WithValue(value),
 	})
 }
 
@@ -6487,6 +6861,124 @@ func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigReasoningLevel) compare(op
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                    op,
 		Conversation_FieldPathValue: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().ReasoningLevel().WithValue(value),
+	})
+}
+
+type filterCndBuilderReplacedTurnGroupsTurnsConfigCapabilityTemplate struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigCapabilityTemplate) Eq(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigCapabilityTemplate) Neq(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigCapabilityTemplate) Gt(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigCapabilityTemplate) Gte(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigCapabilityTemplate) Lt(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigCapabilityTemplate) Lte(value *capability_template.Name) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigCapabilityTemplate) In(values []*capability_template.Name) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().CapabilityTemplate().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigCapabilityTemplate) NotIn(values []*capability_template.Name) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().CapabilityTemplate().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigCapabilityTemplate) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().CapabilityTemplate().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigCapabilityTemplate) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().CapabilityTemplate().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigCapabilityTemplate) compare(op gotenfilter.CompareOperator, value *capability_template.Name) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                    op,
+		Conversation_FieldPathValue: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().CapabilityTemplate().WithValue(value),
+	})
+}
+
+type filterCndBuilderReplacedTurnGroupsTurnsConfigConnectors struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigConnectors) Eq(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigConnectors) Neq(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigConnectors) Gt(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigConnectors) Gte(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigConnectors) Lt(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigConnectors) Lte(value *common_client.ConnectorsList) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigConnectors) In(values []*common_client.ConnectorsList) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().Connectors().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigConnectors) NotIn(values []*common_client.ConnectorsList) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().Connectors().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigConnectors) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().Connectors().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigConnectors) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().Connectors().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderReplacedTurnGroupsTurnsConfigConnectors) compare(op gotenfilter.CompareOperator, value *common_client.ConnectorsList) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                    op,
+		Conversation_FieldPathValue: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().Config().Connectors().WithValue(value),
 	})
 }
 
@@ -7164,124 +7656,6 @@ func (b *filterCndBuilderReplacedTurnGroupsTurnsErrorDetails) compare(op gotenfi
 	})
 }
 
-type filterCndBuilderReplacedTurnGroupsTurnsStopDetails struct {
-	builder *FilterBuilder
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsStopDetails) Eq(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Eq, value)
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsStopDetails) Neq(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Neq, value)
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsStopDetails) Gt(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Gt, value)
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsStopDetails) Gte(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Gte, value)
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsStopDetails) Lt(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Lt, value)
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsStopDetails) Lte(value *common_client.StopDetails) *FilterBuilder {
-	return b.compare(gotenfilter.Lte, value)
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsStopDetails) In(values []*common_client.StopDetails) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIn{
-		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().StopDetails().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsStopDetails) NotIn(values []*common_client.StopDetails) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionNotIn{
-		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().StopDetails().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsStopDetails) IsNull() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().StopDetails().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsStopDetails) IsNan() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().StopDetails().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsStopDetails) compare(op gotenfilter.CompareOperator, value *common_client.StopDetails) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionCompare{
-		Operator:                    op,
-		Conversation_FieldPathValue: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().StopDetails().WithValue(value),
-	})
-}
-
-type filterCndBuilderReplacedTurnGroupsTurnsToolsHash struct {
-	builder *FilterBuilder
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsToolsHash) Eq(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Eq, value)
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsToolsHash) Neq(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Neq, value)
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsToolsHash) Gt(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Gt, value)
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsToolsHash) Gte(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Gte, value)
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsToolsHash) Lt(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Lt, value)
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsToolsHash) Lte(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Lte, value)
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsToolsHash) In(values []string) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIn{
-		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().ToolsHash().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsToolsHash) NotIn(values []string) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionNotIn{
-		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().ToolsHash().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsToolsHash) IsNull() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().ToolsHash().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsToolsHash) IsNan() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().ToolsHash().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderReplacedTurnGroupsTurnsToolsHash) compare(op gotenfilter.CompareOperator, value string) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionCompare{
-		Operator:                    op,
-		Conversation_FieldPathValue: NewConversationFieldPathBuilder().ReplacedTurnGroups().Turns().ToolsHash().WithValue(value),
-	})
-}
-
 type filterCndBuilderReplacedTurnGroupsHadMessageEdit struct {
 	builder *FilterBuilder
 }
@@ -7456,64 +7830,5 @@ func (b *filterCndBuilderCapabilityTemplate) compare(op gotenfilter.CompareOpera
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                    op,
 		Conversation_FieldPathValue: NewConversationFieldPathBuilder().CapabilityTemplate().WithValue(value),
-	})
-}
-
-type filterCndBuilderResolvedSystemPrompt struct {
-	builder *FilterBuilder
-}
-
-func (b *filterCndBuilderResolvedSystemPrompt) Eq(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Eq, value)
-}
-
-func (b *filterCndBuilderResolvedSystemPrompt) Neq(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Neq, value)
-}
-
-func (b *filterCndBuilderResolvedSystemPrompt) Gt(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Gt, value)
-}
-
-func (b *filterCndBuilderResolvedSystemPrompt) Gte(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Gte, value)
-}
-
-func (b *filterCndBuilderResolvedSystemPrompt) Lt(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Lt, value)
-}
-
-func (b *filterCndBuilderResolvedSystemPrompt) Lte(value string) *FilterBuilder {
-	return b.compare(gotenfilter.Lte, value)
-}
-
-func (b *filterCndBuilderResolvedSystemPrompt) In(values []string) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIn{
-		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().ResolvedSystemPrompt().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderResolvedSystemPrompt) NotIn(values []string) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionNotIn{
-		Conversation_FieldPathArrayOfValues: NewConversationFieldPathBuilder().ResolvedSystemPrompt().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderResolvedSystemPrompt) IsNull() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewConversationFieldPathBuilder().ResolvedSystemPrompt().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderResolvedSystemPrompt) IsNan() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewConversationFieldPathBuilder().ResolvedSystemPrompt().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderResolvedSystemPrompt) compare(op gotenfilter.CompareOperator, value string) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionCompare{
-		Operator:                    op,
-		Conversation_FieldPathValue: NewConversationFieldPathBuilder().ResolvedSystemPrompt().WithValue(value),
 	})
 }

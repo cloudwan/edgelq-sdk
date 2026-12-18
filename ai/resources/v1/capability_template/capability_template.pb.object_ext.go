@@ -497,6 +497,9 @@ func (o *RAGConfig) MakeDiffFieldMask(other *RAGConfig) *RAGConfig_FieldMask {
 			}
 		}
 	}
+	if o.GetUseAzureNativeRag() != other.GetUseAzureNativeRag() {
+		res.Paths = append(res.Paths, &RAGConfig_FieldTerminalPath{selector: RAGConfig_FieldPathSelectorUseAzureNativeRag})
+	}
 	return res
 }
 
@@ -524,6 +527,7 @@ func (o *RAGConfig) Clone() *RAGConfig {
 	}
 	result.IndexingPolicy = o.IndexingPolicy.Clone()
 	result.RetrievalLimits = o.RetrievalLimits.Clone()
+	result.UseAzureNativeRag = o.UseAzureNativeRag
 	return result
 }
 
@@ -570,6 +574,7 @@ func (o *RAGConfig) Merge(source *RAGConfig) {
 		}
 		o.RetrievalLimits.Merge(source.GetRetrievalLimits())
 	}
+	o.UseAzureNativeRag = source.GetUseAzureNativeRag()
 }
 
 func (o *RAGConfig) MergeRaw(source gotenobject.GotenObjectExt) {

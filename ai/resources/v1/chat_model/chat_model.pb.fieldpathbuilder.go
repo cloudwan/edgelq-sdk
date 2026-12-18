@@ -6,8 +6,6 @@ package chat_model
 
 // proto imports
 import (
-	common_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/common"
-	connector "github.com/cloudwan/edgelq-sdk/ai/resources/v1/connector"
 	api "github.com/cloudwan/edgelq-sdk/common/api"
 	devices_device "github.com/cloudwan/edgelq-sdk/devices/resources/v1/device"
 	devices_project "github.com/cloudwan/edgelq-sdk/devices/resources/v1/project"
@@ -37,8 +35,6 @@ import (
 
 // make sure we're using proto imports
 var (
-	_ = &common_client.Message{}
-	_ = &connector.Connector{}
 	_ = &api.HealthCheckSpec{}
 	_ = &devices_device.Device{}
 	_ = &devices_project.Project{}
@@ -97,9 +93,6 @@ func (ChatModelFieldPathBuilder) Cost() ChatModelPathSelectorCost {
 }
 func (ChatModelFieldPathBuilder) Retired() ChatModelPathSelectorRetired {
 	return ChatModelPathSelectorRetired{}
-}
-func (ChatModelFieldPathBuilder) Reasoning() ChatModelPathSelectorReasoning {
-	return ChatModelPathSelectorReasoning{}
 }
 
 type ChatModelPathSelectorName struct{}
@@ -979,6 +972,14 @@ func (ChatModelPathSelectorOpenaiCompatible) Organization() ChatModelPathSelecto
 	return ChatModelPathSelectorOpenaiCompatibleOrganization{}
 }
 
+func (ChatModelPathSelectorOpenaiCompatible) AzureEndpoint() ChatModelPathSelectorOpenaiCompatibleAzureEndpoint {
+	return ChatModelPathSelectorOpenaiCompatibleAzureEndpoint{}
+}
+
+func (ChatModelPathSelectorOpenaiCompatible) AzureApiVersion() ChatModelPathSelectorOpenaiCompatibleAzureApiVersion {
+	return ChatModelPathSelectorOpenaiCompatibleAzureApiVersion{}
+}
+
 func (ChatModelPathSelectorOpenaiCompatible) MaxOutputTokens() ChatModelPathSelectorOpenaiCompatibleMaxOutputTokens {
 	return ChatModelPathSelectorOpenaiCompatibleMaxOutputTokens{}
 }
@@ -1052,6 +1053,40 @@ func (s ChatModelPathSelectorOpenaiCompatibleOrganization) WithValue(value strin
 }
 
 func (s ChatModelPathSelectorOpenaiCompatibleOrganization) WithArrayOfValues(values []string) *ChatModel_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldSubPathArrayOfValues)
+}
+
+type ChatModelPathSelectorOpenaiCompatibleAzureEndpoint struct{}
+
+func (ChatModelPathSelectorOpenaiCompatibleAzureEndpoint) FieldPath() *ChatModel_FieldSubPath {
+	return &ChatModel_FieldSubPath{
+		selector: ChatModel_FieldPathSelectorOpenaiCompatible,
+		subPath:  NewChatModelOpenAICompatibleFieldPathBuilder().AzureEndpoint().FieldPath(),
+	}
+}
+
+func (s ChatModelPathSelectorOpenaiCompatibleAzureEndpoint) WithValue(value string) *ChatModel_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModel_FieldSubPathValue)
+}
+
+func (s ChatModelPathSelectorOpenaiCompatibleAzureEndpoint) WithArrayOfValues(values []string) *ChatModel_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldSubPathArrayOfValues)
+}
+
+type ChatModelPathSelectorOpenaiCompatibleAzureApiVersion struct{}
+
+func (ChatModelPathSelectorOpenaiCompatibleAzureApiVersion) FieldPath() *ChatModel_FieldSubPath {
+	return &ChatModel_FieldSubPath{
+		selector: ChatModel_FieldPathSelectorOpenaiCompatible,
+		subPath:  NewChatModelOpenAICompatibleFieldPathBuilder().AzureApiVersion().FieldPath(),
+	}
+}
+
+func (s ChatModelPathSelectorOpenaiCompatibleAzureApiVersion) WithValue(value string) *ChatModel_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModel_FieldSubPathValue)
+}
+
+func (s ChatModelPathSelectorOpenaiCompatibleAzureApiVersion) WithArrayOfValues(values []string) *ChatModel_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldSubPathArrayOfValues)
 }
 
@@ -1480,124 +1515,6 @@ func (s ChatModelPathSelectorRetired) WithArrayOfValues(values []bool) *ChatMode
 	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldTerminalPathArrayOfValues)
 }
 
-type ChatModelPathSelectorReasoning struct{}
-
-func (ChatModelPathSelectorReasoning) FieldPath() *ChatModel_FieldTerminalPath {
-	return &ChatModel_FieldTerminalPath{selector: ChatModel_FieldPathSelectorReasoning}
-}
-
-func (s ChatModelPathSelectorReasoning) WithValue(value *ChatModel_ReasoningConfig) *ChatModel_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ChatModel_FieldTerminalPathValue)
-}
-
-func (s ChatModelPathSelectorReasoning) WithArrayOfValues(values []*ChatModel_ReasoningConfig) *ChatModel_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldTerminalPathArrayOfValues)
-}
-
-func (ChatModelPathSelectorReasoning) WithSubPath(subPath ChatModelReasoningConfig_FieldPath) *ChatModel_FieldSubPath {
-	return &ChatModel_FieldSubPath{selector: ChatModel_FieldPathSelectorReasoning, subPath: subPath}
-}
-
-func (s ChatModelPathSelectorReasoning) WithSubValue(subPathValue ChatModelReasoningConfig_FieldPathValue) *ChatModel_FieldSubPathValue {
-	return &ChatModel_FieldSubPathValue{ChatModel_FieldPath: s.WithSubPath(subPathValue), subPathValue: subPathValue}
-}
-
-func (s ChatModelPathSelectorReasoning) WithSubArrayOfValues(subPathArrayOfValues ChatModelReasoningConfig_FieldPathArrayOfValues) *ChatModel_FieldSubPathArrayOfValues {
-	return &ChatModel_FieldSubPathArrayOfValues{ChatModel_FieldPath: s.WithSubPath(subPathArrayOfValues), subPathArrayOfValues: subPathArrayOfValues}
-}
-
-func (s ChatModelPathSelectorReasoning) WithSubArrayItemValue(subPathArrayItemValue ChatModelReasoningConfig_FieldPathArrayItemValue) *ChatModel_FieldSubPathArrayItemValue {
-	return &ChatModel_FieldSubPathArrayItemValue{ChatModel_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
-}
-
-func (ChatModelPathSelectorReasoning) Disabled() ChatModelPathSelectorReasoningDisabled {
-	return ChatModelPathSelectorReasoningDisabled{}
-}
-
-func (ChatModelPathSelectorReasoning) DefaultLevel() ChatModelPathSelectorReasoningDefaultLevel {
-	return ChatModelPathSelectorReasoningDefaultLevel{}
-}
-
-func (ChatModelPathSelectorReasoning) SupportedLevels() ChatModelPathSelectorReasoningSupportedLevels {
-	return ChatModelPathSelectorReasoningSupportedLevels{}
-}
-
-func (ChatModelPathSelectorReasoning) RequirePrefixMatch() ChatModelPathSelectorReasoningRequirePrefixMatch {
-	return ChatModelPathSelectorReasoningRequirePrefixMatch{}
-}
-
-type ChatModelPathSelectorReasoningDisabled struct{}
-
-func (ChatModelPathSelectorReasoningDisabled) FieldPath() *ChatModel_FieldSubPath {
-	return &ChatModel_FieldSubPath{
-		selector: ChatModel_FieldPathSelectorReasoning,
-		subPath:  NewChatModelReasoningConfigFieldPathBuilder().Disabled().FieldPath(),
-	}
-}
-
-func (s ChatModelPathSelectorReasoningDisabled) WithValue(value bool) *ChatModel_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*ChatModel_FieldSubPathValue)
-}
-
-func (s ChatModelPathSelectorReasoningDisabled) WithArrayOfValues(values []bool) *ChatModel_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldSubPathArrayOfValues)
-}
-
-type ChatModelPathSelectorReasoningDefaultLevel struct{}
-
-func (ChatModelPathSelectorReasoningDefaultLevel) FieldPath() *ChatModel_FieldSubPath {
-	return &ChatModel_FieldSubPath{
-		selector: ChatModel_FieldPathSelectorReasoning,
-		subPath:  NewChatModelReasoningConfigFieldPathBuilder().DefaultLevel().FieldPath(),
-	}
-}
-
-func (s ChatModelPathSelectorReasoningDefaultLevel) WithValue(value common_client.ReasoningLevel) *ChatModel_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*ChatModel_FieldSubPathValue)
-}
-
-func (s ChatModelPathSelectorReasoningDefaultLevel) WithArrayOfValues(values []common_client.ReasoningLevel) *ChatModel_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldSubPathArrayOfValues)
-}
-
-type ChatModelPathSelectorReasoningSupportedLevels struct{}
-
-func (ChatModelPathSelectorReasoningSupportedLevels) FieldPath() *ChatModel_FieldSubPath {
-	return &ChatModel_FieldSubPath{
-		selector: ChatModel_FieldPathSelectorReasoning,
-		subPath:  NewChatModelReasoningConfigFieldPathBuilder().SupportedLevels().FieldPath(),
-	}
-}
-
-func (s ChatModelPathSelectorReasoningSupportedLevels) WithValue(value []common_client.ReasoningLevel) *ChatModel_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*ChatModel_FieldSubPathValue)
-}
-
-func (s ChatModelPathSelectorReasoningSupportedLevels) WithArrayOfValues(values [][]common_client.ReasoningLevel) *ChatModel_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldSubPathArrayOfValues)
-}
-
-func (s ChatModelPathSelectorReasoningSupportedLevels) WithItemValue(value common_client.ReasoningLevel) *ChatModel_FieldSubPathArrayItemValue {
-	return s.FieldPath().WithIArrayItemValue(value).(*ChatModel_FieldSubPathArrayItemValue)
-}
-
-type ChatModelPathSelectorReasoningRequirePrefixMatch struct{}
-
-func (ChatModelPathSelectorReasoningRequirePrefixMatch) FieldPath() *ChatModel_FieldSubPath {
-	return &ChatModel_FieldSubPath{
-		selector: ChatModel_FieldPathSelectorReasoning,
-		subPath:  NewChatModelReasoningConfigFieldPathBuilder().RequirePrefixMatch().FieldPath(),
-	}
-}
-
-func (s ChatModelPathSelectorReasoningRequirePrefixMatch) WithValue(value bool) *ChatModel_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*ChatModel_FieldSubPathValue)
-}
-
-func (s ChatModelPathSelectorReasoningRequirePrefixMatch) WithArrayOfValues(values []bool) *ChatModel_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldSubPathArrayOfValues)
-}
-
 type ChatModelOpenAICompatibleFieldPathBuilder struct{}
 
 func NewChatModelOpenAICompatibleFieldPathBuilder() ChatModelOpenAICompatibleFieldPathBuilder {
@@ -1614,6 +1531,12 @@ func (ChatModelOpenAICompatibleFieldPathBuilder) BaseUrl() ChatModel_OpenAICompa
 }
 func (ChatModelOpenAICompatibleFieldPathBuilder) Organization() ChatModel_OpenAICompatiblePathSelectorOrganization {
 	return ChatModel_OpenAICompatiblePathSelectorOrganization{}
+}
+func (ChatModelOpenAICompatibleFieldPathBuilder) AzureEndpoint() ChatModel_OpenAICompatiblePathSelectorAzureEndpoint {
+	return ChatModel_OpenAICompatiblePathSelectorAzureEndpoint{}
+}
+func (ChatModelOpenAICompatibleFieldPathBuilder) AzureApiVersion() ChatModel_OpenAICompatiblePathSelectorAzureApiVersion {
+	return ChatModel_OpenAICompatiblePathSelectorAzureApiVersion{}
 }
 func (ChatModelOpenAICompatibleFieldPathBuilder) MaxOutputTokens() ChatModel_OpenAICompatiblePathSelectorMaxOutputTokens {
 	return ChatModel_OpenAICompatiblePathSelectorMaxOutputTokens{}
@@ -1675,6 +1598,34 @@ func (s ChatModel_OpenAICompatiblePathSelectorOrganization) WithValue(value stri
 }
 
 func (s ChatModel_OpenAICompatiblePathSelectorOrganization) WithArrayOfValues(values []string) *ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues)
+}
+
+type ChatModel_OpenAICompatiblePathSelectorAzureEndpoint struct{}
+
+func (ChatModel_OpenAICompatiblePathSelectorAzureEndpoint) FieldPath() *ChatModelOpenAICompatible_FieldTerminalPath {
+	return &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint}
+}
+
+func (s ChatModel_OpenAICompatiblePathSelectorAzureEndpoint) WithValue(value string) *ChatModelOpenAICompatible_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModelOpenAICompatible_FieldTerminalPathValue)
+}
+
+func (s ChatModel_OpenAICompatiblePathSelectorAzureEndpoint) WithArrayOfValues(values []string) *ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues)
+}
+
+type ChatModel_OpenAICompatiblePathSelectorAzureApiVersion struct{}
+
+func (ChatModel_OpenAICompatiblePathSelectorAzureApiVersion) FieldPath() *ChatModelOpenAICompatible_FieldTerminalPath {
+	return &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion}
+}
+
+func (s ChatModel_OpenAICompatiblePathSelectorAzureApiVersion) WithValue(value string) *ChatModelOpenAICompatible_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModelOpenAICompatible_FieldTerminalPathValue)
+}
+
+func (s ChatModel_OpenAICompatiblePathSelectorAzureApiVersion) WithArrayOfValues(values []string) *ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues)
 }
 
@@ -2034,82 +1985,4 @@ func (s ChatModel_CostPathSelectorOutputPerMillion) WithValue(value *money.Money
 
 func (s ChatModel_CostPathSelectorOutputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModelCost_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCost_FieldTerminalPathArrayOfValues)
-}
-
-type ChatModelReasoningConfigFieldPathBuilder struct{}
-
-func NewChatModelReasoningConfigFieldPathBuilder() ChatModelReasoningConfigFieldPathBuilder {
-	return ChatModelReasoningConfigFieldPathBuilder{}
-}
-func (ChatModelReasoningConfigFieldPathBuilder) Disabled() ChatModel_ReasoningConfigPathSelectorDisabled {
-	return ChatModel_ReasoningConfigPathSelectorDisabled{}
-}
-func (ChatModelReasoningConfigFieldPathBuilder) DefaultLevel() ChatModel_ReasoningConfigPathSelectorDefaultLevel {
-	return ChatModel_ReasoningConfigPathSelectorDefaultLevel{}
-}
-func (ChatModelReasoningConfigFieldPathBuilder) SupportedLevels() ChatModel_ReasoningConfigPathSelectorSupportedLevels {
-	return ChatModel_ReasoningConfigPathSelectorSupportedLevels{}
-}
-func (ChatModelReasoningConfigFieldPathBuilder) RequirePrefixMatch() ChatModel_ReasoningConfigPathSelectorRequirePrefixMatch {
-	return ChatModel_ReasoningConfigPathSelectorRequirePrefixMatch{}
-}
-
-type ChatModel_ReasoningConfigPathSelectorDisabled struct{}
-
-func (ChatModel_ReasoningConfigPathSelectorDisabled) FieldPath() *ChatModelReasoningConfig_FieldTerminalPath {
-	return &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorDisabled}
-}
-
-func (s ChatModel_ReasoningConfigPathSelectorDisabled) WithValue(value bool) *ChatModelReasoningConfig_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ChatModelReasoningConfig_FieldTerminalPathValue)
-}
-
-func (s ChatModel_ReasoningConfigPathSelectorDisabled) WithArrayOfValues(values []bool) *ChatModelReasoningConfig_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelReasoningConfig_FieldTerminalPathArrayOfValues)
-}
-
-type ChatModel_ReasoningConfigPathSelectorDefaultLevel struct{}
-
-func (ChatModel_ReasoningConfigPathSelectorDefaultLevel) FieldPath() *ChatModelReasoningConfig_FieldTerminalPath {
-	return &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorDefaultLevel}
-}
-
-func (s ChatModel_ReasoningConfigPathSelectorDefaultLevel) WithValue(value common_client.ReasoningLevel) *ChatModelReasoningConfig_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ChatModelReasoningConfig_FieldTerminalPathValue)
-}
-
-func (s ChatModel_ReasoningConfigPathSelectorDefaultLevel) WithArrayOfValues(values []common_client.ReasoningLevel) *ChatModelReasoningConfig_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelReasoningConfig_FieldTerminalPathArrayOfValues)
-}
-
-type ChatModel_ReasoningConfigPathSelectorSupportedLevels struct{}
-
-func (ChatModel_ReasoningConfigPathSelectorSupportedLevels) FieldPath() *ChatModelReasoningConfig_FieldTerminalPath {
-	return &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorSupportedLevels}
-}
-
-func (s ChatModel_ReasoningConfigPathSelectorSupportedLevels) WithValue(value []common_client.ReasoningLevel) *ChatModelReasoningConfig_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ChatModelReasoningConfig_FieldTerminalPathValue)
-}
-
-func (s ChatModel_ReasoningConfigPathSelectorSupportedLevels) WithArrayOfValues(values [][]common_client.ReasoningLevel) *ChatModelReasoningConfig_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelReasoningConfig_FieldTerminalPathArrayOfValues)
-}
-
-func (s ChatModel_ReasoningConfigPathSelectorSupportedLevels) WithItemValue(value common_client.ReasoningLevel) *ChatModelReasoningConfig_FieldTerminalPathArrayItemValue {
-	return s.FieldPath().WithIArrayItemValue(value).(*ChatModelReasoningConfig_FieldTerminalPathArrayItemValue)
-}
-
-type ChatModel_ReasoningConfigPathSelectorRequirePrefixMatch struct{}
-
-func (ChatModel_ReasoningConfigPathSelectorRequirePrefixMatch) FieldPath() *ChatModelReasoningConfig_FieldTerminalPath {
-	return &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch}
-}
-
-func (s ChatModel_ReasoningConfigPathSelectorRequirePrefixMatch) WithValue(value bool) *ChatModelReasoningConfig_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ChatModelReasoningConfig_FieldTerminalPathValue)
-}
-
-func (s ChatModel_ReasoningConfigPathSelectorRequirePrefixMatch) WithArrayOfValues(values []bool) *ChatModelReasoningConfig_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelReasoningConfig_FieldTerminalPathArrayOfValues)
 }

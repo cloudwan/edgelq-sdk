@@ -14,8 +14,7 @@ message ProviderChatRequest {
   // Model name or deployment ID
   string model = 1;
 
-  // Conversation messages (user/assistant/tool only; system prompt is
-  // top-level)
+  // Conversation messages
   repeated Message messages = 2;
 
   // Available tools
@@ -24,8 +23,7 @@ message ProviderChatRequest {
   // Generation parameters
   ChatParameters parameters = 4;
 
-  // Opaque SHA-256 hex user identifier for abuse tracking (Anthropic user_id /
-  // OpenAI safety_identifier)
+  // User identifier for abuse tracking
   string user = 5;
 
   // Request metadata (request ID, tracing, etc.)
@@ -44,12 +42,6 @@ message ProviderChatRequest {
 
   // Provider-agnostic reasoning level
   ReasoningLevel reasoning_level = 11;
-
-  // System prompt text (sent via provider's native system/developer mechanism)
-  string system_prompt = 12;
-
-  // Thinking/reasoning summary visibility
-  ReasoningVisibility reasoning_visibility = 13;
 }
 
 // Provider-specific parameters
@@ -57,30 +49,58 @@ message ChatParameters {
   // Maximum tokens to generate
   int32 max_tokens = 1;
 
+  // Temperature (0.0 - 2.0)
+  float temperature = 2;
+
+  // Top-p nucleus sampling
+  float top_p = 3;
+
+  // Top-k sampling (Anthropic, Gemini)
+  int32 top_k = 4;
+
+  // Presence penalty (OpenAI)
+  float presence_penalty = 5;
+
+  // Frequency penalty (OpenAI)
+  float frequency_penalty = 6;
+
+  int64 seed = 7;
+
+  repeated string stop_sequences = 8;
+
   // Response format
   ResponseFormat response_format = 9;
 
-  reserved 2, 3, 4, 5, 6, 7, 8, 10, 11;
+  // Whether to return log probabilities
+  bool logprobs = 10;
 
-  reserved "temperature", "top_p", "top_k", "presence_penalty",
-      "frequency_penalty", "seed", "stop_sequences", "logprobs", "top_logprobs";
+  // Number of most likely tokens to return
+  int32 top_logprobs = 11;
 }
 
-// Indexed provisional text/thinking delta during streaming
-message ProviderPartDelta {
-  int32 part_index = 1;
+// Response format configuration
+message ResponseFormat {
+  Mode mode = 1;
+
+  // JSON schema for JSON_SCHEMA mode
+  string json_schema = 2;
+
+  enum Mode {
+    MODE_UNSPECIFIED = 0;
+
+    TEXT = 1;
+
+    JSON_OBJECT = 2; // OpenAI style
+
+    JSON_SCHEMA = 3; // With schema validation
+  }
+}
+
+// Provider content delta for streaming
+message ProviderContentDelta {
+  string text = 1;
 
   ContentChannel channel = 2;
-
-  string text = 3;
-}
-
-// Indexed provisional completed content part (ToolCall parts emitted only on
-// normal tool-call completion at their original part_index)
-message ProviderPartDone {
-  int32 part_index = 1;
-
-  ContentPart part = 2;
 }
 
 // Stream error information
@@ -97,29 +117,32 @@ message StreamError {
     CONTENT_FILTER = 2;
 
     PROVIDER_ERROR = 3;
-
-    CONTEXT_WINDOW_EXCEEDED = 4;
-
-    TIMEOUT = 5;
-
-    UNAVAILABLE = 6;
-
-    CANCELLED = 7;
   }
+}
+
+// Block end signal - indicates a content or thinking block has completed
+message BlockEnd {
+  ContentChannel channel = 1; // Which type of block ended
+
+  string signature = 2; // Optional - only for thinking blocks (Anthropic)
 }
 
 // Provider streaming event
 message ProviderStreamEvent {
   oneof event {
-    ProviderPartDelta part_delta = 1;
+    ProviderContentDelta delta = 1;
 
-    ProviderPartDone part_done = 2;
+    TokenUsage usage = 2;
 
-    TokenUsage usage = 3;
+    StreamError error = 3; // Non-terminal error
 
-    StreamError error = 4;
+    ProviderDone done = 4;
 
-    ProviderDone done = 5;
+    ToolCalls tool_calls = 5;
+
+    Citation citation = 6;
+
+    BlockEnd block_end = 7;
   }
 }
 
@@ -127,35 +150,77 @@ message ProviderStreamEvent {
 message ProviderDone {
   StopReason stop_reason = 1;
 
-  StopDetails stop_details = 2;
+  // Why the generation stopped
+  enum StopReason {
+    STOP_REASON_UNSPECIFIED = 0;
+
+    STOP = 1; // Natural completion
+
+    LENGTH = 2; // Max tokens reached
+
+    TOOL_CALLS = 3; // Model wants to use tools
+
+    CONTENT_FILTER = 4; // Content filtered by provider
+
+    ERROR = 5; // Error occurred
+  }
 }
 
-// Provider-specific configurations (internal enums independent of
-// chat_model.proto)
-message OpenAIConfig { bool disable_reasoning = 1; }
+// Provider-specific configurations
+message OpenAIConfig {
+  bool parallel_tool_calls = 1;
 
-message AzureConfig { bool disable_reasoning = 1; }
+  int32 max_completion_tokens = 2;
+
+  string reasoning_effort = 3;
+}
+
+message AzureConfig {
+  AzureSearchConfig search = 1;
+
+  bool parallel_tool_calls = 2;
+
+  int32 max_completion_tokens = 3;
+
+  string reasoning_effort = 4;
+}
+
+message AzureSearchConfig {
+  string endpoint = 1;
+
+  string index = 2;
+
+  string api_key = 3;
+
+  bool enable_semantic = 4;
+}
 
 message AnthropicConfig {
-  ThinkingMode thinking_mode = 1;
+  // Extended thinking configuration
+  ThinkingConfig thinking = 1;
 
-  repeated string beta_features = 3;
+  // Beta features to enable (e.g., ["prompt-caching-2024-07-31",
+  // "pdfs-2024-09-25"])
+  repeated string beta_features = 2;
 
-  bool disable_input_token_cache = 4;
-
-  enum ThinkingMode {
-    THINKING_MODE_UNSPECIFIED = 0;
-
-    THINKING_MODE_EXTENDED = 1;
-
-    THINKING_MODE_ADAPTIVE = 2;
-
-    THINKING_MODE_DISABLED = 3;
-  }
-
-  reserved 2;
-
-  reserved "budget_tokens";
+  // When true, disables prompt caching
+  bool disable_input_token_cache = 3;
 }
 
-message GeminiConfig { bool disable_reasoning = 1; }
+// Thinking configuration for Anthropic models
+message ThinkingConfig {
+  Type type = 1;
+
+  // Budget for thinking tokens (must be ≥1024 and < max_tokens)
+  int32 budget_tokens = 2;
+
+  enum Type {
+    TYPE_UNSPECIFIED = 0;
+
+    ENABLED = 1;
+
+    DISABLED = 2;
+  }
+}
+
+message GeminiConfig {}

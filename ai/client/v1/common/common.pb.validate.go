@@ -65,11 +65,6 @@ func (obj *ContentPart) GotenValidate() error {
 	if obj == nil {
 		return nil
 	}
-	if subobj, ok := interface{}(obj.Replay).(gotenvalidate.Validator); ok {
-		if err := subobj.GotenValidate(); err != nil {
-			return gotenvalidate.NewValidationError("ContentPart", "replay", obj.Replay, "nested object validation failed", err)
-		}
-	}
 	switch opt := obj.Content.(type) {
 	case *ContentPart_Text:
 		if subobj, ok := interface{}(opt.Text).(gotenvalidate.Validator); ok {
@@ -113,78 +108,8 @@ func (obj *ContentPart) GotenValidate() error {
 				return gotenvalidate.NewValidationError("ContentPart", "thinking", opt.Thinking, "nested object validation failed", err)
 			}
 		}
-	case *ContentPart_RedactedThinking:
-		if subobj, ok := interface{}(opt.RedactedThinking).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("ContentPart", "redactedThinking", opt.RedactedThinking, "nested object validation failed", err)
-			}
-		}
-	case *ContentPart_Refusal:
-		if subobj, ok := interface{}(opt.Refusal).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("ContentPart", "refusal", opt.Refusal, "nested object validation failed", err)
-			}
-		}
 	default:
 		_ = opt
-	}
-	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
-		return cvobj.GotenCustomValidate()
-	}
-	return nil
-}
-func (obj *PartReplay) GotenValidate() error {
-	if obj == nil {
-		return nil
-	}
-	switch opt := obj.Provider.(type) {
-	case *PartReplay_Anthropic:
-		if subobj, ok := interface{}(opt.Anthropic).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("PartReplay", "anthropic", opt.Anthropic, "nested object validation failed", err)
-			}
-		}
-	case *PartReplay_Openai:
-		if subobj, ok := interface{}(opt.Openai).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("PartReplay", "openai", opt.Openai, "nested object validation failed", err)
-			}
-		}
-	case *PartReplay_Gemini:
-		if subobj, ok := interface{}(opt.Gemini).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("PartReplay", "gemini", opt.Gemini, "nested object validation failed", err)
-			}
-		}
-	default:
-		_ = opt
-	}
-	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
-		return cvobj.GotenCustomValidate()
-	}
-	return nil
-}
-func (obj *AnthropicPartReplay) GotenValidate() error {
-	if obj == nil {
-		return nil
-	}
-	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
-		return cvobj.GotenCustomValidate()
-	}
-	return nil
-}
-func (obj *OpenAIPartReplay) GotenValidate() error {
-	if obj == nil {
-		return nil
-	}
-	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
-		return cvobj.GotenCustomValidate()
-	}
-	return nil
-}
-func (obj *GeminiPartReplay) GotenValidate() error {
-	if obj == nil {
-		return nil
 	}
 	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
 		return cvobj.GotenCustomValidate()
@@ -194,13 +119,6 @@ func (obj *GeminiPartReplay) GotenValidate() error {
 func (obj *TextContent) GotenValidate() error {
 	if obj == nil {
 		return nil
-	}
-	for idx, elem := range obj.Citations {
-		if subobj, ok := interface{}(elem).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("TextContent", "citations", obj.Citations[idx], "nested object validation failed", err)
-			}
-		}
 	}
 	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
 		return cvobj.GotenCustomValidate()
@@ -252,52 +170,7 @@ func (obj *FileContent) GotenValidate() error {
 	}
 	return nil
 }
-func (obj *ThinkingSummary) GotenValidate() error {
-	if obj == nil {
-		return nil
-	}
-	switch opt := obj.Content.(type) {
-	case *ThinkingSummary_Text:
-	case *ThinkingSummary_Image:
-		if subobj, ok := interface{}(opt.Image).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("ThinkingSummary", "image", opt.Image, "nested object validation failed", err)
-			}
-		}
-	default:
-		_ = opt
-	}
-	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
-		return cvobj.GotenCustomValidate()
-	}
-	return nil
-}
 func (obj *ThinkingContent) GotenValidate() error {
-	if obj == nil {
-		return nil
-	}
-	for idx, elem := range obj.Summaries {
-		if subobj, ok := interface{}(elem).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("ThinkingContent", "summaries", obj.Summaries[idx], "nested object validation failed", err)
-			}
-		}
-	}
-	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
-		return cvobj.GotenCustomValidate()
-	}
-	return nil
-}
-func (obj *RedactedThinkingContent) GotenValidate() error {
-	if obj == nil {
-		return nil
-	}
-	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
-		return cvobj.GotenCustomValidate()
-	}
-	return nil
-}
-func (obj *RefusalContent) GotenValidate() error {
 	if obj == nil {
 		return nil
 	}
@@ -547,24 +420,6 @@ func (obj *PageReference) GotenValidate() error {
 	return nil
 }
 func (obj *URLReference) GotenValidate() error {
-	if obj == nil {
-		return nil
-	}
-	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
-		return cvobj.GotenCustomValidate()
-	}
-	return nil
-}
-func (obj *ResponseFormat) GotenValidate() error {
-	if obj == nil {
-		return nil
-	}
-	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
-		return cvobj.GotenCustomValidate()
-	}
-	return nil
-}
-func (obj *StopDetails) GotenValidate() error {
 	if obj == nil {
 		return nil
 	}

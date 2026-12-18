@@ -44,17 +44,65 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ResponseFormat_Mode int32
+
+const (
+	ResponseFormat_MODE_UNSPECIFIED ResponseFormat_Mode = 0
+	ResponseFormat_TEXT             ResponseFormat_Mode = 1
+	ResponseFormat_JSON_OBJECT      ResponseFormat_Mode = 2
+	ResponseFormat_JSON_SCHEMA      ResponseFormat_Mode = 3
+)
+
+var (
+	ResponseFormat_Mode_name = map[int32]string{
+		0: "MODE_UNSPECIFIED",
+		1: "TEXT",
+		2: "JSON_OBJECT",
+		3: "JSON_SCHEMA",
+	}
+
+	ResponseFormat_Mode_value = map[string]int32{
+		"MODE_UNSPECIFIED": 0,
+		"TEXT":             1,
+		"JSON_OBJECT":      2,
+		"JSON_SCHEMA":      3,
+	}
+)
+
+func (x ResponseFormat_Mode) Enum() *ResponseFormat_Mode {
+	p := new(ResponseFormat_Mode)
+	*p = x
+	return p
+}
+
+func (x ResponseFormat_Mode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), preflect.EnumNumber(x))
+}
+
+func (ResponseFormat_Mode) Descriptor() preflect.EnumDescriptor {
+	return edgelq_ai_proto_v1_provider_types_proto_enumTypes[0].Descriptor()
+}
+
+func (ResponseFormat_Mode) Type() preflect.EnumType {
+	return &edgelq_ai_proto_v1_provider_types_proto_enumTypes[0]
+}
+
+func (x ResponseFormat_Mode) Number() preflect.EnumNumber {
+	return preflect.EnumNumber(x)
+}
+
+// Deprecated, Use ResponseFormat_Mode.ProtoReflect.Descriptor instead.
+func (ResponseFormat_Mode) EnumDescriptor() ([]byte, []int) {
+	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{2, 0}
+}
+
 type StreamError_ErrorType int32
 
 const (
-	StreamError_ERROR_TYPE_UNSPECIFIED  StreamError_ErrorType = 0
-	StreamError_RATE_LIMIT              StreamError_ErrorType = 1
-	StreamError_CONTENT_FILTER          StreamError_ErrorType = 2
-	StreamError_PROVIDER_ERROR          StreamError_ErrorType = 3
-	StreamError_CONTEXT_WINDOW_EXCEEDED StreamError_ErrorType = 4
-	StreamError_TIMEOUT                 StreamError_ErrorType = 5
-	StreamError_UNAVAILABLE             StreamError_ErrorType = 6
-	StreamError_CANCELLED               StreamError_ErrorType = 7
+	StreamError_ERROR_TYPE_UNSPECIFIED StreamError_ErrorType = 0
+	StreamError_RATE_LIMIT             StreamError_ErrorType = 1
+	StreamError_CONTENT_FILTER         StreamError_ErrorType = 2
+	StreamError_PROVIDER_ERROR         StreamError_ErrorType = 3
 )
 
 var (
@@ -63,21 +111,13 @@ var (
 		1: "RATE_LIMIT",
 		2: "CONTENT_FILTER",
 		3: "PROVIDER_ERROR",
-		4: "CONTEXT_WINDOW_EXCEEDED",
-		5: "TIMEOUT",
-		6: "UNAVAILABLE",
-		7: "CANCELLED",
 	}
 
 	StreamError_ErrorType_value = map[string]int32{
-		"ERROR_TYPE_UNSPECIFIED":  0,
-		"RATE_LIMIT":              1,
-		"CONTENT_FILTER":          2,
-		"PROVIDER_ERROR":          3,
-		"CONTEXT_WINDOW_EXCEEDED": 4,
-		"TIMEOUT":                 5,
-		"UNAVAILABLE":             6,
-		"CANCELLED":               7,
+		"ERROR_TYPE_UNSPECIFIED": 0,
+		"RATE_LIMIT":             1,
+		"CONTENT_FILTER":         2,
+		"PROVIDER_ERROR":         3,
 	}
 )
 
@@ -92,11 +132,11 @@ func (x StreamError_ErrorType) String() string {
 }
 
 func (StreamError_ErrorType) Descriptor() preflect.EnumDescriptor {
-	return edgelq_ai_proto_v1_provider_types_proto_enumTypes[0].Descriptor()
+	return edgelq_ai_proto_v1_provider_types_proto_enumTypes[1].Descriptor()
 }
 
 func (StreamError_ErrorType) Type() preflect.EnumType {
-	return &edgelq_ai_proto_v1_provider_types_proto_enumTypes[0]
+	return &edgelq_ai_proto_v1_provider_types_proto_enumTypes[1]
 }
 
 func (x StreamError_ErrorType) Number() preflect.EnumNumber {
@@ -108,56 +148,112 @@ func (StreamError_ErrorType) EnumDescriptor() ([]byte, []int) {
 	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{4, 0}
 }
 
-type AnthropicConfig_ThinkingMode int32
+// Why the generation stopped
+type ProviderDone_StopReason int32
 
 const (
-	AnthropicConfig_THINKING_MODE_UNSPECIFIED AnthropicConfig_ThinkingMode = 0
-	AnthropicConfig_THINKING_MODE_EXTENDED    AnthropicConfig_ThinkingMode = 1
-	AnthropicConfig_THINKING_MODE_ADAPTIVE    AnthropicConfig_ThinkingMode = 2
-	AnthropicConfig_THINKING_MODE_DISABLED    AnthropicConfig_ThinkingMode = 3
+	ProviderDone_STOP_REASON_UNSPECIFIED ProviderDone_StopReason = 0
+	ProviderDone_STOP                    ProviderDone_StopReason = 1
+	ProviderDone_LENGTH                  ProviderDone_StopReason = 2
+	ProviderDone_TOOL_CALLS              ProviderDone_StopReason = 3
+	ProviderDone_CONTENT_FILTER          ProviderDone_StopReason = 4
+	ProviderDone_ERROR                   ProviderDone_StopReason = 5
 )
 
 var (
-	AnthropicConfig_ThinkingMode_name = map[int32]string{
-		0: "THINKING_MODE_UNSPECIFIED",
-		1: "THINKING_MODE_EXTENDED",
-		2: "THINKING_MODE_ADAPTIVE",
-		3: "THINKING_MODE_DISABLED",
+	ProviderDone_StopReason_name = map[int32]string{
+		0: "STOP_REASON_UNSPECIFIED",
+		1: "STOP",
+		2: "LENGTH",
+		3: "TOOL_CALLS",
+		4: "CONTENT_FILTER",
+		5: "ERROR",
 	}
 
-	AnthropicConfig_ThinkingMode_value = map[string]int32{
-		"THINKING_MODE_UNSPECIFIED": 0,
-		"THINKING_MODE_EXTENDED":    1,
-		"THINKING_MODE_ADAPTIVE":    2,
-		"THINKING_MODE_DISABLED":    3,
+	ProviderDone_StopReason_value = map[string]int32{
+		"STOP_REASON_UNSPECIFIED": 0,
+		"STOP":                    1,
+		"LENGTH":                  2,
+		"TOOL_CALLS":              3,
+		"CONTENT_FILTER":          4,
+		"ERROR":                   5,
 	}
 )
 
-func (x AnthropicConfig_ThinkingMode) Enum() *AnthropicConfig_ThinkingMode {
-	p := new(AnthropicConfig_ThinkingMode)
+func (x ProviderDone_StopReason) Enum() *ProviderDone_StopReason {
+	p := new(ProviderDone_StopReason)
 	*p = x
 	return p
 }
 
-func (x AnthropicConfig_ThinkingMode) String() string {
+func (x ProviderDone_StopReason) String() string {
 	return protoimpl.X.EnumStringOf(x.Descriptor(), preflect.EnumNumber(x))
 }
 
-func (AnthropicConfig_ThinkingMode) Descriptor() preflect.EnumDescriptor {
-	return edgelq_ai_proto_v1_provider_types_proto_enumTypes[1].Descriptor()
+func (ProviderDone_StopReason) Descriptor() preflect.EnumDescriptor {
+	return edgelq_ai_proto_v1_provider_types_proto_enumTypes[2].Descriptor()
 }
 
-func (AnthropicConfig_ThinkingMode) Type() preflect.EnumType {
-	return &edgelq_ai_proto_v1_provider_types_proto_enumTypes[1]
+func (ProviderDone_StopReason) Type() preflect.EnumType {
+	return &edgelq_ai_proto_v1_provider_types_proto_enumTypes[2]
 }
 
-func (x AnthropicConfig_ThinkingMode) Number() preflect.EnumNumber {
+func (x ProviderDone_StopReason) Number() preflect.EnumNumber {
 	return preflect.EnumNumber(x)
 }
 
-// Deprecated, Use AnthropicConfig_ThinkingMode.ProtoReflect.Descriptor instead.
-func (AnthropicConfig_ThinkingMode) EnumDescriptor() ([]byte, []int) {
-	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{9, 0}
+// Deprecated, Use ProviderDone_StopReason.ProtoReflect.Descriptor instead.
+func (ProviderDone_StopReason) EnumDescriptor() ([]byte, []int) {
+	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{7, 0}
+}
+
+type ThinkingConfig_Type int32
+
+const (
+	ThinkingConfig_TYPE_UNSPECIFIED ThinkingConfig_Type = 0
+	ThinkingConfig_ENABLED          ThinkingConfig_Type = 1
+	ThinkingConfig_DISABLED         ThinkingConfig_Type = 2
+)
+
+var (
+	ThinkingConfig_Type_name = map[int32]string{
+		0: "TYPE_UNSPECIFIED",
+		1: "ENABLED",
+		2: "DISABLED",
+	}
+
+	ThinkingConfig_Type_value = map[string]int32{
+		"TYPE_UNSPECIFIED": 0,
+		"ENABLED":          1,
+		"DISABLED":         2,
+	}
+)
+
+func (x ThinkingConfig_Type) Enum() *ThinkingConfig_Type {
+	p := new(ThinkingConfig_Type)
+	*p = x
+	return p
+}
+
+func (x ThinkingConfig_Type) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), preflect.EnumNumber(x))
+}
+
+func (ThinkingConfig_Type) Descriptor() preflect.EnumDescriptor {
+	return edgelq_ai_proto_v1_provider_types_proto_enumTypes[3].Descriptor()
+}
+
+func (ThinkingConfig_Type) Type() preflect.EnumType {
+	return &edgelq_ai_proto_v1_provider_types_proto_enumTypes[3]
+}
+
+func (x ThinkingConfig_Type) Number() preflect.EnumNumber {
+	return preflect.EnumNumber(x)
+}
+
+// Deprecated, Use ThinkingConfig_Type.ProtoReflect.Descriptor instead.
+func (ThinkingConfig_Type) EnumDescriptor() ([]byte, []int) {
+	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{12, 0}
 }
 
 // Provider chat request
@@ -167,24 +263,18 @@ type ProviderChatRequest struct {
 	unknownFields protoimpl.UnknownFields
 	// Model name or deployment ID
 	Model string `protobuf:"bytes,1,opt,name=model,proto3" json:"model,omitempty"`
-	// Conversation messages (user/assistant/tool only; system prompt is
-	// top-level)
+	// Conversation messages
 	Messages []*common_client.Message `protobuf:"bytes,2,rep,name=messages,proto3" json:"messages,omitempty"`
 	// Available tools
 	Tools []*common_client.ToolDefinition `protobuf:"bytes,3,rep,name=tools,proto3" json:"tools,omitempty"`
 	// Generation parameters
 	Parameters *ChatParameters `protobuf:"bytes,4,opt,name=parameters,proto3" json:"parameters,omitempty"`
-	// Opaque SHA-256 hex user identifier for abuse tracking (Anthropic user_id /
-	// OpenAI safety_identifier)
+	// User identifier for abuse tracking
 	User string `protobuf:"bytes,5,opt,name=user,proto3" json:"user,omitempty"`
 	// Request metadata (request ID, tracing, etc.)
 	Metadata map[string]string `protobuf:"bytes,6,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 	// Provider-agnostic reasoning level
 	ReasoningLevel common_client.ReasoningLevel `protobuf:"varint,11,opt,name=reasoning_level,json=reasoningLevel,proto3,enum=ntt.ai.v1.ReasoningLevel" json:"reasoning_level,omitempty"`
-	// System prompt text (sent via provider's native system/developer mechanism)
-	SystemPrompt string `protobuf:"bytes,12,opt,name=system_prompt,json=systemPrompt,proto3" json:"system_prompt,omitempty"`
-	// Thinking/reasoning summary visibility
-	ReasoningVisibility common_client.ReasoningVisibility `protobuf:"varint,13,opt,name=reasoning_visibility,json=reasoningVisibility,proto3,enum=ntt.ai.v1.ReasoningVisibility" json:"reasoning_visibility,omitempty"`
 	// Provider-specific options
 	//
 	// Types that are valid to be assigned to ProviderConfig:
@@ -315,20 +405,6 @@ func (m *ProviderChatRequest) GetReasoningLevel() common_client.ReasoningLevel {
 	return common_client.ReasoningLevel_REASONING_LEVEL_DEFAULT
 }
 
-func (m *ProviderChatRequest) GetSystemPrompt() string {
-	if m != nil {
-		return m.SystemPrompt
-	}
-	return ""
-}
-
-func (m *ProviderChatRequest) GetReasoningVisibility() common_client.ReasoningVisibility {
-	if m != nil {
-		return m.ReasoningVisibility
-	}
-	return common_client.ReasoningVisibility_REASONING_VISIBILITY_DEFAULT
-}
-
 func (m *ProviderChatRequest) GetProviderConfig() isProviderChatRequest_ProviderConfig {
 	if m != nil {
 		return m.ProviderConfig
@@ -408,20 +484,6 @@ func (m *ProviderChatRequest) SetReasoningLevel(fv common_client.ReasoningLevel)
 	m.ReasoningLevel = fv
 }
 
-func (m *ProviderChatRequest) SetSystemPrompt(fv string) {
-	if m == nil {
-		panic(fmt.Errorf("can't set %s on nil %s", "SystemPrompt", "ProviderChatRequest"))
-	}
-	m.SystemPrompt = fv
-}
-
-func (m *ProviderChatRequest) SetReasoningVisibility(fv common_client.ReasoningVisibility) {
-	if m == nil {
-		panic(fmt.Errorf("can't set %s on nil %s", "ReasoningVisibility", "ProviderChatRequest"))
-	}
-	m.ReasoningVisibility = fv
-}
-
 func (m *ProviderChatRequest) SetProviderConfig(ofv isProviderChatRequest_ProviderConfig) {
 	if m == nil {
 		panic(fmt.Errorf("can't set %s on nil %s", "isProviderChatRequest_ProviderConfig", "ProviderChatRequest"))
@@ -448,8 +510,24 @@ type ChatParameters struct {
 	unknownFields protoimpl.UnknownFields
 	// Maximum tokens to generate
 	MaxTokens int32 `protobuf:"varint,1,opt,name=max_tokens,json=maxTokens,proto3" json:"max_tokens,omitempty"`
+	// Temperature (0.0 - 2.0)
+	Temperature float32 `protobuf:"fixed32,2,opt,name=temperature,proto3" json:"temperature,omitempty"`
+	// Top-p nucleus sampling
+	TopP float32 `protobuf:"fixed32,3,opt,name=top_p,json=topP,proto3" json:"top_p,omitempty"`
+	// Top-k sampling (Anthropic, Gemini)
+	TopK int32 `protobuf:"varint,4,opt,name=top_k,json=topK,proto3" json:"top_k,omitempty"`
+	// Presence penalty (OpenAI)
+	PresencePenalty float32 `protobuf:"fixed32,5,opt,name=presence_penalty,json=presencePenalty,proto3" json:"presence_penalty,omitempty"`
+	// Frequency penalty (OpenAI)
+	FrequencyPenalty float32  `protobuf:"fixed32,6,opt,name=frequency_penalty,json=frequencyPenalty,proto3" json:"frequency_penalty,omitempty"`
+	Seed             int64    `protobuf:"varint,7,opt,name=seed,proto3" json:"seed,omitempty"`
+	StopSequences    []string `protobuf:"bytes,8,rep,name=stop_sequences,json=stopSequences,proto3" json:"stop_sequences,omitempty"`
 	// Response format
-	ResponseFormat *common_client.ResponseFormat `protobuf:"bytes,9,opt,name=response_format,json=responseFormat,proto3" json:"response_format,omitempty"`
+	ResponseFormat *ResponseFormat `protobuf:"bytes,9,opt,name=response_format,json=responseFormat,proto3" json:"response_format,omitempty"`
+	// Whether to return log probabilities
+	Logprobs bool `protobuf:"varint,10,opt,name=logprobs,proto3" json:"logprobs,omitempty"`
+	// Number of most likely tokens to return
+	TopLogprobs int32 `protobuf:"varint,11,opt,name=top_logprobs,json=topLogprobs,proto3" json:"top_logprobs,omitempty"`
 }
 
 func (m *ChatParameters) Reset() {
@@ -509,11 +587,74 @@ func (m *ChatParameters) GetMaxTokens() int32 {
 	return int32(0)
 }
 
-func (m *ChatParameters) GetResponseFormat() *common_client.ResponseFormat {
+func (m *ChatParameters) GetTemperature() float32 {
+	if m != nil {
+		return m.Temperature
+	}
+	return float32(0)
+}
+
+func (m *ChatParameters) GetTopP() float32 {
+	if m != nil {
+		return m.TopP
+	}
+	return float32(0)
+}
+
+func (m *ChatParameters) GetTopK() int32 {
+	if m != nil {
+		return m.TopK
+	}
+	return int32(0)
+}
+
+func (m *ChatParameters) GetPresencePenalty() float32 {
+	if m != nil {
+		return m.PresencePenalty
+	}
+	return float32(0)
+}
+
+func (m *ChatParameters) GetFrequencyPenalty() float32 {
+	if m != nil {
+		return m.FrequencyPenalty
+	}
+	return float32(0)
+}
+
+func (m *ChatParameters) GetSeed() int64 {
+	if m != nil {
+		return m.Seed
+	}
+	return int64(0)
+}
+
+func (m *ChatParameters) GetStopSequences() []string {
+	if m != nil {
+		return m.StopSequences
+	}
+	return nil
+}
+
+func (m *ChatParameters) GetResponseFormat() *ResponseFormat {
 	if m != nil {
 		return m.ResponseFormat
 	}
 	return nil
+}
+
+func (m *ChatParameters) GetLogprobs() bool {
+	if m != nil {
+		return m.Logprobs
+	}
+	return false
+}
+
+func (m *ChatParameters) GetTopLogprobs() int32 {
+	if m != nil {
+		return m.TopLogprobs
+	}
+	return int32(0)
 }
 
 func (m *ChatParameters) SetMaxTokens(fv int32) {
@@ -523,25 +664,88 @@ func (m *ChatParameters) SetMaxTokens(fv int32) {
 	m.MaxTokens = fv
 }
 
-func (m *ChatParameters) SetResponseFormat(fv *common_client.ResponseFormat) {
+func (m *ChatParameters) SetTemperature(fv float32) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "Temperature", "ChatParameters"))
+	}
+	m.Temperature = fv
+}
+
+func (m *ChatParameters) SetTopP(fv float32) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "TopP", "ChatParameters"))
+	}
+	m.TopP = fv
+}
+
+func (m *ChatParameters) SetTopK(fv int32) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "TopK", "ChatParameters"))
+	}
+	m.TopK = fv
+}
+
+func (m *ChatParameters) SetPresencePenalty(fv float32) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "PresencePenalty", "ChatParameters"))
+	}
+	m.PresencePenalty = fv
+}
+
+func (m *ChatParameters) SetFrequencyPenalty(fv float32) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "FrequencyPenalty", "ChatParameters"))
+	}
+	m.FrequencyPenalty = fv
+}
+
+func (m *ChatParameters) SetSeed(fv int64) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "Seed", "ChatParameters"))
+	}
+	m.Seed = fv
+}
+
+func (m *ChatParameters) SetStopSequences(fv []string) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "StopSequences", "ChatParameters"))
+	}
+	m.StopSequences = fv
+}
+
+func (m *ChatParameters) SetResponseFormat(fv *ResponseFormat) {
 	if m == nil {
 		panic(fmt.Errorf("can't set %s on nil %s", "ResponseFormat", "ChatParameters"))
 	}
 	m.ResponseFormat = fv
 }
 
-// Indexed provisional text/thinking delta during streaming
-type ProviderPartDelta struct {
+func (m *ChatParameters) SetLogprobs(fv bool) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "Logprobs", "ChatParameters"))
+	}
+	m.Logprobs = fv
+}
+
+func (m *ChatParameters) SetTopLogprobs(fv int32) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "TopLogprobs", "ChatParameters"))
+	}
+	m.TopLogprobs = fv
+}
+
+// Response format configuration
+type ResponseFormat struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
-	PartIndex     int32                        `protobuf:"varint,1,opt,name=part_index,json=partIndex,proto3" json:"part_index,omitempty"`
-	Channel       common_client.ContentChannel `protobuf:"varint,2,opt,name=channel,proto3,enum=ntt.ai.v1.ContentChannel" json:"channel,omitempty"`
-	Text          string                       `protobuf:"bytes,3,opt,name=text,proto3" json:"text,omitempty"`
+	Mode          ResponseFormat_Mode `protobuf:"varint,1,opt,name=mode,proto3,enum=ntt.ai.v1.ResponseFormat_Mode" json:"mode,omitempty"`
+	// JSON schema for JSON_SCHEMA mode
+	JsonSchema string `protobuf:"bytes,2,opt,name=json_schema,json=jsonSchema,proto3" json:"json_schema,omitempty"`
 }
 
-func (m *ProviderPartDelta) Reset() {
-	*m = ProviderPartDelta{}
+func (m *ResponseFormat) Reset() {
+	*m = ResponseFormat{}
 	if protoimpl.UnsafeEnabled {
 		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[2]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
@@ -549,13 +753,13 @@ func (m *ProviderPartDelta) Reset() {
 	}
 }
 
-func (m *ProviderPartDelta) String() string {
+func (m *ResponseFormat) String() string {
 	return protoimpl.X.MessageStringOf(m)
 }
 
-func (*ProviderPartDelta) ProtoMessage() {}
+func (*ResponseFormat) ProtoMessage() {}
 
-func (m *ProviderPartDelta) ProtoReflect() preflect.Message {
+func (m *ResponseFormat) ProtoReflect() preflect.Message {
 	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[2]
 	if protoimpl.UnsafeEnabled && m != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
@@ -567,83 +771,68 @@ func (m *ProviderPartDelta) ProtoReflect() preflect.Message {
 	return mi.MessageOf(m)
 }
 
-func (*ProviderPartDelta) GotenMessage() {}
+func (*ResponseFormat) GotenMessage() {}
 
-// Deprecated, Use ProviderPartDelta.ProtoReflect.Descriptor instead.
-func (*ProviderPartDelta) Descriptor() ([]byte, []int) {
+// Deprecated, Use ResponseFormat.ProtoReflect.Descriptor instead.
+func (*ResponseFormat) Descriptor() ([]byte, []int) {
 	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{2}
 }
 
-func (m *ProviderPartDelta) Unmarshal(b []byte) error {
+func (m *ResponseFormat) Unmarshal(b []byte) error {
 	return proto.Unmarshal(b, m)
 }
 
-func (m *ProviderPartDelta) Marshal() ([]byte, error) {
+func (m *ResponseFormat) Marshal() ([]byte, error) {
 	return proto.Marshal(m)
 }
 
-func (m *ProviderPartDelta) MarshalJSON() ([]byte, error) {
+func (m *ResponseFormat) MarshalJSON() ([]byte, error) {
 	return protojson.MarshalOptions{}.Marshal(m)
 }
 
-func (m *ProviderPartDelta) UnmarshalJSON(data []byte) error {
+func (m *ResponseFormat) UnmarshalJSON(data []byte) error {
 	return protojson.Unmarshal(data, m)
 }
 
-func (m *ProviderPartDelta) GetPartIndex() int32 {
+func (m *ResponseFormat) GetMode() ResponseFormat_Mode {
 	if m != nil {
-		return m.PartIndex
+		return m.Mode
 	}
-	return int32(0)
+	return ResponseFormat_MODE_UNSPECIFIED
 }
 
-func (m *ProviderPartDelta) GetChannel() common_client.ContentChannel {
+func (m *ResponseFormat) GetJsonSchema() string {
 	if m != nil {
-		return m.Channel
-	}
-	return common_client.ContentChannel_CONTENT_CHANNEL_UNSPECIFIED
-}
-
-func (m *ProviderPartDelta) GetText() string {
-	if m != nil {
-		return m.Text
+		return m.JsonSchema
 	}
 	return ""
 }
 
-func (m *ProviderPartDelta) SetPartIndex(fv int32) {
+func (m *ResponseFormat) SetMode(fv ResponseFormat_Mode) {
 	if m == nil {
-		panic(fmt.Errorf("can't set %s on nil %s", "PartIndex", "ProviderPartDelta"))
+		panic(fmt.Errorf("can't set %s on nil %s", "Mode", "ResponseFormat"))
 	}
-	m.PartIndex = fv
+	m.Mode = fv
 }
 
-func (m *ProviderPartDelta) SetChannel(fv common_client.ContentChannel) {
+func (m *ResponseFormat) SetJsonSchema(fv string) {
 	if m == nil {
-		panic(fmt.Errorf("can't set %s on nil %s", "Channel", "ProviderPartDelta"))
+		panic(fmt.Errorf("can't set %s on nil %s", "JsonSchema", "ResponseFormat"))
 	}
-	m.Channel = fv
+	m.JsonSchema = fv
 }
 
-func (m *ProviderPartDelta) SetText(fv string) {
-	if m == nil {
-		panic(fmt.Errorf("can't set %s on nil %s", "Text", "ProviderPartDelta"))
-	}
-	m.Text = fv
-}
-
-// Indexed provisional completed content part (ToolCall parts emitted only on
-// normal tool-call completion at their original part_index)
-type ProviderPartDone struct {
+// Provider content delta for streaming
+type ProviderContentDelta struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
-	PartIndex     int32                      `protobuf:"varint,1,opt,name=part_index,json=partIndex,proto3" json:"part_index,omitempty"`
-	Part          *common_client.ContentPart `protobuf:"bytes,2,opt,name=part,proto3" json:"part,omitempty"`
+	Text          string                       `protobuf:"bytes,1,opt,name=text,proto3" json:"text,omitempty"`
+	Channel       common_client.ContentChannel `protobuf:"varint,2,opt,name=channel,proto3,enum=ntt.ai.v1.ContentChannel" json:"channel,omitempty"`
 }
 
-func (m *ProviderPartDone) Reset() {
-	*m = ProviderPartDone{}
+func (m *ProviderContentDelta) Reset() {
+	*m = ProviderContentDelta{}
 	if protoimpl.UnsafeEnabled {
 		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[3]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
@@ -651,13 +840,13 @@ func (m *ProviderPartDone) Reset() {
 	}
 }
 
-func (m *ProviderPartDone) String() string {
+func (m *ProviderContentDelta) String() string {
 	return protoimpl.X.MessageStringOf(m)
 }
 
-func (*ProviderPartDone) ProtoMessage() {}
+func (*ProviderContentDelta) ProtoMessage() {}
 
-func (m *ProviderPartDone) ProtoReflect() preflect.Message {
+func (m *ProviderContentDelta) ProtoReflect() preflect.Message {
 	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[3]
 	if protoimpl.UnsafeEnabled && m != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
@@ -669,55 +858,55 @@ func (m *ProviderPartDone) ProtoReflect() preflect.Message {
 	return mi.MessageOf(m)
 }
 
-func (*ProviderPartDone) GotenMessage() {}
+func (*ProviderContentDelta) GotenMessage() {}
 
-// Deprecated, Use ProviderPartDone.ProtoReflect.Descriptor instead.
-func (*ProviderPartDone) Descriptor() ([]byte, []int) {
+// Deprecated, Use ProviderContentDelta.ProtoReflect.Descriptor instead.
+func (*ProviderContentDelta) Descriptor() ([]byte, []int) {
 	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{3}
 }
 
-func (m *ProviderPartDone) Unmarshal(b []byte) error {
+func (m *ProviderContentDelta) Unmarshal(b []byte) error {
 	return proto.Unmarshal(b, m)
 }
 
-func (m *ProviderPartDone) Marshal() ([]byte, error) {
+func (m *ProviderContentDelta) Marshal() ([]byte, error) {
 	return proto.Marshal(m)
 }
 
-func (m *ProviderPartDone) MarshalJSON() ([]byte, error) {
+func (m *ProviderContentDelta) MarshalJSON() ([]byte, error) {
 	return protojson.MarshalOptions{}.Marshal(m)
 }
 
-func (m *ProviderPartDone) UnmarshalJSON(data []byte) error {
+func (m *ProviderContentDelta) UnmarshalJSON(data []byte) error {
 	return protojson.Unmarshal(data, m)
 }
 
-func (m *ProviderPartDone) GetPartIndex() int32 {
+func (m *ProviderContentDelta) GetText() string {
 	if m != nil {
-		return m.PartIndex
+		return m.Text
 	}
-	return int32(0)
+	return ""
 }
 
-func (m *ProviderPartDone) GetPart() *common_client.ContentPart {
+func (m *ProviderContentDelta) GetChannel() common_client.ContentChannel {
 	if m != nil {
-		return m.Part
+		return m.Channel
 	}
-	return nil
+	return common_client.ContentChannel_CONTENT_CHANNEL_UNSPECIFIED
 }
 
-func (m *ProviderPartDone) SetPartIndex(fv int32) {
+func (m *ProviderContentDelta) SetText(fv string) {
 	if m == nil {
-		panic(fmt.Errorf("can't set %s on nil %s", "PartIndex", "ProviderPartDone"))
+		panic(fmt.Errorf("can't set %s on nil %s", "Text", "ProviderContentDelta"))
 	}
-	m.PartIndex = fv
+	m.Text = fv
 }
 
-func (m *ProviderPartDone) SetPart(fv *common_client.ContentPart) {
+func (m *ProviderContentDelta) SetChannel(fv common_client.ContentChannel) {
 	if m == nil {
-		panic(fmt.Errorf("can't set %s on nil %s", "Part", "ProviderPartDone"))
+		panic(fmt.Errorf("can't set %s on nil %s", "Channel", "ProviderContentDelta"))
 	}
-	m.Part = fv
+	m.Channel = fv
 }
 
 // Stream error information
@@ -807,24 +996,113 @@ func (m *StreamError) SetMessage(fv string) {
 	m.Message = fv
 }
 
+// Block end signal - indicates a content or thinking block has completed
+type BlockEnd struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+	Channel       common_client.ContentChannel `protobuf:"varint,1,opt,name=channel,proto3,enum=ntt.ai.v1.ContentChannel" json:"channel,omitempty"`
+	Signature     string                       `protobuf:"bytes,2,opt,name=signature,proto3" json:"signature,omitempty"`
+}
+
+func (m *BlockEnd) Reset() {
+	*m = BlockEnd{}
+	if protoimpl.UnsafeEnabled {
+		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[5]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (m *BlockEnd) String() string {
+	return protoimpl.X.MessageStringOf(m)
+}
+
+func (*BlockEnd) ProtoMessage() {}
+
+func (m *BlockEnd) ProtoReflect() preflect.Message {
+	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[5]
+	if protoimpl.UnsafeEnabled && m != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(m)
+}
+
+func (*BlockEnd) GotenMessage() {}
+
+// Deprecated, Use BlockEnd.ProtoReflect.Descriptor instead.
+func (*BlockEnd) Descriptor() ([]byte, []int) {
+	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{5}
+}
+
+func (m *BlockEnd) Unmarshal(b []byte) error {
+	return proto.Unmarshal(b, m)
+}
+
+func (m *BlockEnd) Marshal() ([]byte, error) {
+	return proto.Marshal(m)
+}
+
+func (m *BlockEnd) MarshalJSON() ([]byte, error) {
+	return protojson.MarshalOptions{}.Marshal(m)
+}
+
+func (m *BlockEnd) UnmarshalJSON(data []byte) error {
+	return protojson.Unmarshal(data, m)
+}
+
+func (m *BlockEnd) GetChannel() common_client.ContentChannel {
+	if m != nil {
+		return m.Channel
+	}
+	return common_client.ContentChannel_CONTENT_CHANNEL_UNSPECIFIED
+}
+
+func (m *BlockEnd) GetSignature() string {
+	if m != nil {
+		return m.Signature
+	}
+	return ""
+}
+
+func (m *BlockEnd) SetChannel(fv common_client.ContentChannel) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "Channel", "BlockEnd"))
+	}
+	m.Channel = fv
+}
+
+func (m *BlockEnd) SetSignature(fv string) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "Signature", "BlockEnd"))
+	}
+	m.Signature = fv
+}
+
 // Provider streaming event
 type ProviderStreamEvent struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 	// Types that are valid to be assigned to Event:
-	//	*ProviderStreamEvent_PartDelta
-	//	*ProviderStreamEvent_PartDone
+	//	*ProviderStreamEvent_Delta
 	//	*ProviderStreamEvent_Usage
 	//	*ProviderStreamEvent_Error
 	//	*ProviderStreamEvent_Done
+	//	*ProviderStreamEvent_ToolCalls
+	//	*ProviderStreamEvent_Citation
+	//	*ProviderStreamEvent_BlockEnd
 	Event isProviderStreamEvent_Event `protobuf_oneof:"event"`
 }
 
 func (m *ProviderStreamEvent) Reset() {
 	*m = ProviderStreamEvent{}
 	if protoimpl.UnsafeEnabled {
-		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[5]
+		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[6]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
 		ms.StoreMessageInfo(mi)
 	}
@@ -837,7 +1115,7 @@ func (m *ProviderStreamEvent) String() string {
 func (*ProviderStreamEvent) ProtoMessage() {}
 
 func (m *ProviderStreamEvent) ProtoReflect() preflect.Message {
-	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[5]
+	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[6]
 	if protoimpl.UnsafeEnabled && m != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
 		if ms.LoadMessageInfo() == nil {
@@ -852,7 +1130,7 @@ func (*ProviderStreamEvent) GotenMessage() {}
 
 // Deprecated, Use ProviderStreamEvent.ProtoReflect.Descriptor instead.
 func (*ProviderStreamEvent) Descriptor() ([]byte, []int) {
-	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{5}
+	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{6}
 }
 
 func (m *ProviderStreamEvent) Unmarshal(b []byte) error {
@@ -875,42 +1153,44 @@ type isProviderStreamEvent_Event interface {
 	isProviderStreamEvent_Event()
 }
 
-type ProviderStreamEvent_PartDelta struct {
-	PartDelta *ProviderPartDelta `protobuf:"bytes,1,opt,name=part_delta,json=partDelta,proto3,oneof"`
-}
-type ProviderStreamEvent_PartDone struct {
-	PartDone *ProviderPartDone `protobuf:"bytes,2,opt,name=part_done,json=partDone,proto3,oneof"`
+type ProviderStreamEvent_Delta struct {
+	Delta *ProviderContentDelta `protobuf:"bytes,1,opt,name=delta,proto3,oneof"`
 }
 type ProviderStreamEvent_Usage struct {
-	Usage *common_client.TokenUsage `protobuf:"bytes,3,opt,name=usage,proto3,oneof"`
+	Usage *common_client.TokenUsage `protobuf:"bytes,2,opt,name=usage,proto3,oneof"`
 }
 type ProviderStreamEvent_Error struct {
-	Error *StreamError `protobuf:"bytes,4,opt,name=error,proto3,oneof"`
+	Error *StreamError `protobuf:"bytes,3,opt,name=error,proto3,oneof"`
 }
 type ProviderStreamEvent_Done struct {
-	Done *ProviderDone `protobuf:"bytes,5,opt,name=done,proto3,oneof"`
+	Done *ProviderDone `protobuf:"bytes,4,opt,name=done,proto3,oneof"`
+}
+type ProviderStreamEvent_ToolCalls struct {
+	ToolCalls *common_client.ToolCalls `protobuf:"bytes,5,opt,name=tool_calls,json=toolCalls,proto3,oneof"`
+}
+type ProviderStreamEvent_Citation struct {
+	Citation *common_client.Citation `protobuf:"bytes,6,opt,name=citation,proto3,oneof"`
+}
+type ProviderStreamEvent_BlockEnd struct {
+	BlockEnd *BlockEnd `protobuf:"bytes,7,opt,name=block_end,json=blockEnd,proto3,oneof"`
 }
 
-func (*ProviderStreamEvent_PartDelta) isProviderStreamEvent_Event() {}
-func (*ProviderStreamEvent_PartDone) isProviderStreamEvent_Event()  {}
+func (*ProviderStreamEvent_Delta) isProviderStreamEvent_Event()     {}
 func (*ProviderStreamEvent_Usage) isProviderStreamEvent_Event()     {}
 func (*ProviderStreamEvent_Error) isProviderStreamEvent_Event()     {}
 func (*ProviderStreamEvent_Done) isProviderStreamEvent_Event()      {}
+func (*ProviderStreamEvent_ToolCalls) isProviderStreamEvent_Event() {}
+func (*ProviderStreamEvent_Citation) isProviderStreamEvent_Event()  {}
+func (*ProviderStreamEvent_BlockEnd) isProviderStreamEvent_Event()  {}
 func (m *ProviderStreamEvent) GetEvent() isProviderStreamEvent_Event {
 	if m != nil {
 		return m.Event
 	}
 	return nil
 }
-func (m *ProviderStreamEvent) GetPartDelta() *ProviderPartDelta {
-	if x, ok := m.GetEvent().(*ProviderStreamEvent_PartDelta); ok {
-		return x.PartDelta
-	}
-	return nil
-}
-func (m *ProviderStreamEvent) GetPartDone() *ProviderPartDone {
-	if x, ok := m.GetEvent().(*ProviderStreamEvent_PartDone); ok {
-		return x.PartDone
+func (m *ProviderStreamEvent) GetDelta() *ProviderContentDelta {
+	if x, ok := m.GetEvent().(*ProviderStreamEvent_Delta); ok {
+		return x.Delta
 	}
 	return nil
 }
@@ -932,17 +1212,32 @@ func (m *ProviderStreamEvent) GetDone() *ProviderDone {
 	}
 	return nil
 }
+func (m *ProviderStreamEvent) GetToolCalls() *common_client.ToolCalls {
+	if x, ok := m.GetEvent().(*ProviderStreamEvent_ToolCalls); ok {
+		return x.ToolCalls
+	}
+	return nil
+}
+func (m *ProviderStreamEvent) GetCitation() *common_client.Citation {
+	if x, ok := m.GetEvent().(*ProviderStreamEvent_Citation); ok {
+		return x.Citation
+	}
+	return nil
+}
+func (m *ProviderStreamEvent) GetBlockEnd() *BlockEnd {
+	if x, ok := m.GetEvent().(*ProviderStreamEvent_BlockEnd); ok {
+		return x.BlockEnd
+	}
+	return nil
+}
 func (m *ProviderStreamEvent) SetEvent(ofv isProviderStreamEvent_Event) {
 	if m == nil {
 		panic(fmt.Errorf("can't set %s on nil %s", "isProviderStreamEvent_Event", "ProviderStreamEvent"))
 	}
 	m.Event = ofv
 }
-func (m *ProviderStreamEvent) SetPartDelta(fv *ProviderPartDelta) {
-	m.SetEvent(&ProviderStreamEvent_PartDelta{PartDelta: fv})
-}
-func (m *ProviderStreamEvent) SetPartDone(fv *ProviderPartDone) {
-	m.SetEvent(&ProviderStreamEvent_PartDone{PartDone: fv})
+func (m *ProviderStreamEvent) SetDelta(fv *ProviderContentDelta) {
+	m.SetEvent(&ProviderStreamEvent_Delta{Delta: fv})
 }
 func (m *ProviderStreamEvent) SetUsage(fv *common_client.TokenUsage) {
 	m.SetEvent(&ProviderStreamEvent_Usage{Usage: fv})
@@ -953,20 +1248,28 @@ func (m *ProviderStreamEvent) SetError(fv *StreamError) {
 func (m *ProviderStreamEvent) SetDone(fv *ProviderDone) {
 	m.SetEvent(&ProviderStreamEvent_Done{Done: fv})
 }
+func (m *ProviderStreamEvent) SetToolCalls(fv *common_client.ToolCalls) {
+	m.SetEvent(&ProviderStreamEvent_ToolCalls{ToolCalls: fv})
+}
+func (m *ProviderStreamEvent) SetCitation(fv *common_client.Citation) {
+	m.SetEvent(&ProviderStreamEvent_Citation{Citation: fv})
+}
+func (m *ProviderStreamEvent) SetBlockEnd(fv *BlockEnd) {
+	m.SetEvent(&ProviderStreamEvent_BlockEnd{BlockEnd: fv})
+}
 
 // Stream completion event
 type ProviderDone struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
-	StopReason    common_client.StopReason   `protobuf:"varint,1,opt,name=stop_reason,json=stopReason,proto3,enum=ntt.ai.v1.StopReason" json:"stop_reason,omitempty"`
-	StopDetails   *common_client.StopDetails `protobuf:"bytes,2,opt,name=stop_details,json=stopDetails,proto3" json:"stop_details,omitempty"`
+	StopReason    ProviderDone_StopReason `protobuf:"varint,1,opt,name=stop_reason,json=stopReason,proto3,enum=ntt.ai.v1.ProviderDone_StopReason" json:"stop_reason,omitempty"`
 }
 
 func (m *ProviderDone) Reset() {
 	*m = ProviderDone{}
 	if protoimpl.UnsafeEnabled {
-		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[6]
+		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[7]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
 		ms.StoreMessageInfo(mi)
 	}
@@ -979,7 +1282,7 @@ func (m *ProviderDone) String() string {
 func (*ProviderDone) ProtoMessage() {}
 
 func (m *ProviderDone) ProtoReflect() preflect.Message {
-	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[6]
+	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[7]
 	if protoimpl.UnsafeEnabled && m != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
 		if ms.LoadMessageInfo() == nil {
@@ -994,7 +1297,7 @@ func (*ProviderDone) GotenMessage() {}
 
 // Deprecated, Use ProviderDone.ProtoReflect.Descriptor instead.
 func (*ProviderDone) Descriptor() ([]byte, []int) {
-	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{6}
+	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{7}
 }
 
 func (m *ProviderDone) Unmarshal(b []byte) error {
@@ -1013,47 +1316,34 @@ func (m *ProviderDone) UnmarshalJSON(data []byte) error {
 	return protojson.Unmarshal(data, m)
 }
 
-func (m *ProviderDone) GetStopReason() common_client.StopReason {
+func (m *ProviderDone) GetStopReason() ProviderDone_StopReason {
 	if m != nil {
 		return m.StopReason
 	}
-	return common_client.StopReason_STOP_REASON_UNSPECIFIED
+	return ProviderDone_STOP_REASON_UNSPECIFIED
 }
 
-func (m *ProviderDone) GetStopDetails() *common_client.StopDetails {
-	if m != nil {
-		return m.StopDetails
-	}
-	return nil
-}
-
-func (m *ProviderDone) SetStopReason(fv common_client.StopReason) {
+func (m *ProviderDone) SetStopReason(fv ProviderDone_StopReason) {
 	if m == nil {
 		panic(fmt.Errorf("can't set %s on nil %s", "StopReason", "ProviderDone"))
 	}
 	m.StopReason = fv
 }
 
-func (m *ProviderDone) SetStopDetails(fv *common_client.StopDetails) {
-	if m == nil {
-		panic(fmt.Errorf("can't set %s on nil %s", "StopDetails", "ProviderDone"))
-	}
-	m.StopDetails = fv
-}
-
-// Provider-specific configurations (internal enums independent of
-// chat_model.proto)
+// Provider-specific configurations
 type OpenAIConfig struct {
-	state            protoimpl.MessageState
-	sizeCache        protoimpl.SizeCache
-	unknownFields    protoimpl.UnknownFields
-	DisableReasoning bool `protobuf:"varint,1,opt,name=disable_reasoning,json=disableReasoning,proto3" json:"disable_reasoning,omitempty"`
+	state               protoimpl.MessageState
+	sizeCache           protoimpl.SizeCache
+	unknownFields       protoimpl.UnknownFields
+	ParallelToolCalls   bool   `protobuf:"varint,1,opt,name=parallel_tool_calls,json=parallelToolCalls,proto3" json:"parallel_tool_calls,omitempty"`
+	MaxCompletionTokens int32  `protobuf:"varint,2,opt,name=max_completion_tokens,json=maxCompletionTokens,proto3" json:"max_completion_tokens,omitempty"`
+	ReasoningEffort     string `protobuf:"bytes,3,opt,name=reasoning_effort,json=reasoningEffort,proto3" json:"reasoning_effort,omitempty"`
 }
 
 func (m *OpenAIConfig) Reset() {
 	*m = OpenAIConfig{}
 	if protoimpl.UnsafeEnabled {
-		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[7]
+		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[8]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1066,7 +1356,7 @@ func (m *OpenAIConfig) String() string {
 func (*OpenAIConfig) ProtoMessage() {}
 
 func (m *OpenAIConfig) ProtoReflect() preflect.Message {
-	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[7]
+	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[8]
 	if protoimpl.UnsafeEnabled && m != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
 		if ms.LoadMessageInfo() == nil {
@@ -1081,7 +1371,7 @@ func (*OpenAIConfig) GotenMessage() {}
 
 // Deprecated, Use OpenAIConfig.ProtoReflect.Descriptor instead.
 func (*OpenAIConfig) Descriptor() ([]byte, []int) {
-	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{7}
+	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{8}
 }
 
 func (m *OpenAIConfig) Unmarshal(b []byte) error {
@@ -1100,31 +1390,62 @@ func (m *OpenAIConfig) UnmarshalJSON(data []byte) error {
 	return protojson.Unmarshal(data, m)
 }
 
-func (m *OpenAIConfig) GetDisableReasoning() bool {
+func (m *OpenAIConfig) GetParallelToolCalls() bool {
 	if m != nil {
-		return m.DisableReasoning
+		return m.ParallelToolCalls
 	}
 	return false
 }
 
-func (m *OpenAIConfig) SetDisableReasoning(fv bool) {
-	if m == nil {
-		panic(fmt.Errorf("can't set %s on nil %s", "DisableReasoning", "OpenAIConfig"))
+func (m *OpenAIConfig) GetMaxCompletionTokens() int32 {
+	if m != nil {
+		return m.MaxCompletionTokens
 	}
-	m.DisableReasoning = fv
+	return int32(0)
+}
+
+func (m *OpenAIConfig) GetReasoningEffort() string {
+	if m != nil {
+		return m.ReasoningEffort
+	}
+	return ""
+}
+
+func (m *OpenAIConfig) SetParallelToolCalls(fv bool) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "ParallelToolCalls", "OpenAIConfig"))
+	}
+	m.ParallelToolCalls = fv
+}
+
+func (m *OpenAIConfig) SetMaxCompletionTokens(fv int32) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "MaxCompletionTokens", "OpenAIConfig"))
+	}
+	m.MaxCompletionTokens = fv
+}
+
+func (m *OpenAIConfig) SetReasoningEffort(fv string) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "ReasoningEffort", "OpenAIConfig"))
+	}
+	m.ReasoningEffort = fv
 }
 
 type AzureConfig struct {
-	state            protoimpl.MessageState
-	sizeCache        protoimpl.SizeCache
-	unknownFields    protoimpl.UnknownFields
-	DisableReasoning bool `protobuf:"varint,1,opt,name=disable_reasoning,json=disableReasoning,proto3" json:"disable_reasoning,omitempty"`
+	state               protoimpl.MessageState
+	sizeCache           protoimpl.SizeCache
+	unknownFields       protoimpl.UnknownFields
+	Search              *AzureSearchConfig `protobuf:"bytes,1,opt,name=search,proto3" json:"search,omitempty"`
+	ParallelToolCalls   bool               `protobuf:"varint,2,opt,name=parallel_tool_calls,json=parallelToolCalls,proto3" json:"parallel_tool_calls,omitempty"`
+	MaxCompletionTokens int32              `protobuf:"varint,3,opt,name=max_completion_tokens,json=maxCompletionTokens,proto3" json:"max_completion_tokens,omitempty"`
+	ReasoningEffort     string             `protobuf:"bytes,4,opt,name=reasoning_effort,json=reasoningEffort,proto3" json:"reasoning_effort,omitempty"`
 }
 
 func (m *AzureConfig) Reset() {
 	*m = AzureConfig{}
 	if protoimpl.UnsafeEnabled {
-		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[8]
+		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[9]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1137,7 +1458,7 @@ func (m *AzureConfig) String() string {
 func (*AzureConfig) ProtoMessage() {}
 
 func (m *AzureConfig) ProtoReflect() preflect.Message {
-	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[8]
+	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[9]
 	if protoimpl.UnsafeEnabled && m != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
 		if ms.LoadMessageInfo() == nil {
@@ -1152,7 +1473,7 @@ func (*AzureConfig) GotenMessage() {}
 
 // Deprecated, Use AzureConfig.ProtoReflect.Descriptor instead.
 func (*AzureConfig) Descriptor() ([]byte, []int) {
-	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{8}
+	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{9}
 }
 
 func (m *AzureConfig) Unmarshal(b []byte) error {
@@ -1171,33 +1492,195 @@ func (m *AzureConfig) UnmarshalJSON(data []byte) error {
 	return protojson.Unmarshal(data, m)
 }
 
-func (m *AzureConfig) GetDisableReasoning() bool {
+func (m *AzureConfig) GetSearch() *AzureSearchConfig {
 	if m != nil {
-		return m.DisableReasoning
+		return m.Search
+	}
+	return nil
+}
+
+func (m *AzureConfig) GetParallelToolCalls() bool {
+	if m != nil {
+		return m.ParallelToolCalls
 	}
 	return false
 }
 
-func (m *AzureConfig) SetDisableReasoning(fv bool) {
-	if m == nil {
-		panic(fmt.Errorf("can't set %s on nil %s", "DisableReasoning", "AzureConfig"))
+func (m *AzureConfig) GetMaxCompletionTokens() int32 {
+	if m != nil {
+		return m.MaxCompletionTokens
 	}
-	m.DisableReasoning = fv
+	return int32(0)
+}
+
+func (m *AzureConfig) GetReasoningEffort() string {
+	if m != nil {
+		return m.ReasoningEffort
+	}
+	return ""
+}
+
+func (m *AzureConfig) SetSearch(fv *AzureSearchConfig) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "Search", "AzureConfig"))
+	}
+	m.Search = fv
+}
+
+func (m *AzureConfig) SetParallelToolCalls(fv bool) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "ParallelToolCalls", "AzureConfig"))
+	}
+	m.ParallelToolCalls = fv
+}
+
+func (m *AzureConfig) SetMaxCompletionTokens(fv int32) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "MaxCompletionTokens", "AzureConfig"))
+	}
+	m.MaxCompletionTokens = fv
+}
+
+func (m *AzureConfig) SetReasoningEffort(fv string) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "ReasoningEffort", "AzureConfig"))
+	}
+	m.ReasoningEffort = fv
+}
+
+type AzureSearchConfig struct {
+	state          protoimpl.MessageState
+	sizeCache      protoimpl.SizeCache
+	unknownFields  protoimpl.UnknownFields
+	Endpoint       string `protobuf:"bytes,1,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
+	Index          string `protobuf:"bytes,2,opt,name=index,proto3" json:"index,omitempty"`
+	ApiKey         string `protobuf:"bytes,3,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	EnableSemantic bool   `protobuf:"varint,4,opt,name=enable_semantic,json=enableSemantic,proto3" json:"enable_semantic,omitempty"`
+}
+
+func (m *AzureSearchConfig) Reset() {
+	*m = AzureSearchConfig{}
+	if protoimpl.UnsafeEnabled {
+		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[10]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (m *AzureSearchConfig) String() string {
+	return protoimpl.X.MessageStringOf(m)
+}
+
+func (*AzureSearchConfig) ProtoMessage() {}
+
+func (m *AzureSearchConfig) ProtoReflect() preflect.Message {
+	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[10]
+	if protoimpl.UnsafeEnabled && m != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(m)
+}
+
+func (*AzureSearchConfig) GotenMessage() {}
+
+// Deprecated, Use AzureSearchConfig.ProtoReflect.Descriptor instead.
+func (*AzureSearchConfig) Descriptor() ([]byte, []int) {
+	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{10}
+}
+
+func (m *AzureSearchConfig) Unmarshal(b []byte) error {
+	return proto.Unmarshal(b, m)
+}
+
+func (m *AzureSearchConfig) Marshal() ([]byte, error) {
+	return proto.Marshal(m)
+}
+
+func (m *AzureSearchConfig) MarshalJSON() ([]byte, error) {
+	return protojson.MarshalOptions{}.Marshal(m)
+}
+
+func (m *AzureSearchConfig) UnmarshalJSON(data []byte) error {
+	return protojson.Unmarshal(data, m)
+}
+
+func (m *AzureSearchConfig) GetEndpoint() string {
+	if m != nil {
+		return m.Endpoint
+	}
+	return ""
+}
+
+func (m *AzureSearchConfig) GetIndex() string {
+	if m != nil {
+		return m.Index
+	}
+	return ""
+}
+
+func (m *AzureSearchConfig) GetApiKey() string {
+	if m != nil {
+		return m.ApiKey
+	}
+	return ""
+}
+
+func (m *AzureSearchConfig) GetEnableSemantic() bool {
+	if m != nil {
+		return m.EnableSemantic
+	}
+	return false
+}
+
+func (m *AzureSearchConfig) SetEndpoint(fv string) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "Endpoint", "AzureSearchConfig"))
+	}
+	m.Endpoint = fv
+}
+
+func (m *AzureSearchConfig) SetIndex(fv string) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "Index", "AzureSearchConfig"))
+	}
+	m.Index = fv
+}
+
+func (m *AzureSearchConfig) SetApiKey(fv string) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "ApiKey", "AzureSearchConfig"))
+	}
+	m.ApiKey = fv
+}
+
+func (m *AzureSearchConfig) SetEnableSemantic(fv bool) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "EnableSemantic", "AzureSearchConfig"))
+	}
+	m.EnableSemantic = fv
 }
 
 type AnthropicConfig struct {
-	state                  protoimpl.MessageState
-	sizeCache              protoimpl.SizeCache
-	unknownFields          protoimpl.UnknownFields
-	ThinkingMode           AnthropicConfig_ThinkingMode `protobuf:"varint,1,opt,name=thinking_mode,json=thinkingMode,proto3,enum=ntt.ai.v1.AnthropicConfig_ThinkingMode" json:"thinking_mode,omitempty"`
-	BetaFeatures           []string                     `protobuf:"bytes,3,rep,name=beta_features,json=betaFeatures,proto3" json:"beta_features,omitempty"`
-	DisableInputTokenCache bool                         `protobuf:"varint,4,opt,name=disable_input_token_cache,json=disableInputTokenCache,proto3" json:"disable_input_token_cache,omitempty"`
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+	// Extended thinking configuration
+	Thinking *ThinkingConfig `protobuf:"bytes,1,opt,name=thinking,proto3" json:"thinking,omitempty"`
+	// Beta features to enable (e.g., ["prompt-caching-2024-07-31",
+	// "pdfs-2024-09-25"])
+	BetaFeatures []string `protobuf:"bytes,2,rep,name=beta_features,json=betaFeatures,proto3" json:"beta_features,omitempty"`
+	// When true, disables prompt caching
+	DisableInputTokenCache bool `protobuf:"varint,3,opt,name=disable_input_token_cache,json=disableInputTokenCache,proto3" json:"disable_input_token_cache,omitempty"`
 }
 
 func (m *AnthropicConfig) Reset() {
 	*m = AnthropicConfig{}
 	if protoimpl.UnsafeEnabled {
-		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[9]
+		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[11]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1210,7 +1693,7 @@ func (m *AnthropicConfig) String() string {
 func (*AnthropicConfig) ProtoMessage() {}
 
 func (m *AnthropicConfig) ProtoReflect() preflect.Message {
-	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[9]
+	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[11]
 	if protoimpl.UnsafeEnabled && m != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
 		if ms.LoadMessageInfo() == nil {
@@ -1225,7 +1708,7 @@ func (*AnthropicConfig) GotenMessage() {}
 
 // Deprecated, Use AnthropicConfig.ProtoReflect.Descriptor instead.
 func (*AnthropicConfig) Descriptor() ([]byte, []int) {
-	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{9}
+	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{11}
 }
 
 func (m *AnthropicConfig) Unmarshal(b []byte) error {
@@ -1244,11 +1727,11 @@ func (m *AnthropicConfig) UnmarshalJSON(data []byte) error {
 	return protojson.Unmarshal(data, m)
 }
 
-func (m *AnthropicConfig) GetThinkingMode() AnthropicConfig_ThinkingMode {
+func (m *AnthropicConfig) GetThinking() *ThinkingConfig {
 	if m != nil {
-		return m.ThinkingMode
+		return m.Thinking
 	}
-	return AnthropicConfig_THINKING_MODE_UNSPECIFIED
+	return nil
 }
 
 func (m *AnthropicConfig) GetBetaFeatures() []string {
@@ -1265,11 +1748,11 @@ func (m *AnthropicConfig) GetDisableInputTokenCache() bool {
 	return false
 }
 
-func (m *AnthropicConfig) SetThinkingMode(fv AnthropicConfig_ThinkingMode) {
+func (m *AnthropicConfig) SetThinking(fv *ThinkingConfig) {
 	if m == nil {
-		panic(fmt.Errorf("can't set %s on nil %s", "ThinkingMode", "AnthropicConfig"))
+		panic(fmt.Errorf("can't set %s on nil %s", "Thinking", "AnthropicConfig"))
 	}
-	m.ThinkingMode = fv
+	m.Thinking = fv
 }
 
 func (m *AnthropicConfig) SetBetaFeatures(fv []string) {
@@ -1286,17 +1769,104 @@ func (m *AnthropicConfig) SetDisableInputTokenCache(fv bool) {
 	m.DisableInputTokenCache = fv
 }
 
+// Thinking configuration for Anthropic models
+type ThinkingConfig struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+	Type          ThinkingConfig_Type `protobuf:"varint,1,opt,name=type,proto3,enum=ntt.ai.v1.ThinkingConfig_Type" json:"type,omitempty"`
+	// Budget for thinking tokens (must be ≥1024 and < max_tokens)
+	BudgetTokens int32 `protobuf:"varint,2,opt,name=budget_tokens,json=budgetTokens,proto3" json:"budget_tokens,omitempty"`
+}
+
+func (m *ThinkingConfig) Reset() {
+	*m = ThinkingConfig{}
+	if protoimpl.UnsafeEnabled {
+		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[12]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (m *ThinkingConfig) String() string {
+	return protoimpl.X.MessageStringOf(m)
+}
+
+func (*ThinkingConfig) ProtoMessage() {}
+
+func (m *ThinkingConfig) ProtoReflect() preflect.Message {
+	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[12]
+	if protoimpl.UnsafeEnabled && m != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(m)
+}
+
+func (*ThinkingConfig) GotenMessage() {}
+
+// Deprecated, Use ThinkingConfig.ProtoReflect.Descriptor instead.
+func (*ThinkingConfig) Descriptor() ([]byte, []int) {
+	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{12}
+}
+
+func (m *ThinkingConfig) Unmarshal(b []byte) error {
+	return proto.Unmarshal(b, m)
+}
+
+func (m *ThinkingConfig) Marshal() ([]byte, error) {
+	return proto.Marshal(m)
+}
+
+func (m *ThinkingConfig) MarshalJSON() ([]byte, error) {
+	return protojson.MarshalOptions{}.Marshal(m)
+}
+
+func (m *ThinkingConfig) UnmarshalJSON(data []byte) error {
+	return protojson.Unmarshal(data, m)
+}
+
+func (m *ThinkingConfig) GetType() ThinkingConfig_Type {
+	if m != nil {
+		return m.Type
+	}
+	return ThinkingConfig_TYPE_UNSPECIFIED
+}
+
+func (m *ThinkingConfig) GetBudgetTokens() int32 {
+	if m != nil {
+		return m.BudgetTokens
+	}
+	return int32(0)
+}
+
+func (m *ThinkingConfig) SetType(fv ThinkingConfig_Type) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "Type", "ThinkingConfig"))
+	}
+	m.Type = fv
+}
+
+func (m *ThinkingConfig) SetBudgetTokens(fv int32) {
+	if m == nil {
+		panic(fmt.Errorf("can't set %s on nil %s", "BudgetTokens", "ThinkingConfig"))
+	}
+	m.BudgetTokens = fv
+}
+
 type GeminiConfig struct {
-	state            protoimpl.MessageState
-	sizeCache        protoimpl.SizeCache
-	unknownFields    protoimpl.UnknownFields
-	DisableReasoning bool `protobuf:"varint,1,opt,name=disable_reasoning,json=disableReasoning,proto3" json:"disable_reasoning,omitempty"`
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
 }
 
 func (m *GeminiConfig) Reset() {
 	*m = GeminiConfig{}
 	if protoimpl.UnsafeEnabled {
-		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[10]
+		mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[13]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1309,7 +1879,7 @@ func (m *GeminiConfig) String() string {
 func (*GeminiConfig) ProtoMessage() {}
 
 func (m *GeminiConfig) ProtoReflect() preflect.Message {
-	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[10]
+	mi := &edgelq_ai_proto_v1_provider_types_proto_msgTypes[13]
 	if protoimpl.UnsafeEnabled && m != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(m))
 		if ms.LoadMessageInfo() == nil {
@@ -1324,7 +1894,7 @@ func (*GeminiConfig) GotenMessage() {}
 
 // Deprecated, Use GeminiConfig.ProtoReflect.Descriptor instead.
 func (*GeminiConfig) Descriptor() ([]byte, []int) {
-	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{10}
+	return edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP(), []int{13}
 }
 
 func (m *GeminiConfig) Unmarshal(b []byte) error {
@@ -1343,20 +1913,6 @@ func (m *GeminiConfig) UnmarshalJSON(data []byte) error {
 	return protojson.Unmarshal(data, m)
 }
 
-func (m *GeminiConfig) GetDisableReasoning() bool {
-	if m != nil {
-		return m.DisableReasoning
-	}
-	return false
-}
-
-func (m *GeminiConfig) SetDisableReasoning(fv bool) {
-	if m == nil {
-		panic(fmt.Errorf("can't set %s on nil %s", "DisableReasoning", "GeminiConfig"))
-	}
-	m.DisableReasoning = fv
-}
-
 var edgelq_ai_proto_v1_provider_types_proto preflect.FileDescriptor
 
 var edgelq_ai_proto_v1_provider_types_proto_rawDesc = []byte{
@@ -1369,7 +1925,7 @@ var edgelq_ai_proto_v1_provider_types_proto_rawDesc = []byte{
 	0x6e, 0x6f, 0x74, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x2f, 0x67, 0x6f, 0x74, 0x65, 0x6e, 0x2e,
 	0x70, 0x72, 0x6f, 0x74, 0x6f, 0x1a, 0x1f, 0x65, 0x64, 0x67, 0x65, 0x6c, 0x71, 0x2f, 0x61, 0x69,
 	0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x76, 0x31, 0x2f, 0x63, 0x6f, 0x6d, 0x6d, 0x6f, 0x6e,
-	0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x22, 0xc1, 0x06, 0x0a, 0x13, 0x50, 0x72, 0x6f, 0x76, 0x69,
+	0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x22, 0xc9, 0x05, 0x0a, 0x13, 0x50, 0x72, 0x6f, 0x76, 0x69,
 	0x64, 0x65, 0x72, 0x43, 0x68, 0x61, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x1e,
 	0x0a, 0x05, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x42, 0x08, 0xca,
 	0xc6, 0x27, 0x04, 0x2a, 0x02, 0x68, 0x01, 0x52, 0x05, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x12, 0x2e,
@@ -1409,135 +1965,170 @@ var edgelq_ai_proto_v1_provider_types_proto_rawDesc = []byte{
 	0x6c, 0x18, 0x0b, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x19, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69,
 	0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x69, 0x6e, 0x67, 0x4c, 0x65, 0x76,
 	0x65, 0x6c, 0x52, 0x0e, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x69, 0x6e, 0x67, 0x4c, 0x65, 0x76,
-	0x65, 0x6c, 0x12, 0x23, 0x0a, 0x0d, 0x73, 0x79, 0x73, 0x74, 0x65, 0x6d, 0x5f, 0x70, 0x72, 0x6f,
-	0x6d, 0x70, 0x74, 0x18, 0x0c, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0c, 0x73, 0x79, 0x73, 0x74, 0x65,
-	0x6d, 0x50, 0x72, 0x6f, 0x6d, 0x70, 0x74, 0x12, 0x51, 0x0a, 0x14, 0x72, 0x65, 0x61, 0x73, 0x6f,
-	0x6e, 0x69, 0x6e, 0x67, 0x5f, 0x76, 0x69, 0x73, 0x69, 0x62, 0x69, 0x6c, 0x69, 0x74, 0x79, 0x18,
-	0x0d, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x1e, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76,
-	0x31, 0x2e, 0x52, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x69, 0x6e, 0x67, 0x56, 0x69, 0x73, 0x69, 0x62,
-	0x69, 0x6c, 0x69, 0x74, 0x79, 0x52, 0x13, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x69, 0x6e, 0x67,
-	0x56, 0x69, 0x73, 0x69, 0x62, 0x69, 0x6c, 0x69, 0x74, 0x79, 0x1a, 0x3b, 0x0a, 0x0d, 0x4d, 0x65,
-	0x74, 0x61, 0x64, 0x61, 0x74, 0x61, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x12, 0x10, 0x0a, 0x03, 0x6b,
-	0x65, 0x79, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x03, 0x6b, 0x65, 0x79, 0x12, 0x14, 0x0a,
-	0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x76, 0x61,
-	0x6c, 0x75, 0x65, 0x3a, 0x02, 0x38, 0x01, 0x42, 0x11, 0x0a, 0x0f, 0x70, 0x72, 0x6f, 0x76, 0x69,
-	0x64, 0x65, 0x72, 0x5f, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x22, 0x97, 0x02, 0x0a, 0x0e, 0x43,
-	0x68, 0x61, 0x74, 0x50, 0x61, 0x72, 0x61, 0x6d, 0x65, 0x74, 0x65, 0x72, 0x73, 0x12, 0x1d, 0x0a,
-	0x0a, 0x6d, 0x61, 0x78, 0x5f, 0x74, 0x6f, 0x6b, 0x65, 0x6e, 0x73, 0x18, 0x01, 0x20, 0x01, 0x28,
-	0x05, 0x52, 0x09, 0x6d, 0x61, 0x78, 0x54, 0x6f, 0x6b, 0x65, 0x6e, 0x73, 0x12, 0x42, 0x0a, 0x0f,
-	0x72, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x5f, 0x66, 0x6f, 0x72, 0x6d, 0x61, 0x74, 0x18,
-	0x09, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76,
-	0x31, 0x2e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x46, 0x6f, 0x72, 0x6d, 0x61, 0x74,
-	0x52, 0x0e, 0x72, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x46, 0x6f, 0x72, 0x6d, 0x61, 0x74,
-	0x4a, 0x04, 0x08, 0x02, 0x10, 0x03, 0x4a, 0x04, 0x08, 0x03, 0x10, 0x04, 0x4a, 0x04, 0x08, 0x04,
-	0x10, 0x05, 0x4a, 0x04, 0x08, 0x05, 0x10, 0x06, 0x4a, 0x04, 0x08, 0x06, 0x10, 0x07, 0x4a, 0x04,
-	0x08, 0x07, 0x10, 0x08, 0x4a, 0x04, 0x08, 0x08, 0x10, 0x09, 0x4a, 0x04, 0x08, 0x0a, 0x10, 0x0b,
-	0x4a, 0x04, 0x08, 0x0b, 0x10, 0x0c, 0x52, 0x0b, 0x74, 0x65, 0x6d, 0x70, 0x65, 0x72, 0x61, 0x74,
-	0x75, 0x72, 0x65, 0x52, 0x05, 0x74, 0x6f, 0x70, 0x5f, 0x70, 0x52, 0x05, 0x74, 0x6f, 0x70, 0x5f,
-	0x6b, 0x52, 0x10, 0x70, 0x72, 0x65, 0x73, 0x65, 0x6e, 0x63, 0x65, 0x5f, 0x70, 0x65, 0x6e, 0x61,
-	0x6c, 0x74, 0x79, 0x52, 0x11, 0x66, 0x72, 0x65, 0x71, 0x75, 0x65, 0x6e, 0x63, 0x79, 0x5f, 0x70,
-	0x65, 0x6e, 0x61, 0x6c, 0x74, 0x79, 0x52, 0x04, 0x73, 0x65, 0x65, 0x64, 0x52, 0x0e, 0x73, 0x74,
-	0x6f, 0x70, 0x5f, 0x73, 0x65, 0x71, 0x75, 0x65, 0x6e, 0x63, 0x65, 0x73, 0x52, 0x08, 0x6c, 0x6f,
-	0x67, 0x70, 0x72, 0x6f, 0x62, 0x73, 0x52, 0x0c, 0x74, 0x6f, 0x70, 0x5f, 0x6c, 0x6f, 0x67, 0x70,
-	0x72, 0x6f, 0x62, 0x73, 0x22, 0x7b, 0x0a, 0x11, 0x50, 0x72, 0x6f, 0x76, 0x69, 0x64, 0x65, 0x72,
-	0x50, 0x61, 0x72, 0x74, 0x44, 0x65, 0x6c, 0x74, 0x61, 0x12, 0x1d, 0x0a, 0x0a, 0x70, 0x61, 0x72,
-	0x74, 0x5f, 0x69, 0x6e, 0x64, 0x65, 0x78, 0x18, 0x01, 0x20, 0x01, 0x28, 0x05, 0x52, 0x09, 0x70,
-	0x61, 0x72, 0x74, 0x49, 0x6e, 0x64, 0x65, 0x78, 0x12, 0x33, 0x0a, 0x07, 0x63, 0x68, 0x61, 0x6e,
-	0x6e, 0x65, 0x6c, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x19, 0x2e, 0x6e, 0x74, 0x74, 0x2e,
-	0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x43, 0x68, 0x61,
-	0x6e, 0x6e, 0x65, 0x6c, 0x52, 0x07, 0x63, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x12, 0x12, 0x0a,
-	0x04, 0x74, 0x65, 0x78, 0x74, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x74, 0x65, 0x78,
-	0x74, 0x22, 0x5d, 0x0a, 0x10, 0x50, 0x72, 0x6f, 0x76, 0x69, 0x64, 0x65, 0x72, 0x50, 0x61, 0x72,
-	0x74, 0x44, 0x6f, 0x6e, 0x65, 0x12, 0x1d, 0x0a, 0x0a, 0x70, 0x61, 0x72, 0x74, 0x5f, 0x69, 0x6e,
-	0x64, 0x65, 0x78, 0x18, 0x01, 0x20, 0x01, 0x28, 0x05, 0x52, 0x09, 0x70, 0x61, 0x72, 0x74, 0x49,
-	0x6e, 0x64, 0x65, 0x78, 0x12, 0x2a, 0x0a, 0x04, 0x70, 0x61, 0x72, 0x74, 0x18, 0x02, 0x20, 0x01,
-	0x28, 0x0b, 0x32, 0x16, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x43,
-	0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x50, 0x61, 0x72, 0x74, 0x52, 0x04, 0x70, 0x61, 0x72, 0x74,
-	0x22, 0x89, 0x02, 0x0a, 0x0b, 0x53, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x45, 0x72, 0x72, 0x6f, 0x72,
-	0x12, 0x34, 0x0a, 0x04, 0x74, 0x79, 0x70, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x20,
-	0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x72, 0x65, 0x61,
-	0x6d, 0x45, 0x72, 0x72, 0x6f, 0x72, 0x2e, 0x45, 0x72, 0x72, 0x6f, 0x72, 0x54, 0x79, 0x70, 0x65,
-	0x52, 0x04, 0x74, 0x79, 0x70, 0x65, 0x12, 0x18, 0x0a, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67,
-	0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65,
-	0x22, 0xa9, 0x01, 0x0a, 0x09, 0x45, 0x72, 0x72, 0x6f, 0x72, 0x54, 0x79, 0x70, 0x65, 0x12, 0x1a,
-	0x0a, 0x16, 0x45, 0x52, 0x52, 0x4f, 0x52, 0x5f, 0x54, 0x59, 0x50, 0x45, 0x5f, 0x55, 0x4e, 0x53,
-	0x50, 0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x0e, 0x0a, 0x0a, 0x52, 0x41,
-	0x54, 0x45, 0x5f, 0x4c, 0x49, 0x4d, 0x49, 0x54, 0x10, 0x01, 0x12, 0x12, 0x0a, 0x0e, 0x43, 0x4f,
-	0x4e, 0x54, 0x45, 0x4e, 0x54, 0x5f, 0x46, 0x49, 0x4c, 0x54, 0x45, 0x52, 0x10, 0x02, 0x12, 0x12,
-	0x0a, 0x0e, 0x50, 0x52, 0x4f, 0x56, 0x49, 0x44, 0x45, 0x52, 0x5f, 0x45, 0x52, 0x52, 0x4f, 0x52,
-	0x10, 0x03, 0x12, 0x1b, 0x0a, 0x17, 0x43, 0x4f, 0x4e, 0x54, 0x45, 0x58, 0x54, 0x5f, 0x57, 0x49,
-	0x4e, 0x44, 0x4f, 0x57, 0x5f, 0x45, 0x58, 0x43, 0x45, 0x45, 0x44, 0x45, 0x44, 0x10, 0x04, 0x12,
-	0x0b, 0x0a, 0x07, 0x54, 0x49, 0x4d, 0x45, 0x4f, 0x55, 0x54, 0x10, 0x05, 0x12, 0x0f, 0x0a, 0x0b,
-	0x55, 0x4e, 0x41, 0x56, 0x41, 0x49, 0x4c, 0x41, 0x42, 0x4c, 0x45, 0x10, 0x06, 0x12, 0x0d, 0x0a,
-	0x09, 0x43, 0x41, 0x4e, 0x43, 0x45, 0x4c, 0x4c, 0x45, 0x44, 0x10, 0x07, 0x22, 0xa7, 0x02, 0x0a,
-	0x13, 0x50, 0x72, 0x6f, 0x76, 0x69, 0x64, 0x65, 0x72, 0x53, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x45,
-	0x76, 0x65, 0x6e, 0x74, 0x12, 0x3d, 0x0a, 0x0a, 0x70, 0x61, 0x72, 0x74, 0x5f, 0x64, 0x65, 0x6c,
-	0x74, 0x61, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1c, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61,
-	0x69, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x6f, 0x76, 0x69, 0x64, 0x65, 0x72, 0x50, 0x61, 0x72,
-	0x74, 0x44, 0x65, 0x6c, 0x74, 0x61, 0x48, 0x00, 0x52, 0x09, 0x70, 0x61, 0x72, 0x74, 0x44, 0x65,
-	0x6c, 0x74, 0x61, 0x12, 0x3a, 0x0a, 0x09, 0x70, 0x61, 0x72, 0x74, 0x5f, 0x64, 0x6f, 0x6e, 0x65,
-	0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1b, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e,
-	0x76, 0x31, 0x2e, 0x50, 0x72, 0x6f, 0x76, 0x69, 0x64, 0x65, 0x72, 0x50, 0x61, 0x72, 0x74, 0x44,
-	0x6f, 0x6e, 0x65, 0x48, 0x00, 0x52, 0x08, 0x70, 0x61, 0x72, 0x74, 0x44, 0x6f, 0x6e, 0x65, 0x12,
-	0x2d, 0x0a, 0x05, 0x75, 0x73, 0x61, 0x67, 0x65, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x15,
-	0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x54, 0x6f, 0x6b, 0x65, 0x6e,
-	0x55, 0x73, 0x61, 0x67, 0x65, 0x48, 0x00, 0x52, 0x05, 0x75, 0x73, 0x61, 0x67, 0x65, 0x12, 0x2e,
-	0x0a, 0x05, 0x65, 0x72, 0x72, 0x6f, 0x72, 0x18, 0x04, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x16, 0x2e,
-	0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x72, 0x65, 0x61, 0x6d,
-	0x45, 0x72, 0x72, 0x6f, 0x72, 0x48, 0x00, 0x52, 0x05, 0x65, 0x72, 0x72, 0x6f, 0x72, 0x12, 0x2d,
-	0x0a, 0x04, 0x64, 0x6f, 0x6e, 0x65, 0x18, 0x05, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x17, 0x2e, 0x6e,
-	0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x6f, 0x76, 0x69, 0x64, 0x65,
-	0x72, 0x44, 0x6f, 0x6e, 0x65, 0x48, 0x00, 0x52, 0x04, 0x64, 0x6f, 0x6e, 0x65, 0x42, 0x07, 0x0a,
-	0x05, 0x65, 0x76, 0x65, 0x6e, 0x74, 0x22, 0x81, 0x01, 0x0a, 0x0c, 0x50, 0x72, 0x6f, 0x76, 0x69,
-	0x64, 0x65, 0x72, 0x44, 0x6f, 0x6e, 0x65, 0x12, 0x36, 0x0a, 0x0b, 0x73, 0x74, 0x6f, 0x70, 0x5f,
-	0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x15, 0x2e, 0x6e,
-	0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x6f, 0x70, 0x52, 0x65, 0x61,
-	0x73, 0x6f, 0x6e, 0x52, 0x0a, 0x73, 0x74, 0x6f, 0x70, 0x52, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x12,
-	0x39, 0x0a, 0x0c, 0x73, 0x74, 0x6f, 0x70, 0x5f, 0x64, 0x65, 0x74, 0x61, 0x69, 0x6c, 0x73, 0x18,
-	0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x16, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76,
-	0x31, 0x2e, 0x53, 0x74, 0x6f, 0x70, 0x44, 0x65, 0x74, 0x61, 0x69, 0x6c, 0x73, 0x52, 0x0b, 0x73,
-	0x74, 0x6f, 0x70, 0x44, 0x65, 0x74, 0x61, 0x69, 0x6c, 0x73, 0x22, 0x3b, 0x0a, 0x0c, 0x4f, 0x70,
-	0x65, 0x6e, 0x41, 0x49, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x2b, 0x0a, 0x11, 0x64, 0x69,
-	0x73, 0x61, 0x62, 0x6c, 0x65, 0x5f, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x69, 0x6e, 0x67, 0x18,
-	0x01, 0x20, 0x01, 0x28, 0x08, 0x52, 0x10, 0x64, 0x69, 0x73, 0x61, 0x62, 0x6c, 0x65, 0x52, 0x65,
-	0x61, 0x73, 0x6f, 0x6e, 0x69, 0x6e, 0x67, 0x22, 0x3a, 0x0a, 0x0b, 0x41, 0x7a, 0x75, 0x72, 0x65,
-	0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x2b, 0x0a, 0x11, 0x64, 0x69, 0x73, 0x61, 0x62, 0x6c,
-	0x65, 0x5f, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x69, 0x6e, 0x67, 0x18, 0x01, 0x20, 0x01, 0x28,
-	0x08, 0x52, 0x10, 0x64, 0x69, 0x73, 0x61, 0x62, 0x6c, 0x65, 0x52, 0x65, 0x61, 0x73, 0x6f, 0x6e,
-	0x69, 0x6e, 0x67, 0x22, 0xd8, 0x02, 0x0a, 0x0f, 0x41, 0x6e, 0x74, 0x68, 0x72, 0x6f, 0x70, 0x69,
-	0x63, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x4c, 0x0a, 0x0d, 0x74, 0x68, 0x69, 0x6e, 0x6b,
-	0x69, 0x6e, 0x67, 0x5f, 0x6d, 0x6f, 0x64, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x27,
-	0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x6e, 0x74, 0x68, 0x72,
-	0x6f, 0x70, 0x69, 0x63, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x2e, 0x54, 0x68, 0x69, 0x6e, 0x6b,
-	0x69, 0x6e, 0x67, 0x4d, 0x6f, 0x64, 0x65, 0x52, 0x0c, 0x74, 0x68, 0x69, 0x6e, 0x6b, 0x69, 0x6e,
-	0x67, 0x4d, 0x6f, 0x64, 0x65, 0x12, 0x23, 0x0a, 0x0d, 0x62, 0x65, 0x74, 0x61, 0x5f, 0x66, 0x65,
-	0x61, 0x74, 0x75, 0x72, 0x65, 0x73, 0x18, 0x03, 0x20, 0x03, 0x28, 0x09, 0x52, 0x0c, 0x62, 0x65,
-	0x74, 0x61, 0x46, 0x65, 0x61, 0x74, 0x75, 0x72, 0x65, 0x73, 0x12, 0x39, 0x0a, 0x19, 0x64, 0x69,
-	0x73, 0x61, 0x62, 0x6c, 0x65, 0x5f, 0x69, 0x6e, 0x70, 0x75, 0x74, 0x5f, 0x74, 0x6f, 0x6b, 0x65,
-	0x6e, 0x5f, 0x63, 0x61, 0x63, 0x68, 0x65, 0x18, 0x04, 0x20, 0x01, 0x28, 0x08, 0x52, 0x16, 0x64,
-	0x69, 0x73, 0x61, 0x62, 0x6c, 0x65, 0x49, 0x6e, 0x70, 0x75, 0x74, 0x54, 0x6f, 0x6b, 0x65, 0x6e,
-	0x43, 0x61, 0x63, 0x68, 0x65, 0x22, 0x81, 0x01, 0x0a, 0x0c, 0x54, 0x68, 0x69, 0x6e, 0x6b, 0x69,
-	0x6e, 0x67, 0x4d, 0x6f, 0x64, 0x65, 0x12, 0x1d, 0x0a, 0x19, 0x54, 0x48, 0x49, 0x4e, 0x4b, 0x49,
-	0x4e, 0x47, 0x5f, 0x4d, 0x4f, 0x44, 0x45, 0x5f, 0x55, 0x4e, 0x53, 0x50, 0x45, 0x43, 0x49, 0x46,
-	0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x1a, 0x0a, 0x16, 0x54, 0x48, 0x49, 0x4e, 0x4b, 0x49, 0x4e,
-	0x47, 0x5f, 0x4d, 0x4f, 0x44, 0x45, 0x5f, 0x45, 0x58, 0x54, 0x45, 0x4e, 0x44, 0x45, 0x44, 0x10,
-	0x01, 0x12, 0x1a, 0x0a, 0x16, 0x54, 0x48, 0x49, 0x4e, 0x4b, 0x49, 0x4e, 0x47, 0x5f, 0x4d, 0x4f,
-	0x44, 0x45, 0x5f, 0x41, 0x44, 0x41, 0x50, 0x54, 0x49, 0x56, 0x45, 0x10, 0x02, 0x12, 0x1a, 0x0a,
-	0x16, 0x54, 0x48, 0x49, 0x4e, 0x4b, 0x49, 0x4e, 0x47, 0x5f, 0x4d, 0x4f, 0x44, 0x45, 0x5f, 0x44,
-	0x49, 0x53, 0x41, 0x42, 0x4c, 0x45, 0x44, 0x10, 0x03, 0x4a, 0x04, 0x08, 0x02, 0x10, 0x03, 0x52,
-	0x0d, 0x62, 0x75, 0x64, 0x67, 0x65, 0x74, 0x5f, 0x74, 0x6f, 0x6b, 0x65, 0x6e, 0x73, 0x22, 0x3b,
-	0x0a, 0x0c, 0x47, 0x65, 0x6d, 0x69, 0x6e, 0x69, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x2b,
-	0x0a, 0x11, 0x64, 0x69, 0x73, 0x61, 0x62, 0x6c, 0x65, 0x5f, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e,
-	0x69, 0x6e, 0x67, 0x18, 0x01, 0x20, 0x01, 0x28, 0x08, 0x52, 0x10, 0x64, 0x69, 0x73, 0x61, 0x62,
-	0x6c, 0x65, 0x52, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x69, 0x6e, 0x67, 0x42, 0x6e, 0xe8, 0xde, 0x21,
-	0x01, 0x0a, 0x10, 0x63, 0x6f, 0x6d, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x70, 0x62,
-	0x2e, 0x76, 0x31, 0x42, 0x12, 0x50, 0x72, 0x6f, 0x76, 0x69, 0x64, 0x65, 0x72, 0x54, 0x79, 0x70,
-	0x65, 0x73, 0x50, 0x72, 0x6f, 0x74, 0x6f, 0x50, 0x00, 0x5a, 0x40, 0x67, 0x69, 0x74, 0x68, 0x75,
-	0x62, 0x2e, 0x63, 0x6f, 0x6d, 0x2f, 0x63, 0x6c, 0x6f, 0x75, 0x64, 0x77, 0x61, 0x6e, 0x2f, 0x65,
-	0x64, 0x67, 0x65, 0x6c, 0x71, 0x2f, 0x61, 0x69, 0x2f, 0x63, 0x6c, 0x69, 0x65, 0x6e, 0x74, 0x2f,
-	0x76, 0x31, 0x2f, 0x70, 0x72, 0x6f, 0x76, 0x69, 0x64, 0x65, 0x72, 0x3b, 0x70, 0x72, 0x6f, 0x76,
-	0x69, 0x64, 0x65, 0x72, 0x5f, 0x63, 0x6c, 0x69, 0x65, 0x6e, 0x74, 0x62, 0x06, 0x70, 0x72, 0x6f,
-	0x74, 0x6f, 0x33,
+	0x65, 0x6c, 0x1a, 0x3b, 0x0a, 0x0d, 0x4d, 0x65, 0x74, 0x61, 0x64, 0x61, 0x74, 0x61, 0x45, 0x6e,
+	0x74, 0x72, 0x79, 0x12, 0x10, 0x0a, 0x03, 0x6b, 0x65, 0x79, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09,
+	0x52, 0x03, 0x6b, 0x65, 0x79, 0x12, 0x14, 0x0a, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x18, 0x02,
+	0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x3a, 0x02, 0x38, 0x01, 0x42,
+	0x11, 0x0a, 0x0f, 0x70, 0x72, 0x6f, 0x76, 0x69, 0x64, 0x65, 0x72, 0x5f, 0x63, 0x6f, 0x6e, 0x66,
+	0x69, 0x67, 0x22, 0x91, 0x03, 0x0a, 0x0e, 0x43, 0x68, 0x61, 0x74, 0x50, 0x61, 0x72, 0x61, 0x6d,
+	0x65, 0x74, 0x65, 0x72, 0x73, 0x12, 0x1d, 0x0a, 0x0a, 0x6d, 0x61, 0x78, 0x5f, 0x74, 0x6f, 0x6b,
+	0x65, 0x6e, 0x73, 0x18, 0x01, 0x20, 0x01, 0x28, 0x05, 0x52, 0x09, 0x6d, 0x61, 0x78, 0x54, 0x6f,
+	0x6b, 0x65, 0x6e, 0x73, 0x12, 0x20, 0x0a, 0x0b, 0x74, 0x65, 0x6d, 0x70, 0x65, 0x72, 0x61, 0x74,
+	0x75, 0x72, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x02, 0x52, 0x0b, 0x74, 0x65, 0x6d, 0x70, 0x65,
+	0x72, 0x61, 0x74, 0x75, 0x72, 0x65, 0x12, 0x13, 0x0a, 0x05, 0x74, 0x6f, 0x70, 0x5f, 0x70, 0x18,
+	0x03, 0x20, 0x01, 0x28, 0x02, 0x52, 0x04, 0x74, 0x6f, 0x70, 0x50, 0x12, 0x13, 0x0a, 0x05, 0x74,
+	0x6f, 0x70, 0x5f, 0x6b, 0x18, 0x04, 0x20, 0x01, 0x28, 0x05, 0x52, 0x04, 0x74, 0x6f, 0x70, 0x4b,
+	0x12, 0x29, 0x0a, 0x10, 0x70, 0x72, 0x65, 0x73, 0x65, 0x6e, 0x63, 0x65, 0x5f, 0x70, 0x65, 0x6e,
+	0x61, 0x6c, 0x74, 0x79, 0x18, 0x05, 0x20, 0x01, 0x28, 0x02, 0x52, 0x0f, 0x70, 0x72, 0x65, 0x73,
+	0x65, 0x6e, 0x63, 0x65, 0x50, 0x65, 0x6e, 0x61, 0x6c, 0x74, 0x79, 0x12, 0x2b, 0x0a, 0x11, 0x66,
+	0x72, 0x65, 0x71, 0x75, 0x65, 0x6e, 0x63, 0x79, 0x5f, 0x70, 0x65, 0x6e, 0x61, 0x6c, 0x74, 0x79,
+	0x18, 0x06, 0x20, 0x01, 0x28, 0x02, 0x52, 0x10, 0x66, 0x72, 0x65, 0x71, 0x75, 0x65, 0x6e, 0x63,
+	0x79, 0x50, 0x65, 0x6e, 0x61, 0x6c, 0x74, 0x79, 0x12, 0x12, 0x0a, 0x04, 0x73, 0x65, 0x65, 0x64,
+	0x18, 0x07, 0x20, 0x01, 0x28, 0x03, 0x52, 0x04, 0x73, 0x65, 0x65, 0x64, 0x12, 0x25, 0x0a, 0x0e,
+	0x73, 0x74, 0x6f, 0x70, 0x5f, 0x73, 0x65, 0x71, 0x75, 0x65, 0x6e, 0x63, 0x65, 0x73, 0x18, 0x08,
+	0x20, 0x03, 0x28, 0x09, 0x52, 0x0d, 0x73, 0x74, 0x6f, 0x70, 0x53, 0x65, 0x71, 0x75, 0x65, 0x6e,
+	0x63, 0x65, 0x73, 0x12, 0x42, 0x0a, 0x0f, 0x72, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x5f,
+	0x66, 0x6f, 0x72, 0x6d, 0x61, 0x74, 0x18, 0x09, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x6e,
+	0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x46, 0x6f, 0x72, 0x6d, 0x61, 0x74, 0x52, 0x0e, 0x72, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x46, 0x6f, 0x72, 0x6d, 0x61, 0x74, 0x12, 0x1a, 0x0a, 0x08, 0x6c, 0x6f, 0x67, 0x70, 0x72,
+	0x6f, 0x62, 0x73, 0x18, 0x0a, 0x20, 0x01, 0x28, 0x08, 0x52, 0x08, 0x6c, 0x6f, 0x67, 0x70, 0x72,
+	0x6f, 0x62, 0x73, 0x12, 0x21, 0x0a, 0x0c, 0x74, 0x6f, 0x70, 0x5f, 0x6c, 0x6f, 0x67, 0x70, 0x72,
+	0x6f, 0x62, 0x73, 0x18, 0x0b, 0x20, 0x01, 0x28, 0x05, 0x52, 0x0b, 0x74, 0x6f, 0x70, 0x4c, 0x6f,
+	0x67, 0x70, 0x72, 0x6f, 0x62, 0x73, 0x22, 0xaf, 0x01, 0x0a, 0x0e, 0x52, 0x65, 0x73, 0x70, 0x6f,
+	0x6e, 0x73, 0x65, 0x46, 0x6f, 0x72, 0x6d, 0x61, 0x74, 0x12, 0x32, 0x0a, 0x04, 0x6d, 0x6f, 0x64,
+	0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x1e, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69,
+	0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x46, 0x6f, 0x72, 0x6d,
+	0x61, 0x74, 0x2e, 0x4d, 0x6f, 0x64, 0x65, 0x52, 0x04, 0x6d, 0x6f, 0x64, 0x65, 0x12, 0x1f, 0x0a,
+	0x0b, 0x6a, 0x73, 0x6f, 0x6e, 0x5f, 0x73, 0x63, 0x68, 0x65, 0x6d, 0x61, 0x18, 0x02, 0x20, 0x01,
+	0x28, 0x09, 0x52, 0x0a, 0x6a, 0x73, 0x6f, 0x6e, 0x53, 0x63, 0x68, 0x65, 0x6d, 0x61, 0x22, 0x48,
+	0x0a, 0x04, 0x4d, 0x6f, 0x64, 0x65, 0x12, 0x14, 0x0a, 0x10, 0x4d, 0x4f, 0x44, 0x45, 0x5f, 0x55,
+	0x4e, 0x53, 0x50, 0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x08, 0x0a, 0x04,
+	0x54, 0x45, 0x58, 0x54, 0x10, 0x01, 0x12, 0x0f, 0x0a, 0x0b, 0x4a, 0x53, 0x4f, 0x4e, 0x5f, 0x4f,
+	0x42, 0x4a, 0x45, 0x43, 0x54, 0x10, 0x02, 0x12, 0x0f, 0x0a, 0x0b, 0x4a, 0x53, 0x4f, 0x4e, 0x5f,
+	0x53, 0x43, 0x48, 0x45, 0x4d, 0x41, 0x10, 0x03, 0x22, 0x5f, 0x0a, 0x14, 0x50, 0x72, 0x6f, 0x76,
+	0x69, 0x64, 0x65, 0x72, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x44, 0x65, 0x6c, 0x74, 0x61,
+	0x12, 0x12, 0x0a, 0x04, 0x74, 0x65, 0x78, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04,
+	0x74, 0x65, 0x78, 0x74, 0x12, 0x33, 0x0a, 0x07, 0x63, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x18,
+	0x02, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x19, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76,
+	0x31, 0x2e, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c,
+	0x52, 0x07, 0x63, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x22, 0xbe, 0x01, 0x0a, 0x0b, 0x53, 0x74,
+	0x72, 0x65, 0x61, 0x6d, 0x45, 0x72, 0x72, 0x6f, 0x72, 0x12, 0x34, 0x0a, 0x04, 0x74, 0x79, 0x70,
+	0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x20, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69,
+	0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x45, 0x72, 0x72, 0x6f, 0x72, 0x2e,
+	0x45, 0x72, 0x72, 0x6f, 0x72, 0x54, 0x79, 0x70, 0x65, 0x52, 0x04, 0x74, 0x79, 0x70, 0x65, 0x12,
+	0x18, 0x0a, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09,
+	0x52, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x22, 0x5f, 0x0a, 0x09, 0x45, 0x72, 0x72,
+	0x6f, 0x72, 0x54, 0x79, 0x70, 0x65, 0x12, 0x1a, 0x0a, 0x16, 0x45, 0x52, 0x52, 0x4f, 0x52, 0x5f,
+	0x54, 0x59, 0x50, 0x45, 0x5f, 0x55, 0x4e, 0x53, 0x50, 0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44,
+	0x10, 0x00, 0x12, 0x0e, 0x0a, 0x0a, 0x52, 0x41, 0x54, 0x45, 0x5f, 0x4c, 0x49, 0x4d, 0x49, 0x54,
+	0x10, 0x01, 0x12, 0x12, 0x0a, 0x0e, 0x43, 0x4f, 0x4e, 0x54, 0x45, 0x4e, 0x54, 0x5f, 0x46, 0x49,
+	0x4c, 0x54, 0x45, 0x52, 0x10, 0x02, 0x12, 0x12, 0x0a, 0x0e, 0x50, 0x52, 0x4f, 0x56, 0x49, 0x44,
+	0x45, 0x52, 0x5f, 0x45, 0x52, 0x52, 0x4f, 0x52, 0x10, 0x03, 0x22, 0x5d, 0x0a, 0x08, 0x42, 0x6c,
+	0x6f, 0x63, 0x6b, 0x45, 0x6e, 0x64, 0x12, 0x33, 0x0a, 0x07, 0x63, 0x68, 0x61, 0x6e, 0x6e, 0x65,
+	0x6c, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x19, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69,
+	0x2e, 0x76, 0x31, 0x2e, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x6e,
+	0x65, 0x6c, 0x52, 0x07, 0x63, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x12, 0x1c, 0x0a, 0x09, 0x73,
+	0x69, 0x67, 0x6e, 0x61, 0x74, 0x75, 0x72, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x09,
+	0x73, 0x69, 0x67, 0x6e, 0x61, 0x74, 0x75, 0x72, 0x65, 0x22, 0x83, 0x03, 0x0a, 0x13, 0x50, 0x72,
+	0x6f, 0x76, 0x69, 0x64, 0x65, 0x72, 0x53, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x45, 0x76, 0x65, 0x6e,
+	0x74, 0x12, 0x37, 0x0a, 0x05, 0x64, 0x65, 0x6c, 0x74, 0x61, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b,
+	0x32, 0x1f, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x6f,
+	0x76, 0x69, 0x64, 0x65, 0x72, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x44, 0x65, 0x6c, 0x74,
+	0x61, 0x48, 0x00, 0x52, 0x05, 0x64, 0x65, 0x6c, 0x74, 0x61, 0x12, 0x2d, 0x0a, 0x05, 0x75, 0x73,
+	0x61, 0x67, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x15, 0x2e, 0x6e, 0x74, 0x74, 0x2e,
+	0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x54, 0x6f, 0x6b, 0x65, 0x6e, 0x55, 0x73, 0x61, 0x67, 0x65,
+	0x48, 0x00, 0x52, 0x05, 0x75, 0x73, 0x61, 0x67, 0x65, 0x12, 0x2e, 0x0a, 0x05, 0x65, 0x72, 0x72,
+	0x6f, 0x72, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x16, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61,
+	0x69, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x45, 0x72, 0x72, 0x6f, 0x72,
+	0x48, 0x00, 0x52, 0x05, 0x65, 0x72, 0x72, 0x6f, 0x72, 0x12, 0x2d, 0x0a, 0x04, 0x64, 0x6f, 0x6e,
+	0x65, 0x18, 0x04, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x17, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69,
+	0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x6f, 0x76, 0x69, 0x64, 0x65, 0x72, 0x44, 0x6f, 0x6e, 0x65,
+	0x48, 0x00, 0x52, 0x04, 0x64, 0x6f, 0x6e, 0x65, 0x12, 0x35, 0x0a, 0x0a, 0x74, 0x6f, 0x6f, 0x6c,
+	0x5f, 0x63, 0x61, 0x6c, 0x6c, 0x73, 0x18, 0x05, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x14, 0x2e, 0x6e,
+	0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x54, 0x6f, 0x6f, 0x6c, 0x43, 0x61, 0x6c,
+	0x6c, 0x73, 0x48, 0x00, 0x52, 0x09, 0x74, 0x6f, 0x6f, 0x6c, 0x43, 0x61, 0x6c, 0x6c, 0x73, 0x12,
+	0x31, 0x0a, 0x08, 0x63, 0x69, 0x74, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x18, 0x06, 0x20, 0x01, 0x28,
+	0x0b, 0x32, 0x13, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x69,
+	0x74, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x48, 0x00, 0x52, 0x08, 0x63, 0x69, 0x74, 0x61, 0x74, 0x69,
+	0x6f, 0x6e, 0x12, 0x32, 0x0a, 0x09, 0x62, 0x6c, 0x6f, 0x63, 0x6b, 0x5f, 0x65, 0x6e, 0x64, 0x18,
+	0x07, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x13, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76,
+	0x31, 0x2e, 0x42, 0x6c, 0x6f, 0x63, 0x6b, 0x45, 0x6e, 0x64, 0x48, 0x00, 0x52, 0x08, 0x62, 0x6c,
+	0x6f, 0x63, 0x6b, 0x45, 0x6e, 0x64, 0x42, 0x07, 0x0a, 0x05, 0x65, 0x76, 0x65, 0x6e, 0x74, 0x22,
+	0xc3, 0x01, 0x0a, 0x0c, 0x50, 0x72, 0x6f, 0x76, 0x69, 0x64, 0x65, 0x72, 0x44, 0x6f, 0x6e, 0x65,
+	0x12, 0x43, 0x0a, 0x0b, 0x73, 0x74, 0x6f, 0x70, 0x5f, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x18,
+	0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x22, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76,
+	0x31, 0x2e, 0x50, 0x72, 0x6f, 0x76, 0x69, 0x64, 0x65, 0x72, 0x44, 0x6f, 0x6e, 0x65, 0x2e, 0x53,
+	0x74, 0x6f, 0x70, 0x52, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x52, 0x0a, 0x73, 0x74, 0x6f, 0x70, 0x52,
+	0x65, 0x61, 0x73, 0x6f, 0x6e, 0x22, 0x6e, 0x0a, 0x0a, 0x53, 0x74, 0x6f, 0x70, 0x52, 0x65, 0x61,
+	0x73, 0x6f, 0x6e, 0x12, 0x1b, 0x0a, 0x17, 0x53, 0x54, 0x4f, 0x50, 0x5f, 0x52, 0x45, 0x41, 0x53,
+	0x4f, 0x4e, 0x5f, 0x55, 0x4e, 0x53, 0x50, 0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00,
+	0x12, 0x08, 0x0a, 0x04, 0x53, 0x54, 0x4f, 0x50, 0x10, 0x01, 0x12, 0x0a, 0x0a, 0x06, 0x4c, 0x45,
+	0x4e, 0x47, 0x54, 0x48, 0x10, 0x02, 0x12, 0x0e, 0x0a, 0x0a, 0x54, 0x4f, 0x4f, 0x4c, 0x5f, 0x43,
+	0x41, 0x4c, 0x4c, 0x53, 0x10, 0x03, 0x12, 0x12, 0x0a, 0x0e, 0x43, 0x4f, 0x4e, 0x54, 0x45, 0x4e,
+	0x54, 0x5f, 0x46, 0x49, 0x4c, 0x54, 0x45, 0x52, 0x10, 0x04, 0x12, 0x09, 0x0a, 0x05, 0x45, 0x52,
+	0x52, 0x4f, 0x52, 0x10, 0x05, 0x22, 0x9d, 0x01, 0x0a, 0x0c, 0x4f, 0x70, 0x65, 0x6e, 0x41, 0x49,
+	0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x2e, 0x0a, 0x13, 0x70, 0x61, 0x72, 0x61, 0x6c, 0x6c,
+	0x65, 0x6c, 0x5f, 0x74, 0x6f, 0x6f, 0x6c, 0x5f, 0x63, 0x61, 0x6c, 0x6c, 0x73, 0x18, 0x01, 0x20,
+	0x01, 0x28, 0x08, 0x52, 0x11, 0x70, 0x61, 0x72, 0x61, 0x6c, 0x6c, 0x65, 0x6c, 0x54, 0x6f, 0x6f,
+	0x6c, 0x43, 0x61, 0x6c, 0x6c, 0x73, 0x12, 0x32, 0x0a, 0x15, 0x6d, 0x61, 0x78, 0x5f, 0x63, 0x6f,
+	0x6d, 0x70, 0x6c, 0x65, 0x74, 0x69, 0x6f, 0x6e, 0x5f, 0x74, 0x6f, 0x6b, 0x65, 0x6e, 0x73, 0x18,
+	0x02, 0x20, 0x01, 0x28, 0x05, 0x52, 0x13, 0x6d, 0x61, 0x78, 0x43, 0x6f, 0x6d, 0x70, 0x6c, 0x65,
+	0x74, 0x69, 0x6f, 0x6e, 0x54, 0x6f, 0x6b, 0x65, 0x6e, 0x73, 0x12, 0x29, 0x0a, 0x10, 0x72, 0x65,
+	0x61, 0x73, 0x6f, 0x6e, 0x69, 0x6e, 0x67, 0x5f, 0x65, 0x66, 0x66, 0x6f, 0x72, 0x74, 0x18, 0x03,
+	0x20, 0x01, 0x28, 0x09, 0x52, 0x0f, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x69, 0x6e, 0x67, 0x45,
+	0x66, 0x66, 0x6f, 0x72, 0x74, 0x22, 0xd2, 0x01, 0x0a, 0x0b, 0x41, 0x7a, 0x75, 0x72, 0x65, 0x43,
+	0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x34, 0x0a, 0x06, 0x73, 0x65, 0x61, 0x72, 0x63, 0x68, 0x18,
+	0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1c, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76,
+	0x31, 0x2e, 0x41, 0x7a, 0x75, 0x72, 0x65, 0x53, 0x65, 0x61, 0x72, 0x63, 0x68, 0x43, 0x6f, 0x6e,
+	0x66, 0x69, 0x67, 0x52, 0x06, 0x73, 0x65, 0x61, 0x72, 0x63, 0x68, 0x12, 0x2e, 0x0a, 0x13, 0x70,
+	0x61, 0x72, 0x61, 0x6c, 0x6c, 0x65, 0x6c, 0x5f, 0x74, 0x6f, 0x6f, 0x6c, 0x5f, 0x63, 0x61, 0x6c,
+	0x6c, 0x73, 0x18, 0x02, 0x20, 0x01, 0x28, 0x08, 0x52, 0x11, 0x70, 0x61, 0x72, 0x61, 0x6c, 0x6c,
+	0x65, 0x6c, 0x54, 0x6f, 0x6f, 0x6c, 0x43, 0x61, 0x6c, 0x6c, 0x73, 0x12, 0x32, 0x0a, 0x15, 0x6d,
+	0x61, 0x78, 0x5f, 0x63, 0x6f, 0x6d, 0x70, 0x6c, 0x65, 0x74, 0x69, 0x6f, 0x6e, 0x5f, 0x74, 0x6f,
+	0x6b, 0x65, 0x6e, 0x73, 0x18, 0x03, 0x20, 0x01, 0x28, 0x05, 0x52, 0x13, 0x6d, 0x61, 0x78, 0x43,
+	0x6f, 0x6d, 0x70, 0x6c, 0x65, 0x74, 0x69, 0x6f, 0x6e, 0x54, 0x6f, 0x6b, 0x65, 0x6e, 0x73, 0x12,
+	0x29, 0x0a, 0x10, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x69, 0x6e, 0x67, 0x5f, 0x65, 0x66, 0x66,
+	0x6f, 0x72, 0x74, 0x18, 0x04, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0f, 0x72, 0x65, 0x61, 0x73, 0x6f,
+	0x6e, 0x69, 0x6e, 0x67, 0x45, 0x66, 0x66, 0x6f, 0x72, 0x74, 0x22, 0x87, 0x01, 0x0a, 0x11, 0x41,
+	0x7a, 0x75, 0x72, 0x65, 0x53, 0x65, 0x61, 0x72, 0x63, 0x68, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67,
+	0x12, 0x1a, 0x0a, 0x08, 0x65, 0x6e, 0x64, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x18, 0x01, 0x20, 0x01,
+	0x28, 0x09, 0x52, 0x08, 0x65, 0x6e, 0x64, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x12, 0x14, 0x0a, 0x05,
+	0x69, 0x6e, 0x64, 0x65, 0x78, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x69, 0x6e, 0x64,
+	0x65, 0x78, 0x12, 0x17, 0x0a, 0x07, 0x61, 0x70, 0x69, 0x5f, 0x6b, 0x65, 0x79, 0x18, 0x03, 0x20,
+	0x01, 0x28, 0x09, 0x52, 0x06, 0x61, 0x70, 0x69, 0x4b, 0x65, 0x79, 0x12, 0x27, 0x0a, 0x0f, 0x65,
+	0x6e, 0x61, 0x62, 0x6c, 0x65, 0x5f, 0x73, 0x65, 0x6d, 0x61, 0x6e, 0x74, 0x69, 0x63, 0x18, 0x04,
+	0x20, 0x01, 0x28, 0x08, 0x52, 0x0e, 0x65, 0x6e, 0x61, 0x62, 0x6c, 0x65, 0x53, 0x65, 0x6d, 0x61,
+	0x6e, 0x74, 0x69, 0x63, 0x22, 0xa8, 0x01, 0x0a, 0x0f, 0x41, 0x6e, 0x74, 0x68, 0x72, 0x6f, 0x70,
+	0x69, 0x63, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x35, 0x0a, 0x08, 0x74, 0x68, 0x69, 0x6e,
+	0x6b, 0x69, 0x6e, 0x67, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x6e, 0x74, 0x74,
+	0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x54, 0x68, 0x69, 0x6e, 0x6b, 0x69, 0x6e, 0x67, 0x43,
+	0x6f, 0x6e, 0x66, 0x69, 0x67, 0x52, 0x08, 0x74, 0x68, 0x69, 0x6e, 0x6b, 0x69, 0x6e, 0x67, 0x12,
+	0x23, 0x0a, 0x0d, 0x62, 0x65, 0x74, 0x61, 0x5f, 0x66, 0x65, 0x61, 0x74, 0x75, 0x72, 0x65, 0x73,
+	0x18, 0x02, 0x20, 0x03, 0x28, 0x09, 0x52, 0x0c, 0x62, 0x65, 0x74, 0x61, 0x46, 0x65, 0x61, 0x74,
+	0x75, 0x72, 0x65, 0x73, 0x12, 0x39, 0x0a, 0x19, 0x64, 0x69, 0x73, 0x61, 0x62, 0x6c, 0x65, 0x5f,
+	0x69, 0x6e, 0x70, 0x75, 0x74, 0x5f, 0x74, 0x6f, 0x6b, 0x65, 0x6e, 0x5f, 0x63, 0x61, 0x63, 0x68,
+	0x65, 0x18, 0x03, 0x20, 0x01, 0x28, 0x08, 0x52, 0x16, 0x64, 0x69, 0x73, 0x61, 0x62, 0x6c, 0x65,
+	0x49, 0x6e, 0x70, 0x75, 0x74, 0x54, 0x6f, 0x6b, 0x65, 0x6e, 0x43, 0x61, 0x63, 0x68, 0x65, 0x22,
+	0xa2, 0x01, 0x0a, 0x0e, 0x54, 0x68, 0x69, 0x6e, 0x6b, 0x69, 0x6e, 0x67, 0x43, 0x6f, 0x6e, 0x66,
+	0x69, 0x67, 0x12, 0x32, 0x0a, 0x04, 0x74, 0x79, 0x70, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e,
+	0x32, 0x1e, 0x2e, 0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x54, 0x68, 0x69,
+	0x6e, 0x6b, 0x69, 0x6e, 0x67, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x2e, 0x54, 0x79, 0x70, 0x65,
+	0x52, 0x04, 0x74, 0x79, 0x70, 0x65, 0x12, 0x23, 0x0a, 0x0d, 0x62, 0x75, 0x64, 0x67, 0x65, 0x74,
+	0x5f, 0x74, 0x6f, 0x6b, 0x65, 0x6e, 0x73, 0x18, 0x02, 0x20, 0x01, 0x28, 0x05, 0x52, 0x0c, 0x62,
+	0x75, 0x64, 0x67, 0x65, 0x74, 0x54, 0x6f, 0x6b, 0x65, 0x6e, 0x73, 0x22, 0x37, 0x0a, 0x04, 0x54,
+	0x79, 0x70, 0x65, 0x12, 0x14, 0x0a, 0x10, 0x54, 0x59, 0x50, 0x45, 0x5f, 0x55, 0x4e, 0x53, 0x50,
+	0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x0b, 0x0a, 0x07, 0x45, 0x4e, 0x41,
+	0x42, 0x4c, 0x45, 0x44, 0x10, 0x01, 0x12, 0x0c, 0x0a, 0x08, 0x44, 0x49, 0x53, 0x41, 0x42, 0x4c,
+	0x45, 0x44, 0x10, 0x02, 0x22, 0x0e, 0x0a, 0x0c, 0x47, 0x65, 0x6d, 0x69, 0x6e, 0x69, 0x43, 0x6f,
+	0x6e, 0x66, 0x69, 0x67, 0x42, 0x6e, 0xe8, 0xde, 0x21, 0x01, 0x0a, 0x10, 0x63, 0x6f, 0x6d, 0x2e,
+	0x6e, 0x74, 0x74, 0x2e, 0x61, 0x69, 0x2e, 0x70, 0x62, 0x2e, 0x76, 0x31, 0x42, 0x12, 0x50, 0x72,
+	0x6f, 0x76, 0x69, 0x64, 0x65, 0x72, 0x54, 0x79, 0x70, 0x65, 0x73, 0x50, 0x72, 0x6f, 0x74, 0x6f,
+	0x50, 0x00, 0x5a, 0x40, 0x67, 0x69, 0x74, 0x68, 0x75, 0x62, 0x2e, 0x63, 0x6f, 0x6d, 0x2f, 0x63,
+	0x6c, 0x6f, 0x75, 0x64, 0x77, 0x61, 0x6e, 0x2f, 0x65, 0x64, 0x67, 0x65, 0x6c, 0x71, 0x2f, 0x61,
+	0x69, 0x2f, 0x63, 0x6c, 0x69, 0x65, 0x6e, 0x74, 0x2f, 0x76, 0x31, 0x2f, 0x70, 0x72, 0x6f, 0x76,
+	0x69, 0x64, 0x65, 0x72, 0x3b, 0x70, 0x72, 0x6f, 0x76, 0x69, 0x64, 0x65, 0x72, 0x5f, 0x63, 0x6c,
+	0x69, 0x65, 0x6e, 0x74, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -1552,62 +2143,67 @@ func edgelq_ai_proto_v1_provider_types_proto_rawDescGZIP() []byte {
 	return edgelq_ai_proto_v1_provider_types_proto_rawDescData
 }
 
-var edgelq_ai_proto_v1_provider_types_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var edgelq_ai_proto_v1_provider_types_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var edgelq_ai_proto_v1_provider_types_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var edgelq_ai_proto_v1_provider_types_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var edgelq_ai_proto_v1_provider_types_proto_goTypes = []interface{}{
-	(StreamError_ErrorType)(0),             // 0: ntt.ai.v1.StreamError_ErrorType
-	(AnthropicConfig_ThinkingMode)(0),      // 1: ntt.ai.v1.AnthropicConfig_ThinkingMode
-	(*ProviderChatRequest)(nil),            // 2: ntt.ai.v1.ProviderChatRequest
-	(*ChatParameters)(nil),                 // 3: ntt.ai.v1.ChatParameters
-	(*ProviderPartDelta)(nil),              // 4: ntt.ai.v1.ProviderPartDelta
-	(*ProviderPartDone)(nil),               // 5: ntt.ai.v1.ProviderPartDone
-	(*StreamError)(nil),                    // 6: ntt.ai.v1.StreamError
-	(*ProviderStreamEvent)(nil),            // 7: ntt.ai.v1.ProviderStreamEvent
-	(*ProviderDone)(nil),                   // 8: ntt.ai.v1.ProviderDone
-	(*OpenAIConfig)(nil),                   // 9: ntt.ai.v1.OpenAIConfig
-	(*AzureConfig)(nil),                    // 10: ntt.ai.v1.AzureConfig
-	(*AnthropicConfig)(nil),                // 11: ntt.ai.v1.AnthropicConfig
-	(*GeminiConfig)(nil),                   // 12: ntt.ai.v1.GeminiConfig
-	nil,                                    // 13: ntt.ai.v1.ProviderChatRequest.MetadataEntry
-	(*common_client.Message)(nil),          // 14: ntt.ai.v1.Message
-	(*common_client.ToolDefinition)(nil),   // 15: ntt.ai.v1.ToolDefinition
-	(common_client.ReasoningLevel)(0),      // 16: ntt.ai.v1.ReasoningLevel
-	(common_client.ReasoningVisibility)(0), // 17: ntt.ai.v1.ReasoningVisibility
-	(*common_client.ResponseFormat)(nil),   // 18: ntt.ai.v1.ResponseFormat
-	(common_client.ContentChannel)(0),      // 19: ntt.ai.v1.ContentChannel
-	(*common_client.ContentPart)(nil),      // 20: ntt.ai.v1.ContentPart
-	(*common_client.TokenUsage)(nil),       // 21: ntt.ai.v1.TokenUsage
-	(common_client.StopReason)(0),          // 22: ntt.ai.v1.StopReason
-	(*common_client.StopDetails)(nil),      // 23: ntt.ai.v1.StopDetails
+	(ResponseFormat_Mode)(0),             // 0: ntt.ai.v1.ResponseFormat_Mode
+	(StreamError_ErrorType)(0),           // 1: ntt.ai.v1.StreamError_ErrorType
+	(ProviderDone_StopReason)(0),         // 2: ntt.ai.v1.ProviderDone_StopReason
+	(ThinkingConfig_Type)(0),             // 3: ntt.ai.v1.ThinkingConfig_Type
+	(*ProviderChatRequest)(nil),          // 4: ntt.ai.v1.ProviderChatRequest
+	(*ChatParameters)(nil),               // 5: ntt.ai.v1.ChatParameters
+	(*ResponseFormat)(nil),               // 6: ntt.ai.v1.ResponseFormat
+	(*ProviderContentDelta)(nil),         // 7: ntt.ai.v1.ProviderContentDelta
+	(*StreamError)(nil),                  // 8: ntt.ai.v1.StreamError
+	(*BlockEnd)(nil),                     // 9: ntt.ai.v1.BlockEnd
+	(*ProviderStreamEvent)(nil),          // 10: ntt.ai.v1.ProviderStreamEvent
+	(*ProviderDone)(nil),                 // 11: ntt.ai.v1.ProviderDone
+	(*OpenAIConfig)(nil),                 // 12: ntt.ai.v1.OpenAIConfig
+	(*AzureConfig)(nil),                  // 13: ntt.ai.v1.AzureConfig
+	(*AzureSearchConfig)(nil),            // 14: ntt.ai.v1.AzureSearchConfig
+	(*AnthropicConfig)(nil),              // 15: ntt.ai.v1.AnthropicConfig
+	(*ThinkingConfig)(nil),               // 16: ntt.ai.v1.ThinkingConfig
+	(*GeminiConfig)(nil),                 // 17: ntt.ai.v1.GeminiConfig
+	nil,                                  // 18: ntt.ai.v1.ProviderChatRequest.MetadataEntry
+	(*common_client.Message)(nil),        // 19: ntt.ai.v1.Message
+	(*common_client.ToolDefinition)(nil), // 20: ntt.ai.v1.ToolDefinition
+	(common_client.ReasoningLevel)(0),    // 21: ntt.ai.v1.ReasoningLevel
+	(common_client.ContentChannel)(0),    // 22: ntt.ai.v1.ContentChannel
+	(*common_client.TokenUsage)(nil),     // 23: ntt.ai.v1.TokenUsage
+	(*common_client.ToolCalls)(nil),      // 24: ntt.ai.v1.ToolCalls
+	(*common_client.Citation)(nil),       // 25: ntt.ai.v1.Citation
 }
 var edgelq_ai_proto_v1_provider_types_proto_depIdxs = []int32{
-	14, // 0: ntt.ai.v1.ProviderChatRequest.messages:type_name -> ntt.ai.v1.Message
-	15, // 1: ntt.ai.v1.ProviderChatRequest.tools:type_name -> ntt.ai.v1.ToolDefinition
-	3,  // 2: ntt.ai.v1.ProviderChatRequest.parameters:type_name -> ntt.ai.v1.ChatParameters
-	13, // 3: ntt.ai.v1.ProviderChatRequest.metadata:type_name -> ntt.ai.v1.ProviderChatRequest.MetadataEntry
-	9,  // 4: ntt.ai.v1.ProviderChatRequest.openai_config:type_name -> ntt.ai.v1.OpenAIConfig
-	10, // 5: ntt.ai.v1.ProviderChatRequest.azure_config:type_name -> ntt.ai.v1.AzureConfig
-	11, // 6: ntt.ai.v1.ProviderChatRequest.anthropic_config:type_name -> ntt.ai.v1.AnthropicConfig
-	12, // 7: ntt.ai.v1.ProviderChatRequest.gemini_config:type_name -> ntt.ai.v1.GeminiConfig
-	16, // 8: ntt.ai.v1.ProviderChatRequest.reasoning_level:type_name -> ntt.ai.v1.ReasoningLevel
-	17, // 9: ntt.ai.v1.ProviderChatRequest.reasoning_visibility:type_name -> ntt.ai.v1.ReasoningVisibility
-	18, // 10: ntt.ai.v1.ChatParameters.response_format:type_name -> ntt.ai.v1.ResponseFormat
-	19, // 11: ntt.ai.v1.ProviderPartDelta.channel:type_name -> ntt.ai.v1.ContentChannel
-	20, // 12: ntt.ai.v1.ProviderPartDone.part:type_name -> ntt.ai.v1.ContentPart
-	0,  // 13: ntt.ai.v1.StreamError.type:type_name -> ntt.ai.v1.StreamError_ErrorType
-	4,  // 14: ntt.ai.v1.ProviderStreamEvent.part_delta:type_name -> ntt.ai.v1.ProviderPartDelta
-	5,  // 15: ntt.ai.v1.ProviderStreamEvent.part_done:type_name -> ntt.ai.v1.ProviderPartDone
-	21, // 16: ntt.ai.v1.ProviderStreamEvent.usage:type_name -> ntt.ai.v1.TokenUsage
-	6,  // 17: ntt.ai.v1.ProviderStreamEvent.error:type_name -> ntt.ai.v1.StreamError
-	8,  // 18: ntt.ai.v1.ProviderStreamEvent.done:type_name -> ntt.ai.v1.ProviderDone
-	22, // 19: ntt.ai.v1.ProviderDone.stop_reason:type_name -> ntt.ai.v1.StopReason
-	23, // 20: ntt.ai.v1.ProviderDone.stop_details:type_name -> ntt.ai.v1.StopDetails
-	1,  // 21: ntt.ai.v1.AnthropicConfig.thinking_mode:type_name -> ntt.ai.v1.AnthropicConfig_ThinkingMode
-	22, // [22:22] is the sub-list for method output_type
-	22, // [22:22] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	19, // 0: ntt.ai.v1.ProviderChatRequest.messages:type_name -> ntt.ai.v1.Message
+	20, // 1: ntt.ai.v1.ProviderChatRequest.tools:type_name -> ntt.ai.v1.ToolDefinition
+	5,  // 2: ntt.ai.v1.ProviderChatRequest.parameters:type_name -> ntt.ai.v1.ChatParameters
+	18, // 3: ntt.ai.v1.ProviderChatRequest.metadata:type_name -> ntt.ai.v1.ProviderChatRequest.MetadataEntry
+	12, // 4: ntt.ai.v1.ProviderChatRequest.openai_config:type_name -> ntt.ai.v1.OpenAIConfig
+	13, // 5: ntt.ai.v1.ProviderChatRequest.azure_config:type_name -> ntt.ai.v1.AzureConfig
+	15, // 6: ntt.ai.v1.ProviderChatRequest.anthropic_config:type_name -> ntt.ai.v1.AnthropicConfig
+	17, // 7: ntt.ai.v1.ProviderChatRequest.gemini_config:type_name -> ntt.ai.v1.GeminiConfig
+	21, // 8: ntt.ai.v1.ProviderChatRequest.reasoning_level:type_name -> ntt.ai.v1.ReasoningLevel
+	6,  // 9: ntt.ai.v1.ChatParameters.response_format:type_name -> ntt.ai.v1.ResponseFormat
+	0,  // 10: ntt.ai.v1.ResponseFormat.mode:type_name -> ntt.ai.v1.ResponseFormat_Mode
+	22, // 11: ntt.ai.v1.ProviderContentDelta.channel:type_name -> ntt.ai.v1.ContentChannel
+	1,  // 12: ntt.ai.v1.StreamError.type:type_name -> ntt.ai.v1.StreamError_ErrorType
+	22, // 13: ntt.ai.v1.BlockEnd.channel:type_name -> ntt.ai.v1.ContentChannel
+	7,  // 14: ntt.ai.v1.ProviderStreamEvent.delta:type_name -> ntt.ai.v1.ProviderContentDelta
+	23, // 15: ntt.ai.v1.ProviderStreamEvent.usage:type_name -> ntt.ai.v1.TokenUsage
+	8,  // 16: ntt.ai.v1.ProviderStreamEvent.error:type_name -> ntt.ai.v1.StreamError
+	11, // 17: ntt.ai.v1.ProviderStreamEvent.done:type_name -> ntt.ai.v1.ProviderDone
+	24, // 18: ntt.ai.v1.ProviderStreamEvent.tool_calls:type_name -> ntt.ai.v1.ToolCalls
+	25, // 19: ntt.ai.v1.ProviderStreamEvent.citation:type_name -> ntt.ai.v1.Citation
+	9,  // 20: ntt.ai.v1.ProviderStreamEvent.block_end:type_name -> ntt.ai.v1.BlockEnd
+	2,  // 21: ntt.ai.v1.ProviderDone.stop_reason:type_name -> ntt.ai.v1.ProviderDone_StopReason
+	14, // 22: ntt.ai.v1.AzureConfig.search:type_name -> ntt.ai.v1.AzureSearchConfig
+	16, // 23: ntt.ai.v1.AnthropicConfig.thinking:type_name -> ntt.ai.v1.ThinkingConfig
+	3,  // 24: ntt.ai.v1.ThinkingConfig.type:type_name -> ntt.ai.v1.ThinkingConfig_Type
+	25, // [25:25] is the sub-list for method output_type
+	25, // [25:25] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { edgelq_ai_proto_v1_provider_types_proto_init() }
@@ -1642,7 +2238,7 @@ func edgelq_ai_proto_v1_provider_types_proto_init() {
 			}
 		}
 		edgelq_ai_proto_v1_provider_types_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ProviderPartDelta); i {
+			switch v := v.(*ResponseFormat); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -1654,7 +2250,7 @@ func edgelq_ai_proto_v1_provider_types_proto_init() {
 			}
 		}
 		edgelq_ai_proto_v1_provider_types_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ProviderPartDone); i {
+			switch v := v.(*ProviderContentDelta); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -1678,7 +2274,7 @@ func edgelq_ai_proto_v1_provider_types_proto_init() {
 			}
 		}
 		edgelq_ai_proto_v1_provider_types_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ProviderStreamEvent); i {
+			switch v := v.(*BlockEnd); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -1690,7 +2286,7 @@ func edgelq_ai_proto_v1_provider_types_proto_init() {
 			}
 		}
 		edgelq_ai_proto_v1_provider_types_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ProviderDone); i {
+			switch v := v.(*ProviderStreamEvent); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -1702,7 +2298,7 @@ func edgelq_ai_proto_v1_provider_types_proto_init() {
 			}
 		}
 		edgelq_ai_proto_v1_provider_types_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*OpenAIConfig); i {
+			switch v := v.(*ProviderDone); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -1714,7 +2310,7 @@ func edgelq_ai_proto_v1_provider_types_proto_init() {
 			}
 		}
 		edgelq_ai_proto_v1_provider_types_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*AzureConfig); i {
+			switch v := v.(*OpenAIConfig); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -1726,7 +2322,7 @@ func edgelq_ai_proto_v1_provider_types_proto_init() {
 			}
 		}
 		edgelq_ai_proto_v1_provider_types_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*AnthropicConfig); i {
+			switch v := v.(*AzureConfig); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -1738,6 +2334,42 @@ func edgelq_ai_proto_v1_provider_types_proto_init() {
 			}
 		}
 		edgelq_ai_proto_v1_provider_types_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*AzureSearchConfig); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		edgelq_ai_proto_v1_provider_types_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*AnthropicConfig); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		edgelq_ai_proto_v1_provider_types_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ThinkingConfig); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		edgelq_ai_proto_v1_provider_types_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*GeminiConfig); i {
 			case 0:
 				return &v.state
@@ -1757,20 +2389,22 @@ func edgelq_ai_proto_v1_provider_types_proto_init() {
 		(*ProviderChatRequest_AnthropicConfig)(nil),
 		(*ProviderChatRequest_GeminiConfig)(nil),
 	}
-	edgelq_ai_proto_v1_provider_types_proto_msgTypes[5].OneofWrappers = []interface{}{
-		(*ProviderStreamEvent_PartDelta)(nil),
-		(*ProviderStreamEvent_PartDone)(nil),
+	edgelq_ai_proto_v1_provider_types_proto_msgTypes[6].OneofWrappers = []interface{}{
+		(*ProviderStreamEvent_Delta)(nil),
 		(*ProviderStreamEvent_Usage)(nil),
 		(*ProviderStreamEvent_Error)(nil),
 		(*ProviderStreamEvent_Done)(nil),
+		(*ProviderStreamEvent_ToolCalls)(nil),
+		(*ProviderStreamEvent_Citation)(nil),
+		(*ProviderStreamEvent_BlockEnd)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: edgelq_ai_proto_v1_provider_types_proto_rawDesc,
-			NumEnums:      2,
-			NumMessages:   12,
+			NumEnums:      4,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

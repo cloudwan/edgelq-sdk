@@ -82,19 +82,18 @@ type Conversation_FieldPath interface {
 type Conversation_FieldPathSelector int32
 
 const (
-	Conversation_FieldPathSelectorName                 Conversation_FieldPathSelector = 0
-	Conversation_FieldPathSelectorMetadata             Conversation_FieldPathSelector = 1
-	Conversation_FieldPathSelectorTitle                Conversation_FieldPathSelector = 2
-	Conversation_FieldPathSelectorConfiguredTitle      Conversation_FieldPathSelector = 3
-	Conversation_FieldPathSelectorArchived             Conversation_FieldPathSelector = 4
-	Conversation_FieldPathSelectorIsPrivate            Conversation_FieldPathSelector = 5
-	Conversation_FieldPathSelectorLastActivityTime     Conversation_FieldPathSelector = 6
-	Conversation_FieldPathSelectorTurns                Conversation_FieldPathSelector = 7
-	Conversation_FieldPathSelectorUsageByModel         Conversation_FieldPathSelector = 8
-	Conversation_FieldPathSelectorFailedTurns          Conversation_FieldPathSelector = 9
-	Conversation_FieldPathSelectorReplacedTurnGroups   Conversation_FieldPathSelector = 10
-	Conversation_FieldPathSelectorCapabilityTemplate   Conversation_FieldPathSelector = 11
-	Conversation_FieldPathSelectorResolvedSystemPrompt Conversation_FieldPathSelector = 12
+	Conversation_FieldPathSelectorName               Conversation_FieldPathSelector = 0
+	Conversation_FieldPathSelectorMetadata           Conversation_FieldPathSelector = 1
+	Conversation_FieldPathSelectorTitle              Conversation_FieldPathSelector = 2
+	Conversation_FieldPathSelectorConfiguredTitle    Conversation_FieldPathSelector = 3
+	Conversation_FieldPathSelectorArchived           Conversation_FieldPathSelector = 4
+	Conversation_FieldPathSelectorIsPrivate          Conversation_FieldPathSelector = 5
+	Conversation_FieldPathSelectorLastActivityTime   Conversation_FieldPathSelector = 6
+	Conversation_FieldPathSelectorTurns              Conversation_FieldPathSelector = 7
+	Conversation_FieldPathSelectorUsageByModel       Conversation_FieldPathSelector = 8
+	Conversation_FieldPathSelectorFailedTurns        Conversation_FieldPathSelector = 9
+	Conversation_FieldPathSelectorReplacedTurnGroups Conversation_FieldPathSelector = 10
+	Conversation_FieldPathSelectorCapabilityTemplate Conversation_FieldPathSelector = 11
 )
 
 func (s Conversation_FieldPathSelector) String() string {
@@ -123,8 +122,6 @@ func (s Conversation_FieldPathSelector) String() string {
 		return "replaced_turn_groups"
 	case Conversation_FieldPathSelectorCapabilityTemplate:
 		return "capability_template"
-	case Conversation_FieldPathSelectorResolvedSystemPrompt:
-		return "resolved_system_prompt"
 	default:
 		panic(fmt.Sprintf("Invalid selector for Conversation: %d", s))
 	}
@@ -160,8 +157,6 @@ func BuildConversation_FieldPath(fp gotenobject.RawFieldPath) (Conversation_Fiel
 			return &Conversation_FieldTerminalPath{selector: Conversation_FieldPathSelectorReplacedTurnGroups}, nil
 		case "capability_template", "capabilityTemplate", "capability-template":
 			return &Conversation_FieldTerminalPath{selector: Conversation_FieldPathSelectorCapabilityTemplate}, nil
-		case "resolved_system_prompt", "resolvedSystemPrompt", "resolved-system-prompt":
-			return &Conversation_FieldTerminalPath{selector: Conversation_FieldPathSelectorResolvedSystemPrompt}, nil
 		}
 	} else {
 		switch fp[0] {
@@ -279,8 +274,6 @@ func (fp *Conversation_FieldTerminalPath) Get(source *Conversation) (values []in
 			if source.CapabilityTemplate != nil {
 				values = append(values, source.CapabilityTemplate)
 			}
-		case Conversation_FieldPathSelectorResolvedSystemPrompt:
-			values = append(values, source.ResolvedSystemPrompt)
 		default:
 			panic(fmt.Sprintf("Invalid selector for Conversation: %d", fp.selector))
 		}
@@ -327,8 +320,6 @@ func (fp *Conversation_FieldTerminalPath) GetSingle(source *Conversation) (inter
 	case Conversation_FieldPathSelectorCapabilityTemplate:
 		res := source.GetCapabilityTemplate()
 		return res, res != nil
-	case Conversation_FieldPathSelectorResolvedSystemPrompt:
-		return source.GetResolvedSystemPrompt(), source != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for Conversation: %d", fp.selector))
 	}
@@ -365,8 +356,6 @@ func (fp *Conversation_FieldTerminalPath) GetDefault() interface{} {
 		return ([]*ReplacedTurnGroup)(nil)
 	case Conversation_FieldPathSelectorCapabilityTemplate:
 		return (*capability_template.Name)(nil)
-	case Conversation_FieldPathSelectorResolvedSystemPrompt:
-		return ""
 	default:
 		panic(fmt.Sprintf("Invalid selector for Conversation: %d", fp.selector))
 	}
@@ -399,8 +388,6 @@ func (fp *Conversation_FieldTerminalPath) ClearValue(item *Conversation) {
 			item.ReplacedTurnGroups = nil
 		case Conversation_FieldPathSelectorCapabilityTemplate:
 			item.CapabilityTemplate = nil
-		case Conversation_FieldPathSelectorResolvedSystemPrompt:
-			item.ResolvedSystemPrompt = ""
 		default:
 			panic(fmt.Sprintf("Invalid selector for Conversation: %d", fp.selector))
 		}
@@ -419,8 +406,7 @@ func (fp *Conversation_FieldTerminalPath) IsLeaf() bool {
 		fp.selector == Conversation_FieldPathSelectorArchived ||
 		fp.selector == Conversation_FieldPathSelectorIsPrivate ||
 		fp.selector == Conversation_FieldPathSelectorLastActivityTime ||
-		fp.selector == Conversation_FieldPathSelectorCapabilityTemplate ||
-		fp.selector == Conversation_FieldPathSelectorResolvedSystemPrompt
+		fp.selector == Conversation_FieldPathSelectorCapabilityTemplate
 }
 
 func (fp *Conversation_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -453,8 +439,6 @@ func (fp *Conversation_FieldTerminalPath) WithIValue(value interface{}) Conversa
 		return &Conversation_FieldTerminalPathValue{Conversation_FieldTerminalPath: *fp, value: value.([]*ReplacedTurnGroup)}
 	case Conversation_FieldPathSelectorCapabilityTemplate:
 		return &Conversation_FieldTerminalPathValue{Conversation_FieldTerminalPath: *fp, value: value.(*capability_template.Name)}
-	case Conversation_FieldPathSelectorResolvedSystemPrompt:
-		return &Conversation_FieldTerminalPathValue{Conversation_FieldTerminalPath: *fp, value: value.(string)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for Conversation: %d", fp.selector))
 	}
@@ -491,8 +475,6 @@ func (fp *Conversation_FieldTerminalPath) WithIArrayOfValues(values interface{})
 		return &Conversation_FieldTerminalPathArrayOfValues{Conversation_FieldTerminalPath: *fp, values: values.([][]*ReplacedTurnGroup)}
 	case Conversation_FieldPathSelectorCapabilityTemplate:
 		return &Conversation_FieldTerminalPathArrayOfValues{Conversation_FieldTerminalPath: *fp, values: values.([]*capability_template.Name)}
-	case Conversation_FieldPathSelectorResolvedSystemPrompt:
-		return &Conversation_FieldTerminalPathArrayOfValues{Conversation_FieldTerminalPath: *fp, values: values.([]string)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for Conversation: %d", fp.selector))
 	}
@@ -902,10 +884,6 @@ func (fpv *Conversation_FieldTerminalPathValue) AsCapabilityTemplateValue() (*ca
 	res, ok := fpv.value.(*capability_template.Name)
 	return res, ok
 }
-func (fpv *Conversation_FieldTerminalPathValue) AsResolvedSystemPromptValue() (string, bool) {
-	res, ok := fpv.value.(string)
-	return res, ok
-}
 
 // SetTo stores value for selected field for object Conversation
 func (fpv *Conversation_FieldTerminalPathValue) SetTo(target **Conversation) {
@@ -937,8 +915,6 @@ func (fpv *Conversation_FieldTerminalPathValue) SetTo(target **Conversation) {
 		(*target).ReplacedTurnGroups = fpv.value.([]*ReplacedTurnGroup)
 	case Conversation_FieldPathSelectorCapabilityTemplate:
 		(*target).CapabilityTemplate = fpv.value.(*capability_template.Name)
-	case Conversation_FieldPathSelectorResolvedSystemPrompt:
-		(*target).ResolvedSystemPrompt = fpv.value.(string)
 	default:
 		panic(fmt.Sprintf("Invalid selector for Conversation: %d", fpv.selector))
 	}
@@ -1055,16 +1031,6 @@ func (fpv *Conversation_FieldTerminalPathValue) CompareWith(source *Conversation
 		if leftValue.String() == rightValue.String() {
 			return 0, true
 		} else if leftValue.String() < rightValue.String() {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case Conversation_FieldPathSelectorResolvedSystemPrompt:
-		leftValue := fpv.value.(string)
-		rightValue := source.GetResolvedSystemPrompt()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
 			return -1, true
 		} else {
 			return 1, true
@@ -1400,10 +1366,6 @@ func (fpaov *Conversation_FieldTerminalPathArrayOfValues) GetRawValues() (values
 		for _, v := range fpaov.values.([]*capability_template.Name) {
 			values = append(values, v)
 		}
-	case Conversation_FieldPathSelectorResolvedSystemPrompt:
-		for _, v := range fpaov.values.([]string) {
-			values = append(values, v)
-		}
 	}
 	return
 }
@@ -1453,10 +1415,6 @@ func (fpaov *Conversation_FieldTerminalPathArrayOfValues) AsReplacedTurnGroupsAr
 }
 func (fpaov *Conversation_FieldTerminalPathArrayOfValues) AsCapabilityTemplateArrayOfValues() ([]*capability_template.Name, bool) {
 	res, ok := fpaov.values.([]*capability_template.Name)
-	return res, ok
-}
-func (fpaov *Conversation_FieldTerminalPathArrayOfValues) AsResolvedSystemPromptArrayOfValues() ([]string, bool) {
-	res, ok := fpaov.values.([]string)
 	return res, ok
 }
 
@@ -1537,8 +1495,6 @@ const (
 	ConversationTurn_FieldPathSelectorAvailableToolsBySource ConversationTurn_FieldPathSelector = 7
 	ConversationTurn_FieldPathSelectorReplacedTurnNumber     ConversationTurn_FieldPathSelector = 8
 	ConversationTurn_FieldPathSelectorErrorDetails           ConversationTurn_FieldPathSelector = 9
-	ConversationTurn_FieldPathSelectorStopDetails            ConversationTurn_FieldPathSelector = 10
-	ConversationTurn_FieldPathSelectorToolsHash              ConversationTurn_FieldPathSelector = 11
 )
 
 func (s ConversationTurn_FieldPathSelector) String() string {
@@ -1563,10 +1519,6 @@ func (s ConversationTurn_FieldPathSelector) String() string {
 		return "replaced_turn_number"
 	case ConversationTurn_FieldPathSelectorErrorDetails:
 		return "error_details"
-	case ConversationTurn_FieldPathSelectorStopDetails:
-		return "stop_details"
-	case ConversationTurn_FieldPathSelectorToolsHash:
-		return "tools_hash"
 	default:
 		panic(fmt.Sprintf("Invalid selector for ConversationTurn: %d", s))
 	}
@@ -1598,10 +1550,6 @@ func BuildConversationTurn_FieldPath(fp gotenobject.RawFieldPath) (ConversationT
 			return &ConversationTurn_FieldTerminalPath{selector: ConversationTurn_FieldPathSelectorReplacedTurnNumber}, nil
 		case "error_details", "errorDetails", "error-details":
 			return &ConversationTurn_FieldTerminalPath{selector: ConversationTurn_FieldPathSelectorErrorDetails}, nil
-		case "stop_details", "stopDetails", "stop-details":
-			return &ConversationTurn_FieldTerminalPath{selector: ConversationTurn_FieldPathSelectorStopDetails}, nil
-		case "tools_hash", "toolsHash", "tools-hash":
-			return &ConversationTurn_FieldTerminalPath{selector: ConversationTurn_FieldPathSelectorToolsHash}, nil
 		}
 	} else {
 		switch fp[0] {
@@ -1694,12 +1642,6 @@ func (fp *ConversationTurn_FieldTerminalPath) Get(source *ConversationTurn) (val
 			values = append(values, source.ReplacedTurnNumber)
 		case ConversationTurn_FieldPathSelectorErrorDetails:
 			values = append(values, source.ErrorDetails)
-		case ConversationTurn_FieldPathSelectorStopDetails:
-			if source.StopDetails != nil {
-				values = append(values, source.StopDetails)
-			}
-		case ConversationTurn_FieldPathSelectorToolsHash:
-			values = append(values, source.ToolsHash)
 		default:
 			panic(fmt.Sprintf("Invalid selector for ConversationTurn: %d", fp.selector))
 		}
@@ -1740,11 +1682,6 @@ func (fp *ConversationTurn_FieldTerminalPath) GetSingle(source *ConversationTurn
 		return source.GetReplacedTurnNumber(), source != nil
 	case ConversationTurn_FieldPathSelectorErrorDetails:
 		return source.GetErrorDetails(), source != nil
-	case ConversationTurn_FieldPathSelectorStopDetails:
-		res := source.GetStopDetails()
-		return res, res != nil
-	case ConversationTurn_FieldPathSelectorToolsHash:
-		return source.GetToolsHash(), source != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for ConversationTurn: %d", fp.selector))
 	}
@@ -1777,10 +1714,6 @@ func (fp *ConversationTurn_FieldTerminalPath) GetDefault() interface{} {
 		return int32(0)
 	case ConversationTurn_FieldPathSelectorErrorDetails:
 		return ""
-	case ConversationTurn_FieldPathSelectorStopDetails:
-		return (*common_client.StopDetails)(nil)
-	case ConversationTurn_FieldPathSelectorToolsHash:
-		return ""
 	default:
 		panic(fmt.Sprintf("Invalid selector for ConversationTurn: %d", fp.selector))
 	}
@@ -1809,10 +1742,6 @@ func (fp *ConversationTurn_FieldTerminalPath) ClearValue(item *ConversationTurn)
 			item.ReplacedTurnNumber = int32(0)
 		case ConversationTurn_FieldPathSelectorErrorDetails:
 			item.ErrorDetails = ""
-		case ConversationTurn_FieldPathSelectorStopDetails:
-			item.StopDetails = nil
-		case ConversationTurn_FieldPathSelectorToolsHash:
-			item.ToolsHash = ""
 		default:
 			panic(fmt.Sprintf("Invalid selector for ConversationTurn: %d", fp.selector))
 		}
@@ -1832,9 +1761,7 @@ func (fp *ConversationTurn_FieldTerminalPath) IsLeaf() bool {
 		fp.selector == ConversationTurn_FieldPathSelectorStopReason ||
 		fp.selector == ConversationTurn_FieldPathSelectorDuration ||
 		fp.selector == ConversationTurn_FieldPathSelectorReplacedTurnNumber ||
-		fp.selector == ConversationTurn_FieldPathSelectorErrorDetails ||
-		fp.selector == ConversationTurn_FieldPathSelectorStopDetails ||
-		fp.selector == ConversationTurn_FieldPathSelectorToolsHash
+		fp.selector == ConversationTurn_FieldPathSelectorErrorDetails
 }
 
 func (fp *ConversationTurn_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -1862,10 +1789,6 @@ func (fp *ConversationTurn_FieldTerminalPath) WithIValue(value interface{}) Conv
 	case ConversationTurn_FieldPathSelectorReplacedTurnNumber:
 		return &ConversationTurn_FieldTerminalPathValue{ConversationTurn_FieldTerminalPath: *fp, value: value.(int32)}
 	case ConversationTurn_FieldPathSelectorErrorDetails:
-		return &ConversationTurn_FieldTerminalPathValue{ConversationTurn_FieldTerminalPath: *fp, value: value.(string)}
-	case ConversationTurn_FieldPathSelectorStopDetails:
-		return &ConversationTurn_FieldTerminalPathValue{ConversationTurn_FieldTerminalPath: *fp, value: value.(*common_client.StopDetails)}
-	case ConversationTurn_FieldPathSelectorToolsHash:
 		return &ConversationTurn_FieldTerminalPathValue{ConversationTurn_FieldTerminalPath: *fp, value: value.(string)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ConversationTurn: %d", fp.selector))
@@ -1898,10 +1821,6 @@ func (fp *ConversationTurn_FieldTerminalPath) WithIArrayOfValues(values interfac
 	case ConversationTurn_FieldPathSelectorReplacedTurnNumber:
 		return &ConversationTurn_FieldTerminalPathArrayOfValues{ConversationTurn_FieldTerminalPath: *fp, values: values.([]int32)}
 	case ConversationTurn_FieldPathSelectorErrorDetails:
-		return &ConversationTurn_FieldTerminalPathArrayOfValues{ConversationTurn_FieldTerminalPath: *fp, values: values.([]string)}
-	case ConversationTurn_FieldPathSelectorStopDetails:
-		return &ConversationTurn_FieldTerminalPathArrayOfValues{ConversationTurn_FieldTerminalPath: *fp, values: values.([]*common_client.StopDetails)}
-	case ConversationTurn_FieldPathSelectorToolsHash:
 		return &ConversationTurn_FieldTerminalPathArrayOfValues{ConversationTurn_FieldTerminalPath: *fp, values: values.([]string)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ConversationTurn: %d", fp.selector))
@@ -2136,14 +2055,6 @@ func (fpv *ConversationTurn_FieldTerminalPathValue) AsErrorDetailsValue() (strin
 	res, ok := fpv.value.(string)
 	return res, ok
 }
-func (fpv *ConversationTurn_FieldTerminalPathValue) AsStopDetailsValue() (*common_client.StopDetails, bool) {
-	res, ok := fpv.value.(*common_client.StopDetails)
-	return res, ok
-}
-func (fpv *ConversationTurn_FieldTerminalPathValue) AsToolsHashValue() (string, bool) {
-	res, ok := fpv.value.(string)
-	return res, ok
-}
 
 // SetTo stores value for selected field for object ConversationTurn
 func (fpv *ConversationTurn_FieldTerminalPathValue) SetTo(target **ConversationTurn) {
@@ -2171,10 +2082,6 @@ func (fpv *ConversationTurn_FieldTerminalPathValue) SetTo(target **ConversationT
 		(*target).ReplacedTurnNumber = fpv.value.(int32)
 	case ConversationTurn_FieldPathSelectorErrorDetails:
 		(*target).ErrorDetails = fpv.value.(string)
-	case ConversationTurn_FieldPathSelectorStopDetails:
-		(*target).StopDetails = fpv.value.(*common_client.StopDetails)
-	case ConversationTurn_FieldPathSelectorToolsHash:
-		(*target).ToolsHash = fpv.value.(string)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ConversationTurn: %d", fpv.selector))
 	}
@@ -2267,18 +2174,6 @@ func (fpv *ConversationTurn_FieldTerminalPathValue) CompareWith(source *Conversa
 	case ConversationTurn_FieldPathSelectorErrorDetails:
 		leftValue := fpv.value.(string)
 		rightValue := source.GetErrorDetails()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case ConversationTurn_FieldPathSelectorStopDetails:
-		return 0, false
-	case ConversationTurn_FieldPathSelectorToolsHash:
-		leftValue := fpv.value.(string)
-		rightValue := source.GetToolsHash()
 		if (leftValue) == (rightValue) {
 			return 0, true
 		} else if (leftValue) < (rightValue) {
@@ -2526,14 +2421,6 @@ func (fpaov *ConversationTurn_FieldTerminalPathArrayOfValues) GetRawValues() (va
 		for _, v := range fpaov.values.([]string) {
 			values = append(values, v)
 		}
-	case ConversationTurn_FieldPathSelectorStopDetails:
-		for _, v := range fpaov.values.([]*common_client.StopDetails) {
-			values = append(values, v)
-		}
-	case ConversationTurn_FieldPathSelectorToolsHash:
-		for _, v := range fpaov.values.([]string) {
-			values = append(values, v)
-		}
 	}
 	return
 }
@@ -2574,14 +2461,6 @@ func (fpaov *ConversationTurn_FieldTerminalPathArrayOfValues) AsReplacedTurnNumb
 	return res, ok
 }
 func (fpaov *ConversationTurn_FieldTerminalPathArrayOfValues) AsErrorDetailsArrayOfValues() ([]string, bool) {
-	res, ok := fpaov.values.([]string)
-	return res, ok
-}
-func (fpaov *ConversationTurn_FieldTerminalPathArrayOfValues) AsStopDetailsArrayOfValues() ([]*common_client.StopDetails, bool) {
-	res, ok := fpaov.values.([]*common_client.StopDetails)
-	return res, ok
-}
-func (fpaov *ConversationTurn_FieldTerminalPathArrayOfValues) AsToolsHashArrayOfValues() ([]string, bool) {
 	res, ok := fpaov.values.([]string)
 	return res, ok
 }
@@ -3160,19 +3039,31 @@ type TurnConfig_FieldPath interface {
 type TurnConfig_FieldPathSelector int32
 
 const (
-	TurnConfig_FieldPathSelectorModel          TurnConfig_FieldPathSelector = 0
-	TurnConfig_FieldPathSelectorMaxTokens      TurnConfig_FieldPathSelector = 1
-	TurnConfig_FieldPathSelectorReasoningLevel TurnConfig_FieldPathSelector = 2
+	TurnConfig_FieldPathSelectorModel              TurnConfig_FieldPathSelector = 0
+	TurnConfig_FieldPathSelectorModelUsed          TurnConfig_FieldPathSelector = 1
+	TurnConfig_FieldPathSelectorTemperature        TurnConfig_FieldPathSelector = 2
+	TurnConfig_FieldPathSelectorMaxTokens          TurnConfig_FieldPathSelector = 3
+	TurnConfig_FieldPathSelectorReasoningLevel     TurnConfig_FieldPathSelector = 4
+	TurnConfig_FieldPathSelectorCapabilityTemplate TurnConfig_FieldPathSelector = 5
+	TurnConfig_FieldPathSelectorConnectors         TurnConfig_FieldPathSelector = 6
 )
 
 func (s TurnConfig_FieldPathSelector) String() string {
 	switch s {
 	case TurnConfig_FieldPathSelectorModel:
 		return "model"
+	case TurnConfig_FieldPathSelectorModelUsed:
+		return "model_used"
+	case TurnConfig_FieldPathSelectorTemperature:
+		return "temperature"
 	case TurnConfig_FieldPathSelectorMaxTokens:
 		return "max_tokens"
 	case TurnConfig_FieldPathSelectorReasoningLevel:
 		return "reasoning_level"
+	case TurnConfig_FieldPathSelectorCapabilityTemplate:
+		return "capability_template"
+	case TurnConfig_FieldPathSelectorConnectors:
+		return "connectors"
 	default:
 		panic(fmt.Sprintf("Invalid selector for TurnConfig: %d", s))
 	}
@@ -3186,21 +3077,19 @@ func BuildTurnConfig_FieldPath(fp gotenobject.RawFieldPath) (TurnConfig_FieldPat
 		switch fp[0] {
 		case "model":
 			return &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorModel}, nil
+		case "model_used", "modelUsed", "model-used":
+			return &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorModelUsed}, nil
+		case "temperature":
+			return &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorTemperature}, nil
 		case "max_tokens", "maxTokens", "max-tokens":
 			return &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorMaxTokens}, nil
 		case "reasoning_level", "reasoningLevel", "reasoning-level":
 			return &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorReasoningLevel}, nil
+		case "capability_template", "capabilityTemplate", "capability-template":
+			return &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorCapabilityTemplate}, nil
+		case "connectors":
+			return &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorConnectors}, nil
 		}
-	}
-	switch fp[0] {
-	case "model_used", "modelUsed", "model-used":
-		return nil, gotenobject.ReservedFieldPathError()
-	case "temperature":
-		return nil, gotenobject.ReservedFieldPathError()
-	case "capability_template", "capabilityTemplate", "capability-template":
-		return nil, gotenobject.ReservedFieldPathError()
-	case "connectors":
-		return nil, gotenobject.ReservedFieldPathError()
 	}
 	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object TurnConfig", fp)
 }
@@ -3249,10 +3138,26 @@ func (fp *TurnConfig_FieldTerminalPath) Get(source *TurnConfig) (values []interf
 			if source.Model != nil {
 				values = append(values, source.Model)
 			}
+		case TurnConfig_FieldPathSelectorModelUsed:
+			values = append(values, source.ModelUsed)
+		case TurnConfig_FieldPathSelectorTemperature:
+			values = append(values, source.Temperature)
 		case TurnConfig_FieldPathSelectorMaxTokens:
 			values = append(values, source.MaxTokens)
 		case TurnConfig_FieldPathSelectorReasoningLevel:
 			values = append(values, source.ReasoningLevel)
+		case TurnConfig_FieldPathSelectorCapabilityTemplate:
+			if source, ok := source.ServerToolsConfig.(*TurnConfig_CapabilityTemplate); ok && source != nil {
+				if source.CapabilityTemplate != nil {
+					values = append(values, source.CapabilityTemplate)
+				}
+			}
+		case TurnConfig_FieldPathSelectorConnectors:
+			if source, ok := source.ServerToolsConfig.(*TurnConfig_Connectors); ok && source != nil {
+				if source.Connectors != nil {
+					values = append(values, source.Connectors)
+				}
+			}
 		default:
 			panic(fmt.Sprintf("Invalid selector for TurnConfig: %d", fp.selector))
 		}
@@ -3270,10 +3175,36 @@ func (fp *TurnConfig_FieldTerminalPath) GetSingle(source *TurnConfig) (interface
 	case TurnConfig_FieldPathSelectorModel:
 		res := source.GetModel()
 		return res, res != nil
+	case TurnConfig_FieldPathSelectorModelUsed:
+		return source.GetModelUsed(), source != nil
+	case TurnConfig_FieldPathSelectorTemperature:
+		return source.GetTemperature(), source != nil
 	case TurnConfig_FieldPathSelectorMaxTokens:
 		return source.GetMaxTokens(), source != nil
 	case TurnConfig_FieldPathSelectorReasoningLevel:
 		return source.GetReasoningLevel(), source != nil
+	case TurnConfig_FieldPathSelectorCapabilityTemplate:
+		// if object nil or oneof not active, return "default" type with false flag.
+		if source == nil {
+			return source.GetCapabilityTemplate(), false
+		}
+		_, oneOfSelected := source.ServerToolsConfig.(*TurnConfig_CapabilityTemplate)
+		if !oneOfSelected {
+			return source.GetCapabilityTemplate(), false // to return "type" information
+		}
+		res := source.GetCapabilityTemplate()
+		return res, res != nil
+	case TurnConfig_FieldPathSelectorConnectors:
+		// if object nil or oneof not active, return "default" type with false flag.
+		if source == nil {
+			return source.GetConnectors(), false
+		}
+		_, oneOfSelected := source.ServerToolsConfig.(*TurnConfig_Connectors)
+		if !oneOfSelected {
+			return source.GetConnectors(), false // to return "type" information
+		}
+		res := source.GetConnectors()
+		return res, res != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for TurnConfig: %d", fp.selector))
 	}
@@ -3288,10 +3219,18 @@ func (fp *TurnConfig_FieldTerminalPath) GetDefault() interface{} {
 	switch fp.selector {
 	case TurnConfig_FieldPathSelectorModel:
 		return (*chat_model.Name)(nil)
+	case TurnConfig_FieldPathSelectorModelUsed:
+		return ""
+	case TurnConfig_FieldPathSelectorTemperature:
+		return float32(0)
 	case TurnConfig_FieldPathSelectorMaxTokens:
 		return int32(0)
 	case TurnConfig_FieldPathSelectorReasoningLevel:
 		return common_client.ReasoningLevel_REASONING_LEVEL_DEFAULT
+	case TurnConfig_FieldPathSelectorCapabilityTemplate:
+		return (*capability_template.Name)(nil)
+	case TurnConfig_FieldPathSelectorConnectors:
+		return (*common_client.ConnectorsList)(nil)
 	default:
 		panic(fmt.Sprintf("Invalid selector for TurnConfig: %d", fp.selector))
 	}
@@ -3302,10 +3241,22 @@ func (fp *TurnConfig_FieldTerminalPath) ClearValue(item *TurnConfig) {
 		switch fp.selector {
 		case TurnConfig_FieldPathSelectorModel:
 			item.Model = nil
+		case TurnConfig_FieldPathSelectorModelUsed:
+			item.ModelUsed = ""
+		case TurnConfig_FieldPathSelectorTemperature:
+			item.Temperature = float32(0)
 		case TurnConfig_FieldPathSelectorMaxTokens:
 			item.MaxTokens = int32(0)
 		case TurnConfig_FieldPathSelectorReasoningLevel:
 			item.ReasoningLevel = common_client.ReasoningLevel_REASONING_LEVEL_DEFAULT
+		case TurnConfig_FieldPathSelectorCapabilityTemplate:
+			if item, ok := item.ServerToolsConfig.(*TurnConfig_CapabilityTemplate); ok {
+				item.CapabilityTemplate = nil
+			}
+		case TurnConfig_FieldPathSelectorConnectors:
+			if item, ok := item.ServerToolsConfig.(*TurnConfig_Connectors); ok {
+				item.Connectors = nil
+			}
 		default:
 			panic(fmt.Sprintf("Invalid selector for TurnConfig: %d", fp.selector))
 		}
@@ -3319,8 +3270,12 @@ func (fp *TurnConfig_FieldTerminalPath) ClearValueRaw(item proto.Message) {
 // IsLeaf - whether field path is holds simple value
 func (fp *TurnConfig_FieldTerminalPath) IsLeaf() bool {
 	return fp.selector == TurnConfig_FieldPathSelectorModel ||
+		fp.selector == TurnConfig_FieldPathSelectorModelUsed ||
+		fp.selector == TurnConfig_FieldPathSelectorTemperature ||
 		fp.selector == TurnConfig_FieldPathSelectorMaxTokens ||
-		fp.selector == TurnConfig_FieldPathSelectorReasoningLevel
+		fp.selector == TurnConfig_FieldPathSelectorReasoningLevel ||
+		fp.selector == TurnConfig_FieldPathSelectorCapabilityTemplate ||
+		fp.selector == TurnConfig_FieldPathSelectorConnectors
 }
 
 func (fp *TurnConfig_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -3331,10 +3286,18 @@ func (fp *TurnConfig_FieldTerminalPath) WithIValue(value interface{}) TurnConfig
 	switch fp.selector {
 	case TurnConfig_FieldPathSelectorModel:
 		return &TurnConfig_FieldTerminalPathValue{TurnConfig_FieldTerminalPath: *fp, value: value.(*chat_model.Name)}
+	case TurnConfig_FieldPathSelectorModelUsed:
+		return &TurnConfig_FieldTerminalPathValue{TurnConfig_FieldTerminalPath: *fp, value: value.(string)}
+	case TurnConfig_FieldPathSelectorTemperature:
+		return &TurnConfig_FieldTerminalPathValue{TurnConfig_FieldTerminalPath: *fp, value: value.(float32)}
 	case TurnConfig_FieldPathSelectorMaxTokens:
 		return &TurnConfig_FieldTerminalPathValue{TurnConfig_FieldTerminalPath: *fp, value: value.(int32)}
 	case TurnConfig_FieldPathSelectorReasoningLevel:
 		return &TurnConfig_FieldTerminalPathValue{TurnConfig_FieldTerminalPath: *fp, value: value.(common_client.ReasoningLevel)}
+	case TurnConfig_FieldPathSelectorCapabilityTemplate:
+		return &TurnConfig_FieldTerminalPathValue{TurnConfig_FieldTerminalPath: *fp, value: value.(*capability_template.Name)}
+	case TurnConfig_FieldPathSelectorConnectors:
+		return &TurnConfig_FieldTerminalPathValue{TurnConfig_FieldTerminalPath: *fp, value: value.(*common_client.ConnectorsList)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for TurnConfig: %d", fp.selector))
 	}
@@ -3349,10 +3312,18 @@ func (fp *TurnConfig_FieldTerminalPath) WithIArrayOfValues(values interface{}) T
 	switch fp.selector {
 	case TurnConfig_FieldPathSelectorModel:
 		return &TurnConfig_FieldTerminalPathArrayOfValues{TurnConfig_FieldTerminalPath: *fp, values: values.([]*chat_model.Name)}
+	case TurnConfig_FieldPathSelectorModelUsed:
+		return &TurnConfig_FieldTerminalPathArrayOfValues{TurnConfig_FieldTerminalPath: *fp, values: values.([]string)}
+	case TurnConfig_FieldPathSelectorTemperature:
+		return &TurnConfig_FieldTerminalPathArrayOfValues{TurnConfig_FieldTerminalPath: *fp, values: values.([]float32)}
 	case TurnConfig_FieldPathSelectorMaxTokens:
 		return &TurnConfig_FieldTerminalPathArrayOfValues{TurnConfig_FieldTerminalPath: *fp, values: values.([]int32)}
 	case TurnConfig_FieldPathSelectorReasoningLevel:
 		return &TurnConfig_FieldTerminalPathArrayOfValues{TurnConfig_FieldTerminalPath: *fp, values: values.([]common_client.ReasoningLevel)}
+	case TurnConfig_FieldPathSelectorCapabilityTemplate:
+		return &TurnConfig_FieldTerminalPathArrayOfValues{TurnConfig_FieldTerminalPath: *fp, values: values.([]*capability_template.Name)}
+	case TurnConfig_FieldPathSelectorConnectors:
+		return &TurnConfig_FieldTerminalPathArrayOfValues{TurnConfig_FieldTerminalPath: *fp, values: values.([]*common_client.ConnectorsList)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for TurnConfig: %d", fp.selector))
 	}
@@ -3417,12 +3388,28 @@ func (fpv *TurnConfig_FieldTerminalPathValue) AsModelValue() (*chat_model.Name, 
 	res, ok := fpv.value.(*chat_model.Name)
 	return res, ok
 }
+func (fpv *TurnConfig_FieldTerminalPathValue) AsModelUsedValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
+func (fpv *TurnConfig_FieldTerminalPathValue) AsTemperatureValue() (float32, bool) {
+	res, ok := fpv.value.(float32)
+	return res, ok
+}
 func (fpv *TurnConfig_FieldTerminalPathValue) AsMaxTokensValue() (int32, bool) {
 	res, ok := fpv.value.(int32)
 	return res, ok
 }
 func (fpv *TurnConfig_FieldTerminalPathValue) AsReasoningLevelValue() (common_client.ReasoningLevel, bool) {
 	res, ok := fpv.value.(common_client.ReasoningLevel)
+	return res, ok
+}
+func (fpv *TurnConfig_FieldTerminalPathValue) AsCapabilityTemplateValue() (*capability_template.Name, bool) {
+	res, ok := fpv.value.(*capability_template.Name)
+	return res, ok
+}
+func (fpv *TurnConfig_FieldTerminalPathValue) AsConnectorsValue() (*common_client.ConnectorsList, bool) {
+	res, ok := fpv.value.(*common_client.ConnectorsList)
 	return res, ok
 }
 
@@ -3434,10 +3421,24 @@ func (fpv *TurnConfig_FieldTerminalPathValue) SetTo(target **TurnConfig) {
 	switch fpv.selector {
 	case TurnConfig_FieldPathSelectorModel:
 		(*target).Model = fpv.value.(*chat_model.Name)
+	case TurnConfig_FieldPathSelectorModelUsed:
+		(*target).ModelUsed = fpv.value.(string)
+	case TurnConfig_FieldPathSelectorTemperature:
+		(*target).Temperature = fpv.value.(float32)
 	case TurnConfig_FieldPathSelectorMaxTokens:
 		(*target).MaxTokens = fpv.value.(int32)
 	case TurnConfig_FieldPathSelectorReasoningLevel:
 		(*target).ReasoningLevel = fpv.value.(common_client.ReasoningLevel)
+	case TurnConfig_FieldPathSelectorCapabilityTemplate:
+		if _, ok := (*target).ServerToolsConfig.(*TurnConfig_CapabilityTemplate); !ok {
+			(*target).ServerToolsConfig = &TurnConfig_CapabilityTemplate{}
+		}
+		(*target).ServerToolsConfig.(*TurnConfig_CapabilityTemplate).CapabilityTemplate = fpv.value.(*capability_template.Name)
+	case TurnConfig_FieldPathSelectorConnectors:
+		if _, ok := (*target).ServerToolsConfig.(*TurnConfig_Connectors); !ok {
+			(*target).ServerToolsConfig = &TurnConfig_Connectors{}
+		}
+		(*target).ServerToolsConfig.(*TurnConfig_Connectors).Connectors = fpv.value.(*common_client.ConnectorsList)
 	default:
 		panic(fmt.Sprintf("Invalid selector for TurnConfig: %d", fpv.selector))
 	}
@@ -3470,6 +3471,26 @@ func (fpv *TurnConfig_FieldTerminalPathValue) CompareWith(source *TurnConfig) (i
 		} else {
 			return 1, true
 		}
+	case TurnConfig_FieldPathSelectorModelUsed:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetModelUsed()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case TurnConfig_FieldPathSelectorTemperature:
+		leftValue := fpv.value.(float32)
+		rightValue := source.GetTemperature()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
 	case TurnConfig_FieldPathSelectorMaxTokens:
 		leftValue := fpv.value.(int32)
 		rightValue := source.GetMaxTokens()
@@ -3490,6 +3511,27 @@ func (fpv *TurnConfig_FieldTerminalPathValue) CompareWith(source *TurnConfig) (i
 		} else {
 			return 1, true
 		}
+	case TurnConfig_FieldPathSelectorCapabilityTemplate:
+		leftValue := fpv.value.(*capability_template.Name)
+		rightValue := source.GetCapabilityTemplate()
+		if leftValue == nil {
+			if rightValue != nil {
+				return -1, true
+			}
+			return 0, true
+		}
+		if rightValue == nil {
+			return 1, true
+		}
+		if leftValue.String() == rightValue.String() {
+			return 0, true
+		} else if leftValue.String() < rightValue.String() {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case TurnConfig_FieldPathSelectorConnectors:
+		return 0, false
 	default:
 		panic(fmt.Sprintf("Invalid selector for TurnConfig: %d", fpv.selector))
 	}
@@ -3602,12 +3644,28 @@ func (fpaov *TurnConfig_FieldTerminalPathArrayOfValues) GetRawValues() (values [
 		for _, v := range fpaov.values.([]*chat_model.Name) {
 			values = append(values, v)
 		}
+	case TurnConfig_FieldPathSelectorModelUsed:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
+	case TurnConfig_FieldPathSelectorTemperature:
+		for _, v := range fpaov.values.([]float32) {
+			values = append(values, v)
+		}
 	case TurnConfig_FieldPathSelectorMaxTokens:
 		for _, v := range fpaov.values.([]int32) {
 			values = append(values, v)
 		}
 	case TurnConfig_FieldPathSelectorReasoningLevel:
 		for _, v := range fpaov.values.([]common_client.ReasoningLevel) {
+			values = append(values, v)
+		}
+	case TurnConfig_FieldPathSelectorCapabilityTemplate:
+		for _, v := range fpaov.values.([]*capability_template.Name) {
+			values = append(values, v)
+		}
+	case TurnConfig_FieldPathSelectorConnectors:
+		for _, v := range fpaov.values.([]*common_client.ConnectorsList) {
 			values = append(values, v)
 		}
 	}
@@ -3617,12 +3675,28 @@ func (fpaov *TurnConfig_FieldTerminalPathArrayOfValues) AsModelArrayOfValues() (
 	res, ok := fpaov.values.([]*chat_model.Name)
 	return res, ok
 }
+func (fpaov *TurnConfig_FieldTerminalPathArrayOfValues) AsModelUsedArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+func (fpaov *TurnConfig_FieldTerminalPathArrayOfValues) AsTemperatureArrayOfValues() ([]float32, bool) {
+	res, ok := fpaov.values.([]float32)
+	return res, ok
+}
 func (fpaov *TurnConfig_FieldTerminalPathArrayOfValues) AsMaxTokensArrayOfValues() ([]int32, bool) {
 	res, ok := fpaov.values.([]int32)
 	return res, ok
 }
 func (fpaov *TurnConfig_FieldTerminalPathArrayOfValues) AsReasoningLevelArrayOfValues() ([]common_client.ReasoningLevel, bool) {
 	res, ok := fpaov.values.([]common_client.ReasoningLevel)
+	return res, ok
+}
+func (fpaov *TurnConfig_FieldTerminalPathArrayOfValues) AsCapabilityTemplateArrayOfValues() ([]*capability_template.Name, bool) {
+	res, ok := fpaov.values.([]*capability_template.Name)
+	return res, ok
+}
+func (fpaov *TurnConfig_FieldTerminalPathArrayOfValues) AsConnectorsArrayOfValues() ([]*common_client.ConnectorsList, bool) {
+	res, ok := fpaov.values.([]*common_client.ConnectorsList)
 	return res, ok
 }
 

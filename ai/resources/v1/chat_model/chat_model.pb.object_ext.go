@@ -16,7 +16,6 @@ import (
 
 // proto imports
 import (
-	common_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/common"
 	devices_device "github.com/cloudwan/edgelq-sdk/devices/resources/v1/device"
 	iam_project "github.com/cloudwan/edgelq-sdk/iam/resources/v1/project"
 	secrets_secret "github.com/cloudwan/edgelq-sdk/secrets/resources/v1/secret"
@@ -37,7 +36,6 @@ var (
 
 // make sure we're using proto imports
 var (
-	_ = &common_client.Message{}
 	_ = &devices_device.Device{}
 	_ = &iam_project.ProjectFeatureConfig{}
 	_ = &secrets_secret.Secret{}
@@ -157,16 +155,6 @@ func (o *ChatModel) MakeDiffFieldMask(other *ChatModel) *ChatModel_FieldMask {
 	if o.GetRetired() != other.GetRetired() {
 		res.Paths = append(res.Paths, &ChatModel_FieldTerminalPath{selector: ChatModel_FieldPathSelectorRetired})
 	}
-	{
-		subMask := o.GetReasoning().MakeDiffFieldMask(other.GetReasoning())
-		if subMask.IsFull() {
-			res.Paths = append(res.Paths, &ChatModel_FieldTerminalPath{selector: ChatModel_FieldPathSelectorReasoning})
-		} else {
-			for _, subpath := range subMask.Paths {
-				res.Paths = append(res.Paths, &ChatModel_FieldSubPath{selector: ChatModel_FieldPathSelectorReasoning, subPath: subpath})
-			}
-		}
-	}
 	return res
 }
 
@@ -225,7 +213,6 @@ func (o *ChatModel) Clone() *ChatModel {
 	result.DisplayName = o.DisplayName
 	result.Cost = o.Cost.Clone()
 	result.Retired = o.Retired
-	result.Reasoning = o.Reasoning.Clone()
 	return result
 }
 
@@ -316,12 +303,6 @@ func (o *ChatModel) Merge(source *ChatModel) {
 		o.Cost.Merge(source.GetCost())
 	}
 	o.Retired = source.GetRetired()
-	if source.GetReasoning() != nil {
-		if o.Reasoning == nil {
-			o.Reasoning = new(ChatModel_ReasoningConfig)
-		}
-		o.Reasoning.Merge(source.GetReasoning())
-	}
 }
 
 func (o *ChatModel) MergeRaw(source gotenobject.GotenObjectExt) {
@@ -359,6 +340,12 @@ func (o *ChatModel_OpenAICompatible) MakeDiffFieldMask(other *ChatModel_OpenAICo
 	if o.GetOrganization() != other.GetOrganization() {
 		res.Paths = append(res.Paths, &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorOrganization})
 	}
+	if o.GetAzureEndpoint() != other.GetAzureEndpoint() {
+		res.Paths = append(res.Paths, &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint})
+	}
+	if o.GetAzureApiVersion() != other.GetAzureApiVersion() {
+		res.Paths = append(res.Paths, &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion})
+	}
 	if o.GetMaxOutputTokens() != other.GetMaxOutputTokens() {
 		res.Paths = append(res.Paths, &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens})
 	}
@@ -390,6 +377,8 @@ func (o *ChatModel_OpenAICompatible) Clone() *ChatModel_OpenAICompatible {
 	result.Model = o.Model
 	result.BaseUrl = o.BaseUrl
 	result.Organization = o.Organization
+	result.AzureEndpoint = o.AzureEndpoint
+	result.AzureApiVersion = o.AzureApiVersion
 	result.MaxOutputTokens = o.MaxOutputTokens
 	if o.Device == nil {
 		result.Device = nil
@@ -424,6 +413,8 @@ func (o *ChatModel_OpenAICompatible) Merge(source *ChatModel_OpenAICompatible) {
 	o.Model = source.GetModel()
 	o.BaseUrl = source.GetBaseUrl()
 	o.Organization = source.GetOrganization()
+	o.AzureEndpoint = source.GetAzureEndpoint()
+	o.AzureApiVersion = source.GetAzureApiVersion()
 	o.MaxOutputTokens = source.GetMaxOutputTokens()
 	if source.GetDevice() != nil {
 		if data, err := source.GetDevice().ProtoString(); err != nil {
@@ -796,95 +787,4 @@ func (o *ChatModel_Cost) Merge(source *ChatModel_Cost) {
 
 func (o *ChatModel_Cost) MergeRaw(source gotenobject.GotenObjectExt) {
 	o.Merge(source.(*ChatModel_Cost))
-}
-
-func (o *ChatModel_ReasoningConfig) GotenObjectExt() {}
-
-func (o *ChatModel_ReasoningConfig) MakeFullFieldMask() *ChatModel_ReasoningConfig_FieldMask {
-	return FullChatModel_ReasoningConfig_FieldMask()
-}
-
-func (o *ChatModel_ReasoningConfig) MakeRawFullFieldMask() gotenobject.FieldMask {
-	return FullChatModel_ReasoningConfig_FieldMask()
-}
-
-func (o *ChatModel_ReasoningConfig) MakeDiffFieldMask(other *ChatModel_ReasoningConfig) *ChatModel_ReasoningConfig_FieldMask {
-	if o == nil && other == nil {
-		return &ChatModel_ReasoningConfig_FieldMask{}
-	}
-	if o == nil || other == nil {
-		return FullChatModel_ReasoningConfig_FieldMask()
-	}
-
-	res := &ChatModel_ReasoningConfig_FieldMask{}
-	if o.GetDisabled() != other.GetDisabled() {
-		res.Paths = append(res.Paths, &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorDisabled})
-	}
-	if o.GetDefaultLevel() != other.GetDefaultLevel() {
-		res.Paths = append(res.Paths, &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorDefaultLevel})
-	}
-
-	if len(o.GetSupportedLevels()) == len(other.GetSupportedLevels()) {
-		for i, lValue := range o.GetSupportedLevels() {
-			rValue := other.GetSupportedLevels()[i]
-			if lValue != rValue {
-				res.Paths = append(res.Paths, &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorSupportedLevels})
-				break
-			}
-		}
-	} else {
-		res.Paths = append(res.Paths, &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorSupportedLevels})
-	}
-	if o.GetRequirePrefixMatch() != other.GetRequirePrefixMatch() {
-		res.Paths = append(res.Paths, &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch})
-	}
-	return res
-}
-
-func (o *ChatModel_ReasoningConfig) MakeRawDiffFieldMask(other gotenobject.GotenObjectExt) gotenobject.FieldMask {
-	return o.MakeDiffFieldMask(other.(*ChatModel_ReasoningConfig))
-}
-
-func (o *ChatModel_ReasoningConfig) Clone() *ChatModel_ReasoningConfig {
-	if o == nil {
-		return nil
-	}
-	result := &ChatModel_ReasoningConfig{}
-	result.Disabled = o.Disabled
-	result.DefaultLevel = o.DefaultLevel
-	result.SupportedLevels = make([]common_client.ReasoningLevel, len(o.SupportedLevels))
-	for i, sourceValue := range o.SupportedLevels {
-		result.SupportedLevels[i] = sourceValue
-	}
-	result.RequirePrefixMatch = o.RequirePrefixMatch
-	return result
-}
-
-func (o *ChatModel_ReasoningConfig) CloneRaw() gotenobject.GotenObjectExt {
-	return o.Clone()
-}
-
-func (o *ChatModel_ReasoningConfig) Merge(source *ChatModel_ReasoningConfig) {
-	o.Disabled = source.GetDisabled()
-	o.DefaultLevel = source.GetDefaultLevel()
-	for _, sourceValue := range source.GetSupportedLevels() {
-		exists := false
-		for _, currentValue := range o.SupportedLevels {
-			if currentValue == sourceValue {
-				exists = true
-				break
-			}
-		}
-		if !exists {
-			var newDstElement common_client.ReasoningLevel
-			newDstElement = sourceValue
-			o.SupportedLevels = append(o.SupportedLevels, newDstElement)
-		}
-	}
-
-	o.RequirePrefixMatch = source.GetRequirePrefixMatch()
-}
-
-func (o *ChatModel_ReasoningConfig) MergeRaw(source gotenobject.GotenObjectExt) {
-	o.Merge(source.(*ChatModel_ReasoningConfig))
 }

@@ -58,8 +58,6 @@ func FullProviderChatRequest_FieldMask() *ProviderChatRequest_FieldMask {
 	res.Paths = append(res.Paths, &ProviderChatRequest_FieldTerminalPath{selector: ProviderChatRequest_FieldPathSelectorAnthropicConfig})
 	res.Paths = append(res.Paths, &ProviderChatRequest_FieldTerminalPath{selector: ProviderChatRequest_FieldPathSelectorGeminiConfig})
 	res.Paths = append(res.Paths, &ProviderChatRequest_FieldTerminalPath{selector: ProviderChatRequest_FieldPathSelectorReasoningLevel})
-	res.Paths = append(res.Paths, &ProviderChatRequest_FieldTerminalPath{selector: ProviderChatRequest_FieldPathSelectorSystemPrompt})
-	res.Paths = append(res.Paths, &ProviderChatRequest_FieldTerminalPath{selector: ProviderChatRequest_FieldPathSelectorReasoningVisibility})
 	return res
 }
 
@@ -78,7 +76,7 @@ func (fieldMask *ProviderChatRequest_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 13)
+	presentSelectors := make([]bool, 11)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*ProviderChatRequest_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -108,7 +106,7 @@ func (fieldMask *ProviderChatRequest_FieldMask) Reset() {
 
 func (fieldMask *ProviderChatRequest_FieldMask) Subtract(other *ProviderChatRequest_FieldMask) *ProviderChatRequest_FieldMask {
 	result := &ProviderChatRequest_FieldMask{}
-	removedSelectors := make([]bool, 13)
+	removedSelectors := make([]bool, 11)
 	otherSubMasks := map[ProviderChatRequest_FieldPathSelector]gotenobject.FieldMask{
 		ProviderChatRequest_FieldPathSelectorParameters:      &ChatParameters_FieldMask{},
 		ProviderChatRequest_FieldPathSelectorOpenaiConfig:    &OpenAIConfig_FieldMask{},
@@ -363,10 +361,6 @@ func (fieldMask *ProviderChatRequest_FieldMask) Project(source *ProviderChatRequ
 				wholeGeminiConfigAccepted = true
 			case ProviderChatRequest_FieldPathSelectorReasoningLevel:
 				result.ReasoningLevel = source.ReasoningLevel
-			case ProviderChatRequest_FieldPathSelectorSystemPrompt:
-				result.SystemPrompt = source.SystemPrompt
-			case ProviderChatRequest_FieldPathSelectorReasoningVisibility:
-				result.ReasoningVisibility = source.ReasoningVisibility
 			}
 		case *ProviderChatRequest_FieldSubPath:
 			switch tp.selector {
@@ -460,7 +454,16 @@ type ChatParameters_FieldMask struct {
 func FullChatParameters_FieldMask() *ChatParameters_FieldMask {
 	res := &ChatParameters_FieldMask{}
 	res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorMaxTokens})
+	res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTemperature})
+	res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTopP})
+	res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTopK})
+	res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorPresencePenalty})
+	res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorFrequencyPenalty})
+	res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorSeed})
+	res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorStopSequences})
 	res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorResponseFormat})
+	res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorLogprobs})
+	res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTopLogprobs})
 	return res
 }
 
@@ -479,7 +482,7 @@ func (fieldMask *ChatParameters_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 2)
+	presentSelectors := make([]bool, 11)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*ChatParameters_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -509,17 +512,43 @@ func (fieldMask *ChatParameters_FieldMask) Reset() {
 
 func (fieldMask *ChatParameters_FieldMask) Subtract(other *ChatParameters_FieldMask) *ChatParameters_FieldMask {
 	result := &ChatParameters_FieldMask{}
-	removedSelectors := make([]bool, 2)
+	removedSelectors := make([]bool, 11)
+	otherSubMasks := map[ChatParameters_FieldPathSelector]gotenobject.FieldMask{
+		ChatParameters_FieldPathSelectorResponseFormat: &ResponseFormat_FieldMask{},
+	}
+	mySubMasks := map[ChatParameters_FieldPathSelector]gotenobject.FieldMask{
+		ChatParameters_FieldPathSelectorResponseFormat: &ResponseFormat_FieldMask{},
+	}
 
 	for _, path := range other.GetPaths() {
 		switch tp := path.(type) {
 		case *ChatParameters_FieldTerminalPath:
 			removedSelectors[int(tp.selector)] = true
+		case *ChatParameters_FieldSubPath:
+			otherSubMasks[tp.selector].AppendRawPath(tp.subPath)
 		}
 	}
 	for _, path := range fieldMask.GetPaths() {
 		if !removedSelectors[int(path.Selector())] {
-			result.Paths = append(result.Paths, path)
+			if otherSubMask := otherSubMasks[path.Selector()]; otherSubMask != nil && otherSubMask.PathsCount() > 0 {
+				if tp, ok := path.(*ChatParameters_FieldTerminalPath); ok {
+					switch tp.selector {
+					case ChatParameters_FieldPathSelectorResponseFormat:
+						mySubMasks[ChatParameters_FieldPathSelectorResponseFormat] = FullResponseFormat_FieldMask()
+					}
+				} else if tp, ok := path.(*ChatParameters_FieldSubPath); ok {
+					mySubMasks[tp.selector].AppendRawPath(tp.subPath)
+				}
+			} else {
+				result.Paths = append(result.Paths, path)
+			}
+		}
+	}
+	for selector, mySubMask := range mySubMasks {
+		if mySubMask.PathsCount() > 0 {
+			for _, allowedPath := range mySubMask.SubtractRaw(otherSubMasks[selector]).GetRawPaths() {
+				result.Paths = append(result.Paths, &ChatParameters_FieldSubPath{selector: selector, subPath: allowedPath})
+			}
 		}
 	}
 
@@ -661,6 +690,8 @@ func (fieldMask *ChatParameters_FieldMask) Project(source *ChatParameters) *Chat
 		return source
 	}
 	result := &ChatParameters{}
+	responseFormatMask := &ResponseFormat_FieldMask{}
+	wholeResponseFormatAccepted := false
 
 	for _, p := range fieldMask.Paths {
 		switch tp := p.(type) {
@@ -668,10 +699,37 @@ func (fieldMask *ChatParameters_FieldMask) Project(source *ChatParameters) *Chat
 			switch tp.selector {
 			case ChatParameters_FieldPathSelectorMaxTokens:
 				result.MaxTokens = source.MaxTokens
+			case ChatParameters_FieldPathSelectorTemperature:
+				result.Temperature = source.Temperature
+			case ChatParameters_FieldPathSelectorTopP:
+				result.TopP = source.TopP
+			case ChatParameters_FieldPathSelectorTopK:
+				result.TopK = source.TopK
+			case ChatParameters_FieldPathSelectorPresencePenalty:
+				result.PresencePenalty = source.PresencePenalty
+			case ChatParameters_FieldPathSelectorFrequencyPenalty:
+				result.FrequencyPenalty = source.FrequencyPenalty
+			case ChatParameters_FieldPathSelectorSeed:
+				result.Seed = source.Seed
+			case ChatParameters_FieldPathSelectorStopSequences:
+				result.StopSequences = source.StopSequences
 			case ChatParameters_FieldPathSelectorResponseFormat:
 				result.ResponseFormat = source.ResponseFormat
+				wholeResponseFormatAccepted = true
+			case ChatParameters_FieldPathSelectorLogprobs:
+				result.Logprobs = source.Logprobs
+			case ChatParameters_FieldPathSelectorTopLogprobs:
+				result.TopLogprobs = source.TopLogprobs
+			}
+		case *ChatParameters_FieldSubPath:
+			switch tp.selector {
+			case ChatParameters_FieldPathSelectorResponseFormat:
+				responseFormatMask.AppendPath(tp.subPath.(ResponseFormat_FieldPath))
 			}
 		}
+	}
+	if wholeResponseFormatAccepted == false && len(responseFormatMask.Paths) > 0 {
+		result.ResponseFormat = responseFormatMask.Project(source.GetResponseFormat())
 	}
 	return result
 }
@@ -687,19 +745,18 @@ func (fieldMask *ChatParameters_FieldMask) PathsCount() int {
 	return len(fieldMask.Paths)
 }
 
-type ProviderPartDelta_FieldMask struct {
-	Paths []ProviderPartDelta_FieldPath
+type ResponseFormat_FieldMask struct {
+	Paths []ResponseFormat_FieldPath
 }
 
-func FullProviderPartDelta_FieldMask() *ProviderPartDelta_FieldMask {
-	res := &ProviderPartDelta_FieldMask{}
-	res.Paths = append(res.Paths, &ProviderPartDelta_FieldTerminalPath{selector: ProviderPartDelta_FieldPathSelectorPartIndex})
-	res.Paths = append(res.Paths, &ProviderPartDelta_FieldTerminalPath{selector: ProviderPartDelta_FieldPathSelectorChannel})
-	res.Paths = append(res.Paths, &ProviderPartDelta_FieldTerminalPath{selector: ProviderPartDelta_FieldPathSelectorText})
+func FullResponseFormat_FieldMask() *ResponseFormat_FieldMask {
+	res := &ResponseFormat_FieldMask{}
+	res.Paths = append(res.Paths, &ResponseFormat_FieldTerminalPath{selector: ResponseFormat_FieldPathSelectorMode})
+	res.Paths = append(res.Paths, &ResponseFormat_FieldTerminalPath{selector: ResponseFormat_FieldPathSelectorJsonSchema})
 	return res
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) String() string {
+func (fieldMask *ResponseFormat_FieldMask) String() string {
 	if fieldMask == nil {
 		return "<nil>"
 	}
@@ -710,13 +767,13 @@ func (fieldMask *ProviderPartDelta_FieldMask) String() string {
 	return strings.Join(pathsStr, ", ")
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) IsFull() bool {
+func (fieldMask *ResponseFormat_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 3)
+	presentSelectors := make([]bool, 2)
 	for _, path := range fieldMask.Paths {
-		if asFinal, ok := path.(*ProviderPartDelta_FieldTerminalPath); ok {
+		if asFinal, ok := path.(*ResponseFormat_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
 		}
 	}
@@ -728,27 +785,27 @@ func (fieldMask *ProviderPartDelta_FieldMask) IsFull() bool {
 	return true
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) ProtoReflect() preflect.Message {
+func (fieldMask *ResponseFormat_FieldMask) ProtoReflect() preflect.Message {
 	return gotenobject.MakeFieldMaskReflection(fieldMask, func(raw string) (gotenobject.FieldPath, error) {
-		return ParseProviderPartDelta_FieldPath(raw)
+		return ParseResponseFormat_FieldPath(raw)
 	})
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) ProtoMessage() {}
+func (fieldMask *ResponseFormat_FieldMask) ProtoMessage() {}
 
-func (fieldMask *ProviderPartDelta_FieldMask) Reset() {
+func (fieldMask *ResponseFormat_FieldMask) Reset() {
 	if fieldMask != nil {
 		fieldMask.Paths = nil
 	}
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) Subtract(other *ProviderPartDelta_FieldMask) *ProviderPartDelta_FieldMask {
-	result := &ProviderPartDelta_FieldMask{}
-	removedSelectors := make([]bool, 3)
+func (fieldMask *ResponseFormat_FieldMask) Subtract(other *ResponseFormat_FieldMask) *ResponseFormat_FieldMask {
+	result := &ResponseFormat_FieldMask{}
+	removedSelectors := make([]bool, 2)
 
 	for _, path := range other.GetPaths() {
 		switch tp := path.(type) {
-		case *ProviderPartDelta_FieldTerminalPath:
+		case *ResponseFormat_FieldTerminalPath:
 			removedSelectors[int(tp.selector)] = true
 		}
 	}
@@ -764,19 +821,19 @@ func (fieldMask *ProviderPartDelta_FieldMask) Subtract(other *ProviderPartDelta_
 	return result
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) SubtractRaw(other gotenobject.FieldMask) gotenobject.FieldMask {
-	return fieldMask.Subtract(other.(*ProviderPartDelta_FieldMask))
+func (fieldMask *ResponseFormat_FieldMask) SubtractRaw(other gotenobject.FieldMask) gotenobject.FieldMask {
+	return fieldMask.Subtract(other.(*ResponseFormat_FieldMask))
 }
 
 // FilterInputFields generates copy of field paths with output_only field paths removed
-func (fieldMask *ProviderPartDelta_FieldMask) FilterInputFields() *ProviderPartDelta_FieldMask {
-	result := &ProviderPartDelta_FieldMask{}
+func (fieldMask *ResponseFormat_FieldMask) FilterInputFields() *ResponseFormat_FieldMask {
+	result := &ResponseFormat_FieldMask{}
 	result.Paths = append(result.Paths, fieldMask.Paths...)
 	return result
 }
 
 // ToFieldMask is used for proto conversions
-func (fieldMask *ProviderPartDelta_FieldMask) ToProtoFieldMask() *googlefieldmaskpb.FieldMask {
+func (fieldMask *ResponseFormat_FieldMask) ToProtoFieldMask() *googlefieldmaskpb.FieldMask {
 	protoFieldMask := &googlefieldmaskpb.FieldMask{}
 	for _, path := range fieldMask.Paths {
 		protoFieldMask.Paths = append(protoFieldMask.Paths, path.String())
@@ -784,13 +841,13 @@ func (fieldMask *ProviderPartDelta_FieldMask) ToProtoFieldMask() *googlefieldmas
 	return protoFieldMask
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) FromProtoFieldMask(protoFieldMask *googlefieldmaskpb.FieldMask) error {
+func (fieldMask *ResponseFormat_FieldMask) FromProtoFieldMask(protoFieldMask *googlefieldmaskpb.FieldMask) error {
 	if fieldMask == nil {
 		return status.Error(codes.Internal, "target field mask is nil")
 	}
-	fieldMask.Paths = make([]ProviderPartDelta_FieldPath, 0, len(protoFieldMask.Paths))
+	fieldMask.Paths = make([]ResponseFormat_FieldPath, 0, len(protoFieldMask.Paths))
 	for _, strPath := range protoFieldMask.Paths {
-		path, err := ParseProviderPartDelta_FieldPath(strPath)
+		path, err := ParseResponseFormat_FieldPath(strPath)
 		if gotenobject.IsReservedFieldPath(err) {
 			continue
 		}
@@ -803,12 +860,12 @@ func (fieldMask *ProviderPartDelta_FieldMask) FromProtoFieldMask(protoFieldMask 
 }
 
 // implement methods required by customType
-func (fieldMask ProviderPartDelta_FieldMask) Marshal() ([]byte, error) {
+func (fieldMask ResponseFormat_FieldMask) Marshal() ([]byte, error) {
 	protoFieldMask := fieldMask.ToProtoFieldMask()
 	return proto.Marshal(protoFieldMask)
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) Unmarshal(data []byte) error {
+func (fieldMask *ResponseFormat_FieldMask) Unmarshal(data []byte) error {
 	protoFieldMask := &googlefieldmaskpb.FieldMask{}
 	if err := proto.Unmarshal(data, protoFieldMask); err != nil {
 		return err
@@ -819,15 +876,15 @@ func (fieldMask *ProviderPartDelta_FieldMask) Unmarshal(data []byte) error {
 	return nil
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) Size() int {
+func (fieldMask *ResponseFormat_FieldMask) Size() int {
 	return proto.Size(fieldMask.ToProtoFieldMask())
 }
 
-func (fieldMask ProviderPartDelta_FieldMask) MarshalJSON() ([]byte, error) {
+func (fieldMask ResponseFormat_FieldMask) MarshalJSON() ([]byte, error) {
 	return json.Marshal(fieldMask.ToProtoFieldMask())
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) UnmarshalJSON(data []byte) error {
+func (fieldMask *ResponseFormat_FieldMask) UnmarshalJSON(data []byte) error {
 	protoFieldMask := &googlefieldmaskpb.FieldMask{}
 	if err := json.Unmarshal(data, protoFieldMask); err != nil {
 		return err
@@ -838,22 +895,22 @@ func (fieldMask *ProviderPartDelta_FieldMask) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) AppendPath(path ProviderPartDelta_FieldPath) {
+func (fieldMask *ResponseFormat_FieldMask) AppendPath(path ResponseFormat_FieldPath) {
 	fieldMask.Paths = append(fieldMask.Paths, path)
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) AppendRawPath(path gotenobject.FieldPath) {
-	fieldMask.Paths = append(fieldMask.Paths, path.(ProviderPartDelta_FieldPath))
+func (fieldMask *ResponseFormat_FieldMask) AppendRawPath(path gotenobject.FieldPath) {
+	fieldMask.Paths = append(fieldMask.Paths, path.(ResponseFormat_FieldPath))
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) GetPaths() []ProviderPartDelta_FieldPath {
+func (fieldMask *ResponseFormat_FieldMask) GetPaths() []ResponseFormat_FieldPath {
 	if fieldMask == nil {
 		return nil
 	}
 	return fieldMask.Paths
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) GetRawPaths() []gotenobject.FieldPath {
+func (fieldMask *ResponseFormat_FieldMask) GetRawPaths() []gotenobject.FieldPath {
 	if fieldMask == nil {
 		return nil
 	}
@@ -864,8 +921,8 @@ func (fieldMask *ProviderPartDelta_FieldMask) GetRawPaths() []gotenobject.FieldP
 	return rawPaths
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) SetFromCliFlag(raw string) error {
-	path, err := ParseProviderPartDelta_FieldPath(raw)
+func (fieldMask *ResponseFormat_FieldMask) SetFromCliFlag(raw string) error {
+	path, err := ParseResponseFormat_FieldPath(raw)
 	if err != nil {
 		return err
 	}
@@ -873,7 +930,7 @@ func (fieldMask *ProviderPartDelta_FieldMask) SetFromCliFlag(raw string) error {
 	return nil
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) Set(target, source *ProviderPartDelta) {
+func (fieldMask *ResponseFormat_FieldMask) Set(target, source *ResponseFormat) {
 	for _, path := range fieldMask.Paths {
 		val, _ := path.GetSingle(source)
 		// if val is nil, then field does not exist in source, skip
@@ -884,58 +941,56 @@ func (fieldMask *ProviderPartDelta_FieldMask) Set(target, source *ProviderPartDe
 	}
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) SetRaw(target, source gotenobject.GotenObjectExt) {
-	fieldMask.Set(target.(*ProviderPartDelta), source.(*ProviderPartDelta))
+func (fieldMask *ResponseFormat_FieldMask) SetRaw(target, source gotenobject.GotenObjectExt) {
+	fieldMask.Set(target.(*ResponseFormat), source.(*ResponseFormat))
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) Project(source *ProviderPartDelta) *ProviderPartDelta {
+func (fieldMask *ResponseFormat_FieldMask) Project(source *ResponseFormat) *ResponseFormat {
 	if source == nil {
 		return nil
 	}
 	if fieldMask == nil {
 		return source
 	}
-	result := &ProviderPartDelta{}
+	result := &ResponseFormat{}
 
 	for _, p := range fieldMask.Paths {
 		switch tp := p.(type) {
-		case *ProviderPartDelta_FieldTerminalPath:
+		case *ResponseFormat_FieldTerminalPath:
 			switch tp.selector {
-			case ProviderPartDelta_FieldPathSelectorPartIndex:
-				result.PartIndex = source.PartIndex
-			case ProviderPartDelta_FieldPathSelectorChannel:
-				result.Channel = source.Channel
-			case ProviderPartDelta_FieldPathSelectorText:
-				result.Text = source.Text
+			case ResponseFormat_FieldPathSelectorMode:
+				result.Mode = source.Mode
+			case ResponseFormat_FieldPathSelectorJsonSchema:
+				result.JsonSchema = source.JsonSchema
 			}
 		}
 	}
 	return result
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) ProjectRaw(source gotenobject.GotenObjectExt) gotenobject.GotenObjectExt {
-	return fieldMask.Project(source.(*ProviderPartDelta))
+func (fieldMask *ResponseFormat_FieldMask) ProjectRaw(source gotenobject.GotenObjectExt) gotenobject.GotenObjectExt {
+	return fieldMask.Project(source.(*ResponseFormat))
 }
 
-func (fieldMask *ProviderPartDelta_FieldMask) PathsCount() int {
+func (fieldMask *ResponseFormat_FieldMask) PathsCount() int {
 	if fieldMask == nil {
 		return 0
 	}
 	return len(fieldMask.Paths)
 }
 
-type ProviderPartDone_FieldMask struct {
-	Paths []ProviderPartDone_FieldPath
+type ProviderContentDelta_FieldMask struct {
+	Paths []ProviderContentDelta_FieldPath
 }
 
-func FullProviderPartDone_FieldMask() *ProviderPartDone_FieldMask {
-	res := &ProviderPartDone_FieldMask{}
-	res.Paths = append(res.Paths, &ProviderPartDone_FieldTerminalPath{selector: ProviderPartDone_FieldPathSelectorPartIndex})
-	res.Paths = append(res.Paths, &ProviderPartDone_FieldTerminalPath{selector: ProviderPartDone_FieldPathSelectorPart})
+func FullProviderContentDelta_FieldMask() *ProviderContentDelta_FieldMask {
+	res := &ProviderContentDelta_FieldMask{}
+	res.Paths = append(res.Paths, &ProviderContentDelta_FieldTerminalPath{selector: ProviderContentDelta_FieldPathSelectorText})
+	res.Paths = append(res.Paths, &ProviderContentDelta_FieldTerminalPath{selector: ProviderContentDelta_FieldPathSelectorChannel})
 	return res
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) String() string {
+func (fieldMask *ProviderContentDelta_FieldMask) String() string {
 	if fieldMask == nil {
 		return "<nil>"
 	}
@@ -946,13 +1001,13 @@ func (fieldMask *ProviderPartDone_FieldMask) String() string {
 	return strings.Join(pathsStr, ", ")
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) IsFull() bool {
+func (fieldMask *ProviderContentDelta_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
 	presentSelectors := make([]bool, 2)
 	for _, path := range fieldMask.Paths {
-		if asFinal, ok := path.(*ProviderPartDone_FieldTerminalPath); ok {
+		if asFinal, ok := path.(*ProviderContentDelta_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
 		}
 	}
@@ -964,27 +1019,27 @@ func (fieldMask *ProviderPartDone_FieldMask) IsFull() bool {
 	return true
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) ProtoReflect() preflect.Message {
+func (fieldMask *ProviderContentDelta_FieldMask) ProtoReflect() preflect.Message {
 	return gotenobject.MakeFieldMaskReflection(fieldMask, func(raw string) (gotenobject.FieldPath, error) {
-		return ParseProviderPartDone_FieldPath(raw)
+		return ParseProviderContentDelta_FieldPath(raw)
 	})
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) ProtoMessage() {}
+func (fieldMask *ProviderContentDelta_FieldMask) ProtoMessage() {}
 
-func (fieldMask *ProviderPartDone_FieldMask) Reset() {
+func (fieldMask *ProviderContentDelta_FieldMask) Reset() {
 	if fieldMask != nil {
 		fieldMask.Paths = nil
 	}
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) Subtract(other *ProviderPartDone_FieldMask) *ProviderPartDone_FieldMask {
-	result := &ProviderPartDone_FieldMask{}
+func (fieldMask *ProviderContentDelta_FieldMask) Subtract(other *ProviderContentDelta_FieldMask) *ProviderContentDelta_FieldMask {
+	result := &ProviderContentDelta_FieldMask{}
 	removedSelectors := make([]bool, 2)
 
 	for _, path := range other.GetPaths() {
 		switch tp := path.(type) {
-		case *ProviderPartDone_FieldTerminalPath:
+		case *ProviderContentDelta_FieldTerminalPath:
 			removedSelectors[int(tp.selector)] = true
 		}
 	}
@@ -1000,19 +1055,19 @@ func (fieldMask *ProviderPartDone_FieldMask) Subtract(other *ProviderPartDone_Fi
 	return result
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) SubtractRaw(other gotenobject.FieldMask) gotenobject.FieldMask {
-	return fieldMask.Subtract(other.(*ProviderPartDone_FieldMask))
+func (fieldMask *ProviderContentDelta_FieldMask) SubtractRaw(other gotenobject.FieldMask) gotenobject.FieldMask {
+	return fieldMask.Subtract(other.(*ProviderContentDelta_FieldMask))
 }
 
 // FilterInputFields generates copy of field paths with output_only field paths removed
-func (fieldMask *ProviderPartDone_FieldMask) FilterInputFields() *ProviderPartDone_FieldMask {
-	result := &ProviderPartDone_FieldMask{}
+func (fieldMask *ProviderContentDelta_FieldMask) FilterInputFields() *ProviderContentDelta_FieldMask {
+	result := &ProviderContentDelta_FieldMask{}
 	result.Paths = append(result.Paths, fieldMask.Paths...)
 	return result
 }
 
 // ToFieldMask is used for proto conversions
-func (fieldMask *ProviderPartDone_FieldMask) ToProtoFieldMask() *googlefieldmaskpb.FieldMask {
+func (fieldMask *ProviderContentDelta_FieldMask) ToProtoFieldMask() *googlefieldmaskpb.FieldMask {
 	protoFieldMask := &googlefieldmaskpb.FieldMask{}
 	for _, path := range fieldMask.Paths {
 		protoFieldMask.Paths = append(protoFieldMask.Paths, path.String())
@@ -1020,13 +1075,13 @@ func (fieldMask *ProviderPartDone_FieldMask) ToProtoFieldMask() *googlefieldmask
 	return protoFieldMask
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) FromProtoFieldMask(protoFieldMask *googlefieldmaskpb.FieldMask) error {
+func (fieldMask *ProviderContentDelta_FieldMask) FromProtoFieldMask(protoFieldMask *googlefieldmaskpb.FieldMask) error {
 	if fieldMask == nil {
 		return status.Error(codes.Internal, "target field mask is nil")
 	}
-	fieldMask.Paths = make([]ProviderPartDone_FieldPath, 0, len(protoFieldMask.Paths))
+	fieldMask.Paths = make([]ProviderContentDelta_FieldPath, 0, len(protoFieldMask.Paths))
 	for _, strPath := range protoFieldMask.Paths {
-		path, err := ParseProviderPartDone_FieldPath(strPath)
+		path, err := ParseProviderContentDelta_FieldPath(strPath)
 		if gotenobject.IsReservedFieldPath(err) {
 			continue
 		}
@@ -1039,12 +1094,12 @@ func (fieldMask *ProviderPartDone_FieldMask) FromProtoFieldMask(protoFieldMask *
 }
 
 // implement methods required by customType
-func (fieldMask ProviderPartDone_FieldMask) Marshal() ([]byte, error) {
+func (fieldMask ProviderContentDelta_FieldMask) Marshal() ([]byte, error) {
 	protoFieldMask := fieldMask.ToProtoFieldMask()
 	return proto.Marshal(protoFieldMask)
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) Unmarshal(data []byte) error {
+func (fieldMask *ProviderContentDelta_FieldMask) Unmarshal(data []byte) error {
 	protoFieldMask := &googlefieldmaskpb.FieldMask{}
 	if err := proto.Unmarshal(data, protoFieldMask); err != nil {
 		return err
@@ -1055,15 +1110,15 @@ func (fieldMask *ProviderPartDone_FieldMask) Unmarshal(data []byte) error {
 	return nil
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) Size() int {
+func (fieldMask *ProviderContentDelta_FieldMask) Size() int {
 	return proto.Size(fieldMask.ToProtoFieldMask())
 }
 
-func (fieldMask ProviderPartDone_FieldMask) MarshalJSON() ([]byte, error) {
+func (fieldMask ProviderContentDelta_FieldMask) MarshalJSON() ([]byte, error) {
 	return json.Marshal(fieldMask.ToProtoFieldMask())
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) UnmarshalJSON(data []byte) error {
+func (fieldMask *ProviderContentDelta_FieldMask) UnmarshalJSON(data []byte) error {
 	protoFieldMask := &googlefieldmaskpb.FieldMask{}
 	if err := json.Unmarshal(data, protoFieldMask); err != nil {
 		return err
@@ -1074,22 +1129,22 @@ func (fieldMask *ProviderPartDone_FieldMask) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) AppendPath(path ProviderPartDone_FieldPath) {
+func (fieldMask *ProviderContentDelta_FieldMask) AppendPath(path ProviderContentDelta_FieldPath) {
 	fieldMask.Paths = append(fieldMask.Paths, path)
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) AppendRawPath(path gotenobject.FieldPath) {
-	fieldMask.Paths = append(fieldMask.Paths, path.(ProviderPartDone_FieldPath))
+func (fieldMask *ProviderContentDelta_FieldMask) AppendRawPath(path gotenobject.FieldPath) {
+	fieldMask.Paths = append(fieldMask.Paths, path.(ProviderContentDelta_FieldPath))
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) GetPaths() []ProviderPartDone_FieldPath {
+func (fieldMask *ProviderContentDelta_FieldMask) GetPaths() []ProviderContentDelta_FieldPath {
 	if fieldMask == nil {
 		return nil
 	}
 	return fieldMask.Paths
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) GetRawPaths() []gotenobject.FieldPath {
+func (fieldMask *ProviderContentDelta_FieldMask) GetRawPaths() []gotenobject.FieldPath {
 	if fieldMask == nil {
 		return nil
 	}
@@ -1100,8 +1155,8 @@ func (fieldMask *ProviderPartDone_FieldMask) GetRawPaths() []gotenobject.FieldPa
 	return rawPaths
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) SetFromCliFlag(raw string) error {
-	path, err := ParseProviderPartDone_FieldPath(raw)
+func (fieldMask *ProviderContentDelta_FieldMask) SetFromCliFlag(raw string) error {
+	path, err := ParseProviderContentDelta_FieldPath(raw)
 	if err != nil {
 		return err
 	}
@@ -1109,7 +1164,7 @@ func (fieldMask *ProviderPartDone_FieldMask) SetFromCliFlag(raw string) error {
 	return nil
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) Set(target, source *ProviderPartDone) {
+func (fieldMask *ProviderContentDelta_FieldMask) Set(target, source *ProviderContentDelta) {
 	for _, path := range fieldMask.Paths {
 		val, _ := path.GetSingle(source)
 		// if val is nil, then field does not exist in source, skip
@@ -1120,38 +1175,38 @@ func (fieldMask *ProviderPartDone_FieldMask) Set(target, source *ProviderPartDon
 	}
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) SetRaw(target, source gotenobject.GotenObjectExt) {
-	fieldMask.Set(target.(*ProviderPartDone), source.(*ProviderPartDone))
+func (fieldMask *ProviderContentDelta_FieldMask) SetRaw(target, source gotenobject.GotenObjectExt) {
+	fieldMask.Set(target.(*ProviderContentDelta), source.(*ProviderContentDelta))
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) Project(source *ProviderPartDone) *ProviderPartDone {
+func (fieldMask *ProviderContentDelta_FieldMask) Project(source *ProviderContentDelta) *ProviderContentDelta {
 	if source == nil {
 		return nil
 	}
 	if fieldMask == nil {
 		return source
 	}
-	result := &ProviderPartDone{}
+	result := &ProviderContentDelta{}
 
 	for _, p := range fieldMask.Paths {
 		switch tp := p.(type) {
-		case *ProviderPartDone_FieldTerminalPath:
+		case *ProviderContentDelta_FieldTerminalPath:
 			switch tp.selector {
-			case ProviderPartDone_FieldPathSelectorPartIndex:
-				result.PartIndex = source.PartIndex
-			case ProviderPartDone_FieldPathSelectorPart:
-				result.Part = source.Part
+			case ProviderContentDelta_FieldPathSelectorText:
+				result.Text = source.Text
+			case ProviderContentDelta_FieldPathSelectorChannel:
+				result.Channel = source.Channel
 			}
 		}
 	}
 	return result
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) ProjectRaw(source gotenobject.GotenObjectExt) gotenobject.GotenObjectExt {
-	return fieldMask.Project(source.(*ProviderPartDone))
+func (fieldMask *ProviderContentDelta_FieldMask) ProjectRaw(source gotenobject.GotenObjectExt) gotenobject.GotenObjectExt {
+	return fieldMask.Project(source.(*ProviderContentDelta))
 }
 
-func (fieldMask *ProviderPartDone_FieldMask) PathsCount() int {
+func (fieldMask *ProviderContentDelta_FieldMask) PathsCount() int {
 	if fieldMask == nil {
 		return 0
 	}
@@ -1392,17 +1447,253 @@ func (fieldMask *StreamError_FieldMask) PathsCount() int {
 	return len(fieldMask.Paths)
 }
 
+type BlockEnd_FieldMask struct {
+	Paths []BlockEnd_FieldPath
+}
+
+func FullBlockEnd_FieldMask() *BlockEnd_FieldMask {
+	res := &BlockEnd_FieldMask{}
+	res.Paths = append(res.Paths, &BlockEnd_FieldTerminalPath{selector: BlockEnd_FieldPathSelectorChannel})
+	res.Paths = append(res.Paths, &BlockEnd_FieldTerminalPath{selector: BlockEnd_FieldPathSelectorSignature})
+	return res
+}
+
+func (fieldMask *BlockEnd_FieldMask) String() string {
+	if fieldMask == nil {
+		return "<nil>"
+	}
+	pathsStr := make([]string, 0, len(fieldMask.Paths))
+	for _, path := range fieldMask.Paths {
+		pathsStr = append(pathsStr, path.String())
+	}
+	return strings.Join(pathsStr, ", ")
+}
+
+func (fieldMask *BlockEnd_FieldMask) IsFull() bool {
+	if fieldMask == nil {
+		return false
+	}
+	presentSelectors := make([]bool, 2)
+	for _, path := range fieldMask.Paths {
+		if asFinal, ok := path.(*BlockEnd_FieldTerminalPath); ok {
+			presentSelectors[int(asFinal.selector)] = true
+		}
+	}
+	for _, flag := range presentSelectors {
+		if !flag {
+			return false
+		}
+	}
+	return true
+}
+
+func (fieldMask *BlockEnd_FieldMask) ProtoReflect() preflect.Message {
+	return gotenobject.MakeFieldMaskReflection(fieldMask, func(raw string) (gotenobject.FieldPath, error) {
+		return ParseBlockEnd_FieldPath(raw)
+	})
+}
+
+func (fieldMask *BlockEnd_FieldMask) ProtoMessage() {}
+
+func (fieldMask *BlockEnd_FieldMask) Reset() {
+	if fieldMask != nil {
+		fieldMask.Paths = nil
+	}
+}
+
+func (fieldMask *BlockEnd_FieldMask) Subtract(other *BlockEnd_FieldMask) *BlockEnd_FieldMask {
+	result := &BlockEnd_FieldMask{}
+	removedSelectors := make([]bool, 2)
+
+	for _, path := range other.GetPaths() {
+		switch tp := path.(type) {
+		case *BlockEnd_FieldTerminalPath:
+			removedSelectors[int(tp.selector)] = true
+		}
+	}
+	for _, path := range fieldMask.GetPaths() {
+		if !removedSelectors[int(path.Selector())] {
+			result.Paths = append(result.Paths, path)
+		}
+	}
+
+	if len(result.Paths) == 0 {
+		return nil
+	}
+	return result
+}
+
+func (fieldMask *BlockEnd_FieldMask) SubtractRaw(other gotenobject.FieldMask) gotenobject.FieldMask {
+	return fieldMask.Subtract(other.(*BlockEnd_FieldMask))
+}
+
+// FilterInputFields generates copy of field paths with output_only field paths removed
+func (fieldMask *BlockEnd_FieldMask) FilterInputFields() *BlockEnd_FieldMask {
+	result := &BlockEnd_FieldMask{}
+	result.Paths = append(result.Paths, fieldMask.Paths...)
+	return result
+}
+
+// ToFieldMask is used for proto conversions
+func (fieldMask *BlockEnd_FieldMask) ToProtoFieldMask() *googlefieldmaskpb.FieldMask {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	for _, path := range fieldMask.Paths {
+		protoFieldMask.Paths = append(protoFieldMask.Paths, path.String())
+	}
+	return protoFieldMask
+}
+
+func (fieldMask *BlockEnd_FieldMask) FromProtoFieldMask(protoFieldMask *googlefieldmaskpb.FieldMask) error {
+	if fieldMask == nil {
+		return status.Error(codes.Internal, "target field mask is nil")
+	}
+	fieldMask.Paths = make([]BlockEnd_FieldPath, 0, len(protoFieldMask.Paths))
+	for _, strPath := range protoFieldMask.Paths {
+		path, err := ParseBlockEnd_FieldPath(strPath)
+		if gotenobject.IsReservedFieldPath(err) {
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		fieldMask.Paths = append(fieldMask.Paths, path)
+	}
+	return nil
+}
+
+// implement methods required by customType
+func (fieldMask BlockEnd_FieldMask) Marshal() ([]byte, error) {
+	protoFieldMask := fieldMask.ToProtoFieldMask()
+	return proto.Marshal(protoFieldMask)
+}
+
+func (fieldMask *BlockEnd_FieldMask) Unmarshal(data []byte) error {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	if err := proto.Unmarshal(data, protoFieldMask); err != nil {
+		return err
+	}
+	if err := fieldMask.FromProtoFieldMask(protoFieldMask); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (fieldMask *BlockEnd_FieldMask) Size() int {
+	return proto.Size(fieldMask.ToProtoFieldMask())
+}
+
+func (fieldMask BlockEnd_FieldMask) MarshalJSON() ([]byte, error) {
+	return json.Marshal(fieldMask.ToProtoFieldMask())
+}
+
+func (fieldMask *BlockEnd_FieldMask) UnmarshalJSON(data []byte) error {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	if err := json.Unmarshal(data, protoFieldMask); err != nil {
+		return err
+	}
+	if err := fieldMask.FromProtoFieldMask(protoFieldMask); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (fieldMask *BlockEnd_FieldMask) AppendPath(path BlockEnd_FieldPath) {
+	fieldMask.Paths = append(fieldMask.Paths, path)
+}
+
+func (fieldMask *BlockEnd_FieldMask) AppendRawPath(path gotenobject.FieldPath) {
+	fieldMask.Paths = append(fieldMask.Paths, path.(BlockEnd_FieldPath))
+}
+
+func (fieldMask *BlockEnd_FieldMask) GetPaths() []BlockEnd_FieldPath {
+	if fieldMask == nil {
+		return nil
+	}
+	return fieldMask.Paths
+}
+
+func (fieldMask *BlockEnd_FieldMask) GetRawPaths() []gotenobject.FieldPath {
+	if fieldMask == nil {
+		return nil
+	}
+	rawPaths := make([]gotenobject.FieldPath, 0, len(fieldMask.Paths))
+	for _, path := range fieldMask.Paths {
+		rawPaths = append(rawPaths, path)
+	}
+	return rawPaths
+}
+
+func (fieldMask *BlockEnd_FieldMask) SetFromCliFlag(raw string) error {
+	path, err := ParseBlockEnd_FieldPath(raw)
+	if err != nil {
+		return err
+	}
+	fieldMask.Paths = append(fieldMask.Paths, path)
+	return nil
+}
+
+func (fieldMask *BlockEnd_FieldMask) Set(target, source *BlockEnd) {
+	for _, path := range fieldMask.Paths {
+		val, _ := path.GetSingle(source)
+		// if val is nil, then field does not exist in source, skip
+		// otherwise, process (can still reflect.ValueOf(val).IsNil!)
+		if val != nil {
+			path.WithIValue(val).SetTo(&target)
+		}
+	}
+}
+
+func (fieldMask *BlockEnd_FieldMask) SetRaw(target, source gotenobject.GotenObjectExt) {
+	fieldMask.Set(target.(*BlockEnd), source.(*BlockEnd))
+}
+
+func (fieldMask *BlockEnd_FieldMask) Project(source *BlockEnd) *BlockEnd {
+	if source == nil {
+		return nil
+	}
+	if fieldMask == nil {
+		return source
+	}
+	result := &BlockEnd{}
+
+	for _, p := range fieldMask.Paths {
+		switch tp := p.(type) {
+		case *BlockEnd_FieldTerminalPath:
+			switch tp.selector {
+			case BlockEnd_FieldPathSelectorChannel:
+				result.Channel = source.Channel
+			case BlockEnd_FieldPathSelectorSignature:
+				result.Signature = source.Signature
+			}
+		}
+	}
+	return result
+}
+
+func (fieldMask *BlockEnd_FieldMask) ProjectRaw(source gotenobject.GotenObjectExt) gotenobject.GotenObjectExt {
+	return fieldMask.Project(source.(*BlockEnd))
+}
+
+func (fieldMask *BlockEnd_FieldMask) PathsCount() int {
+	if fieldMask == nil {
+		return 0
+	}
+	return len(fieldMask.Paths)
+}
+
 type ProviderStreamEvent_FieldMask struct {
 	Paths []ProviderStreamEvent_FieldPath
 }
 
 func FullProviderStreamEvent_FieldMask() *ProviderStreamEvent_FieldMask {
 	res := &ProviderStreamEvent_FieldMask{}
-	res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorPartDelta})
-	res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorPartDone})
+	res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorDelta})
 	res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorUsage})
 	res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorError})
 	res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorDone})
+	res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorToolCalls})
+	res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorCitation})
+	res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorBlockEnd})
 	return res
 }
 
@@ -1421,7 +1712,7 @@ func (fieldMask *ProviderStreamEvent_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 5)
+	presentSelectors := make([]bool, 7)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*ProviderStreamEvent_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -1451,18 +1742,18 @@ func (fieldMask *ProviderStreamEvent_FieldMask) Reset() {
 
 func (fieldMask *ProviderStreamEvent_FieldMask) Subtract(other *ProviderStreamEvent_FieldMask) *ProviderStreamEvent_FieldMask {
 	result := &ProviderStreamEvent_FieldMask{}
-	removedSelectors := make([]bool, 5)
+	removedSelectors := make([]bool, 7)
 	otherSubMasks := map[ProviderStreamEvent_FieldPathSelector]gotenobject.FieldMask{
-		ProviderStreamEvent_FieldPathSelectorPartDelta: &ProviderPartDelta_FieldMask{},
-		ProviderStreamEvent_FieldPathSelectorPartDone:  &ProviderPartDone_FieldMask{},
-		ProviderStreamEvent_FieldPathSelectorError:     &StreamError_FieldMask{},
-		ProviderStreamEvent_FieldPathSelectorDone:      &ProviderDone_FieldMask{},
+		ProviderStreamEvent_FieldPathSelectorDelta:    &ProviderContentDelta_FieldMask{},
+		ProviderStreamEvent_FieldPathSelectorError:    &StreamError_FieldMask{},
+		ProviderStreamEvent_FieldPathSelectorDone:     &ProviderDone_FieldMask{},
+		ProviderStreamEvent_FieldPathSelectorBlockEnd: &BlockEnd_FieldMask{},
 	}
 	mySubMasks := map[ProviderStreamEvent_FieldPathSelector]gotenobject.FieldMask{
-		ProviderStreamEvent_FieldPathSelectorPartDelta: &ProviderPartDelta_FieldMask{},
-		ProviderStreamEvent_FieldPathSelectorPartDone:  &ProviderPartDone_FieldMask{},
-		ProviderStreamEvent_FieldPathSelectorError:     &StreamError_FieldMask{},
-		ProviderStreamEvent_FieldPathSelectorDone:      &ProviderDone_FieldMask{},
+		ProviderStreamEvent_FieldPathSelectorDelta:    &ProviderContentDelta_FieldMask{},
+		ProviderStreamEvent_FieldPathSelectorError:    &StreamError_FieldMask{},
+		ProviderStreamEvent_FieldPathSelectorDone:     &ProviderDone_FieldMask{},
+		ProviderStreamEvent_FieldPathSelectorBlockEnd: &BlockEnd_FieldMask{},
 	}
 
 	for _, path := range other.GetPaths() {
@@ -1478,14 +1769,14 @@ func (fieldMask *ProviderStreamEvent_FieldMask) Subtract(other *ProviderStreamEv
 			if otherSubMask := otherSubMasks[path.Selector()]; otherSubMask != nil && otherSubMask.PathsCount() > 0 {
 				if tp, ok := path.(*ProviderStreamEvent_FieldTerminalPath); ok {
 					switch tp.selector {
-					case ProviderStreamEvent_FieldPathSelectorPartDelta:
-						mySubMasks[ProviderStreamEvent_FieldPathSelectorPartDelta] = FullProviderPartDelta_FieldMask()
-					case ProviderStreamEvent_FieldPathSelectorPartDone:
-						mySubMasks[ProviderStreamEvent_FieldPathSelectorPartDone] = FullProviderPartDone_FieldMask()
+					case ProviderStreamEvent_FieldPathSelectorDelta:
+						mySubMasks[ProviderStreamEvent_FieldPathSelectorDelta] = FullProviderContentDelta_FieldMask()
 					case ProviderStreamEvent_FieldPathSelectorError:
 						mySubMasks[ProviderStreamEvent_FieldPathSelectorError] = FullStreamError_FieldMask()
 					case ProviderStreamEvent_FieldPathSelectorDone:
 						mySubMasks[ProviderStreamEvent_FieldPathSelectorDone] = FullProviderDone_FieldMask()
+					case ProviderStreamEvent_FieldPathSelectorBlockEnd:
+						mySubMasks[ProviderStreamEvent_FieldPathSelectorBlockEnd] = FullBlockEnd_FieldMask()
 					}
 				} else if tp, ok := path.(*ProviderStreamEvent_FieldSubPath); ok {
 					mySubMasks[tp.selector].AppendRawPath(tp.subPath)
@@ -1641,33 +1932,26 @@ func (fieldMask *ProviderStreamEvent_FieldMask) Project(source *ProviderStreamEv
 		return source
 	}
 	result := &ProviderStreamEvent{}
-	partDeltaMask := &ProviderPartDelta_FieldMask{}
-	wholePartDeltaAccepted := false
-	partDoneMask := &ProviderPartDone_FieldMask{}
-	wholePartDoneAccepted := false
+	deltaMask := &ProviderContentDelta_FieldMask{}
+	wholeDeltaAccepted := false
 	errorMask := &StreamError_FieldMask{}
 	wholeErrorAccepted := false
 	doneMask := &ProviderDone_FieldMask{}
 	wholeDoneAccepted := false
+	blockEndMask := &BlockEnd_FieldMask{}
+	wholeBlockEndAccepted := false
 
 	for _, p := range fieldMask.Paths {
 		switch tp := p.(type) {
 		case *ProviderStreamEvent_FieldTerminalPath:
 			switch tp.selector {
-			case ProviderStreamEvent_FieldPathSelectorPartDelta:
-				if source, ok := source.Event.(*ProviderStreamEvent_PartDelta); ok {
-					result.Event = &ProviderStreamEvent_PartDelta{
-						PartDelta: source.PartDelta,
+			case ProviderStreamEvent_FieldPathSelectorDelta:
+				if source, ok := source.Event.(*ProviderStreamEvent_Delta); ok {
+					result.Event = &ProviderStreamEvent_Delta{
+						Delta: source.Delta,
 					}
 				}
-				wholePartDeltaAccepted = true
-			case ProviderStreamEvent_FieldPathSelectorPartDone:
-				if source, ok := source.Event.(*ProviderStreamEvent_PartDone); ok {
-					result.Event = &ProviderStreamEvent_PartDone{
-						PartDone: source.PartDone,
-					}
-				}
-				wholePartDoneAccepted = true
+				wholeDeltaAccepted = true
 			case ProviderStreamEvent_FieldPathSelectorUsage:
 				if source, ok := source.Event.(*ProviderStreamEvent_Usage); ok {
 					result.Event = &ProviderStreamEvent_Usage{
@@ -1688,36 +1972,45 @@ func (fieldMask *ProviderStreamEvent_FieldMask) Project(source *ProviderStreamEv
 					}
 				}
 				wholeDoneAccepted = true
+			case ProviderStreamEvent_FieldPathSelectorToolCalls:
+				if source, ok := source.Event.(*ProviderStreamEvent_ToolCalls); ok {
+					result.Event = &ProviderStreamEvent_ToolCalls{
+						ToolCalls: source.ToolCalls,
+					}
+				}
+			case ProviderStreamEvent_FieldPathSelectorCitation:
+				if source, ok := source.Event.(*ProviderStreamEvent_Citation); ok {
+					result.Event = &ProviderStreamEvent_Citation{
+						Citation: source.Citation,
+					}
+				}
+			case ProviderStreamEvent_FieldPathSelectorBlockEnd:
+				if source, ok := source.Event.(*ProviderStreamEvent_BlockEnd); ok {
+					result.Event = &ProviderStreamEvent_BlockEnd{
+						BlockEnd: source.BlockEnd,
+					}
+				}
+				wholeBlockEndAccepted = true
 			}
 		case *ProviderStreamEvent_FieldSubPath:
 			switch tp.selector {
-			case ProviderStreamEvent_FieldPathSelectorPartDelta:
-				partDeltaMask.AppendPath(tp.subPath.(ProviderPartDelta_FieldPath))
-			case ProviderStreamEvent_FieldPathSelectorPartDone:
-				partDoneMask.AppendPath(tp.subPath.(ProviderPartDone_FieldPath))
+			case ProviderStreamEvent_FieldPathSelectorDelta:
+				deltaMask.AppendPath(tp.subPath.(ProviderContentDelta_FieldPath))
 			case ProviderStreamEvent_FieldPathSelectorError:
 				errorMask.AppendPath(tp.subPath.(StreamError_FieldPath))
 			case ProviderStreamEvent_FieldPathSelectorDone:
 				doneMask.AppendPath(tp.subPath.(ProviderDone_FieldPath))
+			case ProviderStreamEvent_FieldPathSelectorBlockEnd:
+				blockEndMask.AppendPath(tp.subPath.(BlockEnd_FieldPath))
 			}
 		}
 	}
-	if wholePartDeltaAccepted == false && len(partDeltaMask.Paths) > 0 {
-		if asOneOf, ok := source.Event.(*ProviderStreamEvent_PartDelta); ok {
-			result.Event = (*ProviderStreamEvent_PartDelta)(nil)
+	if wholeDeltaAccepted == false && len(deltaMask.Paths) > 0 {
+		if asOneOf, ok := source.Event.(*ProviderStreamEvent_Delta); ok {
+			result.Event = (*ProviderStreamEvent_Delta)(nil)
 			if asOneOf != nil {
-				oneOfRes := &ProviderStreamEvent_PartDelta{}
-				oneOfRes.PartDelta = partDeltaMask.Project(asOneOf.PartDelta)
-				result.Event = oneOfRes
-			}
-		}
-	}
-	if wholePartDoneAccepted == false && len(partDoneMask.Paths) > 0 {
-		if asOneOf, ok := source.Event.(*ProviderStreamEvent_PartDone); ok {
-			result.Event = (*ProviderStreamEvent_PartDone)(nil)
-			if asOneOf != nil {
-				oneOfRes := &ProviderStreamEvent_PartDone{}
-				oneOfRes.PartDone = partDoneMask.Project(asOneOf.PartDone)
+				oneOfRes := &ProviderStreamEvent_Delta{}
+				oneOfRes.Delta = deltaMask.Project(asOneOf.Delta)
 				result.Event = oneOfRes
 			}
 		}
@@ -1738,6 +2031,16 @@ func (fieldMask *ProviderStreamEvent_FieldMask) Project(source *ProviderStreamEv
 			if asOneOf != nil {
 				oneOfRes := &ProviderStreamEvent_Done{}
 				oneOfRes.Done = doneMask.Project(asOneOf.Done)
+				result.Event = oneOfRes
+			}
+		}
+	}
+	if wholeBlockEndAccepted == false && len(blockEndMask.Paths) > 0 {
+		if asOneOf, ok := source.Event.(*ProviderStreamEvent_BlockEnd); ok {
+			result.Event = (*ProviderStreamEvent_BlockEnd)(nil)
+			if asOneOf != nil {
+				oneOfRes := &ProviderStreamEvent_BlockEnd{}
+				oneOfRes.BlockEnd = blockEndMask.Project(asOneOf.BlockEnd)
 				result.Event = oneOfRes
 			}
 		}
@@ -1763,7 +2066,6 @@ type ProviderDone_FieldMask struct {
 func FullProviderDone_FieldMask() *ProviderDone_FieldMask {
 	res := &ProviderDone_FieldMask{}
 	res.Paths = append(res.Paths, &ProviderDone_FieldTerminalPath{selector: ProviderDone_FieldPathSelectorStopReason})
-	res.Paths = append(res.Paths, &ProviderDone_FieldTerminalPath{selector: ProviderDone_FieldPathSelectorStopDetails})
 	return res
 }
 
@@ -1782,7 +2084,7 @@ func (fieldMask *ProviderDone_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 2)
+	presentSelectors := make([]bool, 1)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*ProviderDone_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -1812,7 +2114,7 @@ func (fieldMask *ProviderDone_FieldMask) Reset() {
 
 func (fieldMask *ProviderDone_FieldMask) Subtract(other *ProviderDone_FieldMask) *ProviderDone_FieldMask {
 	result := &ProviderDone_FieldMask{}
-	removedSelectors := make([]bool, 2)
+	removedSelectors := make([]bool, 1)
 
 	for _, path := range other.GetPaths() {
 		switch tp := path.(type) {
@@ -1971,8 +2273,6 @@ func (fieldMask *ProviderDone_FieldMask) Project(source *ProviderDone) *Provider
 			switch tp.selector {
 			case ProviderDone_FieldPathSelectorStopReason:
 				result.StopReason = source.StopReason
-			case ProviderDone_FieldPathSelectorStopDetails:
-				result.StopDetails = source.StopDetails
 			}
 		}
 	}
@@ -1996,7 +2296,9 @@ type OpenAIConfig_FieldMask struct {
 
 func FullOpenAIConfig_FieldMask() *OpenAIConfig_FieldMask {
 	res := &OpenAIConfig_FieldMask{}
-	res.Paths = append(res.Paths, &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorDisableReasoning})
+	res.Paths = append(res.Paths, &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorParallelToolCalls})
+	res.Paths = append(res.Paths, &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorMaxCompletionTokens})
+	res.Paths = append(res.Paths, &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorReasoningEffort})
 	return res
 }
 
@@ -2015,7 +2317,7 @@ func (fieldMask *OpenAIConfig_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 1)
+	presentSelectors := make([]bool, 3)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*OpenAIConfig_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -2045,7 +2347,7 @@ func (fieldMask *OpenAIConfig_FieldMask) Reset() {
 
 func (fieldMask *OpenAIConfig_FieldMask) Subtract(other *OpenAIConfig_FieldMask) *OpenAIConfig_FieldMask {
 	result := &OpenAIConfig_FieldMask{}
-	removedSelectors := make([]bool, 1)
+	removedSelectors := make([]bool, 3)
 
 	for _, path := range other.GetPaths() {
 		switch tp := path.(type) {
@@ -2202,8 +2504,12 @@ func (fieldMask *OpenAIConfig_FieldMask) Project(source *OpenAIConfig) *OpenAICo
 		switch tp := p.(type) {
 		case *OpenAIConfig_FieldTerminalPath:
 			switch tp.selector {
-			case OpenAIConfig_FieldPathSelectorDisableReasoning:
-				result.DisableReasoning = source.DisableReasoning
+			case OpenAIConfig_FieldPathSelectorParallelToolCalls:
+				result.ParallelToolCalls = source.ParallelToolCalls
+			case OpenAIConfig_FieldPathSelectorMaxCompletionTokens:
+				result.MaxCompletionTokens = source.MaxCompletionTokens
+			case OpenAIConfig_FieldPathSelectorReasoningEffort:
+				result.ReasoningEffort = source.ReasoningEffort
 			}
 		}
 	}
@@ -2227,7 +2533,10 @@ type AzureConfig_FieldMask struct {
 
 func FullAzureConfig_FieldMask() *AzureConfig_FieldMask {
 	res := &AzureConfig_FieldMask{}
-	res.Paths = append(res.Paths, &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorDisableReasoning})
+	res.Paths = append(res.Paths, &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorSearch})
+	res.Paths = append(res.Paths, &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorParallelToolCalls})
+	res.Paths = append(res.Paths, &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorMaxCompletionTokens})
+	res.Paths = append(res.Paths, &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorReasoningEffort})
 	return res
 }
 
@@ -2246,7 +2555,7 @@ func (fieldMask *AzureConfig_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 1)
+	presentSelectors := make([]bool, 4)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*AzureConfig_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -2276,17 +2585,43 @@ func (fieldMask *AzureConfig_FieldMask) Reset() {
 
 func (fieldMask *AzureConfig_FieldMask) Subtract(other *AzureConfig_FieldMask) *AzureConfig_FieldMask {
 	result := &AzureConfig_FieldMask{}
-	removedSelectors := make([]bool, 1)
+	removedSelectors := make([]bool, 4)
+	otherSubMasks := map[AzureConfig_FieldPathSelector]gotenobject.FieldMask{
+		AzureConfig_FieldPathSelectorSearch: &AzureSearchConfig_FieldMask{},
+	}
+	mySubMasks := map[AzureConfig_FieldPathSelector]gotenobject.FieldMask{
+		AzureConfig_FieldPathSelectorSearch: &AzureSearchConfig_FieldMask{},
+	}
 
 	for _, path := range other.GetPaths() {
 		switch tp := path.(type) {
 		case *AzureConfig_FieldTerminalPath:
 			removedSelectors[int(tp.selector)] = true
+		case *AzureConfig_FieldSubPath:
+			otherSubMasks[tp.selector].AppendRawPath(tp.subPath)
 		}
 	}
 	for _, path := range fieldMask.GetPaths() {
 		if !removedSelectors[int(path.Selector())] {
-			result.Paths = append(result.Paths, path)
+			if otherSubMask := otherSubMasks[path.Selector()]; otherSubMask != nil && otherSubMask.PathsCount() > 0 {
+				if tp, ok := path.(*AzureConfig_FieldTerminalPath); ok {
+					switch tp.selector {
+					case AzureConfig_FieldPathSelectorSearch:
+						mySubMasks[AzureConfig_FieldPathSelectorSearch] = FullAzureSearchConfig_FieldMask()
+					}
+				} else if tp, ok := path.(*AzureConfig_FieldSubPath); ok {
+					mySubMasks[tp.selector].AppendRawPath(tp.subPath)
+				}
+			} else {
+				result.Paths = append(result.Paths, path)
+			}
+		}
+	}
+	for selector, mySubMask := range mySubMasks {
+		if mySubMask.PathsCount() > 0 {
+			for _, allowedPath := range mySubMask.SubtractRaw(otherSubMasks[selector]).GetRawPaths() {
+				result.Paths = append(result.Paths, &AzureConfig_FieldSubPath{selector: selector, subPath: allowedPath})
+			}
 		}
 	}
 
@@ -2428,15 +2763,32 @@ func (fieldMask *AzureConfig_FieldMask) Project(source *AzureConfig) *AzureConfi
 		return source
 	}
 	result := &AzureConfig{}
+	searchMask := &AzureSearchConfig_FieldMask{}
+	wholeSearchAccepted := false
 
 	for _, p := range fieldMask.Paths {
 		switch tp := p.(type) {
 		case *AzureConfig_FieldTerminalPath:
 			switch tp.selector {
-			case AzureConfig_FieldPathSelectorDisableReasoning:
-				result.DisableReasoning = source.DisableReasoning
+			case AzureConfig_FieldPathSelectorSearch:
+				result.Search = source.Search
+				wholeSearchAccepted = true
+			case AzureConfig_FieldPathSelectorParallelToolCalls:
+				result.ParallelToolCalls = source.ParallelToolCalls
+			case AzureConfig_FieldPathSelectorMaxCompletionTokens:
+				result.MaxCompletionTokens = source.MaxCompletionTokens
+			case AzureConfig_FieldPathSelectorReasoningEffort:
+				result.ReasoningEffort = source.ReasoningEffort
+			}
+		case *AzureConfig_FieldSubPath:
+			switch tp.selector {
+			case AzureConfig_FieldPathSelectorSearch:
+				searchMask.AppendPath(tp.subPath.(AzureSearchConfig_FieldPath))
 			}
 		}
+	}
+	if wholeSearchAccepted == false && len(searchMask.Paths) > 0 {
+		result.Search = searchMask.Project(source.GetSearch())
 	}
 	return result
 }
@@ -2452,13 +2804,253 @@ func (fieldMask *AzureConfig_FieldMask) PathsCount() int {
 	return len(fieldMask.Paths)
 }
 
+type AzureSearchConfig_FieldMask struct {
+	Paths []AzureSearchConfig_FieldPath
+}
+
+func FullAzureSearchConfig_FieldMask() *AzureSearchConfig_FieldMask {
+	res := &AzureSearchConfig_FieldMask{}
+	res.Paths = append(res.Paths, &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorEndpoint})
+	res.Paths = append(res.Paths, &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorIndex})
+	res.Paths = append(res.Paths, &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorApiKey})
+	res.Paths = append(res.Paths, &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorEnableSemantic})
+	return res
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) String() string {
+	if fieldMask == nil {
+		return "<nil>"
+	}
+	pathsStr := make([]string, 0, len(fieldMask.Paths))
+	for _, path := range fieldMask.Paths {
+		pathsStr = append(pathsStr, path.String())
+	}
+	return strings.Join(pathsStr, ", ")
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) IsFull() bool {
+	if fieldMask == nil {
+		return false
+	}
+	presentSelectors := make([]bool, 4)
+	for _, path := range fieldMask.Paths {
+		if asFinal, ok := path.(*AzureSearchConfig_FieldTerminalPath); ok {
+			presentSelectors[int(asFinal.selector)] = true
+		}
+	}
+	for _, flag := range presentSelectors {
+		if !flag {
+			return false
+		}
+	}
+	return true
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) ProtoReflect() preflect.Message {
+	return gotenobject.MakeFieldMaskReflection(fieldMask, func(raw string) (gotenobject.FieldPath, error) {
+		return ParseAzureSearchConfig_FieldPath(raw)
+	})
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) ProtoMessage() {}
+
+func (fieldMask *AzureSearchConfig_FieldMask) Reset() {
+	if fieldMask != nil {
+		fieldMask.Paths = nil
+	}
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) Subtract(other *AzureSearchConfig_FieldMask) *AzureSearchConfig_FieldMask {
+	result := &AzureSearchConfig_FieldMask{}
+	removedSelectors := make([]bool, 4)
+
+	for _, path := range other.GetPaths() {
+		switch tp := path.(type) {
+		case *AzureSearchConfig_FieldTerminalPath:
+			removedSelectors[int(tp.selector)] = true
+		}
+	}
+	for _, path := range fieldMask.GetPaths() {
+		if !removedSelectors[int(path.Selector())] {
+			result.Paths = append(result.Paths, path)
+		}
+	}
+
+	if len(result.Paths) == 0 {
+		return nil
+	}
+	return result
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) SubtractRaw(other gotenobject.FieldMask) gotenobject.FieldMask {
+	return fieldMask.Subtract(other.(*AzureSearchConfig_FieldMask))
+}
+
+// FilterInputFields generates copy of field paths with output_only field paths removed
+func (fieldMask *AzureSearchConfig_FieldMask) FilterInputFields() *AzureSearchConfig_FieldMask {
+	result := &AzureSearchConfig_FieldMask{}
+	result.Paths = append(result.Paths, fieldMask.Paths...)
+	return result
+}
+
+// ToFieldMask is used for proto conversions
+func (fieldMask *AzureSearchConfig_FieldMask) ToProtoFieldMask() *googlefieldmaskpb.FieldMask {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	for _, path := range fieldMask.Paths {
+		protoFieldMask.Paths = append(protoFieldMask.Paths, path.String())
+	}
+	return protoFieldMask
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) FromProtoFieldMask(protoFieldMask *googlefieldmaskpb.FieldMask) error {
+	if fieldMask == nil {
+		return status.Error(codes.Internal, "target field mask is nil")
+	}
+	fieldMask.Paths = make([]AzureSearchConfig_FieldPath, 0, len(protoFieldMask.Paths))
+	for _, strPath := range protoFieldMask.Paths {
+		path, err := ParseAzureSearchConfig_FieldPath(strPath)
+		if gotenobject.IsReservedFieldPath(err) {
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		fieldMask.Paths = append(fieldMask.Paths, path)
+	}
+	return nil
+}
+
+// implement methods required by customType
+func (fieldMask AzureSearchConfig_FieldMask) Marshal() ([]byte, error) {
+	protoFieldMask := fieldMask.ToProtoFieldMask()
+	return proto.Marshal(protoFieldMask)
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) Unmarshal(data []byte) error {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	if err := proto.Unmarshal(data, protoFieldMask); err != nil {
+		return err
+	}
+	if err := fieldMask.FromProtoFieldMask(protoFieldMask); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) Size() int {
+	return proto.Size(fieldMask.ToProtoFieldMask())
+}
+
+func (fieldMask AzureSearchConfig_FieldMask) MarshalJSON() ([]byte, error) {
+	return json.Marshal(fieldMask.ToProtoFieldMask())
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) UnmarshalJSON(data []byte) error {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	if err := json.Unmarshal(data, protoFieldMask); err != nil {
+		return err
+	}
+	if err := fieldMask.FromProtoFieldMask(protoFieldMask); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) AppendPath(path AzureSearchConfig_FieldPath) {
+	fieldMask.Paths = append(fieldMask.Paths, path)
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) AppendRawPath(path gotenobject.FieldPath) {
+	fieldMask.Paths = append(fieldMask.Paths, path.(AzureSearchConfig_FieldPath))
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) GetPaths() []AzureSearchConfig_FieldPath {
+	if fieldMask == nil {
+		return nil
+	}
+	return fieldMask.Paths
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) GetRawPaths() []gotenobject.FieldPath {
+	if fieldMask == nil {
+		return nil
+	}
+	rawPaths := make([]gotenobject.FieldPath, 0, len(fieldMask.Paths))
+	for _, path := range fieldMask.Paths {
+		rawPaths = append(rawPaths, path)
+	}
+	return rawPaths
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) SetFromCliFlag(raw string) error {
+	path, err := ParseAzureSearchConfig_FieldPath(raw)
+	if err != nil {
+		return err
+	}
+	fieldMask.Paths = append(fieldMask.Paths, path)
+	return nil
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) Set(target, source *AzureSearchConfig) {
+	for _, path := range fieldMask.Paths {
+		val, _ := path.GetSingle(source)
+		// if val is nil, then field does not exist in source, skip
+		// otherwise, process (can still reflect.ValueOf(val).IsNil!)
+		if val != nil {
+			path.WithIValue(val).SetTo(&target)
+		}
+	}
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) SetRaw(target, source gotenobject.GotenObjectExt) {
+	fieldMask.Set(target.(*AzureSearchConfig), source.(*AzureSearchConfig))
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) Project(source *AzureSearchConfig) *AzureSearchConfig {
+	if source == nil {
+		return nil
+	}
+	if fieldMask == nil {
+		return source
+	}
+	result := &AzureSearchConfig{}
+
+	for _, p := range fieldMask.Paths {
+		switch tp := p.(type) {
+		case *AzureSearchConfig_FieldTerminalPath:
+			switch tp.selector {
+			case AzureSearchConfig_FieldPathSelectorEndpoint:
+				result.Endpoint = source.Endpoint
+			case AzureSearchConfig_FieldPathSelectorIndex:
+				result.Index = source.Index
+			case AzureSearchConfig_FieldPathSelectorApiKey:
+				result.ApiKey = source.ApiKey
+			case AzureSearchConfig_FieldPathSelectorEnableSemantic:
+				result.EnableSemantic = source.EnableSemantic
+			}
+		}
+	}
+	return result
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) ProjectRaw(source gotenobject.GotenObjectExt) gotenobject.GotenObjectExt {
+	return fieldMask.Project(source.(*AzureSearchConfig))
+}
+
+func (fieldMask *AzureSearchConfig_FieldMask) PathsCount() int {
+	if fieldMask == nil {
+		return 0
+	}
+	return len(fieldMask.Paths)
+}
+
 type AnthropicConfig_FieldMask struct {
 	Paths []AnthropicConfig_FieldPath
 }
 
 func FullAnthropicConfig_FieldMask() *AnthropicConfig_FieldMask {
 	res := &AnthropicConfig_FieldMask{}
-	res.Paths = append(res.Paths, &AnthropicConfig_FieldTerminalPath{selector: AnthropicConfig_FieldPathSelectorThinkingMode})
+	res.Paths = append(res.Paths, &AnthropicConfig_FieldTerminalPath{selector: AnthropicConfig_FieldPathSelectorThinking})
 	res.Paths = append(res.Paths, &AnthropicConfig_FieldTerminalPath{selector: AnthropicConfig_FieldPathSelectorBetaFeatures})
 	res.Paths = append(res.Paths, &AnthropicConfig_FieldTerminalPath{selector: AnthropicConfig_FieldPathSelectorDisableInputTokenCache})
 	return res
@@ -2510,16 +3102,42 @@ func (fieldMask *AnthropicConfig_FieldMask) Reset() {
 func (fieldMask *AnthropicConfig_FieldMask) Subtract(other *AnthropicConfig_FieldMask) *AnthropicConfig_FieldMask {
 	result := &AnthropicConfig_FieldMask{}
 	removedSelectors := make([]bool, 3)
+	otherSubMasks := map[AnthropicConfig_FieldPathSelector]gotenobject.FieldMask{
+		AnthropicConfig_FieldPathSelectorThinking: &ThinkingConfig_FieldMask{},
+	}
+	mySubMasks := map[AnthropicConfig_FieldPathSelector]gotenobject.FieldMask{
+		AnthropicConfig_FieldPathSelectorThinking: &ThinkingConfig_FieldMask{},
+	}
 
 	for _, path := range other.GetPaths() {
 		switch tp := path.(type) {
 		case *AnthropicConfig_FieldTerminalPath:
 			removedSelectors[int(tp.selector)] = true
+		case *AnthropicConfig_FieldSubPath:
+			otherSubMasks[tp.selector].AppendRawPath(tp.subPath)
 		}
 	}
 	for _, path := range fieldMask.GetPaths() {
 		if !removedSelectors[int(path.Selector())] {
-			result.Paths = append(result.Paths, path)
+			if otherSubMask := otherSubMasks[path.Selector()]; otherSubMask != nil && otherSubMask.PathsCount() > 0 {
+				if tp, ok := path.(*AnthropicConfig_FieldTerminalPath); ok {
+					switch tp.selector {
+					case AnthropicConfig_FieldPathSelectorThinking:
+						mySubMasks[AnthropicConfig_FieldPathSelectorThinking] = FullThinkingConfig_FieldMask()
+					}
+				} else if tp, ok := path.(*AnthropicConfig_FieldSubPath); ok {
+					mySubMasks[tp.selector].AppendRawPath(tp.subPath)
+				}
+			} else {
+				result.Paths = append(result.Paths, path)
+			}
+		}
+	}
+	for selector, mySubMask := range mySubMasks {
+		if mySubMask.PathsCount() > 0 {
+			for _, allowedPath := range mySubMask.SubtractRaw(otherSubMasks[selector]).GetRawPaths() {
+				result.Paths = append(result.Paths, &AnthropicConfig_FieldSubPath{selector: selector, subPath: allowedPath})
+			}
 		}
 	}
 
@@ -2661,19 +3279,30 @@ func (fieldMask *AnthropicConfig_FieldMask) Project(source *AnthropicConfig) *An
 		return source
 	}
 	result := &AnthropicConfig{}
+	thinkingMask := &ThinkingConfig_FieldMask{}
+	wholeThinkingAccepted := false
 
 	for _, p := range fieldMask.Paths {
 		switch tp := p.(type) {
 		case *AnthropicConfig_FieldTerminalPath:
 			switch tp.selector {
-			case AnthropicConfig_FieldPathSelectorThinkingMode:
-				result.ThinkingMode = source.ThinkingMode
+			case AnthropicConfig_FieldPathSelectorThinking:
+				result.Thinking = source.Thinking
+				wholeThinkingAccepted = true
 			case AnthropicConfig_FieldPathSelectorBetaFeatures:
 				result.BetaFeatures = source.BetaFeatures
 			case AnthropicConfig_FieldPathSelectorDisableInputTokenCache:
 				result.DisableInputTokenCache = source.DisableInputTokenCache
 			}
+		case *AnthropicConfig_FieldSubPath:
+			switch tp.selector {
+			case AnthropicConfig_FieldPathSelectorThinking:
+				thinkingMask.AppendPath(tp.subPath.(ThinkingConfig_FieldPath))
+			}
 		}
+	}
+	if wholeThinkingAccepted == false && len(thinkingMask.Paths) > 0 {
+		result.Thinking = thinkingMask.Project(source.GetThinking())
 	}
 	return result
 }
@@ -2689,13 +3318,246 @@ func (fieldMask *AnthropicConfig_FieldMask) PathsCount() int {
 	return len(fieldMask.Paths)
 }
 
+type ThinkingConfig_FieldMask struct {
+	Paths []ThinkingConfig_FieldPath
+}
+
+func FullThinkingConfig_FieldMask() *ThinkingConfig_FieldMask {
+	res := &ThinkingConfig_FieldMask{}
+	res.Paths = append(res.Paths, &ThinkingConfig_FieldTerminalPath{selector: ThinkingConfig_FieldPathSelectorType})
+	res.Paths = append(res.Paths, &ThinkingConfig_FieldTerminalPath{selector: ThinkingConfig_FieldPathSelectorBudgetTokens})
+	return res
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) String() string {
+	if fieldMask == nil {
+		return "<nil>"
+	}
+	pathsStr := make([]string, 0, len(fieldMask.Paths))
+	for _, path := range fieldMask.Paths {
+		pathsStr = append(pathsStr, path.String())
+	}
+	return strings.Join(pathsStr, ", ")
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) IsFull() bool {
+	if fieldMask == nil {
+		return false
+	}
+	presentSelectors := make([]bool, 2)
+	for _, path := range fieldMask.Paths {
+		if asFinal, ok := path.(*ThinkingConfig_FieldTerminalPath); ok {
+			presentSelectors[int(asFinal.selector)] = true
+		}
+	}
+	for _, flag := range presentSelectors {
+		if !flag {
+			return false
+		}
+	}
+	return true
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) ProtoReflect() preflect.Message {
+	return gotenobject.MakeFieldMaskReflection(fieldMask, func(raw string) (gotenobject.FieldPath, error) {
+		return ParseThinkingConfig_FieldPath(raw)
+	})
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) ProtoMessage() {}
+
+func (fieldMask *ThinkingConfig_FieldMask) Reset() {
+	if fieldMask != nil {
+		fieldMask.Paths = nil
+	}
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) Subtract(other *ThinkingConfig_FieldMask) *ThinkingConfig_FieldMask {
+	result := &ThinkingConfig_FieldMask{}
+	removedSelectors := make([]bool, 2)
+
+	for _, path := range other.GetPaths() {
+		switch tp := path.(type) {
+		case *ThinkingConfig_FieldTerminalPath:
+			removedSelectors[int(tp.selector)] = true
+		}
+	}
+	for _, path := range fieldMask.GetPaths() {
+		if !removedSelectors[int(path.Selector())] {
+			result.Paths = append(result.Paths, path)
+		}
+	}
+
+	if len(result.Paths) == 0 {
+		return nil
+	}
+	return result
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) SubtractRaw(other gotenobject.FieldMask) gotenobject.FieldMask {
+	return fieldMask.Subtract(other.(*ThinkingConfig_FieldMask))
+}
+
+// FilterInputFields generates copy of field paths with output_only field paths removed
+func (fieldMask *ThinkingConfig_FieldMask) FilterInputFields() *ThinkingConfig_FieldMask {
+	result := &ThinkingConfig_FieldMask{}
+	result.Paths = append(result.Paths, fieldMask.Paths...)
+	return result
+}
+
+// ToFieldMask is used for proto conversions
+func (fieldMask *ThinkingConfig_FieldMask) ToProtoFieldMask() *googlefieldmaskpb.FieldMask {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	for _, path := range fieldMask.Paths {
+		protoFieldMask.Paths = append(protoFieldMask.Paths, path.String())
+	}
+	return protoFieldMask
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) FromProtoFieldMask(protoFieldMask *googlefieldmaskpb.FieldMask) error {
+	if fieldMask == nil {
+		return status.Error(codes.Internal, "target field mask is nil")
+	}
+	fieldMask.Paths = make([]ThinkingConfig_FieldPath, 0, len(protoFieldMask.Paths))
+	for _, strPath := range protoFieldMask.Paths {
+		path, err := ParseThinkingConfig_FieldPath(strPath)
+		if gotenobject.IsReservedFieldPath(err) {
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		fieldMask.Paths = append(fieldMask.Paths, path)
+	}
+	return nil
+}
+
+// implement methods required by customType
+func (fieldMask ThinkingConfig_FieldMask) Marshal() ([]byte, error) {
+	protoFieldMask := fieldMask.ToProtoFieldMask()
+	return proto.Marshal(protoFieldMask)
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) Unmarshal(data []byte) error {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	if err := proto.Unmarshal(data, protoFieldMask); err != nil {
+		return err
+	}
+	if err := fieldMask.FromProtoFieldMask(protoFieldMask); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) Size() int {
+	return proto.Size(fieldMask.ToProtoFieldMask())
+}
+
+func (fieldMask ThinkingConfig_FieldMask) MarshalJSON() ([]byte, error) {
+	return json.Marshal(fieldMask.ToProtoFieldMask())
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) UnmarshalJSON(data []byte) error {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	if err := json.Unmarshal(data, protoFieldMask); err != nil {
+		return err
+	}
+	if err := fieldMask.FromProtoFieldMask(protoFieldMask); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) AppendPath(path ThinkingConfig_FieldPath) {
+	fieldMask.Paths = append(fieldMask.Paths, path)
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) AppendRawPath(path gotenobject.FieldPath) {
+	fieldMask.Paths = append(fieldMask.Paths, path.(ThinkingConfig_FieldPath))
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) GetPaths() []ThinkingConfig_FieldPath {
+	if fieldMask == nil {
+		return nil
+	}
+	return fieldMask.Paths
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) GetRawPaths() []gotenobject.FieldPath {
+	if fieldMask == nil {
+		return nil
+	}
+	rawPaths := make([]gotenobject.FieldPath, 0, len(fieldMask.Paths))
+	for _, path := range fieldMask.Paths {
+		rawPaths = append(rawPaths, path)
+	}
+	return rawPaths
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) SetFromCliFlag(raw string) error {
+	path, err := ParseThinkingConfig_FieldPath(raw)
+	if err != nil {
+		return err
+	}
+	fieldMask.Paths = append(fieldMask.Paths, path)
+	return nil
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) Set(target, source *ThinkingConfig) {
+	for _, path := range fieldMask.Paths {
+		val, _ := path.GetSingle(source)
+		// if val is nil, then field does not exist in source, skip
+		// otherwise, process (can still reflect.ValueOf(val).IsNil!)
+		if val != nil {
+			path.WithIValue(val).SetTo(&target)
+		}
+	}
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) SetRaw(target, source gotenobject.GotenObjectExt) {
+	fieldMask.Set(target.(*ThinkingConfig), source.(*ThinkingConfig))
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) Project(source *ThinkingConfig) *ThinkingConfig {
+	if source == nil {
+		return nil
+	}
+	if fieldMask == nil {
+		return source
+	}
+	result := &ThinkingConfig{}
+
+	for _, p := range fieldMask.Paths {
+		switch tp := p.(type) {
+		case *ThinkingConfig_FieldTerminalPath:
+			switch tp.selector {
+			case ThinkingConfig_FieldPathSelectorType:
+				result.Type = source.Type
+			case ThinkingConfig_FieldPathSelectorBudgetTokens:
+				result.BudgetTokens = source.BudgetTokens
+			}
+		}
+	}
+	return result
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) ProjectRaw(source gotenobject.GotenObjectExt) gotenobject.GotenObjectExt {
+	return fieldMask.Project(source.(*ThinkingConfig))
+}
+
+func (fieldMask *ThinkingConfig_FieldMask) PathsCount() int {
+	if fieldMask == nil {
+		return 0
+	}
+	return len(fieldMask.Paths)
+}
+
 type GeminiConfig_FieldMask struct {
 	Paths []GeminiConfig_FieldPath
 }
 
 func FullGeminiConfig_FieldMask() *GeminiConfig_FieldMask {
 	res := &GeminiConfig_FieldMask{}
-	res.Paths = append(res.Paths, &GeminiConfig_FieldTerminalPath{selector: GeminiConfig_FieldPathSelectorDisableReasoning})
 	return res
 }
 
@@ -2714,7 +3576,7 @@ func (fieldMask *GeminiConfig_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 1)
+	presentSelectors := make([]bool, 0)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*GeminiConfig_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -2744,7 +3606,7 @@ func (fieldMask *GeminiConfig_FieldMask) Reset() {
 
 func (fieldMask *GeminiConfig_FieldMask) Subtract(other *GeminiConfig_FieldMask) *GeminiConfig_FieldMask {
 	result := &GeminiConfig_FieldMask{}
-	removedSelectors := make([]bool, 1)
+	removedSelectors := make([]bool, 0)
 
 	for _, path := range other.GetPaths() {
 		switch tp := path.(type) {
@@ -2901,8 +3763,6 @@ func (fieldMask *GeminiConfig_FieldMask) Project(source *GeminiConfig) *GeminiCo
 		switch tp := p.(type) {
 		case *GeminiConfig_FieldTerminalPath:
 			switch tp.selector {
-			case GeminiConfig_FieldPathSelectorDisableReasoning:
-				result.DisableReasoning = source.DisableReasoning
 			}
 		}
 	}

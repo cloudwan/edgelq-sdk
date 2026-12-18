@@ -117,9 +117,6 @@ func (ConversationFieldPathBuilder) ReplacedTurnGroups() ConversationPathSelecto
 func (ConversationFieldPathBuilder) CapabilityTemplate() ConversationPathSelectorCapabilityTemplate {
 	return ConversationPathSelectorCapabilityTemplate{}
 }
-func (ConversationFieldPathBuilder) ResolvedSystemPrompt() ConversationPathSelectorResolvedSystemPrompt {
-	return ConversationPathSelectorResolvedSystemPrompt{}
-}
 
 type ConversationPathSelectorName struct{}
 
@@ -960,14 +957,6 @@ func (ConversationPathSelectorTurns) ErrorDetails() ConversationPathSelectorTurn
 	return ConversationPathSelectorTurnsErrorDetails{}
 }
 
-func (ConversationPathSelectorTurns) StopDetails() ConversationPathSelectorTurnsStopDetails {
-	return ConversationPathSelectorTurnsStopDetails{}
-}
-
-func (ConversationPathSelectorTurns) ToolsHash() ConversationPathSelectorTurnsToolsHash {
-	return ConversationPathSelectorTurnsToolsHash{}
-}
-
 type ConversationPathSelectorTurnsTurnNumber struct{}
 
 func (ConversationPathSelectorTurnsTurnNumber) FieldPath() *Conversation_FieldSubPath {
@@ -1044,12 +1033,28 @@ func (ConversationPathSelectorTurnsConfig) Model() ConversationPathSelectorTurns
 	return ConversationPathSelectorTurnsConfigModel{}
 }
 
+func (ConversationPathSelectorTurnsConfig) ModelUsed() ConversationPathSelectorTurnsConfigModelUsed {
+	return ConversationPathSelectorTurnsConfigModelUsed{}
+}
+
+func (ConversationPathSelectorTurnsConfig) Temperature() ConversationPathSelectorTurnsConfigTemperature {
+	return ConversationPathSelectorTurnsConfigTemperature{}
+}
+
 func (ConversationPathSelectorTurnsConfig) MaxTokens() ConversationPathSelectorTurnsConfigMaxTokens {
 	return ConversationPathSelectorTurnsConfigMaxTokens{}
 }
 
 func (ConversationPathSelectorTurnsConfig) ReasoningLevel() ConversationPathSelectorTurnsConfigReasoningLevel {
 	return ConversationPathSelectorTurnsConfigReasoningLevel{}
+}
+
+func (ConversationPathSelectorTurnsConfig) CapabilityTemplate() ConversationPathSelectorTurnsConfigCapabilityTemplate {
+	return ConversationPathSelectorTurnsConfigCapabilityTemplate{}
+}
+
+func (ConversationPathSelectorTurnsConfig) Connectors() ConversationPathSelectorTurnsConfigConnectors {
+	return ConversationPathSelectorTurnsConfigConnectors{}
 }
 
 type ConversationPathSelectorTurnsConfigModel struct{}
@@ -1066,6 +1071,40 @@ func (s ConversationPathSelectorTurnsConfigModel) WithValue(value *chat_model.Na
 }
 
 func (s ConversationPathSelectorTurnsConfigModel) WithArrayOfValues(values []*chat_model.Name) *Conversation_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
+}
+
+type ConversationPathSelectorTurnsConfigModelUsed struct{}
+
+func (ConversationPathSelectorTurnsConfigModelUsed) FieldPath() *Conversation_FieldSubPath {
+	return &Conversation_FieldSubPath{
+		selector: Conversation_FieldPathSelectorTurns,
+		subPath:  NewConversationTurnFieldPathBuilder().Config().ModelUsed().FieldPath(),
+	}
+}
+
+func (s ConversationPathSelectorTurnsConfigModelUsed) WithValue(value string) *Conversation_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
+}
+
+func (s ConversationPathSelectorTurnsConfigModelUsed) WithArrayOfValues(values []string) *Conversation_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
+}
+
+type ConversationPathSelectorTurnsConfigTemperature struct{}
+
+func (ConversationPathSelectorTurnsConfigTemperature) FieldPath() *Conversation_FieldSubPath {
+	return &Conversation_FieldSubPath{
+		selector: Conversation_FieldPathSelectorTurns,
+		subPath:  NewConversationTurnFieldPathBuilder().Config().Temperature().FieldPath(),
+	}
+}
+
+func (s ConversationPathSelectorTurnsConfigTemperature) WithValue(value float32) *Conversation_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
+}
+
+func (s ConversationPathSelectorTurnsConfigTemperature) WithArrayOfValues(values []float32) *Conversation_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
 }
 
@@ -1100,6 +1139,40 @@ func (s ConversationPathSelectorTurnsConfigReasoningLevel) WithValue(value commo
 }
 
 func (s ConversationPathSelectorTurnsConfigReasoningLevel) WithArrayOfValues(values []common_client.ReasoningLevel) *Conversation_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
+}
+
+type ConversationPathSelectorTurnsConfigCapabilityTemplate struct{}
+
+func (ConversationPathSelectorTurnsConfigCapabilityTemplate) FieldPath() *Conversation_FieldSubPath {
+	return &Conversation_FieldSubPath{
+		selector: Conversation_FieldPathSelectorTurns,
+		subPath:  NewConversationTurnFieldPathBuilder().Config().CapabilityTemplate().FieldPath(),
+	}
+}
+
+func (s ConversationPathSelectorTurnsConfigCapabilityTemplate) WithValue(value *capability_template.Name) *Conversation_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
+}
+
+func (s ConversationPathSelectorTurnsConfigCapabilityTemplate) WithArrayOfValues(values []*capability_template.Name) *Conversation_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
+}
+
+type ConversationPathSelectorTurnsConfigConnectors struct{}
+
+func (ConversationPathSelectorTurnsConfigConnectors) FieldPath() *Conversation_FieldSubPath {
+	return &Conversation_FieldSubPath{
+		selector: Conversation_FieldPathSelectorTurns,
+		subPath:  NewConversationTurnFieldPathBuilder().Config().Connectors().FieldPath(),
+	}
+}
+
+func (s ConversationPathSelectorTurnsConfigConnectors) WithValue(value *common_client.ConnectorsList) *Conversation_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
+}
+
+func (s ConversationPathSelectorTurnsConfigConnectors) WithArrayOfValues(values []*common_client.ConnectorsList) *Conversation_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
 }
 
@@ -1297,40 +1370,6 @@ func (s ConversationPathSelectorTurnsErrorDetails) WithArrayOfValues(values []st
 	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
 }
 
-type ConversationPathSelectorTurnsStopDetails struct{}
-
-func (ConversationPathSelectorTurnsStopDetails) FieldPath() *Conversation_FieldSubPath {
-	return &Conversation_FieldSubPath{
-		selector: Conversation_FieldPathSelectorTurns,
-		subPath:  NewConversationTurnFieldPathBuilder().StopDetails().FieldPath(),
-	}
-}
-
-func (s ConversationPathSelectorTurnsStopDetails) WithValue(value *common_client.StopDetails) *Conversation_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
-}
-
-func (s ConversationPathSelectorTurnsStopDetails) WithArrayOfValues(values []*common_client.StopDetails) *Conversation_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
-}
-
-type ConversationPathSelectorTurnsToolsHash struct{}
-
-func (ConversationPathSelectorTurnsToolsHash) FieldPath() *Conversation_FieldSubPath {
-	return &Conversation_FieldSubPath{
-		selector: Conversation_FieldPathSelectorTurns,
-		subPath:  NewConversationTurnFieldPathBuilder().ToolsHash().FieldPath(),
-	}
-}
-
-func (s ConversationPathSelectorTurnsToolsHash) WithValue(value string) *Conversation_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
-}
-
-func (s ConversationPathSelectorTurnsToolsHash) WithArrayOfValues(values []string) *Conversation_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
-}
-
 type ConversationPathSelectorUsageByModel struct{}
 
 func (ConversationPathSelectorUsageByModel) FieldPath() *Conversation_FieldTerminalPath {
@@ -1438,14 +1477,6 @@ func (ConversationPathSelectorFailedTurns) ErrorDetails() ConversationPathSelect
 	return ConversationPathSelectorFailedTurnsErrorDetails{}
 }
 
-func (ConversationPathSelectorFailedTurns) StopDetails() ConversationPathSelectorFailedTurnsStopDetails {
-	return ConversationPathSelectorFailedTurnsStopDetails{}
-}
-
-func (ConversationPathSelectorFailedTurns) ToolsHash() ConversationPathSelectorFailedTurnsToolsHash {
-	return ConversationPathSelectorFailedTurnsToolsHash{}
-}
-
 type ConversationPathSelectorFailedTurnsTurnNumber struct{}
 
 func (ConversationPathSelectorFailedTurnsTurnNumber) FieldPath() *Conversation_FieldSubPath {
@@ -1522,12 +1553,28 @@ func (ConversationPathSelectorFailedTurnsConfig) Model() ConversationPathSelecto
 	return ConversationPathSelectorFailedTurnsConfigModel{}
 }
 
+func (ConversationPathSelectorFailedTurnsConfig) ModelUsed() ConversationPathSelectorFailedTurnsConfigModelUsed {
+	return ConversationPathSelectorFailedTurnsConfigModelUsed{}
+}
+
+func (ConversationPathSelectorFailedTurnsConfig) Temperature() ConversationPathSelectorFailedTurnsConfigTemperature {
+	return ConversationPathSelectorFailedTurnsConfigTemperature{}
+}
+
 func (ConversationPathSelectorFailedTurnsConfig) MaxTokens() ConversationPathSelectorFailedTurnsConfigMaxTokens {
 	return ConversationPathSelectorFailedTurnsConfigMaxTokens{}
 }
 
 func (ConversationPathSelectorFailedTurnsConfig) ReasoningLevel() ConversationPathSelectorFailedTurnsConfigReasoningLevel {
 	return ConversationPathSelectorFailedTurnsConfigReasoningLevel{}
+}
+
+func (ConversationPathSelectorFailedTurnsConfig) CapabilityTemplate() ConversationPathSelectorFailedTurnsConfigCapabilityTemplate {
+	return ConversationPathSelectorFailedTurnsConfigCapabilityTemplate{}
+}
+
+func (ConversationPathSelectorFailedTurnsConfig) Connectors() ConversationPathSelectorFailedTurnsConfigConnectors {
+	return ConversationPathSelectorFailedTurnsConfigConnectors{}
 }
 
 type ConversationPathSelectorFailedTurnsConfigModel struct{}
@@ -1544,6 +1591,40 @@ func (s ConversationPathSelectorFailedTurnsConfigModel) WithValue(value *chat_mo
 }
 
 func (s ConversationPathSelectorFailedTurnsConfigModel) WithArrayOfValues(values []*chat_model.Name) *Conversation_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
+}
+
+type ConversationPathSelectorFailedTurnsConfigModelUsed struct{}
+
+func (ConversationPathSelectorFailedTurnsConfigModelUsed) FieldPath() *Conversation_FieldSubPath {
+	return &Conversation_FieldSubPath{
+		selector: Conversation_FieldPathSelectorFailedTurns,
+		subPath:  NewConversationTurnFieldPathBuilder().Config().ModelUsed().FieldPath(),
+	}
+}
+
+func (s ConversationPathSelectorFailedTurnsConfigModelUsed) WithValue(value string) *Conversation_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
+}
+
+func (s ConversationPathSelectorFailedTurnsConfigModelUsed) WithArrayOfValues(values []string) *Conversation_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
+}
+
+type ConversationPathSelectorFailedTurnsConfigTemperature struct{}
+
+func (ConversationPathSelectorFailedTurnsConfigTemperature) FieldPath() *Conversation_FieldSubPath {
+	return &Conversation_FieldSubPath{
+		selector: Conversation_FieldPathSelectorFailedTurns,
+		subPath:  NewConversationTurnFieldPathBuilder().Config().Temperature().FieldPath(),
+	}
+}
+
+func (s ConversationPathSelectorFailedTurnsConfigTemperature) WithValue(value float32) *Conversation_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
+}
+
+func (s ConversationPathSelectorFailedTurnsConfigTemperature) WithArrayOfValues(values []float32) *Conversation_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
 }
 
@@ -1578,6 +1659,40 @@ func (s ConversationPathSelectorFailedTurnsConfigReasoningLevel) WithValue(value
 }
 
 func (s ConversationPathSelectorFailedTurnsConfigReasoningLevel) WithArrayOfValues(values []common_client.ReasoningLevel) *Conversation_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
+}
+
+type ConversationPathSelectorFailedTurnsConfigCapabilityTemplate struct{}
+
+func (ConversationPathSelectorFailedTurnsConfigCapabilityTemplate) FieldPath() *Conversation_FieldSubPath {
+	return &Conversation_FieldSubPath{
+		selector: Conversation_FieldPathSelectorFailedTurns,
+		subPath:  NewConversationTurnFieldPathBuilder().Config().CapabilityTemplate().FieldPath(),
+	}
+}
+
+func (s ConversationPathSelectorFailedTurnsConfigCapabilityTemplate) WithValue(value *capability_template.Name) *Conversation_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
+}
+
+func (s ConversationPathSelectorFailedTurnsConfigCapabilityTemplate) WithArrayOfValues(values []*capability_template.Name) *Conversation_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
+}
+
+type ConversationPathSelectorFailedTurnsConfigConnectors struct{}
+
+func (ConversationPathSelectorFailedTurnsConfigConnectors) FieldPath() *Conversation_FieldSubPath {
+	return &Conversation_FieldSubPath{
+		selector: Conversation_FieldPathSelectorFailedTurns,
+		subPath:  NewConversationTurnFieldPathBuilder().Config().Connectors().FieldPath(),
+	}
+}
+
+func (s ConversationPathSelectorFailedTurnsConfigConnectors) WithValue(value *common_client.ConnectorsList) *Conversation_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
+}
+
+func (s ConversationPathSelectorFailedTurnsConfigConnectors) WithArrayOfValues(values []*common_client.ConnectorsList) *Conversation_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
 }
 
@@ -1775,40 +1890,6 @@ func (s ConversationPathSelectorFailedTurnsErrorDetails) WithArrayOfValues(value
 	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
 }
 
-type ConversationPathSelectorFailedTurnsStopDetails struct{}
-
-func (ConversationPathSelectorFailedTurnsStopDetails) FieldPath() *Conversation_FieldSubPath {
-	return &Conversation_FieldSubPath{
-		selector: Conversation_FieldPathSelectorFailedTurns,
-		subPath:  NewConversationTurnFieldPathBuilder().StopDetails().FieldPath(),
-	}
-}
-
-func (s ConversationPathSelectorFailedTurnsStopDetails) WithValue(value *common_client.StopDetails) *Conversation_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
-}
-
-func (s ConversationPathSelectorFailedTurnsStopDetails) WithArrayOfValues(values []*common_client.StopDetails) *Conversation_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
-}
-
-type ConversationPathSelectorFailedTurnsToolsHash struct{}
-
-func (ConversationPathSelectorFailedTurnsToolsHash) FieldPath() *Conversation_FieldSubPath {
-	return &Conversation_FieldSubPath{
-		selector: Conversation_FieldPathSelectorFailedTurns,
-		subPath:  NewConversationTurnFieldPathBuilder().ToolsHash().FieldPath(),
-	}
-}
-
-func (s ConversationPathSelectorFailedTurnsToolsHash) WithValue(value string) *Conversation_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
-}
-
-func (s ConversationPathSelectorFailedTurnsToolsHash) WithArrayOfValues(values []string) *Conversation_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
-}
-
 type ConversationPathSelectorReplacedTurnGroups struct{}
 
 func (ConversationPathSelectorReplacedTurnGroups) FieldPath() *Conversation_FieldTerminalPath {
@@ -1957,14 +2038,6 @@ func (ConversationPathSelectorReplacedTurnGroupsTurns) ErrorDetails() Conversati
 	return ConversationPathSelectorReplacedTurnGroupsTurnsErrorDetails{}
 }
 
-func (ConversationPathSelectorReplacedTurnGroupsTurns) StopDetails() ConversationPathSelectorReplacedTurnGroupsTurnsStopDetails {
-	return ConversationPathSelectorReplacedTurnGroupsTurnsStopDetails{}
-}
-
-func (ConversationPathSelectorReplacedTurnGroupsTurns) ToolsHash() ConversationPathSelectorReplacedTurnGroupsTurnsToolsHash {
-	return ConversationPathSelectorReplacedTurnGroupsTurnsToolsHash{}
-}
-
 type ConversationPathSelectorReplacedTurnGroupsTurnsTurnNumber struct{}
 
 func (ConversationPathSelectorReplacedTurnGroupsTurnsTurnNumber) FieldPath() *Conversation_FieldSubPath {
@@ -2041,12 +2114,28 @@ func (ConversationPathSelectorReplacedTurnGroupsTurnsConfig) Model() Conversatio
 	return ConversationPathSelectorReplacedTurnGroupsTurnsConfigModel{}
 }
 
+func (ConversationPathSelectorReplacedTurnGroupsTurnsConfig) ModelUsed() ConversationPathSelectorReplacedTurnGroupsTurnsConfigModelUsed {
+	return ConversationPathSelectorReplacedTurnGroupsTurnsConfigModelUsed{}
+}
+
+func (ConversationPathSelectorReplacedTurnGroupsTurnsConfig) Temperature() ConversationPathSelectorReplacedTurnGroupsTurnsConfigTemperature {
+	return ConversationPathSelectorReplacedTurnGroupsTurnsConfigTemperature{}
+}
+
 func (ConversationPathSelectorReplacedTurnGroupsTurnsConfig) MaxTokens() ConversationPathSelectorReplacedTurnGroupsTurnsConfigMaxTokens {
 	return ConversationPathSelectorReplacedTurnGroupsTurnsConfigMaxTokens{}
 }
 
 func (ConversationPathSelectorReplacedTurnGroupsTurnsConfig) ReasoningLevel() ConversationPathSelectorReplacedTurnGroupsTurnsConfigReasoningLevel {
 	return ConversationPathSelectorReplacedTurnGroupsTurnsConfigReasoningLevel{}
+}
+
+func (ConversationPathSelectorReplacedTurnGroupsTurnsConfig) CapabilityTemplate() ConversationPathSelectorReplacedTurnGroupsTurnsConfigCapabilityTemplate {
+	return ConversationPathSelectorReplacedTurnGroupsTurnsConfigCapabilityTemplate{}
+}
+
+func (ConversationPathSelectorReplacedTurnGroupsTurnsConfig) Connectors() ConversationPathSelectorReplacedTurnGroupsTurnsConfigConnectors {
+	return ConversationPathSelectorReplacedTurnGroupsTurnsConfigConnectors{}
 }
 
 type ConversationPathSelectorReplacedTurnGroupsTurnsConfigModel struct{}
@@ -2063,6 +2152,40 @@ func (s ConversationPathSelectorReplacedTurnGroupsTurnsConfigModel) WithValue(va
 }
 
 func (s ConversationPathSelectorReplacedTurnGroupsTurnsConfigModel) WithArrayOfValues(values []*chat_model.Name) *Conversation_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
+}
+
+type ConversationPathSelectorReplacedTurnGroupsTurnsConfigModelUsed struct{}
+
+func (ConversationPathSelectorReplacedTurnGroupsTurnsConfigModelUsed) FieldPath() *Conversation_FieldSubPath {
+	return &Conversation_FieldSubPath{
+		selector: Conversation_FieldPathSelectorReplacedTurnGroups,
+		subPath:  NewReplacedTurnGroupFieldPathBuilder().Turns().Config().ModelUsed().FieldPath(),
+	}
+}
+
+func (s ConversationPathSelectorReplacedTurnGroupsTurnsConfigModelUsed) WithValue(value string) *Conversation_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
+}
+
+func (s ConversationPathSelectorReplacedTurnGroupsTurnsConfigModelUsed) WithArrayOfValues(values []string) *Conversation_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
+}
+
+type ConversationPathSelectorReplacedTurnGroupsTurnsConfigTemperature struct{}
+
+func (ConversationPathSelectorReplacedTurnGroupsTurnsConfigTemperature) FieldPath() *Conversation_FieldSubPath {
+	return &Conversation_FieldSubPath{
+		selector: Conversation_FieldPathSelectorReplacedTurnGroups,
+		subPath:  NewReplacedTurnGroupFieldPathBuilder().Turns().Config().Temperature().FieldPath(),
+	}
+}
+
+func (s ConversationPathSelectorReplacedTurnGroupsTurnsConfigTemperature) WithValue(value float32) *Conversation_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
+}
+
+func (s ConversationPathSelectorReplacedTurnGroupsTurnsConfigTemperature) WithArrayOfValues(values []float32) *Conversation_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
 }
 
@@ -2097,6 +2220,40 @@ func (s ConversationPathSelectorReplacedTurnGroupsTurnsConfigReasoningLevel) Wit
 }
 
 func (s ConversationPathSelectorReplacedTurnGroupsTurnsConfigReasoningLevel) WithArrayOfValues(values []common_client.ReasoningLevel) *Conversation_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
+}
+
+type ConversationPathSelectorReplacedTurnGroupsTurnsConfigCapabilityTemplate struct{}
+
+func (ConversationPathSelectorReplacedTurnGroupsTurnsConfigCapabilityTemplate) FieldPath() *Conversation_FieldSubPath {
+	return &Conversation_FieldSubPath{
+		selector: Conversation_FieldPathSelectorReplacedTurnGroups,
+		subPath:  NewReplacedTurnGroupFieldPathBuilder().Turns().Config().CapabilityTemplate().FieldPath(),
+	}
+}
+
+func (s ConversationPathSelectorReplacedTurnGroupsTurnsConfigCapabilityTemplate) WithValue(value *capability_template.Name) *Conversation_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
+}
+
+func (s ConversationPathSelectorReplacedTurnGroupsTurnsConfigCapabilityTemplate) WithArrayOfValues(values []*capability_template.Name) *Conversation_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
+}
+
+type ConversationPathSelectorReplacedTurnGroupsTurnsConfigConnectors struct{}
+
+func (ConversationPathSelectorReplacedTurnGroupsTurnsConfigConnectors) FieldPath() *Conversation_FieldSubPath {
+	return &Conversation_FieldSubPath{
+		selector: Conversation_FieldPathSelectorReplacedTurnGroups,
+		subPath:  NewReplacedTurnGroupFieldPathBuilder().Turns().Config().Connectors().FieldPath(),
+	}
+}
+
+func (s ConversationPathSelectorReplacedTurnGroupsTurnsConfigConnectors) WithValue(value *common_client.ConnectorsList) *Conversation_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
+}
+
+func (s ConversationPathSelectorReplacedTurnGroupsTurnsConfigConnectors) WithArrayOfValues(values []*common_client.ConnectorsList) *Conversation_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
 }
 
@@ -2294,40 +2451,6 @@ func (s ConversationPathSelectorReplacedTurnGroupsTurnsErrorDetails) WithArrayOf
 	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
 }
 
-type ConversationPathSelectorReplacedTurnGroupsTurnsStopDetails struct{}
-
-func (ConversationPathSelectorReplacedTurnGroupsTurnsStopDetails) FieldPath() *Conversation_FieldSubPath {
-	return &Conversation_FieldSubPath{
-		selector: Conversation_FieldPathSelectorReplacedTurnGroups,
-		subPath:  NewReplacedTurnGroupFieldPathBuilder().Turns().StopDetails().FieldPath(),
-	}
-}
-
-func (s ConversationPathSelectorReplacedTurnGroupsTurnsStopDetails) WithValue(value *common_client.StopDetails) *Conversation_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
-}
-
-func (s ConversationPathSelectorReplacedTurnGroupsTurnsStopDetails) WithArrayOfValues(values []*common_client.StopDetails) *Conversation_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
-}
-
-type ConversationPathSelectorReplacedTurnGroupsTurnsToolsHash struct{}
-
-func (ConversationPathSelectorReplacedTurnGroupsTurnsToolsHash) FieldPath() *Conversation_FieldSubPath {
-	return &Conversation_FieldSubPath{
-		selector: Conversation_FieldPathSelectorReplacedTurnGroups,
-		subPath:  NewReplacedTurnGroupFieldPathBuilder().Turns().ToolsHash().FieldPath(),
-	}
-}
-
-func (s ConversationPathSelectorReplacedTurnGroupsTurnsToolsHash) WithValue(value string) *Conversation_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*Conversation_FieldSubPathValue)
-}
-
-func (s ConversationPathSelectorReplacedTurnGroupsTurnsToolsHash) WithArrayOfValues(values []string) *Conversation_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldSubPathArrayOfValues)
-}
-
 type ConversationPathSelectorReplacedTurnGroupsHadMessageEdit struct{}
 
 func (ConversationPathSelectorReplacedTurnGroupsHadMessageEdit) FieldPath() *Conversation_FieldSubPath {
@@ -2376,20 +2499,6 @@ func (s ConversationPathSelectorCapabilityTemplate) WithArrayOfValues(values []*
 	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldTerminalPathArrayOfValues)
 }
 
-type ConversationPathSelectorResolvedSystemPrompt struct{}
-
-func (ConversationPathSelectorResolvedSystemPrompt) FieldPath() *Conversation_FieldTerminalPath {
-	return &Conversation_FieldTerminalPath{selector: Conversation_FieldPathSelectorResolvedSystemPrompt}
-}
-
-func (s ConversationPathSelectorResolvedSystemPrompt) WithValue(value string) *Conversation_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*Conversation_FieldTerminalPathValue)
-}
-
-func (s ConversationPathSelectorResolvedSystemPrompt) WithArrayOfValues(values []string) *Conversation_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*Conversation_FieldTerminalPathArrayOfValues)
-}
-
 type ConversationTurnFieldPathBuilder struct{}
 
 func NewConversationTurnFieldPathBuilder() ConversationTurnFieldPathBuilder {
@@ -2424,12 +2533,6 @@ func (ConversationTurnFieldPathBuilder) ReplacedTurnNumber() ConversationTurnPat
 }
 func (ConversationTurnFieldPathBuilder) ErrorDetails() ConversationTurnPathSelectorErrorDetails {
 	return ConversationTurnPathSelectorErrorDetails{}
-}
-func (ConversationTurnFieldPathBuilder) StopDetails() ConversationTurnPathSelectorStopDetails {
-	return ConversationTurnPathSelectorStopDetails{}
-}
-func (ConversationTurnFieldPathBuilder) ToolsHash() ConversationTurnPathSelectorToolsHash {
-	return ConversationTurnPathSelectorToolsHash{}
 }
 
 type ConversationTurnPathSelectorTurnNumber struct{}
@@ -2512,12 +2615,28 @@ func (ConversationTurnPathSelectorConfig) Model() ConversationTurnPathSelectorCo
 	return ConversationTurnPathSelectorConfigModel{}
 }
 
+func (ConversationTurnPathSelectorConfig) ModelUsed() ConversationTurnPathSelectorConfigModelUsed {
+	return ConversationTurnPathSelectorConfigModelUsed{}
+}
+
+func (ConversationTurnPathSelectorConfig) Temperature() ConversationTurnPathSelectorConfigTemperature {
+	return ConversationTurnPathSelectorConfigTemperature{}
+}
+
 func (ConversationTurnPathSelectorConfig) MaxTokens() ConversationTurnPathSelectorConfigMaxTokens {
 	return ConversationTurnPathSelectorConfigMaxTokens{}
 }
 
 func (ConversationTurnPathSelectorConfig) ReasoningLevel() ConversationTurnPathSelectorConfigReasoningLevel {
 	return ConversationTurnPathSelectorConfigReasoningLevel{}
+}
+
+func (ConversationTurnPathSelectorConfig) CapabilityTemplate() ConversationTurnPathSelectorConfigCapabilityTemplate {
+	return ConversationTurnPathSelectorConfigCapabilityTemplate{}
+}
+
+func (ConversationTurnPathSelectorConfig) Connectors() ConversationTurnPathSelectorConfigConnectors {
+	return ConversationTurnPathSelectorConfigConnectors{}
 }
 
 type ConversationTurnPathSelectorConfigModel struct{}
@@ -2534,6 +2653,40 @@ func (s ConversationTurnPathSelectorConfigModel) WithValue(value *chat_model.Nam
 }
 
 func (s ConversationTurnPathSelectorConfigModel) WithArrayOfValues(values []*chat_model.Name) *ConversationTurn_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ConversationTurn_FieldSubPathArrayOfValues)
+}
+
+type ConversationTurnPathSelectorConfigModelUsed struct{}
+
+func (ConversationTurnPathSelectorConfigModelUsed) FieldPath() *ConversationTurn_FieldSubPath {
+	return &ConversationTurn_FieldSubPath{
+		selector: ConversationTurn_FieldPathSelectorConfig,
+		subPath:  NewTurnConfigFieldPathBuilder().ModelUsed().FieldPath(),
+	}
+}
+
+func (s ConversationTurnPathSelectorConfigModelUsed) WithValue(value string) *ConversationTurn_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ConversationTurn_FieldSubPathValue)
+}
+
+func (s ConversationTurnPathSelectorConfigModelUsed) WithArrayOfValues(values []string) *ConversationTurn_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ConversationTurn_FieldSubPathArrayOfValues)
+}
+
+type ConversationTurnPathSelectorConfigTemperature struct{}
+
+func (ConversationTurnPathSelectorConfigTemperature) FieldPath() *ConversationTurn_FieldSubPath {
+	return &ConversationTurn_FieldSubPath{
+		selector: ConversationTurn_FieldPathSelectorConfig,
+		subPath:  NewTurnConfigFieldPathBuilder().Temperature().FieldPath(),
+	}
+}
+
+func (s ConversationTurnPathSelectorConfigTemperature) WithValue(value float32) *ConversationTurn_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ConversationTurn_FieldSubPathValue)
+}
+
+func (s ConversationTurnPathSelectorConfigTemperature) WithArrayOfValues(values []float32) *ConversationTurn_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ConversationTurn_FieldSubPathArrayOfValues)
 }
 
@@ -2568,6 +2721,40 @@ func (s ConversationTurnPathSelectorConfigReasoningLevel) WithValue(value common
 }
 
 func (s ConversationTurnPathSelectorConfigReasoningLevel) WithArrayOfValues(values []common_client.ReasoningLevel) *ConversationTurn_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ConversationTurn_FieldSubPathArrayOfValues)
+}
+
+type ConversationTurnPathSelectorConfigCapabilityTemplate struct{}
+
+func (ConversationTurnPathSelectorConfigCapabilityTemplate) FieldPath() *ConversationTurn_FieldSubPath {
+	return &ConversationTurn_FieldSubPath{
+		selector: ConversationTurn_FieldPathSelectorConfig,
+		subPath:  NewTurnConfigFieldPathBuilder().CapabilityTemplate().FieldPath(),
+	}
+}
+
+func (s ConversationTurnPathSelectorConfigCapabilityTemplate) WithValue(value *capability_template.Name) *ConversationTurn_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ConversationTurn_FieldSubPathValue)
+}
+
+func (s ConversationTurnPathSelectorConfigCapabilityTemplate) WithArrayOfValues(values []*capability_template.Name) *ConversationTurn_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ConversationTurn_FieldSubPathArrayOfValues)
+}
+
+type ConversationTurnPathSelectorConfigConnectors struct{}
+
+func (ConversationTurnPathSelectorConfigConnectors) FieldPath() *ConversationTurn_FieldSubPath {
+	return &ConversationTurn_FieldSubPath{
+		selector: ConversationTurn_FieldPathSelectorConfig,
+		subPath:  NewTurnConfigFieldPathBuilder().Connectors().FieldPath(),
+	}
+}
+
+func (s ConversationTurnPathSelectorConfigConnectors) WithValue(value *common_client.ConnectorsList) *ConversationTurn_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ConversationTurn_FieldSubPathValue)
+}
+
+func (s ConversationTurnPathSelectorConfigConnectors) WithArrayOfValues(values []*common_client.ConnectorsList) *ConversationTurn_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ConversationTurn_FieldSubPathArrayOfValues)
 }
 
@@ -2762,34 +2949,6 @@ func (s ConversationTurnPathSelectorErrorDetails) WithArrayOfValues(values []str
 	return s.FieldPath().WithIArrayOfValues(values).(*ConversationTurn_FieldTerminalPathArrayOfValues)
 }
 
-type ConversationTurnPathSelectorStopDetails struct{}
-
-func (ConversationTurnPathSelectorStopDetails) FieldPath() *ConversationTurn_FieldTerminalPath {
-	return &ConversationTurn_FieldTerminalPath{selector: ConversationTurn_FieldPathSelectorStopDetails}
-}
-
-func (s ConversationTurnPathSelectorStopDetails) WithValue(value *common_client.StopDetails) *ConversationTurn_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ConversationTurn_FieldTerminalPathValue)
-}
-
-func (s ConversationTurnPathSelectorStopDetails) WithArrayOfValues(values []*common_client.StopDetails) *ConversationTurn_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ConversationTurn_FieldTerminalPathArrayOfValues)
-}
-
-type ConversationTurnPathSelectorToolsHash struct{}
-
-func (ConversationTurnPathSelectorToolsHash) FieldPath() *ConversationTurn_FieldTerminalPath {
-	return &ConversationTurn_FieldTerminalPath{selector: ConversationTurn_FieldPathSelectorToolsHash}
-}
-
-func (s ConversationTurnPathSelectorToolsHash) WithValue(value string) *ConversationTurn_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ConversationTurn_FieldTerminalPathValue)
-}
-
-func (s ConversationTurnPathSelectorToolsHash) WithArrayOfValues(values []string) *ConversationTurn_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ConversationTurn_FieldTerminalPathArrayOfValues)
-}
-
 type TurnToolsBySourceGroupFieldPathBuilder struct{}
 
 func NewTurnToolsBySourceGroupFieldPathBuilder() TurnToolsBySourceGroupFieldPathBuilder {
@@ -2876,11 +3035,23 @@ func NewTurnConfigFieldPathBuilder() TurnConfigFieldPathBuilder {
 func (TurnConfigFieldPathBuilder) Model() TurnConfigPathSelectorModel {
 	return TurnConfigPathSelectorModel{}
 }
+func (TurnConfigFieldPathBuilder) ModelUsed() TurnConfigPathSelectorModelUsed {
+	return TurnConfigPathSelectorModelUsed{}
+}
+func (TurnConfigFieldPathBuilder) Temperature() TurnConfigPathSelectorTemperature {
+	return TurnConfigPathSelectorTemperature{}
+}
 func (TurnConfigFieldPathBuilder) MaxTokens() TurnConfigPathSelectorMaxTokens {
 	return TurnConfigPathSelectorMaxTokens{}
 }
 func (TurnConfigFieldPathBuilder) ReasoningLevel() TurnConfigPathSelectorReasoningLevel {
 	return TurnConfigPathSelectorReasoningLevel{}
+}
+func (TurnConfigFieldPathBuilder) CapabilityTemplate() TurnConfigPathSelectorCapabilityTemplate {
+	return TurnConfigPathSelectorCapabilityTemplate{}
+}
+func (TurnConfigFieldPathBuilder) Connectors() TurnConfigPathSelectorConnectors {
+	return TurnConfigPathSelectorConnectors{}
 }
 
 type TurnConfigPathSelectorModel struct{}
@@ -2894,6 +3065,34 @@ func (s TurnConfigPathSelectorModel) WithValue(value *chat_model.Name) *TurnConf
 }
 
 func (s TurnConfigPathSelectorModel) WithArrayOfValues(values []*chat_model.Name) *TurnConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*TurnConfig_FieldTerminalPathArrayOfValues)
+}
+
+type TurnConfigPathSelectorModelUsed struct{}
+
+func (TurnConfigPathSelectorModelUsed) FieldPath() *TurnConfig_FieldTerminalPath {
+	return &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorModelUsed}
+}
+
+func (s TurnConfigPathSelectorModelUsed) WithValue(value string) *TurnConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*TurnConfig_FieldTerminalPathValue)
+}
+
+func (s TurnConfigPathSelectorModelUsed) WithArrayOfValues(values []string) *TurnConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*TurnConfig_FieldTerminalPathArrayOfValues)
+}
+
+type TurnConfigPathSelectorTemperature struct{}
+
+func (TurnConfigPathSelectorTemperature) FieldPath() *TurnConfig_FieldTerminalPath {
+	return &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorTemperature}
+}
+
+func (s TurnConfigPathSelectorTemperature) WithValue(value float32) *TurnConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*TurnConfig_FieldTerminalPathValue)
+}
+
+func (s TurnConfigPathSelectorTemperature) WithArrayOfValues(values []float32) *TurnConfig_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*TurnConfig_FieldTerminalPathArrayOfValues)
 }
 
@@ -2922,6 +3121,34 @@ func (s TurnConfigPathSelectorReasoningLevel) WithValue(value common_client.Reas
 }
 
 func (s TurnConfigPathSelectorReasoningLevel) WithArrayOfValues(values []common_client.ReasoningLevel) *TurnConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*TurnConfig_FieldTerminalPathArrayOfValues)
+}
+
+type TurnConfigPathSelectorCapabilityTemplate struct{}
+
+func (TurnConfigPathSelectorCapabilityTemplate) FieldPath() *TurnConfig_FieldTerminalPath {
+	return &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorCapabilityTemplate}
+}
+
+func (s TurnConfigPathSelectorCapabilityTemplate) WithValue(value *capability_template.Name) *TurnConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*TurnConfig_FieldTerminalPathValue)
+}
+
+func (s TurnConfigPathSelectorCapabilityTemplate) WithArrayOfValues(values []*capability_template.Name) *TurnConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*TurnConfig_FieldTerminalPathArrayOfValues)
+}
+
+type TurnConfigPathSelectorConnectors struct{}
+
+func (TurnConfigPathSelectorConnectors) FieldPath() *TurnConfig_FieldTerminalPath {
+	return &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorConnectors}
+}
+
+func (s TurnConfigPathSelectorConnectors) WithValue(value *common_client.ConnectorsList) *TurnConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*TurnConfig_FieldTerminalPathValue)
+}
+
+func (s TurnConfigPathSelectorConnectors) WithArrayOfValues(values []*common_client.ConnectorsList) *TurnConfig_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*TurnConfig_FieldTerminalPathArrayOfValues)
 }
 
@@ -3087,14 +3314,6 @@ func (ReplacedTurnGroupPathSelectorTurns) ErrorDetails() ReplacedTurnGroupPathSe
 	return ReplacedTurnGroupPathSelectorTurnsErrorDetails{}
 }
 
-func (ReplacedTurnGroupPathSelectorTurns) StopDetails() ReplacedTurnGroupPathSelectorTurnsStopDetails {
-	return ReplacedTurnGroupPathSelectorTurnsStopDetails{}
-}
-
-func (ReplacedTurnGroupPathSelectorTurns) ToolsHash() ReplacedTurnGroupPathSelectorTurnsToolsHash {
-	return ReplacedTurnGroupPathSelectorTurnsToolsHash{}
-}
-
 type ReplacedTurnGroupPathSelectorTurnsTurnNumber struct{}
 
 func (ReplacedTurnGroupPathSelectorTurnsTurnNumber) FieldPath() *ReplacedTurnGroup_FieldSubPath {
@@ -3171,12 +3390,28 @@ func (ReplacedTurnGroupPathSelectorTurnsConfig) Model() ReplacedTurnGroupPathSel
 	return ReplacedTurnGroupPathSelectorTurnsConfigModel{}
 }
 
+func (ReplacedTurnGroupPathSelectorTurnsConfig) ModelUsed() ReplacedTurnGroupPathSelectorTurnsConfigModelUsed {
+	return ReplacedTurnGroupPathSelectorTurnsConfigModelUsed{}
+}
+
+func (ReplacedTurnGroupPathSelectorTurnsConfig) Temperature() ReplacedTurnGroupPathSelectorTurnsConfigTemperature {
+	return ReplacedTurnGroupPathSelectorTurnsConfigTemperature{}
+}
+
 func (ReplacedTurnGroupPathSelectorTurnsConfig) MaxTokens() ReplacedTurnGroupPathSelectorTurnsConfigMaxTokens {
 	return ReplacedTurnGroupPathSelectorTurnsConfigMaxTokens{}
 }
 
 func (ReplacedTurnGroupPathSelectorTurnsConfig) ReasoningLevel() ReplacedTurnGroupPathSelectorTurnsConfigReasoningLevel {
 	return ReplacedTurnGroupPathSelectorTurnsConfigReasoningLevel{}
+}
+
+func (ReplacedTurnGroupPathSelectorTurnsConfig) CapabilityTemplate() ReplacedTurnGroupPathSelectorTurnsConfigCapabilityTemplate {
+	return ReplacedTurnGroupPathSelectorTurnsConfigCapabilityTemplate{}
+}
+
+func (ReplacedTurnGroupPathSelectorTurnsConfig) Connectors() ReplacedTurnGroupPathSelectorTurnsConfigConnectors {
+	return ReplacedTurnGroupPathSelectorTurnsConfigConnectors{}
 }
 
 type ReplacedTurnGroupPathSelectorTurnsConfigModel struct{}
@@ -3193,6 +3428,40 @@ func (s ReplacedTurnGroupPathSelectorTurnsConfigModel) WithValue(value *chat_mod
 }
 
 func (s ReplacedTurnGroupPathSelectorTurnsConfigModel) WithArrayOfValues(values []*chat_model.Name) *ReplacedTurnGroup_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ReplacedTurnGroup_FieldSubPathArrayOfValues)
+}
+
+type ReplacedTurnGroupPathSelectorTurnsConfigModelUsed struct{}
+
+func (ReplacedTurnGroupPathSelectorTurnsConfigModelUsed) FieldPath() *ReplacedTurnGroup_FieldSubPath {
+	return &ReplacedTurnGroup_FieldSubPath{
+		selector: ReplacedTurnGroup_FieldPathSelectorTurns,
+		subPath:  NewConversationTurnFieldPathBuilder().Config().ModelUsed().FieldPath(),
+	}
+}
+
+func (s ReplacedTurnGroupPathSelectorTurnsConfigModelUsed) WithValue(value string) *ReplacedTurnGroup_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ReplacedTurnGroup_FieldSubPathValue)
+}
+
+func (s ReplacedTurnGroupPathSelectorTurnsConfigModelUsed) WithArrayOfValues(values []string) *ReplacedTurnGroup_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ReplacedTurnGroup_FieldSubPathArrayOfValues)
+}
+
+type ReplacedTurnGroupPathSelectorTurnsConfigTemperature struct{}
+
+func (ReplacedTurnGroupPathSelectorTurnsConfigTemperature) FieldPath() *ReplacedTurnGroup_FieldSubPath {
+	return &ReplacedTurnGroup_FieldSubPath{
+		selector: ReplacedTurnGroup_FieldPathSelectorTurns,
+		subPath:  NewConversationTurnFieldPathBuilder().Config().Temperature().FieldPath(),
+	}
+}
+
+func (s ReplacedTurnGroupPathSelectorTurnsConfigTemperature) WithValue(value float32) *ReplacedTurnGroup_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ReplacedTurnGroup_FieldSubPathValue)
+}
+
+func (s ReplacedTurnGroupPathSelectorTurnsConfigTemperature) WithArrayOfValues(values []float32) *ReplacedTurnGroup_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ReplacedTurnGroup_FieldSubPathArrayOfValues)
 }
 
@@ -3227,6 +3496,40 @@ func (s ReplacedTurnGroupPathSelectorTurnsConfigReasoningLevel) WithValue(value 
 }
 
 func (s ReplacedTurnGroupPathSelectorTurnsConfigReasoningLevel) WithArrayOfValues(values []common_client.ReasoningLevel) *ReplacedTurnGroup_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ReplacedTurnGroup_FieldSubPathArrayOfValues)
+}
+
+type ReplacedTurnGroupPathSelectorTurnsConfigCapabilityTemplate struct{}
+
+func (ReplacedTurnGroupPathSelectorTurnsConfigCapabilityTemplate) FieldPath() *ReplacedTurnGroup_FieldSubPath {
+	return &ReplacedTurnGroup_FieldSubPath{
+		selector: ReplacedTurnGroup_FieldPathSelectorTurns,
+		subPath:  NewConversationTurnFieldPathBuilder().Config().CapabilityTemplate().FieldPath(),
+	}
+}
+
+func (s ReplacedTurnGroupPathSelectorTurnsConfigCapabilityTemplate) WithValue(value *capability_template.Name) *ReplacedTurnGroup_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ReplacedTurnGroup_FieldSubPathValue)
+}
+
+func (s ReplacedTurnGroupPathSelectorTurnsConfigCapabilityTemplate) WithArrayOfValues(values []*capability_template.Name) *ReplacedTurnGroup_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ReplacedTurnGroup_FieldSubPathArrayOfValues)
+}
+
+type ReplacedTurnGroupPathSelectorTurnsConfigConnectors struct{}
+
+func (ReplacedTurnGroupPathSelectorTurnsConfigConnectors) FieldPath() *ReplacedTurnGroup_FieldSubPath {
+	return &ReplacedTurnGroup_FieldSubPath{
+		selector: ReplacedTurnGroup_FieldPathSelectorTurns,
+		subPath:  NewConversationTurnFieldPathBuilder().Config().Connectors().FieldPath(),
+	}
+}
+
+func (s ReplacedTurnGroupPathSelectorTurnsConfigConnectors) WithValue(value *common_client.ConnectorsList) *ReplacedTurnGroup_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ReplacedTurnGroup_FieldSubPathValue)
+}
+
+func (s ReplacedTurnGroupPathSelectorTurnsConfigConnectors) WithArrayOfValues(values []*common_client.ConnectorsList) *ReplacedTurnGroup_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ReplacedTurnGroup_FieldSubPathArrayOfValues)
 }
 
@@ -3421,40 +3724,6 @@ func (s ReplacedTurnGroupPathSelectorTurnsErrorDetails) WithValue(value string) 
 }
 
 func (s ReplacedTurnGroupPathSelectorTurnsErrorDetails) WithArrayOfValues(values []string) *ReplacedTurnGroup_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ReplacedTurnGroup_FieldSubPathArrayOfValues)
-}
-
-type ReplacedTurnGroupPathSelectorTurnsStopDetails struct{}
-
-func (ReplacedTurnGroupPathSelectorTurnsStopDetails) FieldPath() *ReplacedTurnGroup_FieldSubPath {
-	return &ReplacedTurnGroup_FieldSubPath{
-		selector: ReplacedTurnGroup_FieldPathSelectorTurns,
-		subPath:  NewConversationTurnFieldPathBuilder().StopDetails().FieldPath(),
-	}
-}
-
-func (s ReplacedTurnGroupPathSelectorTurnsStopDetails) WithValue(value *common_client.StopDetails) *ReplacedTurnGroup_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*ReplacedTurnGroup_FieldSubPathValue)
-}
-
-func (s ReplacedTurnGroupPathSelectorTurnsStopDetails) WithArrayOfValues(values []*common_client.StopDetails) *ReplacedTurnGroup_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ReplacedTurnGroup_FieldSubPathArrayOfValues)
-}
-
-type ReplacedTurnGroupPathSelectorTurnsToolsHash struct{}
-
-func (ReplacedTurnGroupPathSelectorTurnsToolsHash) FieldPath() *ReplacedTurnGroup_FieldSubPath {
-	return &ReplacedTurnGroup_FieldSubPath{
-		selector: ReplacedTurnGroup_FieldPathSelectorTurns,
-		subPath:  NewConversationTurnFieldPathBuilder().ToolsHash().FieldPath(),
-	}
-}
-
-func (s ReplacedTurnGroupPathSelectorTurnsToolsHash) WithValue(value string) *ReplacedTurnGroup_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*ReplacedTurnGroup_FieldSubPathValue)
-}
-
-func (s ReplacedTurnGroupPathSelectorTurnsToolsHash) WithArrayOfValues(values []string) *ReplacedTurnGroup_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ReplacedTurnGroup_FieldSubPathArrayOfValues)
 }
 

@@ -3,6 +3,7 @@ syntax = "proto3";
 package ntt.ai.v1;
 
 import "edgelq-sdk/ai/proto/v1/common.proto";
+import "edgelq-sdk/ai/proto/v1/provider_types.proto";
 import "google/protobuf/duration.proto";
 import "google/protobuf/wrappers.proto";
 
@@ -35,6 +36,8 @@ message CreateRequest {
 
   // Standard LLM params
   int32 max_tokens = 7;
+
+  float temperature = 8;
 
   // Optional: reference to existing conversation
   string conversation_name = 9;
@@ -72,12 +75,7 @@ message CreateRequest {
   // Response format constraint (e.g., JSON output)
   ResponseFormat response_format = 18;
 
-  // Controls readable reasoning summary emission
-  ReasoningVisibility reasoning_visibility = 19;
-
-  reserved 3, 8, 10, 11;
-
-  reserved "temperature";
+  reserved 3, 10, 11;
 }
 
 // Server → Client messages
@@ -87,7 +85,11 @@ message CreateResponseResult {
 
     ContentDelta content_delta = 2;
 
+    ContentDone content_done = 3;
+
     ThinkingDelta thinking_delta = 4;
+
+    ThinkingDone thinking_done = 5;
 
     ToolCalls tool_calls = 6;
 
@@ -96,13 +98,7 @@ message CreateResponseResult {
     Error error = 8;
 
     CitationDelta citation_delta = 9;
-
-    Keepalive keepalive = 10;
   }
-
-  reserved 3, 5;
-
-  reserved "content_done", "thinking_done";
 }
 
 message ResponseStarted {
@@ -115,27 +111,23 @@ message ResponseStarted {
   ModelCapabilities capabilities = 4;
 }
 
-message ContentDelta {
+message ContentDelta { string text = 1; }
+
+message ContentDone { string text = 1; }
+
+message ThinkingDelta { string text = 1; }
+
+message ThinkingDone {
   string text = 1;
 
-  int32 part_index = 2;
-}
-
-message ThinkingDelta {
-  string text = 1;
-
-  int32 part_index = 2;
+  string signature =
+      2; // Opaque signature for thinking verification (Anthropic)
 }
 
 message CitationDelta {
   // Citation from common.proto
   Citation citation = 1;
-
-  int32 part_index = 2;
 }
-
-// Empty proxy heartbeat frame sent during silent provider streaming gaps.
-message Keepalive {}
 
 message ResponseComplete {
   bool requires_tool_results = 1;
@@ -147,14 +139,6 @@ message ResponseComplete {
   // Cumulative usage across entire conversation (aggregates all turns)
   // Only set for conversation requests, not set for non-conversation requests
   TokenUsage cumulative_usage = 4;
-
-  // Finalized assistant message in exact provider part order (present on all
-  // committed/finalized non-error stops, unset on generation/persistence
-  // errors).
-  Message assistant_message = 5;
-
-  // Structured details for REFUSAL / CONTENT_FILTER stops
-  StopDetails stop_details = 6;
 }
 
 message Error {
@@ -227,18 +211,14 @@ message InputOverrides {
 message GenerationParameters {
   int32 max_tokens = 1;
 
+  float temperature = 2;
+
   ReasoningLevel reasoning_level = 3;
 
   google.protobuf.BoolValue disable_input_token_cache = 4;
 
   // Response format constraint (e.g., JSON output)
   ResponseFormat response_format = 5;
-
-  ReasoningVisibility reasoning_visibility = 6;
-
-  reserved 2;
-
-  reserved "temperature";
 }
 
 // Server → Client messages for ChatStream
@@ -252,7 +232,11 @@ message ChatStreamResponse {
 
     ContentDelta content_delta = 3;
 
+    ContentDone content_done = 4;
+
     ThinkingDelta thinking_delta = 5;
+
+    ThinkingDone thinking_done = 6;
 
     ToolCalls tool_calls = 7;
 
@@ -261,13 +245,7 @@ message ChatStreamResponse {
     Error error = 9;
 
     CitationDelta citation_delta = 10;
-
-    Keepalive keepalive = 11;
   }
-
-  reserved 4, 6;
-
-  reserved "content_done", "thinking_done";
 }
 
 // Session initialization confirmation

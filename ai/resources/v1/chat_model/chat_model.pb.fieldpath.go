@@ -23,7 +23,6 @@ import (
 
 // proto imports
 import (
-	common_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/common"
 	devices_device "github.com/cloudwan/edgelq-sdk/devices/resources/v1/device"
 	iam_project "github.com/cloudwan/edgelq-sdk/iam/resources/v1/project"
 	secrets_secret "github.com/cloudwan/edgelq-sdk/secrets/resources/v1/secret"
@@ -51,7 +50,6 @@ var (
 
 // make sure we're using proto imports
 var (
-	_ = &common_client.Message{}
 	_ = &devices_device.Device{}
 	_ = &iam_project.ProjectFeatureConfig{}
 	_ = &secrets_secret.Secret{}
@@ -87,7 +85,6 @@ const (
 	ChatModel_FieldPathSelectorDisplayName      ChatModel_FieldPathSelector = 6
 	ChatModel_FieldPathSelectorCost             ChatModel_FieldPathSelector = 7
 	ChatModel_FieldPathSelectorRetired          ChatModel_FieldPathSelector = 8
-	ChatModel_FieldPathSelectorReasoning        ChatModel_FieldPathSelector = 9
 )
 
 func (s ChatModel_FieldPathSelector) String() string {
@@ -110,8 +107,6 @@ func (s ChatModel_FieldPathSelector) String() string {
 		return "cost"
 	case ChatModel_FieldPathSelectorRetired:
 		return "retired"
-	case ChatModel_FieldPathSelectorReasoning:
-		return "reasoning"
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel: %d", s))
 	}
@@ -141,8 +136,6 @@ func BuildChatModel_FieldPath(fp gotenobject.RawFieldPath) (ChatModel_FieldPath,
 			return &ChatModel_FieldTerminalPath{selector: ChatModel_FieldPathSelectorCost}, nil
 		case "retired":
 			return &ChatModel_FieldTerminalPath{selector: ChatModel_FieldPathSelectorRetired}, nil
-		case "reasoning":
-			return &ChatModel_FieldTerminalPath{selector: ChatModel_FieldPathSelectorReasoning}, nil
 		}
 	} else {
 		switch fp[0] {
@@ -181,12 +174,6 @@ func BuildChatModel_FieldPath(fp gotenobject.RawFieldPath) (ChatModel_FieldPath,
 				return nil, err
 			} else {
 				return &ChatModel_FieldSubPath{selector: ChatModel_FieldPathSelectorCost, subPath: subpath}, nil
-			}
-		case "reasoning":
-			if subpath, err := BuildChatModelReasoningConfig_FieldPath(fp[1:]); err != nil {
-				return nil, err
-			} else {
-				return &ChatModel_FieldSubPath{selector: ChatModel_FieldPathSelectorReasoning, subPath: subpath}, nil
 			}
 		}
 	}
@@ -273,10 +260,6 @@ func (fp *ChatModel_FieldTerminalPath) Get(source *ChatModel) (values []interfac
 			}
 		case ChatModel_FieldPathSelectorRetired:
 			values = append(values, source.Retired)
-		case ChatModel_FieldPathSelectorReasoning:
-			if source.Reasoning != nil {
-				values = append(values, source.Reasoning)
-			}
 		default:
 			panic(fmt.Sprintf("Invalid selector for ChatModel: %d", fp.selector))
 		}
@@ -348,9 +331,6 @@ func (fp *ChatModel_FieldTerminalPath) GetSingle(source *ChatModel) (interface{}
 		return res, res != nil
 	case ChatModel_FieldPathSelectorRetired:
 		return source.GetRetired(), source != nil
-	case ChatModel_FieldPathSelectorReasoning:
-		res := source.GetReasoning()
-		return res, res != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel: %d", fp.selector))
 	}
@@ -381,8 +361,6 @@ func (fp *ChatModel_FieldTerminalPath) GetDefault() interface{} {
 		return (*ChatModel_Cost)(nil)
 	case ChatModel_FieldPathSelectorRetired:
 		return false
-	case ChatModel_FieldPathSelectorReasoning:
-		return (*ChatModel_ReasoningConfig)(nil)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel: %d", fp.selector))
 	}
@@ -417,8 +395,6 @@ func (fp *ChatModel_FieldTerminalPath) ClearValue(item *ChatModel) {
 			item.Cost = nil
 		case ChatModel_FieldPathSelectorRetired:
 			item.Retired = false
-		case ChatModel_FieldPathSelectorReasoning:
-			item.Reasoning = nil
 		default:
 			panic(fmt.Sprintf("Invalid selector for ChatModel: %d", fp.selector))
 		}
@@ -460,8 +436,6 @@ func (fp *ChatModel_FieldTerminalPath) WithIValue(value interface{}) ChatModel_F
 		return &ChatModel_FieldTerminalPathValue{ChatModel_FieldTerminalPath: *fp, value: value.(*ChatModel_Cost)}
 	case ChatModel_FieldPathSelectorRetired:
 		return &ChatModel_FieldTerminalPathValue{ChatModel_FieldTerminalPath: *fp, value: value.(bool)}
-	case ChatModel_FieldPathSelectorReasoning:
-		return &ChatModel_FieldTerminalPathValue{ChatModel_FieldTerminalPath: *fp, value: value.(*ChatModel_ReasoningConfig)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel: %d", fp.selector))
 	}
@@ -492,8 +466,6 @@ func (fp *ChatModel_FieldTerminalPath) WithIArrayOfValues(values interface{}) Ch
 		return &ChatModel_FieldTerminalPathArrayOfValues{ChatModel_FieldTerminalPath: *fp, values: values.([]*ChatModel_Cost)}
 	case ChatModel_FieldPathSelectorRetired:
 		return &ChatModel_FieldTerminalPathArrayOfValues{ChatModel_FieldTerminalPath: *fp, values: values.([]bool)}
-	case ChatModel_FieldPathSelectorReasoning:
-		return &ChatModel_FieldTerminalPathArrayOfValues{ChatModel_FieldTerminalPath: *fp, values: values.([]*ChatModel_ReasoningConfig)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel: %d", fp.selector))
 	}
@@ -549,10 +521,6 @@ func (fps *ChatModel_FieldSubPath) AsCostSubPath() (ChatModelCost_FieldPath, boo
 	res, ok := fps.subPath.(ChatModelCost_FieldPath)
 	return res, ok
 }
-func (fps *ChatModel_FieldSubPath) AsReasoningSubPath() (ChatModelReasoningConfig_FieldPath, bool) {
-	res, ok := fps.subPath.(ChatModelReasoningConfig_FieldPath)
-	return res, ok
-}
 
 // String returns path representation in proto convention
 func (fps *ChatModel_FieldSubPath) String() string {
@@ -579,8 +547,6 @@ func (fps *ChatModel_FieldSubPath) Get(source *ChatModel) (values []interface{})
 		values = append(values, fps.subPath.GetRaw(source.GetGemini())...)
 	case ChatModel_FieldPathSelectorCost:
 		values = append(values, fps.subPath.GetRaw(source.GetCost())...)
-	case ChatModel_FieldPathSelectorReasoning:
-		values = append(values, fps.subPath.GetRaw(source.GetReasoning())...)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel: %d", fps.selector))
 	}
@@ -624,11 +590,6 @@ func (fps *ChatModel_FieldSubPath) GetSingle(source *ChatModel) (interface{}, bo
 			return nil, false
 		}
 		return fps.subPath.GetSingleRaw(source.GetCost())
-	case ChatModel_FieldPathSelectorReasoning:
-		if source.GetReasoning() == nil {
-			return nil, false
-		}
-		return fps.subPath.GetSingleRaw(source.GetReasoning())
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel: %d", fps.selector))
 	}
@@ -674,8 +635,6 @@ func (fps *ChatModel_FieldSubPath) ClearValue(item *ChatModel) {
 			}
 		case ChatModel_FieldPathSelectorCost:
 			fps.subPath.ClearValueRaw(item.Cost)
-		case ChatModel_FieldPathSelectorReasoning:
-			fps.subPath.ClearValueRaw(item.Reasoning)
 		default:
 			panic(fmt.Sprintf("Invalid selector for ChatModel: %d", fps.selector))
 		}
@@ -796,10 +755,6 @@ func (fpv *ChatModel_FieldTerminalPathValue) AsRetiredValue() (bool, bool) {
 	res, ok := fpv.value.(bool)
 	return res, ok
 }
-func (fpv *ChatModel_FieldTerminalPathValue) AsReasoningValue() (*ChatModel_ReasoningConfig, bool) {
-	res, ok := fpv.value.(*ChatModel_ReasoningConfig)
-	return res, ok
-}
 
 // SetTo stores value for selected field for object ChatModel
 func (fpv *ChatModel_FieldTerminalPathValue) SetTo(target **ChatModel) {
@@ -837,8 +792,6 @@ func (fpv *ChatModel_FieldTerminalPathValue) SetTo(target **ChatModel) {
 		(*target).Cost = fpv.value.(*ChatModel_Cost)
 	case ChatModel_FieldPathSelectorRetired:
 		(*target).Retired = fpv.value.(bool)
-	case ChatModel_FieldPathSelectorReasoning:
-		(*target).Reasoning = fpv.value.(*ChatModel_ReasoningConfig)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel: %d", fpv.selector))
 	}
@@ -903,8 +856,6 @@ func (fpv *ChatModel_FieldTerminalPathValue) CompareWith(source *ChatModel) (int
 		} else {
 			return 1, true
 		}
-	case ChatModel_FieldPathSelectorReasoning:
-		return 0, false
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel: %d", fpv.selector))
 	}
@@ -945,10 +896,6 @@ func (fpvs *ChatModel_FieldSubPathValue) AsCostPathValue() (ChatModelCost_FieldP
 	res, ok := fpvs.subPathValue.(ChatModelCost_FieldPathValue)
 	return res, ok
 }
-func (fpvs *ChatModel_FieldSubPathValue) AsReasoningPathValue() (ChatModelReasoningConfig_FieldPathValue, bool) {
-	res, ok := fpvs.subPathValue.(ChatModelReasoningConfig_FieldPathValue)
-	return res, ok
-}
 
 func (fpvs *ChatModel_FieldSubPathValue) SetTo(target **ChatModel) {
 	if *target == nil {
@@ -979,8 +926,6 @@ func (fpvs *ChatModel_FieldSubPathValue) SetTo(target **ChatModel) {
 		fpvs.subPathValue.(ChatModelGemini_FieldPathValue).SetTo(&(*target).Provider.(*ChatModel_Gemini_).Gemini)
 	case ChatModel_FieldPathSelectorCost:
 		fpvs.subPathValue.(ChatModelCost_FieldPathValue).SetTo(&(*target).Cost)
-	case ChatModel_FieldPathSelectorReasoning:
-		fpvs.subPathValue.(ChatModelReasoningConfig_FieldPathValue).SetTo(&(*target).Reasoning)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel: %d", fpvs.Selector()))
 	}
@@ -1009,8 +954,6 @@ func (fpvs *ChatModel_FieldSubPathValue) CompareWith(source *ChatModel) (int, bo
 		return fpvs.subPathValue.(ChatModelGemini_FieldPathValue).CompareWith(source.GetGemini())
 	case ChatModel_FieldPathSelectorCost:
 		return fpvs.subPathValue.(ChatModelCost_FieldPathValue).CompareWith(source.GetCost())
-	case ChatModel_FieldPathSelectorReasoning:
-		return fpvs.subPathValue.(ChatModelReasoningConfig_FieldPathValue).CompareWith(source.GetReasoning())
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel: %d", fpvs.Selector()))
 	}
@@ -1117,10 +1060,6 @@ func (fpaivs *ChatModel_FieldSubPathArrayItemValue) AsCostPathItemValue() (ChatM
 	res, ok := fpaivs.subPathItemValue.(ChatModelCost_FieldPathArrayItemValue)
 	return res, ok
 }
-func (fpaivs *ChatModel_FieldSubPathArrayItemValue) AsReasoningPathItemValue() (ChatModelReasoningConfig_FieldPathArrayItemValue, bool) {
-	res, ok := fpaivs.subPathItemValue.(ChatModelReasoningConfig_FieldPathArrayItemValue)
-	return res, ok
-}
 
 // Contains returns a boolean indicating if value that is being held is present in given 'ChatModel'
 func (fpaivs *ChatModel_FieldSubPathArrayItemValue) ContainsValue(source *ChatModel) bool {
@@ -1137,8 +1076,6 @@ func (fpaivs *ChatModel_FieldSubPathArrayItemValue) ContainsValue(source *ChatMo
 		return fpaivs.subPathItemValue.(ChatModelGemini_FieldPathArrayItemValue).ContainsValue(source.GetGemini())
 	case ChatModel_FieldPathSelectorCost:
 		return fpaivs.subPathItemValue.(ChatModelCost_FieldPathArrayItemValue).ContainsValue(source.GetCost())
-	case ChatModel_FieldPathSelectorReasoning:
-		return fpaivs.subPathItemValue.(ChatModelReasoningConfig_FieldPathArrayItemValue).ContainsValue(source.GetReasoning())
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel: %d", fpaivs.Selector()))
 	}
@@ -1215,10 +1152,6 @@ func (fpaov *ChatModel_FieldTerminalPathArrayOfValues) GetRawValues() (values []
 		for _, v := range fpaov.values.([]bool) {
 			values = append(values, v)
 		}
-	case ChatModel_FieldPathSelectorReasoning:
-		for _, v := range fpaov.values.([]*ChatModel_ReasoningConfig) {
-			values = append(values, v)
-		}
 	}
 	return
 }
@@ -1258,10 +1191,6 @@ func (fpaov *ChatModel_FieldTerminalPathArrayOfValues) AsRetiredArrayOfValues() 
 	res, ok := fpaov.values.([]bool)
 	return res, ok
 }
-func (fpaov *ChatModel_FieldTerminalPathArrayOfValues) AsReasoningArrayOfValues() ([]*ChatModel_ReasoningConfig, bool) {
-	res, ok := fpaov.values.([]*ChatModel_ReasoningConfig)
-	return res, ok
-}
 
 type ChatModel_FieldSubPathArrayOfValues struct {
 	ChatModel_FieldPath
@@ -1297,10 +1226,6 @@ func (fpsaov *ChatModel_FieldSubPathArrayOfValues) AsCostPathArrayOfValues() (Ch
 	res, ok := fpsaov.subPathArrayOfValues.(ChatModelCost_FieldPathArrayOfValues)
 	return res, ok
 }
-func (fpsaov *ChatModel_FieldSubPathArrayOfValues) AsReasoningPathArrayOfValues() (ChatModelReasoningConfig_FieldPathArrayOfValues, bool) {
-	res, ok := fpsaov.subPathArrayOfValues.(ChatModelReasoningConfig_FieldPathArrayOfValues)
-	return res, ok
-}
 
 // FieldPath provides implementation to handle
 // https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/field_mask.proto
@@ -1325,8 +1250,10 @@ const (
 	ChatModelOpenAICompatible_FieldPathSelectorModel           ChatModelOpenAICompatible_FieldPathSelector = 1
 	ChatModelOpenAICompatible_FieldPathSelectorBaseUrl         ChatModelOpenAICompatible_FieldPathSelector = 2
 	ChatModelOpenAICompatible_FieldPathSelectorOrganization    ChatModelOpenAICompatible_FieldPathSelector = 3
-	ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens ChatModelOpenAICompatible_FieldPathSelector = 4
-	ChatModelOpenAICompatible_FieldPathSelectorDevice          ChatModelOpenAICompatible_FieldPathSelector = 5
+	ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint   ChatModelOpenAICompatible_FieldPathSelector = 4
+	ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion ChatModelOpenAICompatible_FieldPathSelector = 5
+	ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens ChatModelOpenAICompatible_FieldPathSelector = 6
+	ChatModelOpenAICompatible_FieldPathSelectorDevice          ChatModelOpenAICompatible_FieldPathSelector = 7
 )
 
 func (s ChatModelOpenAICompatible_FieldPathSelector) String() string {
@@ -1339,6 +1266,10 @@ func (s ChatModelOpenAICompatible_FieldPathSelector) String() string {
 		return "base_url"
 	case ChatModelOpenAICompatible_FieldPathSelectorOrganization:
 		return "organization"
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint:
+		return "azure_endpoint"
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion:
+		return "azure_api_version"
 	case ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens:
 		return "max_output_tokens"
 	case ChatModelOpenAICompatible_FieldPathSelectorDevice:
@@ -1362,17 +1293,15 @@ func BuildChatModelOpenAICompatible_FieldPath(fp gotenobject.RawFieldPath) (Chat
 			return &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorBaseUrl}, nil
 		case "organization":
 			return &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorOrganization}, nil
+		case "azure_endpoint", "azureEndpoint", "azure-endpoint":
+			return &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint}, nil
+		case "azure_api_version", "azureApiVersion", "azure-api-version":
+			return &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion}, nil
 		case "max_output_tokens", "maxOutputTokens", "max-output-tokens":
 			return &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens}, nil
 		case "device":
 			return &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorDevice}, nil
 		}
-	}
-	switch fp[0] {
-	case "azure_endpoint", "azureEndpoint", "azure-endpoint":
-		return nil, gotenobject.ReservedFieldPathError()
-	case "azure_api_version", "azureApiVersion", "azure-api-version":
-		return nil, gotenobject.ReservedFieldPathError()
 	}
 	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object ChatModel_OpenAICompatible", fp)
 }
@@ -1427,6 +1356,10 @@ func (fp *ChatModelOpenAICompatible_FieldTerminalPath) Get(source *ChatModel_Ope
 			values = append(values, source.BaseUrl)
 		case ChatModelOpenAICompatible_FieldPathSelectorOrganization:
 			values = append(values, source.Organization)
+		case ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint:
+			values = append(values, source.AzureEndpoint)
+		case ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion:
+			values = append(values, source.AzureApiVersion)
 		case ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens:
 			values = append(values, source.MaxOutputTokens)
 		case ChatModelOpenAICompatible_FieldPathSelectorDevice:
@@ -1456,6 +1389,10 @@ func (fp *ChatModelOpenAICompatible_FieldTerminalPath) GetSingle(source *ChatMod
 		return source.GetBaseUrl(), source != nil
 	case ChatModelOpenAICompatible_FieldPathSelectorOrganization:
 		return source.GetOrganization(), source != nil
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint:
+		return source.GetAzureEndpoint(), source != nil
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion:
+		return source.GetAzureApiVersion(), source != nil
 	case ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens:
 		return source.GetMaxOutputTokens(), source != nil
 	case ChatModelOpenAICompatible_FieldPathSelectorDevice:
@@ -1481,6 +1418,10 @@ func (fp *ChatModelOpenAICompatible_FieldTerminalPath) GetDefault() interface{} 
 		return ""
 	case ChatModelOpenAICompatible_FieldPathSelectorOrganization:
 		return ""
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint:
+		return ""
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion:
+		return ""
 	case ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens:
 		return int32(0)
 	case ChatModelOpenAICompatible_FieldPathSelectorDevice:
@@ -1501,6 +1442,10 @@ func (fp *ChatModelOpenAICompatible_FieldTerminalPath) ClearValue(item *ChatMode
 			item.BaseUrl = ""
 		case ChatModelOpenAICompatible_FieldPathSelectorOrganization:
 			item.Organization = ""
+		case ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint:
+			item.AzureEndpoint = ""
+		case ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion:
+			item.AzureApiVersion = ""
 		case ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens:
 			item.MaxOutputTokens = int32(0)
 		case ChatModelOpenAICompatible_FieldPathSelectorDevice:
@@ -1521,6 +1466,8 @@ func (fp *ChatModelOpenAICompatible_FieldTerminalPath) IsLeaf() bool {
 		fp.selector == ChatModelOpenAICompatible_FieldPathSelectorModel ||
 		fp.selector == ChatModelOpenAICompatible_FieldPathSelectorBaseUrl ||
 		fp.selector == ChatModelOpenAICompatible_FieldPathSelectorOrganization ||
+		fp.selector == ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint ||
+		fp.selector == ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion ||
 		fp.selector == ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens ||
 		fp.selector == ChatModelOpenAICompatible_FieldPathSelectorDevice
 }
@@ -1538,6 +1485,10 @@ func (fp *ChatModelOpenAICompatible_FieldTerminalPath) WithIValue(value interfac
 	case ChatModelOpenAICompatible_FieldPathSelectorBaseUrl:
 		return &ChatModelOpenAICompatible_FieldTerminalPathValue{ChatModelOpenAICompatible_FieldTerminalPath: *fp, value: value.(string)}
 	case ChatModelOpenAICompatible_FieldPathSelectorOrganization:
+		return &ChatModelOpenAICompatible_FieldTerminalPathValue{ChatModelOpenAICompatible_FieldTerminalPath: *fp, value: value.(string)}
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint:
+		return &ChatModelOpenAICompatible_FieldTerminalPathValue{ChatModelOpenAICompatible_FieldTerminalPath: *fp, value: value.(string)}
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion:
 		return &ChatModelOpenAICompatible_FieldTerminalPathValue{ChatModelOpenAICompatible_FieldTerminalPath: *fp, value: value.(string)}
 	case ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens:
 		return &ChatModelOpenAICompatible_FieldTerminalPathValue{ChatModelOpenAICompatible_FieldTerminalPath: *fp, value: value.(int32)}
@@ -1562,6 +1513,10 @@ func (fp *ChatModelOpenAICompatible_FieldTerminalPath) WithIArrayOfValues(values
 	case ChatModelOpenAICompatible_FieldPathSelectorBaseUrl:
 		return &ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues{ChatModelOpenAICompatible_FieldTerminalPath: *fp, values: values.([]string)}
 	case ChatModelOpenAICompatible_FieldPathSelectorOrganization:
+		return &ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues{ChatModelOpenAICompatible_FieldTerminalPath: *fp, values: values.([]string)}
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint:
+		return &ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues{ChatModelOpenAICompatible_FieldTerminalPath: *fp, values: values.([]string)}
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion:
 		return &ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues{ChatModelOpenAICompatible_FieldTerminalPath: *fp, values: values.([]string)}
 	case ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens:
 		return &ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues{ChatModelOpenAICompatible_FieldTerminalPath: *fp, values: values.([]int32)}
@@ -1643,6 +1598,14 @@ func (fpv *ChatModelOpenAICompatible_FieldTerminalPathValue) AsOrganizationValue
 	res, ok := fpv.value.(string)
 	return res, ok
 }
+func (fpv *ChatModelOpenAICompatible_FieldTerminalPathValue) AsAzureEndpointValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
+func (fpv *ChatModelOpenAICompatible_FieldTerminalPathValue) AsAzureApiVersionValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
 func (fpv *ChatModelOpenAICompatible_FieldTerminalPathValue) AsMaxOutputTokensValue() (int32, bool) {
 	res, ok := fpv.value.(int32)
 	return res, ok
@@ -1666,6 +1629,10 @@ func (fpv *ChatModelOpenAICompatible_FieldTerminalPathValue) SetTo(target **Chat
 		(*target).BaseUrl = fpv.value.(string)
 	case ChatModelOpenAICompatible_FieldPathSelectorOrganization:
 		(*target).Organization = fpv.value.(string)
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint:
+		(*target).AzureEndpoint = fpv.value.(string)
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion:
+		(*target).AzureApiVersion = fpv.value.(string)
 	case ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens:
 		(*target).MaxOutputTokens = fpv.value.(int32)
 	case ChatModelOpenAICompatible_FieldPathSelectorDevice:
@@ -1725,6 +1692,26 @@ func (fpv *ChatModelOpenAICompatible_FieldTerminalPathValue) CompareWith(source 
 	case ChatModelOpenAICompatible_FieldPathSelectorOrganization:
 		leftValue := fpv.value.(string)
 		rightValue := source.GetOrganization()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetAzureEndpoint()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetAzureApiVersion()
 		if (leftValue) == (rightValue) {
 			return 0, true
 		} else if (leftValue) < (rightValue) {
@@ -1885,6 +1872,14 @@ func (fpaov *ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues) GetRawVal
 		for _, v := range fpaov.values.([]string) {
 			values = append(values, v)
 		}
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
+	case ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
 	case ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens:
 		for _, v := range fpaov.values.([]int32) {
 			values = append(values, v)
@@ -1909,6 +1904,14 @@ func (fpaov *ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues) AsBaseUrl
 	return res, ok
 }
 func (fpaov *ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues) AsOrganizationArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+func (fpaov *ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues) AsAzureEndpointArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+func (fpaov *ChatModelOpenAICompatible_FieldTerminalPathArrayOfValues) AsAzureApiVersionArrayOfValues() ([]string, bool) {
 	res, ok := fpaov.values.([]string)
 	return res, ok
 }
@@ -4033,511 +4036,5 @@ func (fpaov *ChatModelCost_FieldTerminalPathArrayOfValues) AsCacheWriteOneHourPe
 }
 func (fpaov *ChatModelCost_FieldTerminalPathArrayOfValues) AsOutputPerMillionArrayOfValues() ([]*money.Money, bool) {
 	res, ok := fpaov.values.([]*money.Money)
-	return res, ok
-}
-
-// FieldPath provides implementation to handle
-// https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/field_mask.proto
-type ChatModelReasoningConfig_FieldPath interface {
-	gotenobject.FieldPath
-	Selector() ChatModelReasoningConfig_FieldPathSelector
-	Get(source *ChatModel_ReasoningConfig) []interface{}
-	GetSingle(source *ChatModel_ReasoningConfig) (interface{}, bool)
-	ClearValue(item *ChatModel_ReasoningConfig)
-
-	// Those methods build corresponding ChatModelReasoningConfig_FieldPathValue
-	// (or array of values) and holds passed value. Panics if injected type is incorrect.
-	WithIValue(value interface{}) ChatModelReasoningConfig_FieldPathValue
-	WithIArrayOfValues(values interface{}) ChatModelReasoningConfig_FieldPathArrayOfValues
-	WithIArrayItemValue(value interface{}) ChatModelReasoningConfig_FieldPathArrayItemValue
-}
-
-type ChatModelReasoningConfig_FieldPathSelector int32
-
-const (
-	ChatModelReasoningConfig_FieldPathSelectorDisabled           ChatModelReasoningConfig_FieldPathSelector = 0
-	ChatModelReasoningConfig_FieldPathSelectorDefaultLevel       ChatModelReasoningConfig_FieldPathSelector = 1
-	ChatModelReasoningConfig_FieldPathSelectorSupportedLevels    ChatModelReasoningConfig_FieldPathSelector = 2
-	ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch ChatModelReasoningConfig_FieldPathSelector = 3
-)
-
-func (s ChatModelReasoningConfig_FieldPathSelector) String() string {
-	switch s {
-	case ChatModelReasoningConfig_FieldPathSelectorDisabled:
-		return "disabled"
-	case ChatModelReasoningConfig_FieldPathSelectorDefaultLevel:
-		return "default_level"
-	case ChatModelReasoningConfig_FieldPathSelectorSupportedLevels:
-		return "supported_levels"
-	case ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch:
-		return "require_prefix_match"
-	default:
-		panic(fmt.Sprintf("Invalid selector for ChatModel_ReasoningConfig: %d", s))
-	}
-}
-
-func BuildChatModelReasoningConfig_FieldPath(fp gotenobject.RawFieldPath) (ChatModelReasoningConfig_FieldPath, error) {
-	if len(fp) == 0 {
-		return nil, status.Error(codes.InvalidArgument, "empty field path for object ChatModel_ReasoningConfig")
-	}
-	if len(fp) == 1 {
-		switch fp[0] {
-		case "disabled":
-			return &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorDisabled}, nil
-		case "default_level", "defaultLevel", "default-level":
-			return &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorDefaultLevel}, nil
-		case "supported_levels", "supportedLevels", "supported-levels":
-			return &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorSupportedLevels}, nil
-		case "require_prefix_match", "requirePrefixMatch", "require-prefix-match":
-			return &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch}, nil
-		}
-	}
-	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object ChatModel_ReasoningConfig", fp)
-}
-
-func ParseChatModelReasoningConfig_FieldPath(rawField string) (ChatModelReasoningConfig_FieldPath, error) {
-	fp, err := gotenobject.ParseRawFieldPath(rawField)
-	if err != nil {
-		return nil, err
-	}
-	return BuildChatModelReasoningConfig_FieldPath(fp)
-}
-
-func MustParseChatModelReasoningConfig_FieldPath(rawField string) ChatModelReasoningConfig_FieldPath {
-	fp, err := ParseChatModelReasoningConfig_FieldPath(rawField)
-	if err != nil {
-		panic(err)
-	}
-	return fp
-}
-
-type ChatModelReasoningConfig_FieldTerminalPath struct {
-	selector ChatModelReasoningConfig_FieldPathSelector
-}
-
-var _ ChatModelReasoningConfig_FieldPath = (*ChatModelReasoningConfig_FieldTerminalPath)(nil)
-
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) Selector() ChatModelReasoningConfig_FieldPathSelector {
-	return fp.selector
-}
-
-// String returns path representation in proto convention
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) String() string {
-	return fp.selector.String()
-}
-
-// JSONString returns path representation is JSON convention
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) JSONString() string {
-	return strcase.ToLowerCamel(fp.String())
-}
-
-// Get returns all values pointed by specific field from source ChatModel_ReasoningConfig
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) Get(source *ChatModel_ReasoningConfig) (values []interface{}) {
-	if source != nil {
-		switch fp.selector {
-		case ChatModelReasoningConfig_FieldPathSelectorDisabled:
-			values = append(values, source.Disabled)
-		case ChatModelReasoningConfig_FieldPathSelectorDefaultLevel:
-			values = append(values, source.DefaultLevel)
-		case ChatModelReasoningConfig_FieldPathSelectorSupportedLevels:
-			for _, value := range source.GetSupportedLevels() {
-				values = append(values, value)
-			}
-		case ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch:
-			values = append(values, source.RequirePrefixMatch)
-		default:
-			panic(fmt.Sprintf("Invalid selector for ChatModel_ReasoningConfig: %d", fp.selector))
-		}
-	}
-	return
-}
-
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) GetRaw(source proto.Message) []interface{} {
-	return fp.Get(source.(*ChatModel_ReasoningConfig))
-}
-
-// GetSingle returns value pointed by specific field of from source ChatModel_ReasoningConfig
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) GetSingle(source *ChatModel_ReasoningConfig) (interface{}, bool) {
-	switch fp.selector {
-	case ChatModelReasoningConfig_FieldPathSelectorDisabled:
-		return source.GetDisabled(), source != nil
-	case ChatModelReasoningConfig_FieldPathSelectorDefaultLevel:
-		return source.GetDefaultLevel(), source != nil
-	case ChatModelReasoningConfig_FieldPathSelectorSupportedLevels:
-		res := source.GetSupportedLevels()
-		return res, res != nil
-	case ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch:
-		return source.GetRequirePrefixMatch(), source != nil
-	default:
-		panic(fmt.Sprintf("Invalid selector for ChatModel_ReasoningConfig: %d", fp.selector))
-	}
-}
-
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fp.GetSingle(source.(*ChatModel_ReasoningConfig))
-}
-
-// GetDefault returns a default value of the field type
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) GetDefault() interface{} {
-	switch fp.selector {
-	case ChatModelReasoningConfig_FieldPathSelectorDisabled:
-		return false
-	case ChatModelReasoningConfig_FieldPathSelectorDefaultLevel:
-		return common_client.ReasoningLevel_REASONING_LEVEL_DEFAULT
-	case ChatModelReasoningConfig_FieldPathSelectorSupportedLevels:
-		return ([]common_client.ReasoningLevel)(nil)
-	case ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch:
-		return false
-	default:
-		panic(fmt.Sprintf("Invalid selector for ChatModel_ReasoningConfig: %d", fp.selector))
-	}
-}
-
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) ClearValue(item *ChatModel_ReasoningConfig) {
-	if item != nil {
-		switch fp.selector {
-		case ChatModelReasoningConfig_FieldPathSelectorDisabled:
-			item.Disabled = false
-		case ChatModelReasoningConfig_FieldPathSelectorDefaultLevel:
-			item.DefaultLevel = common_client.ReasoningLevel_REASONING_LEVEL_DEFAULT
-		case ChatModelReasoningConfig_FieldPathSelectorSupportedLevels:
-			item.SupportedLevels = nil
-		case ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch:
-			item.RequirePrefixMatch = false
-		default:
-			panic(fmt.Sprintf("Invalid selector for ChatModel_ReasoningConfig: %d", fp.selector))
-		}
-	}
-}
-
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) ClearValueRaw(item proto.Message) {
-	fp.ClearValue(item.(*ChatModel_ReasoningConfig))
-}
-
-// IsLeaf - whether field path is holds simple value
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) IsLeaf() bool {
-	return fp.selector == ChatModelReasoningConfig_FieldPathSelectorDisabled ||
-		fp.selector == ChatModelReasoningConfig_FieldPathSelectorDefaultLevel ||
-		fp.selector == ChatModelReasoningConfig_FieldPathSelectorSupportedLevels ||
-		fp.selector == ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch
-}
-
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
-	return []gotenobject.FieldPath{fp}
-}
-
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) WithIValue(value interface{}) ChatModelReasoningConfig_FieldPathValue {
-	switch fp.selector {
-	case ChatModelReasoningConfig_FieldPathSelectorDisabled:
-		return &ChatModelReasoningConfig_FieldTerminalPathValue{ChatModelReasoningConfig_FieldTerminalPath: *fp, value: value.(bool)}
-	case ChatModelReasoningConfig_FieldPathSelectorDefaultLevel:
-		return &ChatModelReasoningConfig_FieldTerminalPathValue{ChatModelReasoningConfig_FieldTerminalPath: *fp, value: value.(common_client.ReasoningLevel)}
-	case ChatModelReasoningConfig_FieldPathSelectorSupportedLevels:
-		return &ChatModelReasoningConfig_FieldTerminalPathValue{ChatModelReasoningConfig_FieldTerminalPath: *fp, value: value.([]common_client.ReasoningLevel)}
-	case ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch:
-		return &ChatModelReasoningConfig_FieldTerminalPathValue{ChatModelReasoningConfig_FieldTerminalPath: *fp, value: value.(bool)}
-	default:
-		panic(fmt.Sprintf("Invalid selector for ChatModel_ReasoningConfig: %d", fp.selector))
-	}
-}
-
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
-	return fp.WithIValue(value)
-}
-
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) WithIArrayOfValues(values interface{}) ChatModelReasoningConfig_FieldPathArrayOfValues {
-	fpaov := &ChatModelReasoningConfig_FieldTerminalPathArrayOfValues{ChatModelReasoningConfig_FieldTerminalPath: *fp}
-	switch fp.selector {
-	case ChatModelReasoningConfig_FieldPathSelectorDisabled:
-		return &ChatModelReasoningConfig_FieldTerminalPathArrayOfValues{ChatModelReasoningConfig_FieldTerminalPath: *fp, values: values.([]bool)}
-	case ChatModelReasoningConfig_FieldPathSelectorDefaultLevel:
-		return &ChatModelReasoningConfig_FieldTerminalPathArrayOfValues{ChatModelReasoningConfig_FieldTerminalPath: *fp, values: values.([]common_client.ReasoningLevel)}
-	case ChatModelReasoningConfig_FieldPathSelectorSupportedLevels:
-		return &ChatModelReasoningConfig_FieldTerminalPathArrayOfValues{ChatModelReasoningConfig_FieldTerminalPath: *fp, values: values.([][]common_client.ReasoningLevel)}
-	case ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch:
-		return &ChatModelReasoningConfig_FieldTerminalPathArrayOfValues{ChatModelReasoningConfig_FieldTerminalPath: *fp, values: values.([]bool)}
-	default:
-		panic(fmt.Sprintf("Invalid selector for ChatModel_ReasoningConfig: %d", fp.selector))
-	}
-	return fpaov
-}
-
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
-	return fp.WithIArrayOfValues(values)
-}
-
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) WithIArrayItemValue(value interface{}) ChatModelReasoningConfig_FieldPathArrayItemValue {
-	switch fp.selector {
-	case ChatModelReasoningConfig_FieldPathSelectorSupportedLevels:
-		return &ChatModelReasoningConfig_FieldTerminalPathArrayItemValue{ChatModelReasoningConfig_FieldTerminalPath: *fp, value: value.(common_client.ReasoningLevel)}
-	default:
-		panic(fmt.Sprintf("Invalid selector for ChatModel_ReasoningConfig: %d", fp.selector))
-	}
-}
-
-func (fp *ChatModelReasoningConfig_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
-	return fp.WithIArrayItemValue(value)
-}
-
-// ChatModelReasoningConfig_FieldPathValue allows storing values for ReasoningConfig fields according to their type
-type ChatModelReasoningConfig_FieldPathValue interface {
-	ChatModelReasoningConfig_FieldPath
-	gotenobject.FieldPathValue
-	SetTo(target **ChatModel_ReasoningConfig)
-	CompareWith(*ChatModel_ReasoningConfig) (cmp int, comparable bool)
-}
-
-func ParseChatModelReasoningConfig_FieldPathValue(pathStr, valueStr string) (ChatModelReasoningConfig_FieldPathValue, error) {
-	fp, err := ParseChatModelReasoningConfig_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpv, err := gotenobject.ParseFieldPathValue(fp, valueStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing ReasoningConfig field path value from %s: %v", valueStr, err)
-	}
-	return fpv.(ChatModelReasoningConfig_FieldPathValue), nil
-}
-
-func MustParseChatModelReasoningConfig_FieldPathValue(pathStr, valueStr string) ChatModelReasoningConfig_FieldPathValue {
-	fpv, err := ParseChatModelReasoningConfig_FieldPathValue(pathStr, valueStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpv
-}
-
-type ChatModelReasoningConfig_FieldTerminalPathValue struct {
-	ChatModelReasoningConfig_FieldTerminalPath
-	value interface{}
-}
-
-var _ ChatModelReasoningConfig_FieldPathValue = (*ChatModelReasoningConfig_FieldTerminalPathValue)(nil)
-
-// GetRawValue returns raw value stored under selected path for 'ReasoningConfig' as interface{}
-func (fpv *ChatModelReasoningConfig_FieldTerminalPathValue) GetRawValue() interface{} {
-	return fpv.value
-}
-func (fpv *ChatModelReasoningConfig_FieldTerminalPathValue) AsDisabledValue() (bool, bool) {
-	res, ok := fpv.value.(bool)
-	return res, ok
-}
-func (fpv *ChatModelReasoningConfig_FieldTerminalPathValue) AsDefaultLevelValue() (common_client.ReasoningLevel, bool) {
-	res, ok := fpv.value.(common_client.ReasoningLevel)
-	return res, ok
-}
-func (fpv *ChatModelReasoningConfig_FieldTerminalPathValue) AsSupportedLevelsValue() ([]common_client.ReasoningLevel, bool) {
-	res, ok := fpv.value.([]common_client.ReasoningLevel)
-	return res, ok
-}
-func (fpv *ChatModelReasoningConfig_FieldTerminalPathValue) AsRequirePrefixMatchValue() (bool, bool) {
-	res, ok := fpv.value.(bool)
-	return res, ok
-}
-
-// SetTo stores value for selected field for object ReasoningConfig
-func (fpv *ChatModelReasoningConfig_FieldTerminalPathValue) SetTo(target **ChatModel_ReasoningConfig) {
-	if *target == nil {
-		*target = new(ChatModel_ReasoningConfig)
-	}
-	switch fpv.selector {
-	case ChatModelReasoningConfig_FieldPathSelectorDisabled:
-		(*target).Disabled = fpv.value.(bool)
-	case ChatModelReasoningConfig_FieldPathSelectorDefaultLevel:
-		(*target).DefaultLevel = fpv.value.(common_client.ReasoningLevel)
-	case ChatModelReasoningConfig_FieldPathSelectorSupportedLevels:
-		(*target).SupportedLevels = fpv.value.([]common_client.ReasoningLevel)
-	case ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch:
-		(*target).RequirePrefixMatch = fpv.value.(bool)
-	default:
-		panic(fmt.Sprintf("Invalid selector for ChatModel_ReasoningConfig: %d", fpv.selector))
-	}
-}
-
-func (fpv *ChatModelReasoningConfig_FieldTerminalPathValue) SetToRaw(target proto.Message) {
-	typedObject := target.(*ChatModel_ReasoningConfig)
-	fpv.SetTo(&typedObject)
-}
-
-// CompareWith compares value in the 'ChatModelReasoningConfig_FieldTerminalPathValue' with the value under path in 'ChatModel_ReasoningConfig'.
-func (fpv *ChatModelReasoningConfig_FieldTerminalPathValue) CompareWith(source *ChatModel_ReasoningConfig) (int, bool) {
-	switch fpv.selector {
-	case ChatModelReasoningConfig_FieldPathSelectorDisabled:
-		leftValue := fpv.value.(bool)
-		rightValue := source.GetDisabled()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if !(leftValue) && (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case ChatModelReasoningConfig_FieldPathSelectorDefaultLevel:
-		leftValue := fpv.value.(common_client.ReasoningLevel)
-		rightValue := source.GetDefaultLevel()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case ChatModelReasoningConfig_FieldPathSelectorSupportedLevels:
-		return 0, false
-	case ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch:
-		leftValue := fpv.value.(bool)
-		rightValue := source.GetRequirePrefixMatch()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if !(leftValue) && (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	default:
-		panic(fmt.Sprintf("Invalid selector for ChatModel_ReasoningConfig: %d", fpv.selector))
-	}
-}
-
-func (fpv *ChatModelReasoningConfig_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
-	return fpv.CompareWith(source.(*ChatModel_ReasoningConfig))
-}
-
-// ChatModelReasoningConfig_FieldPathArrayItemValue allows storing single item in Path-specific values for ReasoningConfig according to their type
-// Present only for array (repeated) types.
-type ChatModelReasoningConfig_FieldPathArrayItemValue interface {
-	gotenobject.FieldPathArrayItemValue
-	ChatModelReasoningConfig_FieldPath
-	ContainsValue(*ChatModel_ReasoningConfig) bool
-}
-
-// ParseChatModelReasoningConfig_FieldPathArrayItemValue parses string and JSON-encoded value to its Value
-func ParseChatModelReasoningConfig_FieldPathArrayItemValue(pathStr, valueStr string) (ChatModelReasoningConfig_FieldPathArrayItemValue, error) {
-	fp, err := ParseChatModelReasoningConfig_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpaiv, err := gotenobject.ParseFieldPathArrayItemValue(fp, valueStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing ReasoningConfig field path array item value from %s: %v", valueStr, err)
-	}
-	return fpaiv.(ChatModelReasoningConfig_FieldPathArrayItemValue), nil
-}
-
-func MustParseChatModelReasoningConfig_FieldPathArrayItemValue(pathStr, valueStr string) ChatModelReasoningConfig_FieldPathArrayItemValue {
-	fpaiv, err := ParseChatModelReasoningConfig_FieldPathArrayItemValue(pathStr, valueStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpaiv
-}
-
-type ChatModelReasoningConfig_FieldTerminalPathArrayItemValue struct {
-	ChatModelReasoningConfig_FieldTerminalPath
-	value interface{}
-}
-
-var _ ChatModelReasoningConfig_FieldPathArrayItemValue = (*ChatModelReasoningConfig_FieldTerminalPathArrayItemValue)(nil)
-
-// GetRawValue returns stored element value for array in object ChatModel_ReasoningConfig as interface{}
-func (fpaiv *ChatModelReasoningConfig_FieldTerminalPathArrayItemValue) GetRawItemValue() interface{} {
-	return fpaiv.value
-}
-func (fpaiv *ChatModelReasoningConfig_FieldTerminalPathArrayItemValue) AsSupportedLevelsItemValue() (common_client.ReasoningLevel, bool) {
-	res, ok := fpaiv.value.(common_client.ReasoningLevel)
-	return res, ok
-}
-
-func (fpaiv *ChatModelReasoningConfig_FieldTerminalPathArrayItemValue) GetSingle(source *ChatModel_ReasoningConfig) (interface{}, bool) {
-	return nil, false
-}
-
-func (fpaiv *ChatModelReasoningConfig_FieldTerminalPathArrayItemValue) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fpaiv.GetSingle(source.(*ChatModel_ReasoningConfig))
-}
-
-// Contains returns a boolean indicating if value that is being held is present in given 'ReasoningConfig'
-func (fpaiv *ChatModelReasoningConfig_FieldTerminalPathArrayItemValue) ContainsValue(source *ChatModel_ReasoningConfig) bool {
-	slice := fpaiv.ChatModelReasoningConfig_FieldTerminalPath.Get(source)
-	for _, v := range slice {
-		if asProtoMsg, ok := fpaiv.value.(proto.Message); ok {
-			if proto.Equal(asProtoMsg, v.(proto.Message)) {
-				return true
-			}
-		} else if reflect.DeepEqual(v, fpaiv.value) {
-			return true
-		}
-	}
-	return false
-}
-
-// ChatModelReasoningConfig_FieldPathArrayOfValues allows storing slice of values for ReasoningConfig fields according to their type
-type ChatModelReasoningConfig_FieldPathArrayOfValues interface {
-	gotenobject.FieldPathArrayOfValues
-	ChatModelReasoningConfig_FieldPath
-}
-
-func ParseChatModelReasoningConfig_FieldPathArrayOfValues(pathStr, valuesStr string) (ChatModelReasoningConfig_FieldPathArrayOfValues, error) {
-	fp, err := ParseChatModelReasoningConfig_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpaov, err := gotenobject.ParseFieldPathArrayOfValues(fp, valuesStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing ReasoningConfig field path array of values from %s: %v", valuesStr, err)
-	}
-	return fpaov.(ChatModelReasoningConfig_FieldPathArrayOfValues), nil
-}
-
-func MustParseChatModelReasoningConfig_FieldPathArrayOfValues(pathStr, valuesStr string) ChatModelReasoningConfig_FieldPathArrayOfValues {
-	fpaov, err := ParseChatModelReasoningConfig_FieldPathArrayOfValues(pathStr, valuesStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpaov
-}
-
-type ChatModelReasoningConfig_FieldTerminalPathArrayOfValues struct {
-	ChatModelReasoningConfig_FieldTerminalPath
-	values interface{}
-}
-
-var _ ChatModelReasoningConfig_FieldPathArrayOfValues = (*ChatModelReasoningConfig_FieldTerminalPathArrayOfValues)(nil)
-
-func (fpaov *ChatModelReasoningConfig_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
-	switch fpaov.selector {
-	case ChatModelReasoningConfig_FieldPathSelectorDisabled:
-		for _, v := range fpaov.values.([]bool) {
-			values = append(values, v)
-		}
-	case ChatModelReasoningConfig_FieldPathSelectorDefaultLevel:
-		for _, v := range fpaov.values.([]common_client.ReasoningLevel) {
-			values = append(values, v)
-		}
-	case ChatModelReasoningConfig_FieldPathSelectorSupportedLevels:
-		for _, v := range fpaov.values.([][]common_client.ReasoningLevel) {
-			values = append(values, v)
-		}
-	case ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch:
-		for _, v := range fpaov.values.([]bool) {
-			values = append(values, v)
-		}
-	}
-	return
-}
-func (fpaov *ChatModelReasoningConfig_FieldTerminalPathArrayOfValues) AsDisabledArrayOfValues() ([]bool, bool) {
-	res, ok := fpaov.values.([]bool)
-	return res, ok
-}
-func (fpaov *ChatModelReasoningConfig_FieldTerminalPathArrayOfValues) AsDefaultLevelArrayOfValues() ([]common_client.ReasoningLevel, bool) {
-	res, ok := fpaov.values.([]common_client.ReasoningLevel)
-	return res, ok
-}
-func (fpaov *ChatModelReasoningConfig_FieldTerminalPathArrayOfValues) AsSupportedLevelsArrayOfValues() ([][]common_client.ReasoningLevel, bool) {
-	res, ok := fpaov.values.([][]common_client.ReasoningLevel)
-	return res, ok
-}
-func (fpaov *ChatModelReasoningConfig_FieldTerminalPathArrayOfValues) AsRequirePrefixMatchArrayOfValues() ([]bool, bool) {
-	res, ok := fpaov.values.([]bool)
 	return res, ok
 }

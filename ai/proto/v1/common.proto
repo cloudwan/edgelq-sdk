@@ -34,56 +34,10 @@ message ContentPart {
     ToolResponse tool_result = 6;
 
     ThinkingContent thinking = 7;
-
-    RedactedThinkingContent redacted_thinking = 8;
-
-    RefusalContent refusal = 9;
-  }
-
-  // Opaque provider replay metadata (set on assistant parts only; ignored by
-  // UIs).
-  PartReplay replay = 10;
-}
-
-message PartReplay {
-  oneof provider {
-    AnthropicPartReplay anthropic = 1;
-
-    OpenAIPartReplay openai = 2;
-
-    GeminiPartReplay gemini = 3;
   }
 }
 
-message AnthropicPartReplay {
-  string signature = 1; // ThinkingBlock.signature
-
-  string redacted_data = 2; // RedactedThinkingBlock.data
-}
-
-message OpenAIPartReplay {
-  string item_id = 1; // "rs_..." | "msg_..." | "fc_..."
-
-  string encrypted_content = 2; // ResponseReasoningItem.encrypted_content
-
-  string phase =
-      3; // ResponseOutputMessage.phase ("commentary" | "final_answer")
-
-  int32 output_index =
-      4; // Fallback item grouping ordinal if item_id is omitted
-}
-
-message GeminiPartReplay {
-  string signature = 1; // ThoughtStep.Signature
-
-  int32 step_index = 2; // 1-based ordinal grouping parts of one ModelOutputStep
-}
-
-message TextContent {
-  string text = 1;
-
-  repeated Citation citations = 2;
-}
+message TextContent { string text = 1; }
 
 message ImageContent {
   oneof source {
@@ -117,28 +71,13 @@ message FileContent {
   }
 }
 
-message ThinkingSummary {
-  oneof content {
-    string text = 1;
-
-    ImageContent image = 2;
-  }
-}
-
-// Thinking/reasoning content
+// Thinking/reasoning content with optional signature
 message ThinkingContent {
-  string text = 1; // Legacy read-only fallback for pre-redesign DB docs
+  string text = 1; // Thinking/reasoning text
 
-  string signature = 2; // Legacy; never replayed by new code
-
-  repeated ThinkingSummary summaries = 3;
+  string signature =
+      2; // Opaque signature for verification (Anthropic only, empty for others)
 }
-
-// Opaque payload lives in ContentPart.replay.anthropic.redacted_data
-message RedactedThinkingContent {}
-
-// Provider refusal text (e.g. OpenAI ResponseOutputRefusal)
-message RefusalContent { string text = 1; }
 
 // Token usage information
 message TokenUsage {
@@ -279,11 +218,10 @@ message InternalToolSource {
 
 // Citation - reference to source material (provider-agnostic)
 message Citation {
-  // Half-open [start_index, end_index) UTF-8 byte offsets within the owning
-  // TextContent.text (0, 0 = whole part).
-  int64 start_index = 1;
+  // Text reference in AI response (which part is cited)
+  int64 start_index = 1; // Character position in AI message
 
-  int64 end_index = 2;
+  int64 end_index = 2; // Character position in AI message
 
   string text = 3; // Text in AI response being cited
 
@@ -328,34 +266,6 @@ message URLReference {
   string url = 1;
 
   string filepath = 2; // Optional: for file-based URLs
-}
-
-// Response format configuration
-message ResponseFormat {
-  Mode mode = 1;
-
-  // JSON schema for JSON_SCHEMA mode
-  string json_schema = 2;
-
-  enum Mode {
-    MODE_UNSPECIFIED = 0;
-
-    TEXT = 1;
-
-    JSON_SCHEMA = 3;
-
-    reserved 2;
-
-    reserved "JSON_OBJECT";
-  }
-}
-
-// Structured provider metadata for non-normal stops (REFUSAL / CONTENT_FILTER
-// only; never replayed to LLMs).
-message StopDetails {
-  string category = 1;
-
-  string explanation = 2;
 }
 
 // Per-connector auth failure for the current user in a single API call.
@@ -440,37 +350,15 @@ enum LLMError {
   LLM_TOOL_ERROR = 4; // Tool execution failed
 }
 
-// Reasoning/thinking level for AI models.
-// Compared strictly by explicit intensity rank
-// (NONE < MINIMAL < LOW < MEDIUM < HIGH < XHIGH < MAX), never enum number.
+// Reasoning/thinking level for AI models
 enum ReasoningLevel {
   REASONING_LEVEL_DEFAULT = 0; // Use model's default
 
-  REASONING_LEVEL_LOW = 1; // Fast/light reasoning
+  REASONING_LEVEL_LOW = 1; // Fast/minimal reasoning
 
   REASONING_LEVEL_MEDIUM = 2; // Balanced reasoning
 
   REASONING_LEVEL_HIGH = 3; // Deeper reasoning
-
-  REASONING_LEVEL_NONE = 4; // Reasoning disabled / off
-
-  REASONING_LEVEL_MINIMAL = 5; // Minimal reasoning
-
-  REASONING_LEVEL_XHIGH = 6; // Extra-high reasoning
-
-  REASONING_LEVEL_MAX = 7; // Maximum reasoning
-}
-
-// Controls readable reasoning summary emission while keeping opaque replay
-// state intact.
-enum ReasoningVisibility {
-  REASONING_VISIBILITY_DEFAULT = 0; // Server default -> SUMMARIZED
-
-  REASONING_VISIBILITY_SUMMARIZED =
-      1; // Anthropic "summarized", OpenAI/Gemini "auto"
-
-  REASONING_VISIBILITY_OMITTED =
-      2; // Anthropic "omitted", OpenAI unset, Gemini "none"
 }
 
 // Stop reason for response generation
@@ -486,10 +374,6 @@ enum StopReason {
   STOP_REASON_ERROR = 4; // Error occurred
 
   STOP_REASON_CONTENT_FILTER = 5; // Content filtered
-
-  STOP_REASON_REFUSAL = 6; // Classifier refusal / refusal-only turn
-
-  STOP_REASON_CONTEXT_WINDOW_EXCEEDED = 7; // Context window exceeded mid-stream
 }
 
 // ConnectorAuthErrorCode describes why connector OAuth auth failed

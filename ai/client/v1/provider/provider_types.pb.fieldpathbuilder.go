@@ -76,12 +76,6 @@ func (ProviderChatRequestFieldPathBuilder) GeminiConfig() ProviderChatRequestPat
 func (ProviderChatRequestFieldPathBuilder) ReasoningLevel() ProviderChatRequestPathSelectorReasoningLevel {
 	return ProviderChatRequestPathSelectorReasoningLevel{}
 }
-func (ProviderChatRequestFieldPathBuilder) SystemPrompt() ProviderChatRequestPathSelectorSystemPrompt {
-	return ProviderChatRequestPathSelectorSystemPrompt{}
-}
-func (ProviderChatRequestFieldPathBuilder) ReasoningVisibility() ProviderChatRequestPathSelectorReasoningVisibility {
-	return ProviderChatRequestPathSelectorReasoningVisibility{}
-}
 
 type ProviderChatRequestPathSelectorModel struct{}
 
@@ -167,8 +161,44 @@ func (ProviderChatRequestPathSelectorParameters) MaxTokens() ProviderChatRequest
 	return ProviderChatRequestPathSelectorParametersMaxTokens{}
 }
 
+func (ProviderChatRequestPathSelectorParameters) Temperature() ProviderChatRequestPathSelectorParametersTemperature {
+	return ProviderChatRequestPathSelectorParametersTemperature{}
+}
+
+func (ProviderChatRequestPathSelectorParameters) TopP() ProviderChatRequestPathSelectorParametersTopP {
+	return ProviderChatRequestPathSelectorParametersTopP{}
+}
+
+func (ProviderChatRequestPathSelectorParameters) TopK() ProviderChatRequestPathSelectorParametersTopK {
+	return ProviderChatRequestPathSelectorParametersTopK{}
+}
+
+func (ProviderChatRequestPathSelectorParameters) PresencePenalty() ProviderChatRequestPathSelectorParametersPresencePenalty {
+	return ProviderChatRequestPathSelectorParametersPresencePenalty{}
+}
+
+func (ProviderChatRequestPathSelectorParameters) FrequencyPenalty() ProviderChatRequestPathSelectorParametersFrequencyPenalty {
+	return ProviderChatRequestPathSelectorParametersFrequencyPenalty{}
+}
+
+func (ProviderChatRequestPathSelectorParameters) Seed() ProviderChatRequestPathSelectorParametersSeed {
+	return ProviderChatRequestPathSelectorParametersSeed{}
+}
+
+func (ProviderChatRequestPathSelectorParameters) StopSequences() ProviderChatRequestPathSelectorParametersStopSequences {
+	return ProviderChatRequestPathSelectorParametersStopSequences{}
+}
+
 func (ProviderChatRequestPathSelectorParameters) ResponseFormat() ProviderChatRequestPathSelectorParametersResponseFormat {
 	return ProviderChatRequestPathSelectorParametersResponseFormat{}
+}
+
+func (ProviderChatRequestPathSelectorParameters) Logprobs() ProviderChatRequestPathSelectorParametersLogprobs {
+	return ProviderChatRequestPathSelectorParametersLogprobs{}
+}
+
+func (ProviderChatRequestPathSelectorParameters) TopLogprobs() ProviderChatRequestPathSelectorParametersTopLogprobs {
+	return ProviderChatRequestPathSelectorParametersTopLogprobs{}
 }
 
 type ProviderChatRequestPathSelectorParametersMaxTokens struct{}
@@ -188,6 +218,129 @@ func (s ProviderChatRequestPathSelectorParametersMaxTokens) WithArrayOfValues(va
 	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
 }
 
+type ProviderChatRequestPathSelectorParametersTemperature struct{}
+
+func (ProviderChatRequestPathSelectorParametersTemperature) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorParameters,
+		subPath:  NewChatParametersFieldPathBuilder().Temperature().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorParametersTemperature) WithValue(value float32) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorParametersTemperature) WithArrayOfValues(values []float32) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorParametersTopP struct{}
+
+func (ProviderChatRequestPathSelectorParametersTopP) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorParameters,
+		subPath:  NewChatParametersFieldPathBuilder().TopP().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorParametersTopP) WithValue(value float32) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorParametersTopP) WithArrayOfValues(values []float32) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorParametersTopK struct{}
+
+func (ProviderChatRequestPathSelectorParametersTopK) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorParameters,
+		subPath:  NewChatParametersFieldPathBuilder().TopK().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorParametersTopK) WithValue(value int32) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorParametersTopK) WithArrayOfValues(values []int32) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorParametersPresencePenalty struct{}
+
+func (ProviderChatRequestPathSelectorParametersPresencePenalty) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorParameters,
+		subPath:  NewChatParametersFieldPathBuilder().PresencePenalty().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorParametersPresencePenalty) WithValue(value float32) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorParametersPresencePenalty) WithArrayOfValues(values []float32) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorParametersFrequencyPenalty struct{}
+
+func (ProviderChatRequestPathSelectorParametersFrequencyPenalty) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorParameters,
+		subPath:  NewChatParametersFieldPathBuilder().FrequencyPenalty().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorParametersFrequencyPenalty) WithValue(value float32) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorParametersFrequencyPenalty) WithArrayOfValues(values []float32) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorParametersSeed struct{}
+
+func (ProviderChatRequestPathSelectorParametersSeed) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorParameters,
+		subPath:  NewChatParametersFieldPathBuilder().Seed().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorParametersSeed) WithValue(value int64) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorParametersSeed) WithArrayOfValues(values []int64) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorParametersStopSequences struct{}
+
+func (ProviderChatRequestPathSelectorParametersStopSequences) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorParameters,
+		subPath:  NewChatParametersFieldPathBuilder().StopSequences().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorParametersStopSequences) WithValue(value []string) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorParametersStopSequences) WithArrayOfValues(values [][]string) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+func (s ProviderChatRequestPathSelectorParametersStopSequences) WithItemValue(value string) *ProviderChatRequest_FieldSubPathArrayItemValue {
+	return s.FieldPath().WithIArrayItemValue(value).(*ProviderChatRequest_FieldSubPathArrayItemValue)
+}
+
 type ProviderChatRequestPathSelectorParametersResponseFormat struct{}
 
 func (ProviderChatRequestPathSelectorParametersResponseFormat) FieldPath() *ProviderChatRequest_FieldSubPath {
@@ -197,11 +350,87 @@ func (ProviderChatRequestPathSelectorParametersResponseFormat) FieldPath() *Prov
 	}
 }
 
-func (s ProviderChatRequestPathSelectorParametersResponseFormat) WithValue(value *common_client.ResponseFormat) *ProviderChatRequest_FieldSubPathValue {
+func (s ProviderChatRequestPathSelectorParametersResponseFormat) WithValue(value *ResponseFormat) *ProviderChatRequest_FieldSubPathValue {
 	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
 }
 
-func (s ProviderChatRequestPathSelectorParametersResponseFormat) WithArrayOfValues(values []*common_client.ResponseFormat) *ProviderChatRequest_FieldSubPathArrayOfValues {
+func (s ProviderChatRequestPathSelectorParametersResponseFormat) WithArrayOfValues(values []*ResponseFormat) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+func (ProviderChatRequestPathSelectorParametersResponseFormat) Mode() ProviderChatRequestPathSelectorParametersResponseFormatMode {
+	return ProviderChatRequestPathSelectorParametersResponseFormatMode{}
+}
+
+func (ProviderChatRequestPathSelectorParametersResponseFormat) JsonSchema() ProviderChatRequestPathSelectorParametersResponseFormatJsonSchema {
+	return ProviderChatRequestPathSelectorParametersResponseFormatJsonSchema{}
+}
+
+type ProviderChatRequestPathSelectorParametersResponseFormatMode struct{}
+
+func (ProviderChatRequestPathSelectorParametersResponseFormatMode) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorParameters,
+		subPath:  NewChatParametersFieldPathBuilder().ResponseFormat().Mode().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorParametersResponseFormatMode) WithValue(value ResponseFormat_Mode) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorParametersResponseFormatMode) WithArrayOfValues(values []ResponseFormat_Mode) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorParametersResponseFormatJsonSchema struct{}
+
+func (ProviderChatRequestPathSelectorParametersResponseFormatJsonSchema) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorParameters,
+		subPath:  NewChatParametersFieldPathBuilder().ResponseFormat().JsonSchema().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorParametersResponseFormatJsonSchema) WithValue(value string) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorParametersResponseFormatJsonSchema) WithArrayOfValues(values []string) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorParametersLogprobs struct{}
+
+func (ProviderChatRequestPathSelectorParametersLogprobs) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorParameters,
+		subPath:  NewChatParametersFieldPathBuilder().Logprobs().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorParametersLogprobs) WithValue(value bool) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorParametersLogprobs) WithArrayOfValues(values []bool) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorParametersTopLogprobs struct{}
+
+func (ProviderChatRequestPathSelectorParametersTopLogprobs) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorParameters,
+		subPath:  NewChatParametersFieldPathBuilder().TopLogprobs().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorParametersTopLogprobs) WithValue(value int32) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorParametersTopLogprobs) WithArrayOfValues(values []int32) *ProviderChatRequest_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
 }
 
@@ -283,24 +512,66 @@ func (s ProviderChatRequestPathSelectorOpenaiConfig) WithSubArrayItemValue(subPa
 	return &ProviderChatRequest_FieldSubPathArrayItemValue{ProviderChatRequest_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
 }
 
-func (ProviderChatRequestPathSelectorOpenaiConfig) DisableReasoning() ProviderChatRequestPathSelectorOpenaiConfigDisableReasoning {
-	return ProviderChatRequestPathSelectorOpenaiConfigDisableReasoning{}
+func (ProviderChatRequestPathSelectorOpenaiConfig) ParallelToolCalls() ProviderChatRequestPathSelectorOpenaiConfigParallelToolCalls {
+	return ProviderChatRequestPathSelectorOpenaiConfigParallelToolCalls{}
 }
 
-type ProviderChatRequestPathSelectorOpenaiConfigDisableReasoning struct{}
+func (ProviderChatRequestPathSelectorOpenaiConfig) MaxCompletionTokens() ProviderChatRequestPathSelectorOpenaiConfigMaxCompletionTokens {
+	return ProviderChatRequestPathSelectorOpenaiConfigMaxCompletionTokens{}
+}
 
-func (ProviderChatRequestPathSelectorOpenaiConfigDisableReasoning) FieldPath() *ProviderChatRequest_FieldSubPath {
+func (ProviderChatRequestPathSelectorOpenaiConfig) ReasoningEffort() ProviderChatRequestPathSelectorOpenaiConfigReasoningEffort {
+	return ProviderChatRequestPathSelectorOpenaiConfigReasoningEffort{}
+}
+
+type ProviderChatRequestPathSelectorOpenaiConfigParallelToolCalls struct{}
+
+func (ProviderChatRequestPathSelectorOpenaiConfigParallelToolCalls) FieldPath() *ProviderChatRequest_FieldSubPath {
 	return &ProviderChatRequest_FieldSubPath{
 		selector: ProviderChatRequest_FieldPathSelectorOpenaiConfig,
-		subPath:  NewOpenAIConfigFieldPathBuilder().DisableReasoning().FieldPath(),
+		subPath:  NewOpenAIConfigFieldPathBuilder().ParallelToolCalls().FieldPath(),
 	}
 }
 
-func (s ProviderChatRequestPathSelectorOpenaiConfigDisableReasoning) WithValue(value bool) *ProviderChatRequest_FieldSubPathValue {
+func (s ProviderChatRequestPathSelectorOpenaiConfigParallelToolCalls) WithValue(value bool) *ProviderChatRequest_FieldSubPathValue {
 	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
 }
 
-func (s ProviderChatRequestPathSelectorOpenaiConfigDisableReasoning) WithArrayOfValues(values []bool) *ProviderChatRequest_FieldSubPathArrayOfValues {
+func (s ProviderChatRequestPathSelectorOpenaiConfigParallelToolCalls) WithArrayOfValues(values []bool) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorOpenaiConfigMaxCompletionTokens struct{}
+
+func (ProviderChatRequestPathSelectorOpenaiConfigMaxCompletionTokens) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorOpenaiConfig,
+		subPath:  NewOpenAIConfigFieldPathBuilder().MaxCompletionTokens().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorOpenaiConfigMaxCompletionTokens) WithValue(value int32) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorOpenaiConfigMaxCompletionTokens) WithArrayOfValues(values []int32) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorOpenaiConfigReasoningEffort struct{}
+
+func (ProviderChatRequestPathSelectorOpenaiConfigReasoningEffort) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorOpenaiConfig,
+		subPath:  NewOpenAIConfigFieldPathBuilder().ReasoningEffort().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorOpenaiConfigReasoningEffort) WithValue(value string) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorOpenaiConfigReasoningEffort) WithArrayOfValues(values []string) *ProviderChatRequest_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
 }
 
@@ -334,24 +605,171 @@ func (s ProviderChatRequestPathSelectorAzureConfig) WithSubArrayItemValue(subPat
 	return &ProviderChatRequest_FieldSubPathArrayItemValue{ProviderChatRequest_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
 }
 
-func (ProviderChatRequestPathSelectorAzureConfig) DisableReasoning() ProviderChatRequestPathSelectorAzureConfigDisableReasoning {
-	return ProviderChatRequestPathSelectorAzureConfigDisableReasoning{}
+func (ProviderChatRequestPathSelectorAzureConfig) Search() ProviderChatRequestPathSelectorAzureConfigSearch {
+	return ProviderChatRequestPathSelectorAzureConfigSearch{}
 }
 
-type ProviderChatRequestPathSelectorAzureConfigDisableReasoning struct{}
+func (ProviderChatRequestPathSelectorAzureConfig) ParallelToolCalls() ProviderChatRequestPathSelectorAzureConfigParallelToolCalls {
+	return ProviderChatRequestPathSelectorAzureConfigParallelToolCalls{}
+}
 
-func (ProviderChatRequestPathSelectorAzureConfigDisableReasoning) FieldPath() *ProviderChatRequest_FieldSubPath {
+func (ProviderChatRequestPathSelectorAzureConfig) MaxCompletionTokens() ProviderChatRequestPathSelectorAzureConfigMaxCompletionTokens {
+	return ProviderChatRequestPathSelectorAzureConfigMaxCompletionTokens{}
+}
+
+func (ProviderChatRequestPathSelectorAzureConfig) ReasoningEffort() ProviderChatRequestPathSelectorAzureConfigReasoningEffort {
+	return ProviderChatRequestPathSelectorAzureConfigReasoningEffort{}
+}
+
+type ProviderChatRequestPathSelectorAzureConfigSearch struct{}
+
+func (ProviderChatRequestPathSelectorAzureConfigSearch) FieldPath() *ProviderChatRequest_FieldSubPath {
 	return &ProviderChatRequest_FieldSubPath{
 		selector: ProviderChatRequest_FieldPathSelectorAzureConfig,
-		subPath:  NewAzureConfigFieldPathBuilder().DisableReasoning().FieldPath(),
+		subPath:  NewAzureConfigFieldPathBuilder().Search().FieldPath(),
 	}
 }
 
-func (s ProviderChatRequestPathSelectorAzureConfigDisableReasoning) WithValue(value bool) *ProviderChatRequest_FieldSubPathValue {
+func (s ProviderChatRequestPathSelectorAzureConfigSearch) WithValue(value *AzureSearchConfig) *ProviderChatRequest_FieldSubPathValue {
 	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
 }
 
-func (s ProviderChatRequestPathSelectorAzureConfigDisableReasoning) WithArrayOfValues(values []bool) *ProviderChatRequest_FieldSubPathArrayOfValues {
+func (s ProviderChatRequestPathSelectorAzureConfigSearch) WithArrayOfValues(values []*AzureSearchConfig) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+func (ProviderChatRequestPathSelectorAzureConfigSearch) Endpoint() ProviderChatRequestPathSelectorAzureConfigSearchEndpoint {
+	return ProviderChatRequestPathSelectorAzureConfigSearchEndpoint{}
+}
+
+func (ProviderChatRequestPathSelectorAzureConfigSearch) Index() ProviderChatRequestPathSelectorAzureConfigSearchIndex {
+	return ProviderChatRequestPathSelectorAzureConfigSearchIndex{}
+}
+
+func (ProviderChatRequestPathSelectorAzureConfigSearch) ApiKey() ProviderChatRequestPathSelectorAzureConfigSearchApiKey {
+	return ProviderChatRequestPathSelectorAzureConfigSearchApiKey{}
+}
+
+func (ProviderChatRequestPathSelectorAzureConfigSearch) EnableSemantic() ProviderChatRequestPathSelectorAzureConfigSearchEnableSemantic {
+	return ProviderChatRequestPathSelectorAzureConfigSearchEnableSemantic{}
+}
+
+type ProviderChatRequestPathSelectorAzureConfigSearchEndpoint struct{}
+
+func (ProviderChatRequestPathSelectorAzureConfigSearchEndpoint) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorAzureConfig,
+		subPath:  NewAzureConfigFieldPathBuilder().Search().Endpoint().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorAzureConfigSearchEndpoint) WithValue(value string) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorAzureConfigSearchEndpoint) WithArrayOfValues(values []string) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorAzureConfigSearchIndex struct{}
+
+func (ProviderChatRequestPathSelectorAzureConfigSearchIndex) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorAzureConfig,
+		subPath:  NewAzureConfigFieldPathBuilder().Search().Index().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorAzureConfigSearchIndex) WithValue(value string) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorAzureConfigSearchIndex) WithArrayOfValues(values []string) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorAzureConfigSearchApiKey struct{}
+
+func (ProviderChatRequestPathSelectorAzureConfigSearchApiKey) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorAzureConfig,
+		subPath:  NewAzureConfigFieldPathBuilder().Search().ApiKey().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorAzureConfigSearchApiKey) WithValue(value string) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorAzureConfigSearchApiKey) WithArrayOfValues(values []string) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorAzureConfigSearchEnableSemantic struct{}
+
+func (ProviderChatRequestPathSelectorAzureConfigSearchEnableSemantic) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorAzureConfig,
+		subPath:  NewAzureConfigFieldPathBuilder().Search().EnableSemantic().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorAzureConfigSearchEnableSemantic) WithValue(value bool) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorAzureConfigSearchEnableSemantic) WithArrayOfValues(values []bool) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorAzureConfigParallelToolCalls struct{}
+
+func (ProviderChatRequestPathSelectorAzureConfigParallelToolCalls) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorAzureConfig,
+		subPath:  NewAzureConfigFieldPathBuilder().ParallelToolCalls().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorAzureConfigParallelToolCalls) WithValue(value bool) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorAzureConfigParallelToolCalls) WithArrayOfValues(values []bool) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorAzureConfigMaxCompletionTokens struct{}
+
+func (ProviderChatRequestPathSelectorAzureConfigMaxCompletionTokens) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorAzureConfig,
+		subPath:  NewAzureConfigFieldPathBuilder().MaxCompletionTokens().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorAzureConfigMaxCompletionTokens) WithValue(value int32) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorAzureConfigMaxCompletionTokens) WithArrayOfValues(values []int32) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorAzureConfigReasoningEffort struct{}
+
+func (ProviderChatRequestPathSelectorAzureConfigReasoningEffort) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorAzureConfig,
+		subPath:  NewAzureConfigFieldPathBuilder().ReasoningEffort().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorAzureConfigReasoningEffort) WithValue(value string) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorAzureConfigReasoningEffort) WithArrayOfValues(values []string) *ProviderChatRequest_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
 }
 
@@ -385,8 +803,8 @@ func (s ProviderChatRequestPathSelectorAnthropicConfig) WithSubArrayItemValue(su
 	return &ProviderChatRequest_FieldSubPathArrayItemValue{ProviderChatRequest_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
 }
 
-func (ProviderChatRequestPathSelectorAnthropicConfig) ThinkingMode() ProviderChatRequestPathSelectorAnthropicConfigThinkingMode {
-	return ProviderChatRequestPathSelectorAnthropicConfigThinkingMode{}
+func (ProviderChatRequestPathSelectorAnthropicConfig) Thinking() ProviderChatRequestPathSelectorAnthropicConfigThinking {
+	return ProviderChatRequestPathSelectorAnthropicConfigThinking{}
 }
 
 func (ProviderChatRequestPathSelectorAnthropicConfig) BetaFeatures() ProviderChatRequestPathSelectorAnthropicConfigBetaFeatures {
@@ -397,20 +815,62 @@ func (ProviderChatRequestPathSelectorAnthropicConfig) DisableInputTokenCache() P
 	return ProviderChatRequestPathSelectorAnthropicConfigDisableInputTokenCache{}
 }
 
-type ProviderChatRequestPathSelectorAnthropicConfigThinkingMode struct{}
+type ProviderChatRequestPathSelectorAnthropicConfigThinking struct{}
 
-func (ProviderChatRequestPathSelectorAnthropicConfigThinkingMode) FieldPath() *ProviderChatRequest_FieldSubPath {
+func (ProviderChatRequestPathSelectorAnthropicConfigThinking) FieldPath() *ProviderChatRequest_FieldSubPath {
 	return &ProviderChatRequest_FieldSubPath{
 		selector: ProviderChatRequest_FieldPathSelectorAnthropicConfig,
-		subPath:  NewAnthropicConfigFieldPathBuilder().ThinkingMode().FieldPath(),
+		subPath:  NewAnthropicConfigFieldPathBuilder().Thinking().FieldPath(),
 	}
 }
 
-func (s ProviderChatRequestPathSelectorAnthropicConfigThinkingMode) WithValue(value AnthropicConfig_ThinkingMode) *ProviderChatRequest_FieldSubPathValue {
+func (s ProviderChatRequestPathSelectorAnthropicConfigThinking) WithValue(value *ThinkingConfig) *ProviderChatRequest_FieldSubPathValue {
 	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
 }
 
-func (s ProviderChatRequestPathSelectorAnthropicConfigThinkingMode) WithArrayOfValues(values []AnthropicConfig_ThinkingMode) *ProviderChatRequest_FieldSubPathArrayOfValues {
+func (s ProviderChatRequestPathSelectorAnthropicConfigThinking) WithArrayOfValues(values []*ThinkingConfig) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+func (ProviderChatRequestPathSelectorAnthropicConfigThinking) Type() ProviderChatRequestPathSelectorAnthropicConfigThinkingType {
+	return ProviderChatRequestPathSelectorAnthropicConfigThinkingType{}
+}
+
+func (ProviderChatRequestPathSelectorAnthropicConfigThinking) BudgetTokens() ProviderChatRequestPathSelectorAnthropicConfigThinkingBudgetTokens {
+	return ProviderChatRequestPathSelectorAnthropicConfigThinkingBudgetTokens{}
+}
+
+type ProviderChatRequestPathSelectorAnthropicConfigThinkingType struct{}
+
+func (ProviderChatRequestPathSelectorAnthropicConfigThinkingType) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorAnthropicConfig,
+		subPath:  NewAnthropicConfigFieldPathBuilder().Thinking().Type().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorAnthropicConfigThinkingType) WithValue(value ThinkingConfig_Type) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorAnthropicConfigThinkingType) WithArrayOfValues(values []ThinkingConfig_Type) *ProviderChatRequest_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
+}
+
+type ProviderChatRequestPathSelectorAnthropicConfigThinkingBudgetTokens struct{}
+
+func (ProviderChatRequestPathSelectorAnthropicConfigThinkingBudgetTokens) FieldPath() *ProviderChatRequest_FieldSubPath {
+	return &ProviderChatRequest_FieldSubPath{
+		selector: ProviderChatRequest_FieldPathSelectorAnthropicConfig,
+		subPath:  NewAnthropicConfigFieldPathBuilder().Thinking().BudgetTokens().FieldPath(),
+	}
+}
+
+func (s ProviderChatRequestPathSelectorAnthropicConfigThinkingBudgetTokens) WithValue(value int32) *ProviderChatRequest_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
+}
+
+func (s ProviderChatRequestPathSelectorAnthropicConfigThinkingBudgetTokens) WithArrayOfValues(values []int32) *ProviderChatRequest_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
 }
 
@@ -482,27 +942,6 @@ func (s ProviderChatRequestPathSelectorGeminiConfig) WithSubArrayItemValue(subPa
 	return &ProviderChatRequest_FieldSubPathArrayItemValue{ProviderChatRequest_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
 }
 
-func (ProviderChatRequestPathSelectorGeminiConfig) DisableReasoning() ProviderChatRequestPathSelectorGeminiConfigDisableReasoning {
-	return ProviderChatRequestPathSelectorGeminiConfigDisableReasoning{}
-}
-
-type ProviderChatRequestPathSelectorGeminiConfigDisableReasoning struct{}
-
-func (ProviderChatRequestPathSelectorGeminiConfigDisableReasoning) FieldPath() *ProviderChatRequest_FieldSubPath {
-	return &ProviderChatRequest_FieldSubPath{
-		selector: ProviderChatRequest_FieldPathSelectorGeminiConfig,
-		subPath:  NewGeminiConfigFieldPathBuilder().DisableReasoning().FieldPath(),
-	}
-}
-
-func (s ProviderChatRequestPathSelectorGeminiConfigDisableReasoning) WithValue(value bool) *ProviderChatRequest_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldSubPathValue)
-}
-
-func (s ProviderChatRequestPathSelectorGeminiConfigDisableReasoning) WithArrayOfValues(values []bool) *ProviderChatRequest_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldSubPathArrayOfValues)
-}
-
 type ProviderChatRequestPathSelectorReasoningLevel struct{}
 
 func (ProviderChatRequestPathSelectorReasoningLevel) FieldPath() *ProviderChatRequest_FieldTerminalPath {
@@ -517,34 +956,6 @@ func (s ProviderChatRequestPathSelectorReasoningLevel) WithArrayOfValues(values 
 	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldTerminalPathArrayOfValues)
 }
 
-type ProviderChatRequestPathSelectorSystemPrompt struct{}
-
-func (ProviderChatRequestPathSelectorSystemPrompt) FieldPath() *ProviderChatRequest_FieldTerminalPath {
-	return &ProviderChatRequest_FieldTerminalPath{selector: ProviderChatRequest_FieldPathSelectorSystemPrompt}
-}
-
-func (s ProviderChatRequestPathSelectorSystemPrompt) WithValue(value string) *ProviderChatRequest_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldTerminalPathValue)
-}
-
-func (s ProviderChatRequestPathSelectorSystemPrompt) WithArrayOfValues(values []string) *ProviderChatRequest_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldTerminalPathArrayOfValues)
-}
-
-type ProviderChatRequestPathSelectorReasoningVisibility struct{}
-
-func (ProviderChatRequestPathSelectorReasoningVisibility) FieldPath() *ProviderChatRequest_FieldTerminalPath {
-	return &ProviderChatRequest_FieldTerminalPath{selector: ProviderChatRequest_FieldPathSelectorReasoningVisibility}
-}
-
-func (s ProviderChatRequestPathSelectorReasoningVisibility) WithValue(value common_client.ReasoningVisibility) *ProviderChatRequest_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ProviderChatRequest_FieldTerminalPathValue)
-}
-
-func (s ProviderChatRequestPathSelectorReasoningVisibility) WithArrayOfValues(values []common_client.ReasoningVisibility) *ProviderChatRequest_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ProviderChatRequest_FieldTerminalPathArrayOfValues)
-}
-
 type ChatParametersFieldPathBuilder struct{}
 
 func NewChatParametersFieldPathBuilder() ChatParametersFieldPathBuilder {
@@ -553,8 +964,35 @@ func NewChatParametersFieldPathBuilder() ChatParametersFieldPathBuilder {
 func (ChatParametersFieldPathBuilder) MaxTokens() ChatParametersPathSelectorMaxTokens {
 	return ChatParametersPathSelectorMaxTokens{}
 }
+func (ChatParametersFieldPathBuilder) Temperature() ChatParametersPathSelectorTemperature {
+	return ChatParametersPathSelectorTemperature{}
+}
+func (ChatParametersFieldPathBuilder) TopP() ChatParametersPathSelectorTopP {
+	return ChatParametersPathSelectorTopP{}
+}
+func (ChatParametersFieldPathBuilder) TopK() ChatParametersPathSelectorTopK {
+	return ChatParametersPathSelectorTopK{}
+}
+func (ChatParametersFieldPathBuilder) PresencePenalty() ChatParametersPathSelectorPresencePenalty {
+	return ChatParametersPathSelectorPresencePenalty{}
+}
+func (ChatParametersFieldPathBuilder) FrequencyPenalty() ChatParametersPathSelectorFrequencyPenalty {
+	return ChatParametersPathSelectorFrequencyPenalty{}
+}
+func (ChatParametersFieldPathBuilder) Seed() ChatParametersPathSelectorSeed {
+	return ChatParametersPathSelectorSeed{}
+}
+func (ChatParametersFieldPathBuilder) StopSequences() ChatParametersPathSelectorStopSequences {
+	return ChatParametersPathSelectorStopSequences{}
+}
 func (ChatParametersFieldPathBuilder) ResponseFormat() ChatParametersPathSelectorResponseFormat {
 	return ChatParametersPathSelectorResponseFormat{}
+}
+func (ChatParametersFieldPathBuilder) Logprobs() ChatParametersPathSelectorLogprobs {
+	return ChatParametersPathSelectorLogprobs{}
+}
+func (ChatParametersFieldPathBuilder) TopLogprobs() ChatParametersPathSelectorTopLogprobs {
+	return ChatParametersPathSelectorTopLogprobs{}
 }
 
 type ChatParametersPathSelectorMaxTokens struct{}
@@ -571,115 +1009,286 @@ func (s ChatParametersPathSelectorMaxTokens) WithArrayOfValues(values []int32) *
 	return s.FieldPath().WithIArrayOfValues(values).(*ChatParameters_FieldTerminalPathArrayOfValues)
 }
 
+type ChatParametersPathSelectorTemperature struct{}
+
+func (ChatParametersPathSelectorTemperature) FieldPath() *ChatParameters_FieldTerminalPath {
+	return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTemperature}
+}
+
+func (s ChatParametersPathSelectorTemperature) WithValue(value float32) *ChatParameters_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatParameters_FieldTerminalPathValue)
+}
+
+func (s ChatParametersPathSelectorTemperature) WithArrayOfValues(values []float32) *ChatParameters_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatParameters_FieldTerminalPathArrayOfValues)
+}
+
+type ChatParametersPathSelectorTopP struct{}
+
+func (ChatParametersPathSelectorTopP) FieldPath() *ChatParameters_FieldTerminalPath {
+	return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTopP}
+}
+
+func (s ChatParametersPathSelectorTopP) WithValue(value float32) *ChatParameters_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatParameters_FieldTerminalPathValue)
+}
+
+func (s ChatParametersPathSelectorTopP) WithArrayOfValues(values []float32) *ChatParameters_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatParameters_FieldTerminalPathArrayOfValues)
+}
+
+type ChatParametersPathSelectorTopK struct{}
+
+func (ChatParametersPathSelectorTopK) FieldPath() *ChatParameters_FieldTerminalPath {
+	return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTopK}
+}
+
+func (s ChatParametersPathSelectorTopK) WithValue(value int32) *ChatParameters_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatParameters_FieldTerminalPathValue)
+}
+
+func (s ChatParametersPathSelectorTopK) WithArrayOfValues(values []int32) *ChatParameters_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatParameters_FieldTerminalPathArrayOfValues)
+}
+
+type ChatParametersPathSelectorPresencePenalty struct{}
+
+func (ChatParametersPathSelectorPresencePenalty) FieldPath() *ChatParameters_FieldTerminalPath {
+	return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorPresencePenalty}
+}
+
+func (s ChatParametersPathSelectorPresencePenalty) WithValue(value float32) *ChatParameters_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatParameters_FieldTerminalPathValue)
+}
+
+func (s ChatParametersPathSelectorPresencePenalty) WithArrayOfValues(values []float32) *ChatParameters_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatParameters_FieldTerminalPathArrayOfValues)
+}
+
+type ChatParametersPathSelectorFrequencyPenalty struct{}
+
+func (ChatParametersPathSelectorFrequencyPenalty) FieldPath() *ChatParameters_FieldTerminalPath {
+	return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorFrequencyPenalty}
+}
+
+func (s ChatParametersPathSelectorFrequencyPenalty) WithValue(value float32) *ChatParameters_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatParameters_FieldTerminalPathValue)
+}
+
+func (s ChatParametersPathSelectorFrequencyPenalty) WithArrayOfValues(values []float32) *ChatParameters_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatParameters_FieldTerminalPathArrayOfValues)
+}
+
+type ChatParametersPathSelectorSeed struct{}
+
+func (ChatParametersPathSelectorSeed) FieldPath() *ChatParameters_FieldTerminalPath {
+	return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorSeed}
+}
+
+func (s ChatParametersPathSelectorSeed) WithValue(value int64) *ChatParameters_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatParameters_FieldTerminalPathValue)
+}
+
+func (s ChatParametersPathSelectorSeed) WithArrayOfValues(values []int64) *ChatParameters_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatParameters_FieldTerminalPathArrayOfValues)
+}
+
+type ChatParametersPathSelectorStopSequences struct{}
+
+func (ChatParametersPathSelectorStopSequences) FieldPath() *ChatParameters_FieldTerminalPath {
+	return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorStopSequences}
+}
+
+func (s ChatParametersPathSelectorStopSequences) WithValue(value []string) *ChatParameters_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatParameters_FieldTerminalPathValue)
+}
+
+func (s ChatParametersPathSelectorStopSequences) WithArrayOfValues(values [][]string) *ChatParameters_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatParameters_FieldTerminalPathArrayOfValues)
+}
+
+func (s ChatParametersPathSelectorStopSequences) WithItemValue(value string) *ChatParameters_FieldTerminalPathArrayItemValue {
+	return s.FieldPath().WithIArrayItemValue(value).(*ChatParameters_FieldTerminalPathArrayItemValue)
+}
+
 type ChatParametersPathSelectorResponseFormat struct{}
 
 func (ChatParametersPathSelectorResponseFormat) FieldPath() *ChatParameters_FieldTerminalPath {
 	return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorResponseFormat}
 }
 
-func (s ChatParametersPathSelectorResponseFormat) WithValue(value *common_client.ResponseFormat) *ChatParameters_FieldTerminalPathValue {
+func (s ChatParametersPathSelectorResponseFormat) WithValue(value *ResponseFormat) *ChatParameters_FieldTerminalPathValue {
 	return s.FieldPath().WithIValue(value).(*ChatParameters_FieldTerminalPathValue)
 }
 
-func (s ChatParametersPathSelectorResponseFormat) WithArrayOfValues(values []*common_client.ResponseFormat) *ChatParameters_FieldTerminalPathArrayOfValues {
+func (s ChatParametersPathSelectorResponseFormat) WithArrayOfValues(values []*ResponseFormat) *ChatParameters_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ChatParameters_FieldTerminalPathArrayOfValues)
 }
 
-type ProviderPartDeltaFieldPathBuilder struct{}
-
-func NewProviderPartDeltaFieldPathBuilder() ProviderPartDeltaFieldPathBuilder {
-	return ProviderPartDeltaFieldPathBuilder{}
-}
-func (ProviderPartDeltaFieldPathBuilder) PartIndex() ProviderPartDeltaPathSelectorPartIndex {
-	return ProviderPartDeltaPathSelectorPartIndex{}
-}
-func (ProviderPartDeltaFieldPathBuilder) Channel() ProviderPartDeltaPathSelectorChannel {
-	return ProviderPartDeltaPathSelectorChannel{}
-}
-func (ProviderPartDeltaFieldPathBuilder) Text() ProviderPartDeltaPathSelectorText {
-	return ProviderPartDeltaPathSelectorText{}
+func (ChatParametersPathSelectorResponseFormat) WithSubPath(subPath ResponseFormat_FieldPath) *ChatParameters_FieldSubPath {
+	return &ChatParameters_FieldSubPath{selector: ChatParameters_FieldPathSelectorResponseFormat, subPath: subPath}
 }
 
-type ProviderPartDeltaPathSelectorPartIndex struct{}
-
-func (ProviderPartDeltaPathSelectorPartIndex) FieldPath() *ProviderPartDelta_FieldTerminalPath {
-	return &ProviderPartDelta_FieldTerminalPath{selector: ProviderPartDelta_FieldPathSelectorPartIndex}
+func (s ChatParametersPathSelectorResponseFormat) WithSubValue(subPathValue ResponseFormat_FieldPathValue) *ChatParameters_FieldSubPathValue {
+	return &ChatParameters_FieldSubPathValue{ChatParameters_FieldPath: s.WithSubPath(subPathValue), subPathValue: subPathValue}
 }
 
-func (s ProviderPartDeltaPathSelectorPartIndex) WithValue(value int32) *ProviderPartDelta_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ProviderPartDelta_FieldTerminalPathValue)
+func (s ChatParametersPathSelectorResponseFormat) WithSubArrayOfValues(subPathArrayOfValues ResponseFormat_FieldPathArrayOfValues) *ChatParameters_FieldSubPathArrayOfValues {
+	return &ChatParameters_FieldSubPathArrayOfValues{ChatParameters_FieldPath: s.WithSubPath(subPathArrayOfValues), subPathArrayOfValues: subPathArrayOfValues}
 }
 
-func (s ProviderPartDeltaPathSelectorPartIndex) WithArrayOfValues(values []int32) *ProviderPartDelta_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ProviderPartDelta_FieldTerminalPathArrayOfValues)
+func (s ChatParametersPathSelectorResponseFormat) WithSubArrayItemValue(subPathArrayItemValue ResponseFormat_FieldPathArrayItemValue) *ChatParameters_FieldSubPathArrayItemValue {
+	return &ChatParameters_FieldSubPathArrayItemValue{ChatParameters_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
 }
 
-type ProviderPartDeltaPathSelectorChannel struct{}
-
-func (ProviderPartDeltaPathSelectorChannel) FieldPath() *ProviderPartDelta_FieldTerminalPath {
-	return &ProviderPartDelta_FieldTerminalPath{selector: ProviderPartDelta_FieldPathSelectorChannel}
+func (ChatParametersPathSelectorResponseFormat) Mode() ChatParametersPathSelectorResponseFormatMode {
+	return ChatParametersPathSelectorResponseFormatMode{}
 }
 
-func (s ProviderPartDeltaPathSelectorChannel) WithValue(value common_client.ContentChannel) *ProviderPartDelta_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ProviderPartDelta_FieldTerminalPathValue)
+func (ChatParametersPathSelectorResponseFormat) JsonSchema() ChatParametersPathSelectorResponseFormatJsonSchema {
+	return ChatParametersPathSelectorResponseFormatJsonSchema{}
 }
 
-func (s ProviderPartDeltaPathSelectorChannel) WithArrayOfValues(values []common_client.ContentChannel) *ProviderPartDelta_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ProviderPartDelta_FieldTerminalPathArrayOfValues)
+type ChatParametersPathSelectorResponseFormatMode struct{}
+
+func (ChatParametersPathSelectorResponseFormatMode) FieldPath() *ChatParameters_FieldSubPath {
+	return &ChatParameters_FieldSubPath{
+		selector: ChatParameters_FieldPathSelectorResponseFormat,
+		subPath:  NewResponseFormatFieldPathBuilder().Mode().FieldPath(),
+	}
 }
 
-type ProviderPartDeltaPathSelectorText struct{}
-
-func (ProviderPartDeltaPathSelectorText) FieldPath() *ProviderPartDelta_FieldTerminalPath {
-	return &ProviderPartDelta_FieldTerminalPath{selector: ProviderPartDelta_FieldPathSelectorText}
+func (s ChatParametersPathSelectorResponseFormatMode) WithValue(value ResponseFormat_Mode) *ChatParameters_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatParameters_FieldSubPathValue)
 }
 
-func (s ProviderPartDeltaPathSelectorText) WithValue(value string) *ProviderPartDelta_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ProviderPartDelta_FieldTerminalPathValue)
+func (s ChatParametersPathSelectorResponseFormatMode) WithArrayOfValues(values []ResponseFormat_Mode) *ChatParameters_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatParameters_FieldSubPathArrayOfValues)
 }
 
-func (s ProviderPartDeltaPathSelectorText) WithArrayOfValues(values []string) *ProviderPartDelta_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ProviderPartDelta_FieldTerminalPathArrayOfValues)
+type ChatParametersPathSelectorResponseFormatJsonSchema struct{}
+
+func (ChatParametersPathSelectorResponseFormatJsonSchema) FieldPath() *ChatParameters_FieldSubPath {
+	return &ChatParameters_FieldSubPath{
+		selector: ChatParameters_FieldPathSelectorResponseFormat,
+		subPath:  NewResponseFormatFieldPathBuilder().JsonSchema().FieldPath(),
+	}
 }
 
-type ProviderPartDoneFieldPathBuilder struct{}
-
-func NewProviderPartDoneFieldPathBuilder() ProviderPartDoneFieldPathBuilder {
-	return ProviderPartDoneFieldPathBuilder{}
-}
-func (ProviderPartDoneFieldPathBuilder) PartIndex() ProviderPartDonePathSelectorPartIndex {
-	return ProviderPartDonePathSelectorPartIndex{}
-}
-func (ProviderPartDoneFieldPathBuilder) Part() ProviderPartDonePathSelectorPart {
-	return ProviderPartDonePathSelectorPart{}
+func (s ChatParametersPathSelectorResponseFormatJsonSchema) WithValue(value string) *ChatParameters_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatParameters_FieldSubPathValue)
 }
 
-type ProviderPartDonePathSelectorPartIndex struct{}
-
-func (ProviderPartDonePathSelectorPartIndex) FieldPath() *ProviderPartDone_FieldTerminalPath {
-	return &ProviderPartDone_FieldTerminalPath{selector: ProviderPartDone_FieldPathSelectorPartIndex}
+func (s ChatParametersPathSelectorResponseFormatJsonSchema) WithArrayOfValues(values []string) *ChatParameters_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatParameters_FieldSubPathArrayOfValues)
 }
 
-func (s ProviderPartDonePathSelectorPartIndex) WithValue(value int32) *ProviderPartDone_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ProviderPartDone_FieldTerminalPathValue)
+type ChatParametersPathSelectorLogprobs struct{}
+
+func (ChatParametersPathSelectorLogprobs) FieldPath() *ChatParameters_FieldTerminalPath {
+	return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorLogprobs}
 }
 
-func (s ProviderPartDonePathSelectorPartIndex) WithArrayOfValues(values []int32) *ProviderPartDone_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ProviderPartDone_FieldTerminalPathArrayOfValues)
+func (s ChatParametersPathSelectorLogprobs) WithValue(value bool) *ChatParameters_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatParameters_FieldTerminalPathValue)
 }
 
-type ProviderPartDonePathSelectorPart struct{}
-
-func (ProviderPartDonePathSelectorPart) FieldPath() *ProviderPartDone_FieldTerminalPath {
-	return &ProviderPartDone_FieldTerminalPath{selector: ProviderPartDone_FieldPathSelectorPart}
+func (s ChatParametersPathSelectorLogprobs) WithArrayOfValues(values []bool) *ChatParameters_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatParameters_FieldTerminalPathArrayOfValues)
 }
 
-func (s ProviderPartDonePathSelectorPart) WithValue(value *common_client.ContentPart) *ProviderPartDone_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ProviderPartDone_FieldTerminalPathValue)
+type ChatParametersPathSelectorTopLogprobs struct{}
+
+func (ChatParametersPathSelectorTopLogprobs) FieldPath() *ChatParameters_FieldTerminalPath {
+	return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTopLogprobs}
 }
 
-func (s ProviderPartDonePathSelectorPart) WithArrayOfValues(values []*common_client.ContentPart) *ProviderPartDone_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ProviderPartDone_FieldTerminalPathArrayOfValues)
+func (s ChatParametersPathSelectorTopLogprobs) WithValue(value int32) *ChatParameters_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatParameters_FieldTerminalPathValue)
+}
+
+func (s ChatParametersPathSelectorTopLogprobs) WithArrayOfValues(values []int32) *ChatParameters_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatParameters_FieldTerminalPathArrayOfValues)
+}
+
+type ResponseFormatFieldPathBuilder struct{}
+
+func NewResponseFormatFieldPathBuilder() ResponseFormatFieldPathBuilder {
+	return ResponseFormatFieldPathBuilder{}
+}
+func (ResponseFormatFieldPathBuilder) Mode() ResponseFormatPathSelectorMode {
+	return ResponseFormatPathSelectorMode{}
+}
+func (ResponseFormatFieldPathBuilder) JsonSchema() ResponseFormatPathSelectorJsonSchema {
+	return ResponseFormatPathSelectorJsonSchema{}
+}
+
+type ResponseFormatPathSelectorMode struct{}
+
+func (ResponseFormatPathSelectorMode) FieldPath() *ResponseFormat_FieldTerminalPath {
+	return &ResponseFormat_FieldTerminalPath{selector: ResponseFormat_FieldPathSelectorMode}
+}
+
+func (s ResponseFormatPathSelectorMode) WithValue(value ResponseFormat_Mode) *ResponseFormat_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ResponseFormat_FieldTerminalPathValue)
+}
+
+func (s ResponseFormatPathSelectorMode) WithArrayOfValues(values []ResponseFormat_Mode) *ResponseFormat_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ResponseFormat_FieldTerminalPathArrayOfValues)
+}
+
+type ResponseFormatPathSelectorJsonSchema struct{}
+
+func (ResponseFormatPathSelectorJsonSchema) FieldPath() *ResponseFormat_FieldTerminalPath {
+	return &ResponseFormat_FieldTerminalPath{selector: ResponseFormat_FieldPathSelectorJsonSchema}
+}
+
+func (s ResponseFormatPathSelectorJsonSchema) WithValue(value string) *ResponseFormat_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ResponseFormat_FieldTerminalPathValue)
+}
+
+func (s ResponseFormatPathSelectorJsonSchema) WithArrayOfValues(values []string) *ResponseFormat_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ResponseFormat_FieldTerminalPathArrayOfValues)
+}
+
+type ProviderContentDeltaFieldPathBuilder struct{}
+
+func NewProviderContentDeltaFieldPathBuilder() ProviderContentDeltaFieldPathBuilder {
+	return ProviderContentDeltaFieldPathBuilder{}
+}
+func (ProviderContentDeltaFieldPathBuilder) Text() ProviderContentDeltaPathSelectorText {
+	return ProviderContentDeltaPathSelectorText{}
+}
+func (ProviderContentDeltaFieldPathBuilder) Channel() ProviderContentDeltaPathSelectorChannel {
+	return ProviderContentDeltaPathSelectorChannel{}
+}
+
+type ProviderContentDeltaPathSelectorText struct{}
+
+func (ProviderContentDeltaPathSelectorText) FieldPath() *ProviderContentDelta_FieldTerminalPath {
+	return &ProviderContentDelta_FieldTerminalPath{selector: ProviderContentDelta_FieldPathSelectorText}
+}
+
+func (s ProviderContentDeltaPathSelectorText) WithValue(value string) *ProviderContentDelta_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderContentDelta_FieldTerminalPathValue)
+}
+
+func (s ProviderContentDeltaPathSelectorText) WithArrayOfValues(values []string) *ProviderContentDelta_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderContentDelta_FieldTerminalPathArrayOfValues)
+}
+
+type ProviderContentDeltaPathSelectorChannel struct{}
+
+func (ProviderContentDeltaPathSelectorChannel) FieldPath() *ProviderContentDelta_FieldTerminalPath {
+	return &ProviderContentDelta_FieldTerminalPath{selector: ProviderContentDelta_FieldPathSelectorChannel}
+}
+
+func (s ProviderContentDeltaPathSelectorChannel) WithValue(value common_client.ContentChannel) *ProviderContentDelta_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderContentDelta_FieldTerminalPathValue)
+}
+
+func (s ProviderContentDeltaPathSelectorChannel) WithArrayOfValues(values []common_client.ContentChannel) *ProviderContentDelta_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderContentDelta_FieldTerminalPathArrayOfValues)
 }
 
 type StreamErrorFieldPathBuilder struct{}
@@ -722,16 +1331,53 @@ func (s StreamErrorPathSelectorMessage) WithArrayOfValues(values []string) *Stre
 	return s.FieldPath().WithIArrayOfValues(values).(*StreamError_FieldTerminalPathArrayOfValues)
 }
 
+type BlockEndFieldPathBuilder struct{}
+
+func NewBlockEndFieldPathBuilder() BlockEndFieldPathBuilder {
+	return BlockEndFieldPathBuilder{}
+}
+func (BlockEndFieldPathBuilder) Channel() BlockEndPathSelectorChannel {
+	return BlockEndPathSelectorChannel{}
+}
+func (BlockEndFieldPathBuilder) Signature() BlockEndPathSelectorSignature {
+	return BlockEndPathSelectorSignature{}
+}
+
+type BlockEndPathSelectorChannel struct{}
+
+func (BlockEndPathSelectorChannel) FieldPath() *BlockEnd_FieldTerminalPath {
+	return &BlockEnd_FieldTerminalPath{selector: BlockEnd_FieldPathSelectorChannel}
+}
+
+func (s BlockEndPathSelectorChannel) WithValue(value common_client.ContentChannel) *BlockEnd_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*BlockEnd_FieldTerminalPathValue)
+}
+
+func (s BlockEndPathSelectorChannel) WithArrayOfValues(values []common_client.ContentChannel) *BlockEnd_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*BlockEnd_FieldTerminalPathArrayOfValues)
+}
+
+type BlockEndPathSelectorSignature struct{}
+
+func (BlockEndPathSelectorSignature) FieldPath() *BlockEnd_FieldTerminalPath {
+	return &BlockEnd_FieldTerminalPath{selector: BlockEnd_FieldPathSelectorSignature}
+}
+
+func (s BlockEndPathSelectorSignature) WithValue(value string) *BlockEnd_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*BlockEnd_FieldTerminalPathValue)
+}
+
+func (s BlockEndPathSelectorSignature) WithArrayOfValues(values []string) *BlockEnd_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*BlockEnd_FieldTerminalPathArrayOfValues)
+}
+
 type ProviderStreamEventFieldPathBuilder struct{}
 
 func NewProviderStreamEventFieldPathBuilder() ProviderStreamEventFieldPathBuilder {
 	return ProviderStreamEventFieldPathBuilder{}
 }
-func (ProviderStreamEventFieldPathBuilder) PartDelta() ProviderStreamEventPathSelectorPartDelta {
-	return ProviderStreamEventPathSelectorPartDelta{}
-}
-func (ProviderStreamEventFieldPathBuilder) PartDone() ProviderStreamEventPathSelectorPartDone {
-	return ProviderStreamEventPathSelectorPartDone{}
+func (ProviderStreamEventFieldPathBuilder) Delta() ProviderStreamEventPathSelectorDelta {
+	return ProviderStreamEventPathSelectorDelta{}
 }
 func (ProviderStreamEventFieldPathBuilder) Usage() ProviderStreamEventPathSelectorUsage {
 	return ProviderStreamEventPathSelectorUsage{}
@@ -742,169 +1388,85 @@ func (ProviderStreamEventFieldPathBuilder) Error() ProviderStreamEventPathSelect
 func (ProviderStreamEventFieldPathBuilder) Done() ProviderStreamEventPathSelectorDone {
 	return ProviderStreamEventPathSelectorDone{}
 }
-
-type ProviderStreamEventPathSelectorPartDelta struct{}
-
-func (ProviderStreamEventPathSelectorPartDelta) FieldPath() *ProviderStreamEvent_FieldTerminalPath {
-	return &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorPartDelta}
+func (ProviderStreamEventFieldPathBuilder) ToolCalls() ProviderStreamEventPathSelectorToolCalls {
+	return ProviderStreamEventPathSelectorToolCalls{}
+}
+func (ProviderStreamEventFieldPathBuilder) Citation() ProviderStreamEventPathSelectorCitation {
+	return ProviderStreamEventPathSelectorCitation{}
+}
+func (ProviderStreamEventFieldPathBuilder) BlockEnd() ProviderStreamEventPathSelectorBlockEnd {
+	return ProviderStreamEventPathSelectorBlockEnd{}
 }
 
-func (s ProviderStreamEventPathSelectorPartDelta) WithValue(value *ProviderPartDelta) *ProviderStreamEvent_FieldTerminalPathValue {
+type ProviderStreamEventPathSelectorDelta struct{}
+
+func (ProviderStreamEventPathSelectorDelta) FieldPath() *ProviderStreamEvent_FieldTerminalPath {
+	return &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorDelta}
+}
+
+func (s ProviderStreamEventPathSelectorDelta) WithValue(value *ProviderContentDelta) *ProviderStreamEvent_FieldTerminalPathValue {
 	return s.FieldPath().WithIValue(value).(*ProviderStreamEvent_FieldTerminalPathValue)
 }
 
-func (s ProviderStreamEventPathSelectorPartDelta) WithArrayOfValues(values []*ProviderPartDelta) *ProviderStreamEvent_FieldTerminalPathArrayOfValues {
+func (s ProviderStreamEventPathSelectorDelta) WithArrayOfValues(values []*ProviderContentDelta) *ProviderStreamEvent_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ProviderStreamEvent_FieldTerminalPathArrayOfValues)
 }
 
-func (ProviderStreamEventPathSelectorPartDelta) WithSubPath(subPath ProviderPartDelta_FieldPath) *ProviderStreamEvent_FieldSubPath {
-	return &ProviderStreamEvent_FieldSubPath{selector: ProviderStreamEvent_FieldPathSelectorPartDelta, subPath: subPath}
+func (ProviderStreamEventPathSelectorDelta) WithSubPath(subPath ProviderContentDelta_FieldPath) *ProviderStreamEvent_FieldSubPath {
+	return &ProviderStreamEvent_FieldSubPath{selector: ProviderStreamEvent_FieldPathSelectorDelta, subPath: subPath}
 }
 
-func (s ProviderStreamEventPathSelectorPartDelta) WithSubValue(subPathValue ProviderPartDelta_FieldPathValue) *ProviderStreamEvent_FieldSubPathValue {
+func (s ProviderStreamEventPathSelectorDelta) WithSubValue(subPathValue ProviderContentDelta_FieldPathValue) *ProviderStreamEvent_FieldSubPathValue {
 	return &ProviderStreamEvent_FieldSubPathValue{ProviderStreamEvent_FieldPath: s.WithSubPath(subPathValue), subPathValue: subPathValue}
 }
 
-func (s ProviderStreamEventPathSelectorPartDelta) WithSubArrayOfValues(subPathArrayOfValues ProviderPartDelta_FieldPathArrayOfValues) *ProviderStreamEvent_FieldSubPathArrayOfValues {
+func (s ProviderStreamEventPathSelectorDelta) WithSubArrayOfValues(subPathArrayOfValues ProviderContentDelta_FieldPathArrayOfValues) *ProviderStreamEvent_FieldSubPathArrayOfValues {
 	return &ProviderStreamEvent_FieldSubPathArrayOfValues{ProviderStreamEvent_FieldPath: s.WithSubPath(subPathArrayOfValues), subPathArrayOfValues: subPathArrayOfValues}
 }
 
-func (s ProviderStreamEventPathSelectorPartDelta) WithSubArrayItemValue(subPathArrayItemValue ProviderPartDelta_FieldPathArrayItemValue) *ProviderStreamEvent_FieldSubPathArrayItemValue {
+func (s ProviderStreamEventPathSelectorDelta) WithSubArrayItemValue(subPathArrayItemValue ProviderContentDelta_FieldPathArrayItemValue) *ProviderStreamEvent_FieldSubPathArrayItemValue {
 	return &ProviderStreamEvent_FieldSubPathArrayItemValue{ProviderStreamEvent_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
 }
 
-func (ProviderStreamEventPathSelectorPartDelta) PartIndex() ProviderStreamEventPathSelectorPartDeltaPartIndex {
-	return ProviderStreamEventPathSelectorPartDeltaPartIndex{}
+func (ProviderStreamEventPathSelectorDelta) Text() ProviderStreamEventPathSelectorDeltaText {
+	return ProviderStreamEventPathSelectorDeltaText{}
 }
 
-func (ProviderStreamEventPathSelectorPartDelta) Channel() ProviderStreamEventPathSelectorPartDeltaChannel {
-	return ProviderStreamEventPathSelectorPartDeltaChannel{}
+func (ProviderStreamEventPathSelectorDelta) Channel() ProviderStreamEventPathSelectorDeltaChannel {
+	return ProviderStreamEventPathSelectorDeltaChannel{}
 }
 
-func (ProviderStreamEventPathSelectorPartDelta) Text() ProviderStreamEventPathSelectorPartDeltaText {
-	return ProviderStreamEventPathSelectorPartDeltaText{}
-}
+type ProviderStreamEventPathSelectorDeltaText struct{}
 
-type ProviderStreamEventPathSelectorPartDeltaPartIndex struct{}
-
-func (ProviderStreamEventPathSelectorPartDeltaPartIndex) FieldPath() *ProviderStreamEvent_FieldSubPath {
+func (ProviderStreamEventPathSelectorDeltaText) FieldPath() *ProviderStreamEvent_FieldSubPath {
 	return &ProviderStreamEvent_FieldSubPath{
-		selector: ProviderStreamEvent_FieldPathSelectorPartDelta,
-		subPath:  NewProviderPartDeltaFieldPathBuilder().PartIndex().FieldPath(),
+		selector: ProviderStreamEvent_FieldPathSelectorDelta,
+		subPath:  NewProviderContentDeltaFieldPathBuilder().Text().FieldPath(),
 	}
 }
 
-func (s ProviderStreamEventPathSelectorPartDeltaPartIndex) WithValue(value int32) *ProviderStreamEvent_FieldSubPathValue {
+func (s ProviderStreamEventPathSelectorDeltaText) WithValue(value string) *ProviderStreamEvent_FieldSubPathValue {
 	return s.FieldPath().WithIValue(value).(*ProviderStreamEvent_FieldSubPathValue)
 }
 
-func (s ProviderStreamEventPathSelectorPartDeltaPartIndex) WithArrayOfValues(values []int32) *ProviderStreamEvent_FieldSubPathArrayOfValues {
+func (s ProviderStreamEventPathSelectorDeltaText) WithArrayOfValues(values []string) *ProviderStreamEvent_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ProviderStreamEvent_FieldSubPathArrayOfValues)
 }
 
-type ProviderStreamEventPathSelectorPartDeltaChannel struct{}
+type ProviderStreamEventPathSelectorDeltaChannel struct{}
 
-func (ProviderStreamEventPathSelectorPartDeltaChannel) FieldPath() *ProviderStreamEvent_FieldSubPath {
+func (ProviderStreamEventPathSelectorDeltaChannel) FieldPath() *ProviderStreamEvent_FieldSubPath {
 	return &ProviderStreamEvent_FieldSubPath{
-		selector: ProviderStreamEvent_FieldPathSelectorPartDelta,
-		subPath:  NewProviderPartDeltaFieldPathBuilder().Channel().FieldPath(),
+		selector: ProviderStreamEvent_FieldPathSelectorDelta,
+		subPath:  NewProviderContentDeltaFieldPathBuilder().Channel().FieldPath(),
 	}
 }
 
-func (s ProviderStreamEventPathSelectorPartDeltaChannel) WithValue(value common_client.ContentChannel) *ProviderStreamEvent_FieldSubPathValue {
+func (s ProviderStreamEventPathSelectorDeltaChannel) WithValue(value common_client.ContentChannel) *ProviderStreamEvent_FieldSubPathValue {
 	return s.FieldPath().WithIValue(value).(*ProviderStreamEvent_FieldSubPathValue)
 }
 
-func (s ProviderStreamEventPathSelectorPartDeltaChannel) WithArrayOfValues(values []common_client.ContentChannel) *ProviderStreamEvent_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ProviderStreamEvent_FieldSubPathArrayOfValues)
-}
-
-type ProviderStreamEventPathSelectorPartDeltaText struct{}
-
-func (ProviderStreamEventPathSelectorPartDeltaText) FieldPath() *ProviderStreamEvent_FieldSubPath {
-	return &ProviderStreamEvent_FieldSubPath{
-		selector: ProviderStreamEvent_FieldPathSelectorPartDelta,
-		subPath:  NewProviderPartDeltaFieldPathBuilder().Text().FieldPath(),
-	}
-}
-
-func (s ProviderStreamEventPathSelectorPartDeltaText) WithValue(value string) *ProviderStreamEvent_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*ProviderStreamEvent_FieldSubPathValue)
-}
-
-func (s ProviderStreamEventPathSelectorPartDeltaText) WithArrayOfValues(values []string) *ProviderStreamEvent_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ProviderStreamEvent_FieldSubPathArrayOfValues)
-}
-
-type ProviderStreamEventPathSelectorPartDone struct{}
-
-func (ProviderStreamEventPathSelectorPartDone) FieldPath() *ProviderStreamEvent_FieldTerminalPath {
-	return &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorPartDone}
-}
-
-func (s ProviderStreamEventPathSelectorPartDone) WithValue(value *ProviderPartDone) *ProviderStreamEvent_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ProviderStreamEvent_FieldTerminalPathValue)
-}
-
-func (s ProviderStreamEventPathSelectorPartDone) WithArrayOfValues(values []*ProviderPartDone) *ProviderStreamEvent_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ProviderStreamEvent_FieldTerminalPathArrayOfValues)
-}
-
-func (ProviderStreamEventPathSelectorPartDone) WithSubPath(subPath ProviderPartDone_FieldPath) *ProviderStreamEvent_FieldSubPath {
-	return &ProviderStreamEvent_FieldSubPath{selector: ProviderStreamEvent_FieldPathSelectorPartDone, subPath: subPath}
-}
-
-func (s ProviderStreamEventPathSelectorPartDone) WithSubValue(subPathValue ProviderPartDone_FieldPathValue) *ProviderStreamEvent_FieldSubPathValue {
-	return &ProviderStreamEvent_FieldSubPathValue{ProviderStreamEvent_FieldPath: s.WithSubPath(subPathValue), subPathValue: subPathValue}
-}
-
-func (s ProviderStreamEventPathSelectorPartDone) WithSubArrayOfValues(subPathArrayOfValues ProviderPartDone_FieldPathArrayOfValues) *ProviderStreamEvent_FieldSubPathArrayOfValues {
-	return &ProviderStreamEvent_FieldSubPathArrayOfValues{ProviderStreamEvent_FieldPath: s.WithSubPath(subPathArrayOfValues), subPathArrayOfValues: subPathArrayOfValues}
-}
-
-func (s ProviderStreamEventPathSelectorPartDone) WithSubArrayItemValue(subPathArrayItemValue ProviderPartDone_FieldPathArrayItemValue) *ProviderStreamEvent_FieldSubPathArrayItemValue {
-	return &ProviderStreamEvent_FieldSubPathArrayItemValue{ProviderStreamEvent_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
-}
-
-func (ProviderStreamEventPathSelectorPartDone) PartIndex() ProviderStreamEventPathSelectorPartDonePartIndex {
-	return ProviderStreamEventPathSelectorPartDonePartIndex{}
-}
-
-func (ProviderStreamEventPathSelectorPartDone) Part() ProviderStreamEventPathSelectorPartDonePart {
-	return ProviderStreamEventPathSelectorPartDonePart{}
-}
-
-type ProviderStreamEventPathSelectorPartDonePartIndex struct{}
-
-func (ProviderStreamEventPathSelectorPartDonePartIndex) FieldPath() *ProviderStreamEvent_FieldSubPath {
-	return &ProviderStreamEvent_FieldSubPath{
-		selector: ProviderStreamEvent_FieldPathSelectorPartDone,
-		subPath:  NewProviderPartDoneFieldPathBuilder().PartIndex().FieldPath(),
-	}
-}
-
-func (s ProviderStreamEventPathSelectorPartDonePartIndex) WithValue(value int32) *ProviderStreamEvent_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*ProviderStreamEvent_FieldSubPathValue)
-}
-
-func (s ProviderStreamEventPathSelectorPartDonePartIndex) WithArrayOfValues(values []int32) *ProviderStreamEvent_FieldSubPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ProviderStreamEvent_FieldSubPathArrayOfValues)
-}
-
-type ProviderStreamEventPathSelectorPartDonePart struct{}
-
-func (ProviderStreamEventPathSelectorPartDonePart) FieldPath() *ProviderStreamEvent_FieldSubPath {
-	return &ProviderStreamEvent_FieldSubPath{
-		selector: ProviderStreamEvent_FieldPathSelectorPartDone,
-		subPath:  NewProviderPartDoneFieldPathBuilder().Part().FieldPath(),
-	}
-}
-
-func (s ProviderStreamEventPathSelectorPartDonePart) WithValue(value *common_client.ContentPart) *ProviderStreamEvent_FieldSubPathValue {
-	return s.FieldPath().WithIValue(value).(*ProviderStreamEvent_FieldSubPathValue)
-}
-
-func (s ProviderStreamEventPathSelectorPartDonePart) WithArrayOfValues(values []*common_client.ContentPart) *ProviderStreamEvent_FieldSubPathArrayOfValues {
+func (s ProviderStreamEventPathSelectorDeltaChannel) WithArrayOfValues(values []common_client.ContentChannel) *ProviderStreamEvent_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ProviderStreamEvent_FieldSubPathArrayOfValues)
 }
 
@@ -1028,10 +1590,6 @@ func (ProviderStreamEventPathSelectorDone) StopReason() ProviderStreamEventPathS
 	return ProviderStreamEventPathSelectorDoneStopReason{}
 }
 
-func (ProviderStreamEventPathSelectorDone) StopDetails() ProviderStreamEventPathSelectorDoneStopDetails {
-	return ProviderStreamEventPathSelectorDoneStopDetails{}
-}
-
 type ProviderStreamEventPathSelectorDoneStopReason struct{}
 
 func (ProviderStreamEventPathSelectorDoneStopReason) FieldPath() *ProviderStreamEvent_FieldSubPath {
@@ -1041,28 +1599,111 @@ func (ProviderStreamEventPathSelectorDoneStopReason) FieldPath() *ProviderStream
 	}
 }
 
-func (s ProviderStreamEventPathSelectorDoneStopReason) WithValue(value common_client.StopReason) *ProviderStreamEvent_FieldSubPathValue {
+func (s ProviderStreamEventPathSelectorDoneStopReason) WithValue(value ProviderDone_StopReason) *ProviderStreamEvent_FieldSubPathValue {
 	return s.FieldPath().WithIValue(value).(*ProviderStreamEvent_FieldSubPathValue)
 }
 
-func (s ProviderStreamEventPathSelectorDoneStopReason) WithArrayOfValues(values []common_client.StopReason) *ProviderStreamEvent_FieldSubPathArrayOfValues {
+func (s ProviderStreamEventPathSelectorDoneStopReason) WithArrayOfValues(values []ProviderDone_StopReason) *ProviderStreamEvent_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ProviderStreamEvent_FieldSubPathArrayOfValues)
 }
 
-type ProviderStreamEventPathSelectorDoneStopDetails struct{}
+type ProviderStreamEventPathSelectorToolCalls struct{}
 
-func (ProviderStreamEventPathSelectorDoneStopDetails) FieldPath() *ProviderStreamEvent_FieldSubPath {
+func (ProviderStreamEventPathSelectorToolCalls) FieldPath() *ProviderStreamEvent_FieldTerminalPath {
+	return &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorToolCalls}
+}
+
+func (s ProviderStreamEventPathSelectorToolCalls) WithValue(value *common_client.ToolCalls) *ProviderStreamEvent_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderStreamEvent_FieldTerminalPathValue)
+}
+
+func (s ProviderStreamEventPathSelectorToolCalls) WithArrayOfValues(values []*common_client.ToolCalls) *ProviderStreamEvent_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderStreamEvent_FieldTerminalPathArrayOfValues)
+}
+
+type ProviderStreamEventPathSelectorCitation struct{}
+
+func (ProviderStreamEventPathSelectorCitation) FieldPath() *ProviderStreamEvent_FieldTerminalPath {
+	return &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorCitation}
+}
+
+func (s ProviderStreamEventPathSelectorCitation) WithValue(value *common_client.Citation) *ProviderStreamEvent_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderStreamEvent_FieldTerminalPathValue)
+}
+
+func (s ProviderStreamEventPathSelectorCitation) WithArrayOfValues(values []*common_client.Citation) *ProviderStreamEvent_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderStreamEvent_FieldTerminalPathArrayOfValues)
+}
+
+type ProviderStreamEventPathSelectorBlockEnd struct{}
+
+func (ProviderStreamEventPathSelectorBlockEnd) FieldPath() *ProviderStreamEvent_FieldTerminalPath {
+	return &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorBlockEnd}
+}
+
+func (s ProviderStreamEventPathSelectorBlockEnd) WithValue(value *BlockEnd) *ProviderStreamEvent_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderStreamEvent_FieldTerminalPathValue)
+}
+
+func (s ProviderStreamEventPathSelectorBlockEnd) WithArrayOfValues(values []*BlockEnd) *ProviderStreamEvent_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderStreamEvent_FieldTerminalPathArrayOfValues)
+}
+
+func (ProviderStreamEventPathSelectorBlockEnd) WithSubPath(subPath BlockEnd_FieldPath) *ProviderStreamEvent_FieldSubPath {
+	return &ProviderStreamEvent_FieldSubPath{selector: ProviderStreamEvent_FieldPathSelectorBlockEnd, subPath: subPath}
+}
+
+func (s ProviderStreamEventPathSelectorBlockEnd) WithSubValue(subPathValue BlockEnd_FieldPathValue) *ProviderStreamEvent_FieldSubPathValue {
+	return &ProviderStreamEvent_FieldSubPathValue{ProviderStreamEvent_FieldPath: s.WithSubPath(subPathValue), subPathValue: subPathValue}
+}
+
+func (s ProviderStreamEventPathSelectorBlockEnd) WithSubArrayOfValues(subPathArrayOfValues BlockEnd_FieldPathArrayOfValues) *ProviderStreamEvent_FieldSubPathArrayOfValues {
+	return &ProviderStreamEvent_FieldSubPathArrayOfValues{ProviderStreamEvent_FieldPath: s.WithSubPath(subPathArrayOfValues), subPathArrayOfValues: subPathArrayOfValues}
+}
+
+func (s ProviderStreamEventPathSelectorBlockEnd) WithSubArrayItemValue(subPathArrayItemValue BlockEnd_FieldPathArrayItemValue) *ProviderStreamEvent_FieldSubPathArrayItemValue {
+	return &ProviderStreamEvent_FieldSubPathArrayItemValue{ProviderStreamEvent_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
+}
+
+func (ProviderStreamEventPathSelectorBlockEnd) Channel() ProviderStreamEventPathSelectorBlockEndChannel {
+	return ProviderStreamEventPathSelectorBlockEndChannel{}
+}
+
+func (ProviderStreamEventPathSelectorBlockEnd) Signature() ProviderStreamEventPathSelectorBlockEndSignature {
+	return ProviderStreamEventPathSelectorBlockEndSignature{}
+}
+
+type ProviderStreamEventPathSelectorBlockEndChannel struct{}
+
+func (ProviderStreamEventPathSelectorBlockEndChannel) FieldPath() *ProviderStreamEvent_FieldSubPath {
 	return &ProviderStreamEvent_FieldSubPath{
-		selector: ProviderStreamEvent_FieldPathSelectorDone,
-		subPath:  NewProviderDoneFieldPathBuilder().StopDetails().FieldPath(),
+		selector: ProviderStreamEvent_FieldPathSelectorBlockEnd,
+		subPath:  NewBlockEndFieldPathBuilder().Channel().FieldPath(),
 	}
 }
 
-func (s ProviderStreamEventPathSelectorDoneStopDetails) WithValue(value *common_client.StopDetails) *ProviderStreamEvent_FieldSubPathValue {
+func (s ProviderStreamEventPathSelectorBlockEndChannel) WithValue(value common_client.ContentChannel) *ProviderStreamEvent_FieldSubPathValue {
 	return s.FieldPath().WithIValue(value).(*ProviderStreamEvent_FieldSubPathValue)
 }
 
-func (s ProviderStreamEventPathSelectorDoneStopDetails) WithArrayOfValues(values []*common_client.StopDetails) *ProviderStreamEvent_FieldSubPathArrayOfValues {
+func (s ProviderStreamEventPathSelectorBlockEndChannel) WithArrayOfValues(values []common_client.ContentChannel) *ProviderStreamEvent_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ProviderStreamEvent_FieldSubPathArrayOfValues)
+}
+
+type ProviderStreamEventPathSelectorBlockEndSignature struct{}
+
+func (ProviderStreamEventPathSelectorBlockEndSignature) FieldPath() *ProviderStreamEvent_FieldSubPath {
+	return &ProviderStreamEvent_FieldSubPath{
+		selector: ProviderStreamEvent_FieldPathSelectorBlockEnd,
+		subPath:  NewBlockEndFieldPathBuilder().Signature().FieldPath(),
+	}
+}
+
+func (s ProviderStreamEventPathSelectorBlockEndSignature) WithValue(value string) *ProviderStreamEvent_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ProviderStreamEvent_FieldSubPathValue)
+}
+
+func (s ProviderStreamEventPathSelectorBlockEndSignature) WithArrayOfValues(values []string) *ProviderStreamEvent_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ProviderStreamEvent_FieldSubPathArrayOfValues)
 }
 
@@ -1074,9 +1715,6 @@ func NewProviderDoneFieldPathBuilder() ProviderDoneFieldPathBuilder {
 func (ProviderDoneFieldPathBuilder) StopReason() ProviderDonePathSelectorStopReason {
 	return ProviderDonePathSelectorStopReason{}
 }
-func (ProviderDoneFieldPathBuilder) StopDetails() ProviderDonePathSelectorStopDetails {
-	return ProviderDonePathSelectorStopDetails{}
-}
 
 type ProviderDonePathSelectorStopReason struct{}
 
@@ -1084,25 +1722,11 @@ func (ProviderDonePathSelectorStopReason) FieldPath() *ProviderDone_FieldTermina
 	return &ProviderDone_FieldTerminalPath{selector: ProviderDone_FieldPathSelectorStopReason}
 }
 
-func (s ProviderDonePathSelectorStopReason) WithValue(value common_client.StopReason) *ProviderDone_FieldTerminalPathValue {
+func (s ProviderDonePathSelectorStopReason) WithValue(value ProviderDone_StopReason) *ProviderDone_FieldTerminalPathValue {
 	return s.FieldPath().WithIValue(value).(*ProviderDone_FieldTerminalPathValue)
 }
 
-func (s ProviderDonePathSelectorStopReason) WithArrayOfValues(values []common_client.StopReason) *ProviderDone_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ProviderDone_FieldTerminalPathArrayOfValues)
-}
-
-type ProviderDonePathSelectorStopDetails struct{}
-
-func (ProviderDonePathSelectorStopDetails) FieldPath() *ProviderDone_FieldTerminalPath {
-	return &ProviderDone_FieldTerminalPath{selector: ProviderDone_FieldPathSelectorStopDetails}
-}
-
-func (s ProviderDonePathSelectorStopDetails) WithValue(value *common_client.StopDetails) *ProviderDone_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ProviderDone_FieldTerminalPathValue)
-}
-
-func (s ProviderDonePathSelectorStopDetails) WithArrayOfValues(values []*common_client.StopDetails) *ProviderDone_FieldTerminalPathArrayOfValues {
+func (s ProviderDonePathSelectorStopReason) WithArrayOfValues(values []ProviderDone_StopReason) *ProviderDone_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ProviderDone_FieldTerminalPathArrayOfValues)
 }
 
@@ -1111,21 +1735,55 @@ type OpenAIConfigFieldPathBuilder struct{}
 func NewOpenAIConfigFieldPathBuilder() OpenAIConfigFieldPathBuilder {
 	return OpenAIConfigFieldPathBuilder{}
 }
-func (OpenAIConfigFieldPathBuilder) DisableReasoning() OpenAIConfigPathSelectorDisableReasoning {
-	return OpenAIConfigPathSelectorDisableReasoning{}
+func (OpenAIConfigFieldPathBuilder) ParallelToolCalls() OpenAIConfigPathSelectorParallelToolCalls {
+	return OpenAIConfigPathSelectorParallelToolCalls{}
+}
+func (OpenAIConfigFieldPathBuilder) MaxCompletionTokens() OpenAIConfigPathSelectorMaxCompletionTokens {
+	return OpenAIConfigPathSelectorMaxCompletionTokens{}
+}
+func (OpenAIConfigFieldPathBuilder) ReasoningEffort() OpenAIConfigPathSelectorReasoningEffort {
+	return OpenAIConfigPathSelectorReasoningEffort{}
 }
 
-type OpenAIConfigPathSelectorDisableReasoning struct{}
+type OpenAIConfigPathSelectorParallelToolCalls struct{}
 
-func (OpenAIConfigPathSelectorDisableReasoning) FieldPath() *OpenAIConfig_FieldTerminalPath {
-	return &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorDisableReasoning}
+func (OpenAIConfigPathSelectorParallelToolCalls) FieldPath() *OpenAIConfig_FieldTerminalPath {
+	return &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorParallelToolCalls}
 }
 
-func (s OpenAIConfigPathSelectorDisableReasoning) WithValue(value bool) *OpenAIConfig_FieldTerminalPathValue {
+func (s OpenAIConfigPathSelectorParallelToolCalls) WithValue(value bool) *OpenAIConfig_FieldTerminalPathValue {
 	return s.FieldPath().WithIValue(value).(*OpenAIConfig_FieldTerminalPathValue)
 }
 
-func (s OpenAIConfigPathSelectorDisableReasoning) WithArrayOfValues(values []bool) *OpenAIConfig_FieldTerminalPathArrayOfValues {
+func (s OpenAIConfigPathSelectorParallelToolCalls) WithArrayOfValues(values []bool) *OpenAIConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*OpenAIConfig_FieldTerminalPathArrayOfValues)
+}
+
+type OpenAIConfigPathSelectorMaxCompletionTokens struct{}
+
+func (OpenAIConfigPathSelectorMaxCompletionTokens) FieldPath() *OpenAIConfig_FieldTerminalPath {
+	return &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorMaxCompletionTokens}
+}
+
+func (s OpenAIConfigPathSelectorMaxCompletionTokens) WithValue(value int32) *OpenAIConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*OpenAIConfig_FieldTerminalPathValue)
+}
+
+func (s OpenAIConfigPathSelectorMaxCompletionTokens) WithArrayOfValues(values []int32) *OpenAIConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*OpenAIConfig_FieldTerminalPathArrayOfValues)
+}
+
+type OpenAIConfigPathSelectorReasoningEffort struct{}
+
+func (OpenAIConfigPathSelectorReasoningEffort) FieldPath() *OpenAIConfig_FieldTerminalPath {
+	return &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorReasoningEffort}
+}
+
+func (s OpenAIConfigPathSelectorReasoningEffort) WithValue(value string) *OpenAIConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*OpenAIConfig_FieldTerminalPathValue)
+}
+
+func (s OpenAIConfigPathSelectorReasoningEffort) WithArrayOfValues(values []string) *OpenAIConfig_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*OpenAIConfig_FieldTerminalPathArrayOfValues)
 }
 
@@ -1134,22 +1792,247 @@ type AzureConfigFieldPathBuilder struct{}
 func NewAzureConfigFieldPathBuilder() AzureConfigFieldPathBuilder {
 	return AzureConfigFieldPathBuilder{}
 }
-func (AzureConfigFieldPathBuilder) DisableReasoning() AzureConfigPathSelectorDisableReasoning {
-	return AzureConfigPathSelectorDisableReasoning{}
+func (AzureConfigFieldPathBuilder) Search() AzureConfigPathSelectorSearch {
+	return AzureConfigPathSelectorSearch{}
+}
+func (AzureConfigFieldPathBuilder) ParallelToolCalls() AzureConfigPathSelectorParallelToolCalls {
+	return AzureConfigPathSelectorParallelToolCalls{}
+}
+func (AzureConfigFieldPathBuilder) MaxCompletionTokens() AzureConfigPathSelectorMaxCompletionTokens {
+	return AzureConfigPathSelectorMaxCompletionTokens{}
+}
+func (AzureConfigFieldPathBuilder) ReasoningEffort() AzureConfigPathSelectorReasoningEffort {
+	return AzureConfigPathSelectorReasoningEffort{}
 }
 
-type AzureConfigPathSelectorDisableReasoning struct{}
+type AzureConfigPathSelectorSearch struct{}
 
-func (AzureConfigPathSelectorDisableReasoning) FieldPath() *AzureConfig_FieldTerminalPath {
-	return &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorDisableReasoning}
+func (AzureConfigPathSelectorSearch) FieldPath() *AzureConfig_FieldTerminalPath {
+	return &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorSearch}
 }
 
-func (s AzureConfigPathSelectorDisableReasoning) WithValue(value bool) *AzureConfig_FieldTerminalPathValue {
+func (s AzureConfigPathSelectorSearch) WithValue(value *AzureSearchConfig) *AzureConfig_FieldTerminalPathValue {
 	return s.FieldPath().WithIValue(value).(*AzureConfig_FieldTerminalPathValue)
 }
 
-func (s AzureConfigPathSelectorDisableReasoning) WithArrayOfValues(values []bool) *AzureConfig_FieldTerminalPathArrayOfValues {
+func (s AzureConfigPathSelectorSearch) WithArrayOfValues(values []*AzureSearchConfig) *AzureConfig_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*AzureConfig_FieldTerminalPathArrayOfValues)
+}
+
+func (AzureConfigPathSelectorSearch) WithSubPath(subPath AzureSearchConfig_FieldPath) *AzureConfig_FieldSubPath {
+	return &AzureConfig_FieldSubPath{selector: AzureConfig_FieldPathSelectorSearch, subPath: subPath}
+}
+
+func (s AzureConfigPathSelectorSearch) WithSubValue(subPathValue AzureSearchConfig_FieldPathValue) *AzureConfig_FieldSubPathValue {
+	return &AzureConfig_FieldSubPathValue{AzureConfig_FieldPath: s.WithSubPath(subPathValue), subPathValue: subPathValue}
+}
+
+func (s AzureConfigPathSelectorSearch) WithSubArrayOfValues(subPathArrayOfValues AzureSearchConfig_FieldPathArrayOfValues) *AzureConfig_FieldSubPathArrayOfValues {
+	return &AzureConfig_FieldSubPathArrayOfValues{AzureConfig_FieldPath: s.WithSubPath(subPathArrayOfValues), subPathArrayOfValues: subPathArrayOfValues}
+}
+
+func (s AzureConfigPathSelectorSearch) WithSubArrayItemValue(subPathArrayItemValue AzureSearchConfig_FieldPathArrayItemValue) *AzureConfig_FieldSubPathArrayItemValue {
+	return &AzureConfig_FieldSubPathArrayItemValue{AzureConfig_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
+}
+
+func (AzureConfigPathSelectorSearch) Endpoint() AzureConfigPathSelectorSearchEndpoint {
+	return AzureConfigPathSelectorSearchEndpoint{}
+}
+
+func (AzureConfigPathSelectorSearch) Index() AzureConfigPathSelectorSearchIndex {
+	return AzureConfigPathSelectorSearchIndex{}
+}
+
+func (AzureConfigPathSelectorSearch) ApiKey() AzureConfigPathSelectorSearchApiKey {
+	return AzureConfigPathSelectorSearchApiKey{}
+}
+
+func (AzureConfigPathSelectorSearch) EnableSemantic() AzureConfigPathSelectorSearchEnableSemantic {
+	return AzureConfigPathSelectorSearchEnableSemantic{}
+}
+
+type AzureConfigPathSelectorSearchEndpoint struct{}
+
+func (AzureConfigPathSelectorSearchEndpoint) FieldPath() *AzureConfig_FieldSubPath {
+	return &AzureConfig_FieldSubPath{
+		selector: AzureConfig_FieldPathSelectorSearch,
+		subPath:  NewAzureSearchConfigFieldPathBuilder().Endpoint().FieldPath(),
+	}
+}
+
+func (s AzureConfigPathSelectorSearchEndpoint) WithValue(value string) *AzureConfig_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*AzureConfig_FieldSubPathValue)
+}
+
+func (s AzureConfigPathSelectorSearchEndpoint) WithArrayOfValues(values []string) *AzureConfig_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*AzureConfig_FieldSubPathArrayOfValues)
+}
+
+type AzureConfigPathSelectorSearchIndex struct{}
+
+func (AzureConfigPathSelectorSearchIndex) FieldPath() *AzureConfig_FieldSubPath {
+	return &AzureConfig_FieldSubPath{
+		selector: AzureConfig_FieldPathSelectorSearch,
+		subPath:  NewAzureSearchConfigFieldPathBuilder().Index().FieldPath(),
+	}
+}
+
+func (s AzureConfigPathSelectorSearchIndex) WithValue(value string) *AzureConfig_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*AzureConfig_FieldSubPathValue)
+}
+
+func (s AzureConfigPathSelectorSearchIndex) WithArrayOfValues(values []string) *AzureConfig_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*AzureConfig_FieldSubPathArrayOfValues)
+}
+
+type AzureConfigPathSelectorSearchApiKey struct{}
+
+func (AzureConfigPathSelectorSearchApiKey) FieldPath() *AzureConfig_FieldSubPath {
+	return &AzureConfig_FieldSubPath{
+		selector: AzureConfig_FieldPathSelectorSearch,
+		subPath:  NewAzureSearchConfigFieldPathBuilder().ApiKey().FieldPath(),
+	}
+}
+
+func (s AzureConfigPathSelectorSearchApiKey) WithValue(value string) *AzureConfig_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*AzureConfig_FieldSubPathValue)
+}
+
+func (s AzureConfigPathSelectorSearchApiKey) WithArrayOfValues(values []string) *AzureConfig_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*AzureConfig_FieldSubPathArrayOfValues)
+}
+
+type AzureConfigPathSelectorSearchEnableSemantic struct{}
+
+func (AzureConfigPathSelectorSearchEnableSemantic) FieldPath() *AzureConfig_FieldSubPath {
+	return &AzureConfig_FieldSubPath{
+		selector: AzureConfig_FieldPathSelectorSearch,
+		subPath:  NewAzureSearchConfigFieldPathBuilder().EnableSemantic().FieldPath(),
+	}
+}
+
+func (s AzureConfigPathSelectorSearchEnableSemantic) WithValue(value bool) *AzureConfig_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*AzureConfig_FieldSubPathValue)
+}
+
+func (s AzureConfigPathSelectorSearchEnableSemantic) WithArrayOfValues(values []bool) *AzureConfig_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*AzureConfig_FieldSubPathArrayOfValues)
+}
+
+type AzureConfigPathSelectorParallelToolCalls struct{}
+
+func (AzureConfigPathSelectorParallelToolCalls) FieldPath() *AzureConfig_FieldTerminalPath {
+	return &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorParallelToolCalls}
+}
+
+func (s AzureConfigPathSelectorParallelToolCalls) WithValue(value bool) *AzureConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*AzureConfig_FieldTerminalPathValue)
+}
+
+func (s AzureConfigPathSelectorParallelToolCalls) WithArrayOfValues(values []bool) *AzureConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*AzureConfig_FieldTerminalPathArrayOfValues)
+}
+
+type AzureConfigPathSelectorMaxCompletionTokens struct{}
+
+func (AzureConfigPathSelectorMaxCompletionTokens) FieldPath() *AzureConfig_FieldTerminalPath {
+	return &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorMaxCompletionTokens}
+}
+
+func (s AzureConfigPathSelectorMaxCompletionTokens) WithValue(value int32) *AzureConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*AzureConfig_FieldTerminalPathValue)
+}
+
+func (s AzureConfigPathSelectorMaxCompletionTokens) WithArrayOfValues(values []int32) *AzureConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*AzureConfig_FieldTerminalPathArrayOfValues)
+}
+
+type AzureConfigPathSelectorReasoningEffort struct{}
+
+func (AzureConfigPathSelectorReasoningEffort) FieldPath() *AzureConfig_FieldTerminalPath {
+	return &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorReasoningEffort}
+}
+
+func (s AzureConfigPathSelectorReasoningEffort) WithValue(value string) *AzureConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*AzureConfig_FieldTerminalPathValue)
+}
+
+func (s AzureConfigPathSelectorReasoningEffort) WithArrayOfValues(values []string) *AzureConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*AzureConfig_FieldTerminalPathArrayOfValues)
+}
+
+type AzureSearchConfigFieldPathBuilder struct{}
+
+func NewAzureSearchConfigFieldPathBuilder() AzureSearchConfigFieldPathBuilder {
+	return AzureSearchConfigFieldPathBuilder{}
+}
+func (AzureSearchConfigFieldPathBuilder) Endpoint() AzureSearchConfigPathSelectorEndpoint {
+	return AzureSearchConfigPathSelectorEndpoint{}
+}
+func (AzureSearchConfigFieldPathBuilder) Index() AzureSearchConfigPathSelectorIndex {
+	return AzureSearchConfigPathSelectorIndex{}
+}
+func (AzureSearchConfigFieldPathBuilder) ApiKey() AzureSearchConfigPathSelectorApiKey {
+	return AzureSearchConfigPathSelectorApiKey{}
+}
+func (AzureSearchConfigFieldPathBuilder) EnableSemantic() AzureSearchConfigPathSelectorEnableSemantic {
+	return AzureSearchConfigPathSelectorEnableSemantic{}
+}
+
+type AzureSearchConfigPathSelectorEndpoint struct{}
+
+func (AzureSearchConfigPathSelectorEndpoint) FieldPath() *AzureSearchConfig_FieldTerminalPath {
+	return &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorEndpoint}
+}
+
+func (s AzureSearchConfigPathSelectorEndpoint) WithValue(value string) *AzureSearchConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*AzureSearchConfig_FieldTerminalPathValue)
+}
+
+func (s AzureSearchConfigPathSelectorEndpoint) WithArrayOfValues(values []string) *AzureSearchConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*AzureSearchConfig_FieldTerminalPathArrayOfValues)
+}
+
+type AzureSearchConfigPathSelectorIndex struct{}
+
+func (AzureSearchConfigPathSelectorIndex) FieldPath() *AzureSearchConfig_FieldTerminalPath {
+	return &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorIndex}
+}
+
+func (s AzureSearchConfigPathSelectorIndex) WithValue(value string) *AzureSearchConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*AzureSearchConfig_FieldTerminalPathValue)
+}
+
+func (s AzureSearchConfigPathSelectorIndex) WithArrayOfValues(values []string) *AzureSearchConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*AzureSearchConfig_FieldTerminalPathArrayOfValues)
+}
+
+type AzureSearchConfigPathSelectorApiKey struct{}
+
+func (AzureSearchConfigPathSelectorApiKey) FieldPath() *AzureSearchConfig_FieldTerminalPath {
+	return &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorApiKey}
+}
+
+func (s AzureSearchConfigPathSelectorApiKey) WithValue(value string) *AzureSearchConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*AzureSearchConfig_FieldTerminalPathValue)
+}
+
+func (s AzureSearchConfigPathSelectorApiKey) WithArrayOfValues(values []string) *AzureSearchConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*AzureSearchConfig_FieldTerminalPathArrayOfValues)
+}
+
+type AzureSearchConfigPathSelectorEnableSemantic struct{}
+
+func (AzureSearchConfigPathSelectorEnableSemantic) FieldPath() *AzureSearchConfig_FieldTerminalPath {
+	return &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorEnableSemantic}
+}
+
+func (s AzureSearchConfigPathSelectorEnableSemantic) WithValue(value bool) *AzureSearchConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*AzureSearchConfig_FieldTerminalPathValue)
+}
+
+func (s AzureSearchConfigPathSelectorEnableSemantic) WithArrayOfValues(values []bool) *AzureSearchConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*AzureSearchConfig_FieldTerminalPathArrayOfValues)
 }
 
 type AnthropicConfigFieldPathBuilder struct{}
@@ -1157,8 +2040,8 @@ type AnthropicConfigFieldPathBuilder struct{}
 func NewAnthropicConfigFieldPathBuilder() AnthropicConfigFieldPathBuilder {
 	return AnthropicConfigFieldPathBuilder{}
 }
-func (AnthropicConfigFieldPathBuilder) ThinkingMode() AnthropicConfigPathSelectorThinkingMode {
-	return AnthropicConfigPathSelectorThinkingMode{}
+func (AnthropicConfigFieldPathBuilder) Thinking() AnthropicConfigPathSelectorThinking {
+	return AnthropicConfigPathSelectorThinking{}
 }
 func (AnthropicConfigFieldPathBuilder) BetaFeatures() AnthropicConfigPathSelectorBetaFeatures {
 	return AnthropicConfigPathSelectorBetaFeatures{}
@@ -1167,18 +2050,76 @@ func (AnthropicConfigFieldPathBuilder) DisableInputTokenCache() AnthropicConfigP
 	return AnthropicConfigPathSelectorDisableInputTokenCache{}
 }
 
-type AnthropicConfigPathSelectorThinkingMode struct{}
+type AnthropicConfigPathSelectorThinking struct{}
 
-func (AnthropicConfigPathSelectorThinkingMode) FieldPath() *AnthropicConfig_FieldTerminalPath {
-	return &AnthropicConfig_FieldTerminalPath{selector: AnthropicConfig_FieldPathSelectorThinkingMode}
+func (AnthropicConfigPathSelectorThinking) FieldPath() *AnthropicConfig_FieldTerminalPath {
+	return &AnthropicConfig_FieldTerminalPath{selector: AnthropicConfig_FieldPathSelectorThinking}
 }
 
-func (s AnthropicConfigPathSelectorThinkingMode) WithValue(value AnthropicConfig_ThinkingMode) *AnthropicConfig_FieldTerminalPathValue {
+func (s AnthropicConfigPathSelectorThinking) WithValue(value *ThinkingConfig) *AnthropicConfig_FieldTerminalPathValue {
 	return s.FieldPath().WithIValue(value).(*AnthropicConfig_FieldTerminalPathValue)
 }
 
-func (s AnthropicConfigPathSelectorThinkingMode) WithArrayOfValues(values []AnthropicConfig_ThinkingMode) *AnthropicConfig_FieldTerminalPathArrayOfValues {
+func (s AnthropicConfigPathSelectorThinking) WithArrayOfValues(values []*ThinkingConfig) *AnthropicConfig_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*AnthropicConfig_FieldTerminalPathArrayOfValues)
+}
+
+func (AnthropicConfigPathSelectorThinking) WithSubPath(subPath ThinkingConfig_FieldPath) *AnthropicConfig_FieldSubPath {
+	return &AnthropicConfig_FieldSubPath{selector: AnthropicConfig_FieldPathSelectorThinking, subPath: subPath}
+}
+
+func (s AnthropicConfigPathSelectorThinking) WithSubValue(subPathValue ThinkingConfig_FieldPathValue) *AnthropicConfig_FieldSubPathValue {
+	return &AnthropicConfig_FieldSubPathValue{AnthropicConfig_FieldPath: s.WithSubPath(subPathValue), subPathValue: subPathValue}
+}
+
+func (s AnthropicConfigPathSelectorThinking) WithSubArrayOfValues(subPathArrayOfValues ThinkingConfig_FieldPathArrayOfValues) *AnthropicConfig_FieldSubPathArrayOfValues {
+	return &AnthropicConfig_FieldSubPathArrayOfValues{AnthropicConfig_FieldPath: s.WithSubPath(subPathArrayOfValues), subPathArrayOfValues: subPathArrayOfValues}
+}
+
+func (s AnthropicConfigPathSelectorThinking) WithSubArrayItemValue(subPathArrayItemValue ThinkingConfig_FieldPathArrayItemValue) *AnthropicConfig_FieldSubPathArrayItemValue {
+	return &AnthropicConfig_FieldSubPathArrayItemValue{AnthropicConfig_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
+}
+
+func (AnthropicConfigPathSelectorThinking) Type() AnthropicConfigPathSelectorThinkingType {
+	return AnthropicConfigPathSelectorThinkingType{}
+}
+
+func (AnthropicConfigPathSelectorThinking) BudgetTokens() AnthropicConfigPathSelectorThinkingBudgetTokens {
+	return AnthropicConfigPathSelectorThinkingBudgetTokens{}
+}
+
+type AnthropicConfigPathSelectorThinkingType struct{}
+
+func (AnthropicConfigPathSelectorThinkingType) FieldPath() *AnthropicConfig_FieldSubPath {
+	return &AnthropicConfig_FieldSubPath{
+		selector: AnthropicConfig_FieldPathSelectorThinking,
+		subPath:  NewThinkingConfigFieldPathBuilder().Type().FieldPath(),
+	}
+}
+
+func (s AnthropicConfigPathSelectorThinkingType) WithValue(value ThinkingConfig_Type) *AnthropicConfig_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*AnthropicConfig_FieldSubPathValue)
+}
+
+func (s AnthropicConfigPathSelectorThinkingType) WithArrayOfValues(values []ThinkingConfig_Type) *AnthropicConfig_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*AnthropicConfig_FieldSubPathArrayOfValues)
+}
+
+type AnthropicConfigPathSelectorThinkingBudgetTokens struct{}
+
+func (AnthropicConfigPathSelectorThinkingBudgetTokens) FieldPath() *AnthropicConfig_FieldSubPath {
+	return &AnthropicConfig_FieldSubPath{
+		selector: AnthropicConfig_FieldPathSelectorThinking,
+		subPath:  NewThinkingConfigFieldPathBuilder().BudgetTokens().FieldPath(),
+	}
+}
+
+func (s AnthropicConfigPathSelectorThinkingBudgetTokens) WithValue(value int32) *AnthropicConfig_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*AnthropicConfig_FieldSubPathValue)
+}
+
+func (s AnthropicConfigPathSelectorThinkingBudgetTokens) WithArrayOfValues(values []int32) *AnthropicConfig_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*AnthropicConfig_FieldSubPathArrayOfValues)
 }
 
 type AnthropicConfigPathSelectorBetaFeatures struct{}
@@ -1213,25 +2154,48 @@ func (s AnthropicConfigPathSelectorDisableInputTokenCache) WithArrayOfValues(val
 	return s.FieldPath().WithIArrayOfValues(values).(*AnthropicConfig_FieldTerminalPathArrayOfValues)
 }
 
+type ThinkingConfigFieldPathBuilder struct{}
+
+func NewThinkingConfigFieldPathBuilder() ThinkingConfigFieldPathBuilder {
+	return ThinkingConfigFieldPathBuilder{}
+}
+func (ThinkingConfigFieldPathBuilder) Type() ThinkingConfigPathSelectorType {
+	return ThinkingConfigPathSelectorType{}
+}
+func (ThinkingConfigFieldPathBuilder) BudgetTokens() ThinkingConfigPathSelectorBudgetTokens {
+	return ThinkingConfigPathSelectorBudgetTokens{}
+}
+
+type ThinkingConfigPathSelectorType struct{}
+
+func (ThinkingConfigPathSelectorType) FieldPath() *ThinkingConfig_FieldTerminalPath {
+	return &ThinkingConfig_FieldTerminalPath{selector: ThinkingConfig_FieldPathSelectorType}
+}
+
+func (s ThinkingConfigPathSelectorType) WithValue(value ThinkingConfig_Type) *ThinkingConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ThinkingConfig_FieldTerminalPathValue)
+}
+
+func (s ThinkingConfigPathSelectorType) WithArrayOfValues(values []ThinkingConfig_Type) *ThinkingConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ThinkingConfig_FieldTerminalPathArrayOfValues)
+}
+
+type ThinkingConfigPathSelectorBudgetTokens struct{}
+
+func (ThinkingConfigPathSelectorBudgetTokens) FieldPath() *ThinkingConfig_FieldTerminalPath {
+	return &ThinkingConfig_FieldTerminalPath{selector: ThinkingConfig_FieldPathSelectorBudgetTokens}
+}
+
+func (s ThinkingConfigPathSelectorBudgetTokens) WithValue(value int32) *ThinkingConfig_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ThinkingConfig_FieldTerminalPathValue)
+}
+
+func (s ThinkingConfigPathSelectorBudgetTokens) WithArrayOfValues(values []int32) *ThinkingConfig_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ThinkingConfig_FieldTerminalPathArrayOfValues)
+}
+
 type GeminiConfigFieldPathBuilder struct{}
 
 func NewGeminiConfigFieldPathBuilder() GeminiConfigFieldPathBuilder {
 	return GeminiConfigFieldPathBuilder{}
-}
-func (GeminiConfigFieldPathBuilder) DisableReasoning() GeminiConfigPathSelectorDisableReasoning {
-	return GeminiConfigPathSelectorDisableReasoning{}
-}
-
-type GeminiConfigPathSelectorDisableReasoning struct{}
-
-func (GeminiConfigPathSelectorDisableReasoning) FieldPath() *GeminiConfig_FieldTerminalPath {
-	return &GeminiConfig_FieldTerminalPath{selector: GeminiConfig_FieldPathSelectorDisableReasoning}
-}
-
-func (s GeminiConfigPathSelectorDisableReasoning) WithValue(value bool) *GeminiConfig_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*GeminiConfig_FieldTerminalPathValue)
-}
-
-func (s GeminiConfigPathSelectorDisableReasoning) WithArrayOfValues(values []bool) *GeminiConfig_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*GeminiConfig_FieldTerminalPathArrayOfValues)
 }
