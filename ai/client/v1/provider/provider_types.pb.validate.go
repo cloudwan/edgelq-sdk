@@ -114,7 +114,7 @@ func (obj *ChatParameters) GotenValidate() error {
 	}
 	return nil
 }
-func (obj *ResponseFormat) GotenValidate() error {
+func (obj *ProviderPartDelta) GotenValidate() error {
 	if obj == nil {
 		return nil
 	}
@@ -123,9 +123,14 @@ func (obj *ResponseFormat) GotenValidate() error {
 	}
 	return nil
 }
-func (obj *ProviderContentDelta) GotenValidate() error {
+func (obj *ProviderPartDone) GotenValidate() error {
 	if obj == nil {
 		return nil
+	}
+	if subobj, ok := interface{}(obj.Part).(gotenvalidate.Validator); ok {
+		if err := subobj.GotenValidate(); err != nil {
+			return gotenvalidate.NewValidationError("ProviderPartDone", "part", obj.Part, "nested object validation failed", err)
+		}
 	}
 	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
 		return cvobj.GotenCustomValidate()
@@ -141,24 +146,21 @@ func (obj *StreamError) GotenValidate() error {
 	}
 	return nil
 }
-func (obj *BlockEnd) GotenValidate() error {
-	if obj == nil {
-		return nil
-	}
-	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
-		return cvobj.GotenCustomValidate()
-	}
-	return nil
-}
 func (obj *ProviderStreamEvent) GotenValidate() error {
 	if obj == nil {
 		return nil
 	}
 	switch opt := obj.Event.(type) {
-	case *ProviderStreamEvent_Delta:
-		if subobj, ok := interface{}(opt.Delta).(gotenvalidate.Validator); ok {
+	case *ProviderStreamEvent_PartDelta:
+		if subobj, ok := interface{}(opt.PartDelta).(gotenvalidate.Validator); ok {
 			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("ProviderStreamEvent", "delta", opt.Delta, "nested object validation failed", err)
+				return gotenvalidate.NewValidationError("ProviderStreamEvent", "partDelta", opt.PartDelta, "nested object validation failed", err)
+			}
+		}
+	case *ProviderStreamEvent_PartDone:
+		if subobj, ok := interface{}(opt.PartDone).(gotenvalidate.Validator); ok {
+			if err := subobj.GotenValidate(); err != nil {
+				return gotenvalidate.NewValidationError("ProviderStreamEvent", "partDone", opt.PartDone, "nested object validation failed", err)
 			}
 		}
 	case *ProviderStreamEvent_Usage:
@@ -179,24 +181,6 @@ func (obj *ProviderStreamEvent) GotenValidate() error {
 				return gotenvalidate.NewValidationError("ProviderStreamEvent", "done", opt.Done, "nested object validation failed", err)
 			}
 		}
-	case *ProviderStreamEvent_ToolCalls:
-		if subobj, ok := interface{}(opt.ToolCalls).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("ProviderStreamEvent", "toolCalls", opt.ToolCalls, "nested object validation failed", err)
-			}
-		}
-	case *ProviderStreamEvent_Citation:
-		if subobj, ok := interface{}(opt.Citation).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("ProviderStreamEvent", "citation", opt.Citation, "nested object validation failed", err)
-			}
-		}
-	case *ProviderStreamEvent_BlockEnd:
-		if subobj, ok := interface{}(opt.BlockEnd).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("ProviderStreamEvent", "blockEnd", opt.BlockEnd, "nested object validation failed", err)
-			}
-		}
 	default:
 		_ = opt
 	}
@@ -208,6 +192,11 @@ func (obj *ProviderStreamEvent) GotenValidate() error {
 func (obj *ProviderDone) GotenValidate() error {
 	if obj == nil {
 		return nil
+	}
+	if subobj, ok := interface{}(obj.StopDetails).(gotenvalidate.Validator); ok {
+		if err := subobj.GotenValidate(); err != nil {
+			return gotenvalidate.NewValidationError("ProviderDone", "stopDetails", obj.StopDetails, "nested object validation failed", err)
+		}
 	}
 	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
 		return cvobj.GotenCustomValidate()
@@ -227,40 +216,12 @@ func (obj *AzureConfig) GotenValidate() error {
 	if obj == nil {
 		return nil
 	}
-	if subobj, ok := interface{}(obj.Search).(gotenvalidate.Validator); ok {
-		if err := subobj.GotenValidate(); err != nil {
-			return gotenvalidate.NewValidationError("AzureConfig", "search", obj.Search, "nested object validation failed", err)
-		}
-	}
-	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
-		return cvobj.GotenCustomValidate()
-	}
-	return nil
-}
-func (obj *AzureSearchConfig) GotenValidate() error {
-	if obj == nil {
-		return nil
-	}
 	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
 		return cvobj.GotenCustomValidate()
 	}
 	return nil
 }
 func (obj *AnthropicConfig) GotenValidate() error {
-	if obj == nil {
-		return nil
-	}
-	if subobj, ok := interface{}(obj.Thinking).(gotenvalidate.Validator); ok {
-		if err := subobj.GotenValidate(); err != nil {
-			return gotenvalidate.NewValidationError("AnthropicConfig", "thinking", obj.Thinking, "nested object validation failed", err)
-		}
-	}
-	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
-		return cvobj.GotenCustomValidate()
-	}
-	return nil
-}
-func (obj *ThinkingConfig) GotenValidate() error {
 	if obj == nil {
 		return nil
 	}

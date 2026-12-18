@@ -17,6 +17,7 @@ import (
 
 // proto imports
 import (
+	common_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/common"
 	devices_device "github.com/cloudwan/edgelq-sdk/devices/resources/v1/device"
 	iam_project "github.com/cloudwan/edgelq-sdk/iam/resources/v1/project"
 	secrets_secret "github.com/cloudwan/edgelq-sdk/secrets/resources/v1/secret"
@@ -38,6 +39,7 @@ var (
 
 // make sure we're using proto imports
 var (
+	_ = &common_client.Message{}
 	_ = &devices_device.Device{}
 	_ = &iam_project.ProjectFeatureConfig{}
 	_ = &secrets_secret.Secret{}

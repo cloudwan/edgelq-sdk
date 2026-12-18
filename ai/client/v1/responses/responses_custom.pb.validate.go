@@ -21,7 +21,6 @@ import (
 // proto imports
 import (
 	common_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/common"
-	provider_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/provider"
 	capability_template "github.com/cloudwan/edgelq-sdk/ai/resources/v1/capability_template"
 	chat_model "github.com/cloudwan/edgelq-sdk/ai/resources/v1/chat_model"
 	conversation "github.com/cloudwan/edgelq-sdk/ai/resources/v1/conversation"
@@ -49,7 +48,6 @@ var (
 	_ = &chat_model.ChatModel{}
 	_ = &common_client.Message{}
 	_ = &conversation.Conversation{}
-	_ = &provider_client.ProviderChatRequest{}
 	_ = &iam_project.ProjectFeatureConfig{}
 	_ = &iam_user.User{}
 	_ = &wrapperspb.DoubleValue{}
@@ -130,22 +128,10 @@ func (obj *CreateResponseResult) GotenValidate() error {
 				return gotenvalidate.NewValidationError("CreateResponseResult", "contentDelta", opt.ContentDelta, "nested object validation failed", err)
 			}
 		}
-	case *CreateResponseResult_ContentDone:
-		if subobj, ok := interface{}(opt.ContentDone).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("CreateResponseResult", "contentDone", opt.ContentDone, "nested object validation failed", err)
-			}
-		}
 	case *CreateResponseResult_ThinkingDelta:
 		if subobj, ok := interface{}(opt.ThinkingDelta).(gotenvalidate.Validator); ok {
 			if err := subobj.GotenValidate(); err != nil {
 				return gotenvalidate.NewValidationError("CreateResponseResult", "thinkingDelta", opt.ThinkingDelta, "nested object validation failed", err)
-			}
-		}
-	case *CreateResponseResult_ThinkingDone:
-		if subobj, ok := interface{}(opt.ThinkingDone).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("CreateResponseResult", "thinkingDone", opt.ThinkingDone, "nested object validation failed", err)
 			}
 		}
 	case *CreateResponseResult_ToolCalls:
@@ -170,6 +156,12 @@ func (obj *CreateResponseResult) GotenValidate() error {
 		if subobj, ok := interface{}(opt.CitationDelta).(gotenvalidate.Validator); ok {
 			if err := subobj.GotenValidate(); err != nil {
 				return gotenvalidate.NewValidationError("CreateResponseResult", "citationDelta", opt.CitationDelta, "nested object validation failed", err)
+			}
+		}
+	case *CreateResponseResult_Keepalive:
+		if subobj, ok := interface{}(opt.Keepalive).(gotenvalidate.Validator); ok {
+			if err := subobj.GotenValidate(); err != nil {
+				return gotenvalidate.NewValidationError("CreateResponseResult", "keepalive", opt.Keepalive, "nested object validation failed", err)
 			}
 		}
 	default:
@@ -210,25 +202,7 @@ func (obj *ContentDelta) GotenValidate() error {
 	}
 	return nil
 }
-func (obj *ContentDone) GotenValidate() error {
-	if obj == nil {
-		return nil
-	}
-	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
-		return cvobj.GotenCustomValidate()
-	}
-	return nil
-}
 func (obj *ThinkingDelta) GotenValidate() error {
-	if obj == nil {
-		return nil
-	}
-	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
-		return cvobj.GotenCustomValidate()
-	}
-	return nil
-}
-func (obj *ThinkingDone) GotenValidate() error {
 	if obj == nil {
 		return nil
 	}
@@ -251,6 +225,15 @@ func (obj *CitationDelta) GotenValidate() error {
 	}
 	return nil
 }
+func (obj *Keepalive) GotenValidate() error {
+	if obj == nil {
+		return nil
+	}
+	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
+		return cvobj.GotenCustomValidate()
+	}
+	return nil
+}
 func (obj *ResponseComplete) GotenValidate() error {
 	if obj == nil {
 		return nil
@@ -263,6 +246,16 @@ func (obj *ResponseComplete) GotenValidate() error {
 	if subobj, ok := interface{}(obj.CumulativeUsage).(gotenvalidate.Validator); ok {
 		if err := subobj.GotenValidate(); err != nil {
 			return gotenvalidate.NewValidationError("ResponseComplete", "cumulativeUsage", obj.CumulativeUsage, "nested object validation failed", err)
+		}
+	}
+	if subobj, ok := interface{}(obj.AssistantMessage).(gotenvalidate.Validator); ok {
+		if err := subobj.GotenValidate(); err != nil {
+			return gotenvalidate.NewValidationError("ResponseComplete", "assistantMessage", obj.AssistantMessage, "nested object validation failed", err)
+		}
+	}
+	if subobj, ok := interface{}(obj.StopDetails).(gotenvalidate.Validator); ok {
+		if err := subobj.GotenValidate(); err != nil {
+			return gotenvalidate.NewValidationError("ResponseComplete", "stopDetails", obj.StopDetails, "nested object validation failed", err)
 		}
 	}
 	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
@@ -416,22 +409,10 @@ func (obj *ChatStreamResponse) GotenValidate() error {
 				return gotenvalidate.NewValidationError("ChatStreamResponse", "contentDelta", opt.ContentDelta, "nested object validation failed", err)
 			}
 		}
-	case *ChatStreamResponse_ContentDone:
-		if subobj, ok := interface{}(opt.ContentDone).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("ChatStreamResponse", "contentDone", opt.ContentDone, "nested object validation failed", err)
-			}
-		}
 	case *ChatStreamResponse_ThinkingDelta:
 		if subobj, ok := interface{}(opt.ThinkingDelta).(gotenvalidate.Validator); ok {
 			if err := subobj.GotenValidate(); err != nil {
 				return gotenvalidate.NewValidationError("ChatStreamResponse", "thinkingDelta", opt.ThinkingDelta, "nested object validation failed", err)
-			}
-		}
-	case *ChatStreamResponse_ThinkingDone:
-		if subobj, ok := interface{}(opt.ThinkingDone).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("ChatStreamResponse", "thinkingDone", opt.ThinkingDone, "nested object validation failed", err)
 			}
 		}
 	case *ChatStreamResponse_ToolCalls:
@@ -456,6 +437,12 @@ func (obj *ChatStreamResponse) GotenValidate() error {
 		if subobj, ok := interface{}(opt.CitationDelta).(gotenvalidate.Validator); ok {
 			if err := subobj.GotenValidate(); err != nil {
 				return gotenvalidate.NewValidationError("ChatStreamResponse", "citationDelta", opt.CitationDelta, "nested object validation failed", err)
+			}
+		}
+	case *ChatStreamResponse_Keepalive:
+		if subobj, ok := interface{}(opt.Keepalive).(gotenvalidate.Validator); ok {
+			if err := subobj.GotenValidate(); err != nil {
+				return gotenvalidate.NewValidationError("ChatStreamResponse", "keepalive", opt.Keepalive, "nested object validation failed", err)
 			}
 		}
 	default:

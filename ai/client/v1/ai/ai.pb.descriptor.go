@@ -12,7 +12,6 @@ import (
 // proto imports
 import (
 	capability_template_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/capability_template"
-	chat_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/chat"
 	chat_model_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/chat_model"
 	connector_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/connector"
 	connector_user_token_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/connector_user_token"
@@ -104,7 +103,6 @@ func (d *AIDescriptor) AllApiDescriptors() []gotenclient.ApiDescriptor {
 	return []gotenclient.ApiDescriptor{
 		capability_template_client.GetCapabilityTemplateServiceDescriptor(),
 		chat_model_client.GetChatModelServiceDescriptor(),
-		chat_client.GetChatServiceDescriptor(),
 		connector_client.GetConnectorServiceDescriptor(),
 		connector_user_token_client.GetConnectorUserTokenServiceDescriptor(),
 		conversation_feedback_client.GetConversationFeedbackServiceDescriptor(),

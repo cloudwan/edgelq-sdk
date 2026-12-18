@@ -68,6 +68,9 @@ message Conversation {
 
   // Capability template used for this conversation
   string capability_template = 14;
+
+  // Frozen system prompt rendered once at Turn 0 for prefix stability
+  string resolved_system_prompt = 15;
 }
 
 // Represents one CreateResponse API call
@@ -104,6 +107,12 @@ message ConversationTurn {
   // Error details if stop_reason is ERROR
   string error_details = 11;
 
+  // Structured details for REFUSAL / CONTENT_FILTER stops
+  StopDetails stop_details = 12;
+
+  // SHA-256 hex digest of sorted canonical wire tool JSON used for this turn
+  string tools_hash = 13;
+
   reserved 8;
 }
 
@@ -122,26 +131,17 @@ message TurnToolsBySourceGroup {
 
 // Configuration snapshot for a single turn
 message TurnConfig {
-  // Model selection
+  // Resolved ChatModel resource name used for this turn
   string model = 1;
 
-  // Actual model ID from ResponseStarted
-  string model_used = 2;
-
   // Parameters
-  float temperature = 3;
-
   int32 max_tokens = 4;
 
   ReasoningLevel reasoning_level = 5;
 
-  // Server tools configuration for this turn
-  // Marked for removal, moved to conversation top level field
-  oneof server_tools_config {
-    string capability_template = 6;
+  reserved 2, 3, 6, 7;
 
-    ConnectorsList connectors = 7;
-  }
+  reserved "model_used", "temperature", "capability_template", "connectors";
 }
 
 // Per-model usage statistics

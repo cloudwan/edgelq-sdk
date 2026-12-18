@@ -68,17 +68,19 @@ type ProviderChatRequest_FieldPath interface {
 type ProviderChatRequest_FieldPathSelector int32
 
 const (
-	ProviderChatRequest_FieldPathSelectorModel           ProviderChatRequest_FieldPathSelector = 0
-	ProviderChatRequest_FieldPathSelectorMessages        ProviderChatRequest_FieldPathSelector = 1
-	ProviderChatRequest_FieldPathSelectorTools           ProviderChatRequest_FieldPathSelector = 2
-	ProviderChatRequest_FieldPathSelectorParameters      ProviderChatRequest_FieldPathSelector = 3
-	ProviderChatRequest_FieldPathSelectorUser            ProviderChatRequest_FieldPathSelector = 4
-	ProviderChatRequest_FieldPathSelectorMetadata        ProviderChatRequest_FieldPathSelector = 5
-	ProviderChatRequest_FieldPathSelectorOpenaiConfig    ProviderChatRequest_FieldPathSelector = 6
-	ProviderChatRequest_FieldPathSelectorAzureConfig     ProviderChatRequest_FieldPathSelector = 7
-	ProviderChatRequest_FieldPathSelectorAnthropicConfig ProviderChatRequest_FieldPathSelector = 8
-	ProviderChatRequest_FieldPathSelectorGeminiConfig    ProviderChatRequest_FieldPathSelector = 9
-	ProviderChatRequest_FieldPathSelectorReasoningLevel  ProviderChatRequest_FieldPathSelector = 10
+	ProviderChatRequest_FieldPathSelectorModel               ProviderChatRequest_FieldPathSelector = 0
+	ProviderChatRequest_FieldPathSelectorMessages            ProviderChatRequest_FieldPathSelector = 1
+	ProviderChatRequest_FieldPathSelectorTools               ProviderChatRequest_FieldPathSelector = 2
+	ProviderChatRequest_FieldPathSelectorParameters          ProviderChatRequest_FieldPathSelector = 3
+	ProviderChatRequest_FieldPathSelectorUser                ProviderChatRequest_FieldPathSelector = 4
+	ProviderChatRequest_FieldPathSelectorMetadata            ProviderChatRequest_FieldPathSelector = 5
+	ProviderChatRequest_FieldPathSelectorOpenaiConfig        ProviderChatRequest_FieldPathSelector = 6
+	ProviderChatRequest_FieldPathSelectorAzureConfig         ProviderChatRequest_FieldPathSelector = 7
+	ProviderChatRequest_FieldPathSelectorAnthropicConfig     ProviderChatRequest_FieldPathSelector = 8
+	ProviderChatRequest_FieldPathSelectorGeminiConfig        ProviderChatRequest_FieldPathSelector = 9
+	ProviderChatRequest_FieldPathSelectorReasoningLevel      ProviderChatRequest_FieldPathSelector = 10
+	ProviderChatRequest_FieldPathSelectorSystemPrompt        ProviderChatRequest_FieldPathSelector = 11
+	ProviderChatRequest_FieldPathSelectorReasoningVisibility ProviderChatRequest_FieldPathSelector = 12
 )
 
 func (s ProviderChatRequest_FieldPathSelector) String() string {
@@ -105,6 +107,10 @@ func (s ProviderChatRequest_FieldPathSelector) String() string {
 		return "gemini_config"
 	case ProviderChatRequest_FieldPathSelectorReasoningLevel:
 		return "reasoning_level"
+	case ProviderChatRequest_FieldPathSelectorSystemPrompt:
+		return "system_prompt"
+	case ProviderChatRequest_FieldPathSelectorReasoningVisibility:
+		return "reasoning_visibility"
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderChatRequest: %d", s))
 	}
@@ -138,6 +144,10 @@ func BuildProviderChatRequest_FieldPath(fp gotenobject.RawFieldPath) (ProviderCh
 			return &ProviderChatRequest_FieldTerminalPath{selector: ProviderChatRequest_FieldPathSelectorGeminiConfig}, nil
 		case "reasoning_level", "reasoningLevel", "reasoning-level":
 			return &ProviderChatRequest_FieldTerminalPath{selector: ProviderChatRequest_FieldPathSelectorReasoningLevel}, nil
+		case "system_prompt", "systemPrompt", "system-prompt":
+			return &ProviderChatRequest_FieldTerminalPath{selector: ProviderChatRequest_FieldPathSelectorSystemPrompt}, nil
+		case "reasoning_visibility", "reasoningVisibility", "reasoning-visibility":
+			return &ProviderChatRequest_FieldTerminalPath{selector: ProviderChatRequest_FieldPathSelectorReasoningVisibility}, nil
 		}
 	} else {
 		switch fp[0] {
@@ -265,6 +275,10 @@ func (fp *ProviderChatRequest_FieldTerminalPath) Get(source *ProviderChatRequest
 			}
 		case ProviderChatRequest_FieldPathSelectorReasoningLevel:
 			values = append(values, source.ReasoningLevel)
+		case ProviderChatRequest_FieldPathSelectorSystemPrompt:
+			values = append(values, source.SystemPrompt)
+		case ProviderChatRequest_FieldPathSelectorReasoningVisibility:
+			values = append(values, source.ReasoningVisibility)
 		default:
 			panic(fmt.Sprintf("Invalid selector for ProviderChatRequest: %d", fp.selector))
 		}
@@ -341,6 +355,10 @@ func (fp *ProviderChatRequest_FieldTerminalPath) GetSingle(source *ProviderChatR
 		return res, res != nil
 	case ProviderChatRequest_FieldPathSelectorReasoningLevel:
 		return source.GetReasoningLevel(), source != nil
+	case ProviderChatRequest_FieldPathSelectorSystemPrompt:
+		return source.GetSystemPrompt(), source != nil
+	case ProviderChatRequest_FieldPathSelectorReasoningVisibility:
+		return source.GetReasoningVisibility(), source != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderChatRequest: %d", fp.selector))
 	}
@@ -375,6 +393,10 @@ func (fp *ProviderChatRequest_FieldTerminalPath) GetDefault() interface{} {
 		return (*GeminiConfig)(nil)
 	case ProviderChatRequest_FieldPathSelectorReasoningLevel:
 		return common_client.ReasoningLevel_REASONING_LEVEL_DEFAULT
+	case ProviderChatRequest_FieldPathSelectorSystemPrompt:
+		return ""
+	case ProviderChatRequest_FieldPathSelectorReasoningVisibility:
+		return common_client.ReasoningVisibility_REASONING_VISIBILITY_DEFAULT
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderChatRequest: %d", fp.selector))
 	}
@@ -413,6 +435,10 @@ func (fp *ProviderChatRequest_FieldTerminalPath) ClearValue(item *ProviderChatRe
 			}
 		case ProviderChatRequest_FieldPathSelectorReasoningLevel:
 			item.ReasoningLevel = common_client.ReasoningLevel_REASONING_LEVEL_DEFAULT
+		case ProviderChatRequest_FieldPathSelectorSystemPrompt:
+			item.SystemPrompt = ""
+		case ProviderChatRequest_FieldPathSelectorReasoningVisibility:
+			item.ReasoningVisibility = common_client.ReasoningVisibility_REASONING_VISIBILITY_DEFAULT
 		default:
 			panic(fmt.Sprintf("Invalid selector for ProviderChatRequest: %d", fp.selector))
 		}
@@ -430,7 +456,9 @@ func (fp *ProviderChatRequest_FieldTerminalPath) IsLeaf() bool {
 		fp.selector == ProviderChatRequest_FieldPathSelectorTools ||
 		fp.selector == ProviderChatRequest_FieldPathSelectorUser ||
 		fp.selector == ProviderChatRequest_FieldPathSelectorMetadata ||
-		fp.selector == ProviderChatRequest_FieldPathSelectorReasoningLevel
+		fp.selector == ProviderChatRequest_FieldPathSelectorReasoningLevel ||
+		fp.selector == ProviderChatRequest_FieldPathSelectorSystemPrompt ||
+		fp.selector == ProviderChatRequest_FieldPathSelectorReasoningVisibility
 }
 
 func (fp *ProviderChatRequest_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -461,6 +489,10 @@ func (fp *ProviderChatRequest_FieldTerminalPath) WithIValue(value interface{}) P
 		return &ProviderChatRequest_FieldTerminalPathValue{ProviderChatRequest_FieldTerminalPath: *fp, value: value.(*GeminiConfig)}
 	case ProviderChatRequest_FieldPathSelectorReasoningLevel:
 		return &ProviderChatRequest_FieldTerminalPathValue{ProviderChatRequest_FieldTerminalPath: *fp, value: value.(common_client.ReasoningLevel)}
+	case ProviderChatRequest_FieldPathSelectorSystemPrompt:
+		return &ProviderChatRequest_FieldTerminalPathValue{ProviderChatRequest_FieldTerminalPath: *fp, value: value.(string)}
+	case ProviderChatRequest_FieldPathSelectorReasoningVisibility:
+		return &ProviderChatRequest_FieldTerminalPathValue{ProviderChatRequest_FieldTerminalPath: *fp, value: value.(common_client.ReasoningVisibility)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderChatRequest: %d", fp.selector))
 	}
@@ -495,6 +527,10 @@ func (fp *ProviderChatRequest_FieldTerminalPath) WithIArrayOfValues(values inter
 		return &ProviderChatRequest_FieldTerminalPathArrayOfValues{ProviderChatRequest_FieldTerminalPath: *fp, values: values.([]*GeminiConfig)}
 	case ProviderChatRequest_FieldPathSelectorReasoningLevel:
 		return &ProviderChatRequest_FieldTerminalPathArrayOfValues{ProviderChatRequest_FieldTerminalPath: *fp, values: values.([]common_client.ReasoningLevel)}
+	case ProviderChatRequest_FieldPathSelectorSystemPrompt:
+		return &ProviderChatRequest_FieldTerminalPathArrayOfValues{ProviderChatRequest_FieldTerminalPath: *fp, values: values.([]string)}
+	case ProviderChatRequest_FieldPathSelectorReasoningVisibility:
+		return &ProviderChatRequest_FieldTerminalPathArrayOfValues{ProviderChatRequest_FieldTerminalPath: *fp, values: values.([]common_client.ReasoningVisibility)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderChatRequest: %d", fp.selector))
 	}
@@ -915,6 +951,14 @@ func (fpv *ProviderChatRequest_FieldTerminalPathValue) AsReasoningLevelValue() (
 	res, ok := fpv.value.(common_client.ReasoningLevel)
 	return res, ok
 }
+func (fpv *ProviderChatRequest_FieldTerminalPathValue) AsSystemPromptValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
+func (fpv *ProviderChatRequest_FieldTerminalPathValue) AsReasoningVisibilityValue() (common_client.ReasoningVisibility, bool) {
+	res, ok := fpv.value.(common_client.ReasoningVisibility)
+	return res, ok
+}
 
 // SetTo stores value for selected field for object ProviderChatRequest
 func (fpv *ProviderChatRequest_FieldTerminalPathValue) SetTo(target **ProviderChatRequest) {
@@ -956,6 +1000,10 @@ func (fpv *ProviderChatRequest_FieldTerminalPathValue) SetTo(target **ProviderCh
 		(*target).ProviderConfig.(*ProviderChatRequest_GeminiConfig).GeminiConfig = fpv.value.(*GeminiConfig)
 	case ProviderChatRequest_FieldPathSelectorReasoningLevel:
 		(*target).ReasoningLevel = fpv.value.(common_client.ReasoningLevel)
+	case ProviderChatRequest_FieldPathSelectorSystemPrompt:
+		(*target).SystemPrompt = fpv.value.(string)
+	case ProviderChatRequest_FieldPathSelectorReasoningVisibility:
+		(*target).ReasoningVisibility = fpv.value.(common_client.ReasoningVisibility)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderChatRequest: %d", fpv.selector))
 	}
@@ -1008,6 +1056,26 @@ func (fpv *ProviderChatRequest_FieldTerminalPathValue) CompareWith(source *Provi
 	case ProviderChatRequest_FieldPathSelectorReasoningLevel:
 		leftValue := fpv.value.(common_client.ReasoningLevel)
 		rightValue := source.GetReasoningLevel()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case ProviderChatRequest_FieldPathSelectorSystemPrompt:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetSystemPrompt()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case ProviderChatRequest_FieldPathSelectorReasoningVisibility:
+		leftValue := fpv.value.(common_client.ReasoningVisibility)
+		rightValue := source.GetReasoningVisibility()
 		if (leftValue) == (rightValue) {
 			return 0, true
 		} else if (leftValue) < (rightValue) {
@@ -1372,6 +1440,14 @@ func (fpaov *ProviderChatRequest_FieldTerminalPathArrayOfValues) GetRawValues() 
 		for _, v := range fpaov.values.([]common_client.ReasoningLevel) {
 			values = append(values, v)
 		}
+	case ProviderChatRequest_FieldPathSelectorSystemPrompt:
+		for _, v := range fpaov.values.([]string) {
+			values = append(values, v)
+		}
+	case ProviderChatRequest_FieldPathSelectorReasoningVisibility:
+		for _, v := range fpaov.values.([]common_client.ReasoningVisibility) {
+			values = append(values, v)
+		}
 	}
 	return
 }
@@ -1417,6 +1493,14 @@ func (fpaov *ProviderChatRequest_FieldTerminalPathArrayOfValues) AsGeminiConfigA
 }
 func (fpaov *ProviderChatRequest_FieldTerminalPathArrayOfValues) AsReasoningLevelArrayOfValues() ([]common_client.ReasoningLevel, bool) {
 	res, ok := fpaov.values.([]common_client.ReasoningLevel)
+	return res, ok
+}
+func (fpaov *ProviderChatRequest_FieldTerminalPathArrayOfValues) AsSystemPromptArrayOfValues() ([]string, bool) {
+	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+func (fpaov *ProviderChatRequest_FieldTerminalPathArrayOfValues) AsReasoningVisibilityArrayOfValues() ([]common_client.ReasoningVisibility, bool) {
+	res, ok := fpaov.values.([]common_client.ReasoningVisibility)
 	return res, ok
 }
 
@@ -1491,43 +1575,16 @@ type ChatParameters_FieldPath interface {
 type ChatParameters_FieldPathSelector int32
 
 const (
-	ChatParameters_FieldPathSelectorMaxTokens        ChatParameters_FieldPathSelector = 0
-	ChatParameters_FieldPathSelectorTemperature      ChatParameters_FieldPathSelector = 1
-	ChatParameters_FieldPathSelectorTopP             ChatParameters_FieldPathSelector = 2
-	ChatParameters_FieldPathSelectorTopK             ChatParameters_FieldPathSelector = 3
-	ChatParameters_FieldPathSelectorPresencePenalty  ChatParameters_FieldPathSelector = 4
-	ChatParameters_FieldPathSelectorFrequencyPenalty ChatParameters_FieldPathSelector = 5
-	ChatParameters_FieldPathSelectorSeed             ChatParameters_FieldPathSelector = 6
-	ChatParameters_FieldPathSelectorStopSequences    ChatParameters_FieldPathSelector = 7
-	ChatParameters_FieldPathSelectorResponseFormat   ChatParameters_FieldPathSelector = 8
-	ChatParameters_FieldPathSelectorLogprobs         ChatParameters_FieldPathSelector = 9
-	ChatParameters_FieldPathSelectorTopLogprobs      ChatParameters_FieldPathSelector = 10
+	ChatParameters_FieldPathSelectorMaxTokens      ChatParameters_FieldPathSelector = 0
+	ChatParameters_FieldPathSelectorResponseFormat ChatParameters_FieldPathSelector = 1
 )
 
 func (s ChatParameters_FieldPathSelector) String() string {
 	switch s {
 	case ChatParameters_FieldPathSelectorMaxTokens:
 		return "max_tokens"
-	case ChatParameters_FieldPathSelectorTemperature:
-		return "temperature"
-	case ChatParameters_FieldPathSelectorTopP:
-		return "top_p"
-	case ChatParameters_FieldPathSelectorTopK:
-		return "top_k"
-	case ChatParameters_FieldPathSelectorPresencePenalty:
-		return "presence_penalty"
-	case ChatParameters_FieldPathSelectorFrequencyPenalty:
-		return "frequency_penalty"
-	case ChatParameters_FieldPathSelectorSeed:
-		return "seed"
-	case ChatParameters_FieldPathSelectorStopSequences:
-		return "stop_sequences"
 	case ChatParameters_FieldPathSelectorResponseFormat:
 		return "response_format"
-	case ChatParameters_FieldPathSelectorLogprobs:
-		return "logprobs"
-	case ChatParameters_FieldPathSelectorTopLogprobs:
-		return "top_logprobs"
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", s))
 	}
@@ -1541,36 +1598,29 @@ func BuildChatParameters_FieldPath(fp gotenobject.RawFieldPath) (ChatParameters_
 		switch fp[0] {
 		case "max_tokens", "maxTokens", "max-tokens":
 			return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorMaxTokens}, nil
-		case "temperature":
-			return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTemperature}, nil
-		case "top_p", "topP", "top-p":
-			return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTopP}, nil
-		case "top_k", "topK", "top-k":
-			return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTopK}, nil
-		case "presence_penalty", "presencePenalty", "presence-penalty":
-			return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorPresencePenalty}, nil
-		case "frequency_penalty", "frequencyPenalty", "frequency-penalty":
-			return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorFrequencyPenalty}, nil
-		case "seed":
-			return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorSeed}, nil
-		case "stop_sequences", "stopSequences", "stop-sequences":
-			return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorStopSequences}, nil
 		case "response_format", "responseFormat", "response-format":
 			return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorResponseFormat}, nil
-		case "logprobs":
-			return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorLogprobs}, nil
-		case "top_logprobs", "topLogprobs", "top-logprobs":
-			return &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTopLogprobs}, nil
 		}
-	} else {
-		switch fp[0] {
-		case "response_format", "responseFormat", "response-format":
-			if subpath, err := BuildResponseFormat_FieldPath(fp[1:]); err != nil {
-				return nil, err
-			} else {
-				return &ChatParameters_FieldSubPath{selector: ChatParameters_FieldPathSelectorResponseFormat, subPath: subpath}, nil
-			}
-		}
+	}
+	switch fp[0] {
+	case "temperature":
+		return nil, gotenobject.ReservedFieldPathError()
+	case "top_p", "topP", "top-p":
+		return nil, gotenobject.ReservedFieldPathError()
+	case "top_k", "topK", "top-k":
+		return nil, gotenobject.ReservedFieldPathError()
+	case "presence_penalty", "presencePenalty", "presence-penalty":
+		return nil, gotenobject.ReservedFieldPathError()
+	case "frequency_penalty", "frequencyPenalty", "frequency-penalty":
+		return nil, gotenobject.ReservedFieldPathError()
+	case "seed":
+		return nil, gotenobject.ReservedFieldPathError()
+	case "stop_sequences", "stopSequences", "stop-sequences":
+		return nil, gotenobject.ReservedFieldPathError()
+	case "logprobs":
+		return nil, gotenobject.ReservedFieldPathError()
+	case "top_logprobs", "topLogprobs", "top-logprobs":
+		return nil, gotenobject.ReservedFieldPathError()
 	}
 	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object ChatParameters", fp)
 }
@@ -1617,30 +1667,10 @@ func (fp *ChatParameters_FieldTerminalPath) Get(source *ChatParameters) (values 
 		switch fp.selector {
 		case ChatParameters_FieldPathSelectorMaxTokens:
 			values = append(values, source.MaxTokens)
-		case ChatParameters_FieldPathSelectorTemperature:
-			values = append(values, source.Temperature)
-		case ChatParameters_FieldPathSelectorTopP:
-			values = append(values, source.TopP)
-		case ChatParameters_FieldPathSelectorTopK:
-			values = append(values, source.TopK)
-		case ChatParameters_FieldPathSelectorPresencePenalty:
-			values = append(values, source.PresencePenalty)
-		case ChatParameters_FieldPathSelectorFrequencyPenalty:
-			values = append(values, source.FrequencyPenalty)
-		case ChatParameters_FieldPathSelectorSeed:
-			values = append(values, source.Seed)
-		case ChatParameters_FieldPathSelectorStopSequences:
-			for _, value := range source.GetStopSequences() {
-				values = append(values, value)
-			}
 		case ChatParameters_FieldPathSelectorResponseFormat:
 			if source.ResponseFormat != nil {
 				values = append(values, source.ResponseFormat)
 			}
-		case ChatParameters_FieldPathSelectorLogprobs:
-			values = append(values, source.Logprobs)
-		case ChatParameters_FieldPathSelectorTopLogprobs:
-			values = append(values, source.TopLogprobs)
 		default:
 			panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", fp.selector))
 		}
@@ -1657,28 +1687,9 @@ func (fp *ChatParameters_FieldTerminalPath) GetSingle(source *ChatParameters) (i
 	switch fp.selector {
 	case ChatParameters_FieldPathSelectorMaxTokens:
 		return source.GetMaxTokens(), source != nil
-	case ChatParameters_FieldPathSelectorTemperature:
-		return source.GetTemperature(), source != nil
-	case ChatParameters_FieldPathSelectorTopP:
-		return source.GetTopP(), source != nil
-	case ChatParameters_FieldPathSelectorTopK:
-		return source.GetTopK(), source != nil
-	case ChatParameters_FieldPathSelectorPresencePenalty:
-		return source.GetPresencePenalty(), source != nil
-	case ChatParameters_FieldPathSelectorFrequencyPenalty:
-		return source.GetFrequencyPenalty(), source != nil
-	case ChatParameters_FieldPathSelectorSeed:
-		return source.GetSeed(), source != nil
-	case ChatParameters_FieldPathSelectorStopSequences:
-		res := source.GetStopSequences()
-		return res, res != nil
 	case ChatParameters_FieldPathSelectorResponseFormat:
 		res := source.GetResponseFormat()
 		return res, res != nil
-	case ChatParameters_FieldPathSelectorLogprobs:
-		return source.GetLogprobs(), source != nil
-	case ChatParameters_FieldPathSelectorTopLogprobs:
-		return source.GetTopLogprobs(), source != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", fp.selector))
 	}
@@ -1693,26 +1704,8 @@ func (fp *ChatParameters_FieldTerminalPath) GetDefault() interface{} {
 	switch fp.selector {
 	case ChatParameters_FieldPathSelectorMaxTokens:
 		return int32(0)
-	case ChatParameters_FieldPathSelectorTemperature:
-		return float32(0)
-	case ChatParameters_FieldPathSelectorTopP:
-		return float32(0)
-	case ChatParameters_FieldPathSelectorTopK:
-		return int32(0)
-	case ChatParameters_FieldPathSelectorPresencePenalty:
-		return float32(0)
-	case ChatParameters_FieldPathSelectorFrequencyPenalty:
-		return float32(0)
-	case ChatParameters_FieldPathSelectorSeed:
-		return int64(0)
-	case ChatParameters_FieldPathSelectorStopSequences:
-		return ([]string)(nil)
 	case ChatParameters_FieldPathSelectorResponseFormat:
-		return (*ResponseFormat)(nil)
-	case ChatParameters_FieldPathSelectorLogprobs:
-		return false
-	case ChatParameters_FieldPathSelectorTopLogprobs:
-		return int32(0)
+		return (*common_client.ResponseFormat)(nil)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", fp.selector))
 	}
@@ -1723,26 +1716,8 @@ func (fp *ChatParameters_FieldTerminalPath) ClearValue(item *ChatParameters) {
 		switch fp.selector {
 		case ChatParameters_FieldPathSelectorMaxTokens:
 			item.MaxTokens = int32(0)
-		case ChatParameters_FieldPathSelectorTemperature:
-			item.Temperature = float32(0)
-		case ChatParameters_FieldPathSelectorTopP:
-			item.TopP = float32(0)
-		case ChatParameters_FieldPathSelectorTopK:
-			item.TopK = int32(0)
-		case ChatParameters_FieldPathSelectorPresencePenalty:
-			item.PresencePenalty = float32(0)
-		case ChatParameters_FieldPathSelectorFrequencyPenalty:
-			item.FrequencyPenalty = float32(0)
-		case ChatParameters_FieldPathSelectorSeed:
-			item.Seed = int64(0)
-		case ChatParameters_FieldPathSelectorStopSequences:
-			item.StopSequences = nil
 		case ChatParameters_FieldPathSelectorResponseFormat:
 			item.ResponseFormat = nil
-		case ChatParameters_FieldPathSelectorLogprobs:
-			item.Logprobs = false
-		case ChatParameters_FieldPathSelectorTopLogprobs:
-			item.TopLogprobs = int32(0)
 		default:
 			panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", fp.selector))
 		}
@@ -1756,15 +1731,7 @@ func (fp *ChatParameters_FieldTerminalPath) ClearValueRaw(item proto.Message) {
 // IsLeaf - whether field path is holds simple value
 func (fp *ChatParameters_FieldTerminalPath) IsLeaf() bool {
 	return fp.selector == ChatParameters_FieldPathSelectorMaxTokens ||
-		fp.selector == ChatParameters_FieldPathSelectorTemperature ||
-		fp.selector == ChatParameters_FieldPathSelectorTopP ||
-		fp.selector == ChatParameters_FieldPathSelectorTopK ||
-		fp.selector == ChatParameters_FieldPathSelectorPresencePenalty ||
-		fp.selector == ChatParameters_FieldPathSelectorFrequencyPenalty ||
-		fp.selector == ChatParameters_FieldPathSelectorSeed ||
-		fp.selector == ChatParameters_FieldPathSelectorStopSequences ||
-		fp.selector == ChatParameters_FieldPathSelectorLogprobs ||
-		fp.selector == ChatParameters_FieldPathSelectorTopLogprobs
+		fp.selector == ChatParameters_FieldPathSelectorResponseFormat
 }
 
 func (fp *ChatParameters_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -1775,26 +1742,8 @@ func (fp *ChatParameters_FieldTerminalPath) WithIValue(value interface{}) ChatPa
 	switch fp.selector {
 	case ChatParameters_FieldPathSelectorMaxTokens:
 		return &ChatParameters_FieldTerminalPathValue{ChatParameters_FieldTerminalPath: *fp, value: value.(int32)}
-	case ChatParameters_FieldPathSelectorTemperature:
-		return &ChatParameters_FieldTerminalPathValue{ChatParameters_FieldTerminalPath: *fp, value: value.(float32)}
-	case ChatParameters_FieldPathSelectorTopP:
-		return &ChatParameters_FieldTerminalPathValue{ChatParameters_FieldTerminalPath: *fp, value: value.(float32)}
-	case ChatParameters_FieldPathSelectorTopK:
-		return &ChatParameters_FieldTerminalPathValue{ChatParameters_FieldTerminalPath: *fp, value: value.(int32)}
-	case ChatParameters_FieldPathSelectorPresencePenalty:
-		return &ChatParameters_FieldTerminalPathValue{ChatParameters_FieldTerminalPath: *fp, value: value.(float32)}
-	case ChatParameters_FieldPathSelectorFrequencyPenalty:
-		return &ChatParameters_FieldTerminalPathValue{ChatParameters_FieldTerminalPath: *fp, value: value.(float32)}
-	case ChatParameters_FieldPathSelectorSeed:
-		return &ChatParameters_FieldTerminalPathValue{ChatParameters_FieldTerminalPath: *fp, value: value.(int64)}
-	case ChatParameters_FieldPathSelectorStopSequences:
-		return &ChatParameters_FieldTerminalPathValue{ChatParameters_FieldTerminalPath: *fp, value: value.([]string)}
 	case ChatParameters_FieldPathSelectorResponseFormat:
-		return &ChatParameters_FieldTerminalPathValue{ChatParameters_FieldTerminalPath: *fp, value: value.(*ResponseFormat)}
-	case ChatParameters_FieldPathSelectorLogprobs:
-		return &ChatParameters_FieldTerminalPathValue{ChatParameters_FieldTerminalPath: *fp, value: value.(bool)}
-	case ChatParameters_FieldPathSelectorTopLogprobs:
-		return &ChatParameters_FieldTerminalPathValue{ChatParameters_FieldTerminalPath: *fp, value: value.(int32)}
+		return &ChatParameters_FieldTerminalPathValue{ChatParameters_FieldTerminalPath: *fp, value: value.(*common_client.ResponseFormat)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", fp.selector))
 	}
@@ -1809,26 +1758,8 @@ func (fp *ChatParameters_FieldTerminalPath) WithIArrayOfValues(values interface{
 	switch fp.selector {
 	case ChatParameters_FieldPathSelectorMaxTokens:
 		return &ChatParameters_FieldTerminalPathArrayOfValues{ChatParameters_FieldTerminalPath: *fp, values: values.([]int32)}
-	case ChatParameters_FieldPathSelectorTemperature:
-		return &ChatParameters_FieldTerminalPathArrayOfValues{ChatParameters_FieldTerminalPath: *fp, values: values.([]float32)}
-	case ChatParameters_FieldPathSelectorTopP:
-		return &ChatParameters_FieldTerminalPathArrayOfValues{ChatParameters_FieldTerminalPath: *fp, values: values.([]float32)}
-	case ChatParameters_FieldPathSelectorTopK:
-		return &ChatParameters_FieldTerminalPathArrayOfValues{ChatParameters_FieldTerminalPath: *fp, values: values.([]int32)}
-	case ChatParameters_FieldPathSelectorPresencePenalty:
-		return &ChatParameters_FieldTerminalPathArrayOfValues{ChatParameters_FieldTerminalPath: *fp, values: values.([]float32)}
-	case ChatParameters_FieldPathSelectorFrequencyPenalty:
-		return &ChatParameters_FieldTerminalPathArrayOfValues{ChatParameters_FieldTerminalPath: *fp, values: values.([]float32)}
-	case ChatParameters_FieldPathSelectorSeed:
-		return &ChatParameters_FieldTerminalPathArrayOfValues{ChatParameters_FieldTerminalPath: *fp, values: values.([]int64)}
-	case ChatParameters_FieldPathSelectorStopSequences:
-		return &ChatParameters_FieldTerminalPathArrayOfValues{ChatParameters_FieldTerminalPath: *fp, values: values.([][]string)}
 	case ChatParameters_FieldPathSelectorResponseFormat:
-		return &ChatParameters_FieldTerminalPathArrayOfValues{ChatParameters_FieldTerminalPath: *fp, values: values.([]*ResponseFormat)}
-	case ChatParameters_FieldPathSelectorLogprobs:
-		return &ChatParameters_FieldTerminalPathArrayOfValues{ChatParameters_FieldTerminalPath: *fp, values: values.([]bool)}
-	case ChatParameters_FieldPathSelectorTopLogprobs:
-		return &ChatParameters_FieldTerminalPathArrayOfValues{ChatParameters_FieldTerminalPath: *fp, values: values.([]int32)}
+		return &ChatParameters_FieldTerminalPathArrayOfValues{ChatParameters_FieldTerminalPath: *fp, values: values.([]*common_client.ResponseFormat)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", fp.selector))
 	}
@@ -1841,8 +1772,6 @@ func (fp *ChatParameters_FieldTerminalPath) WithRawIArrayOfValues(values interfa
 
 func (fp *ChatParameters_FieldTerminalPath) WithIArrayItemValue(value interface{}) ChatParameters_FieldPathArrayItemValue {
 	switch fp.selector {
-	case ChatParameters_FieldPathSelectorStopSequences:
-		return &ChatParameters_FieldTerminalPathArrayItemValue{ChatParameters_FieldTerminalPath: *fp, value: value.(string)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", fp.selector))
 	}
@@ -1850,118 +1779,6 @@ func (fp *ChatParameters_FieldTerminalPath) WithIArrayItemValue(value interface{
 
 func (fp *ChatParameters_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
 	return fp.WithIArrayItemValue(value)
-}
-
-type ChatParameters_FieldSubPath struct {
-	selector ChatParameters_FieldPathSelector
-	subPath  gotenobject.FieldPath
-}
-
-var _ ChatParameters_FieldPath = (*ChatParameters_FieldSubPath)(nil)
-
-func (fps *ChatParameters_FieldSubPath) Selector() ChatParameters_FieldPathSelector {
-	return fps.selector
-}
-func (fps *ChatParameters_FieldSubPath) AsResponseFormatSubPath() (ResponseFormat_FieldPath, bool) {
-	res, ok := fps.subPath.(ResponseFormat_FieldPath)
-	return res, ok
-}
-
-// String returns path representation in proto convention
-func (fps *ChatParameters_FieldSubPath) String() string {
-	return fps.selector.String() + "." + fps.subPath.String()
-}
-
-// JSONString returns path representation is JSON convention
-func (fps *ChatParameters_FieldSubPath) JSONString() string {
-	return strcase.ToLowerCamel(fps.selector.String()) + "." + fps.subPath.JSONString()
-}
-
-// Get returns all values pointed by selected field from source ChatParameters
-func (fps *ChatParameters_FieldSubPath) Get(source *ChatParameters) (values []interface{}) {
-	switch fps.selector {
-	case ChatParameters_FieldPathSelectorResponseFormat:
-		values = append(values, fps.subPath.GetRaw(source.GetResponseFormat())...)
-	default:
-		panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", fps.selector))
-	}
-	return
-}
-
-func (fps *ChatParameters_FieldSubPath) GetRaw(source proto.Message) []interface{} {
-	return fps.Get(source.(*ChatParameters))
-}
-
-// GetSingle returns value of selected field from source ChatParameters
-func (fps *ChatParameters_FieldSubPath) GetSingle(source *ChatParameters) (interface{}, bool) {
-	switch fps.selector {
-	case ChatParameters_FieldPathSelectorResponseFormat:
-		if source.GetResponseFormat() == nil {
-			return nil, false
-		}
-		return fps.subPath.GetSingleRaw(source.GetResponseFormat())
-	default:
-		panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", fps.selector))
-	}
-}
-
-func (fps *ChatParameters_FieldSubPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fps.GetSingle(source.(*ChatParameters))
-}
-
-// GetDefault returns a default value of the field type
-func (fps *ChatParameters_FieldSubPath) GetDefault() interface{} {
-	return fps.subPath.GetDefault()
-}
-
-func (fps *ChatParameters_FieldSubPath) ClearValue(item *ChatParameters) {
-	if item != nil {
-		switch fps.selector {
-		case ChatParameters_FieldPathSelectorResponseFormat:
-			fps.subPath.ClearValueRaw(item.ResponseFormat)
-		default:
-			panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", fps.selector))
-		}
-	}
-}
-
-func (fps *ChatParameters_FieldSubPath) ClearValueRaw(item proto.Message) {
-	fps.ClearValue(item.(*ChatParameters))
-}
-
-// IsLeaf - whether field path is holds simple value
-func (fps *ChatParameters_FieldSubPath) IsLeaf() bool {
-	return fps.subPath.IsLeaf()
-}
-
-func (fps *ChatParameters_FieldSubPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
-	iPaths := []gotenobject.FieldPath{&ChatParameters_FieldTerminalPath{selector: fps.selector}}
-	iPaths = append(iPaths, fps.subPath.SplitIntoTerminalIPaths()...)
-	return iPaths
-}
-
-func (fps *ChatParameters_FieldSubPath) WithIValue(value interface{}) ChatParameters_FieldPathValue {
-	return &ChatParameters_FieldSubPathValue{fps, fps.subPath.WithRawIValue(value)}
-}
-
-func (fps *ChatParameters_FieldSubPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
-	return fps.WithIValue(value)
-}
-
-func (fps *ChatParameters_FieldSubPath) WithIArrayOfValues(values interface{}) ChatParameters_FieldPathArrayOfValues {
-	return &ChatParameters_FieldSubPathArrayOfValues{fps, fps.subPath.WithRawIArrayOfValues(values)}
-}
-
-func (fps *ChatParameters_FieldSubPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
-	return fps.WithIArrayOfValues(values)
-}
-
-func (fps *ChatParameters_FieldSubPath) WithIArrayItemValue(value interface{}) ChatParameters_FieldPathArrayItemValue {
-	return &ChatParameters_FieldSubPathArrayItemValue{fps, fps.subPath.WithRawIArrayItemValue(value)}
-}
-
-func (fps *ChatParameters_FieldSubPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
-	return fps.WithIArrayItemValue(value)
 }
 
 // ChatParameters_FieldPathValue allows storing values for ChatParameters fields according to their type
@@ -2007,44 +1824,8 @@ func (fpv *ChatParameters_FieldTerminalPathValue) AsMaxTokensValue() (int32, boo
 	res, ok := fpv.value.(int32)
 	return res, ok
 }
-func (fpv *ChatParameters_FieldTerminalPathValue) AsTemperatureValue() (float32, bool) {
-	res, ok := fpv.value.(float32)
-	return res, ok
-}
-func (fpv *ChatParameters_FieldTerminalPathValue) AsTopPValue() (float32, bool) {
-	res, ok := fpv.value.(float32)
-	return res, ok
-}
-func (fpv *ChatParameters_FieldTerminalPathValue) AsTopKValue() (int32, bool) {
-	res, ok := fpv.value.(int32)
-	return res, ok
-}
-func (fpv *ChatParameters_FieldTerminalPathValue) AsPresencePenaltyValue() (float32, bool) {
-	res, ok := fpv.value.(float32)
-	return res, ok
-}
-func (fpv *ChatParameters_FieldTerminalPathValue) AsFrequencyPenaltyValue() (float32, bool) {
-	res, ok := fpv.value.(float32)
-	return res, ok
-}
-func (fpv *ChatParameters_FieldTerminalPathValue) AsSeedValue() (int64, bool) {
-	res, ok := fpv.value.(int64)
-	return res, ok
-}
-func (fpv *ChatParameters_FieldTerminalPathValue) AsStopSequencesValue() ([]string, bool) {
-	res, ok := fpv.value.([]string)
-	return res, ok
-}
-func (fpv *ChatParameters_FieldTerminalPathValue) AsResponseFormatValue() (*ResponseFormat, bool) {
-	res, ok := fpv.value.(*ResponseFormat)
-	return res, ok
-}
-func (fpv *ChatParameters_FieldTerminalPathValue) AsLogprobsValue() (bool, bool) {
-	res, ok := fpv.value.(bool)
-	return res, ok
-}
-func (fpv *ChatParameters_FieldTerminalPathValue) AsTopLogprobsValue() (int32, bool) {
-	res, ok := fpv.value.(int32)
+func (fpv *ChatParameters_FieldTerminalPathValue) AsResponseFormatValue() (*common_client.ResponseFormat, bool) {
+	res, ok := fpv.value.(*common_client.ResponseFormat)
 	return res, ok
 }
 
@@ -2056,26 +1837,8 @@ func (fpv *ChatParameters_FieldTerminalPathValue) SetTo(target **ChatParameters)
 	switch fpv.selector {
 	case ChatParameters_FieldPathSelectorMaxTokens:
 		(*target).MaxTokens = fpv.value.(int32)
-	case ChatParameters_FieldPathSelectorTemperature:
-		(*target).Temperature = fpv.value.(float32)
-	case ChatParameters_FieldPathSelectorTopP:
-		(*target).TopP = fpv.value.(float32)
-	case ChatParameters_FieldPathSelectorTopK:
-		(*target).TopK = fpv.value.(int32)
-	case ChatParameters_FieldPathSelectorPresencePenalty:
-		(*target).PresencePenalty = fpv.value.(float32)
-	case ChatParameters_FieldPathSelectorFrequencyPenalty:
-		(*target).FrequencyPenalty = fpv.value.(float32)
-	case ChatParameters_FieldPathSelectorSeed:
-		(*target).Seed = fpv.value.(int64)
-	case ChatParameters_FieldPathSelectorStopSequences:
-		(*target).StopSequences = fpv.value.([]string)
 	case ChatParameters_FieldPathSelectorResponseFormat:
-		(*target).ResponseFormat = fpv.value.(*ResponseFormat)
-	case ChatParameters_FieldPathSelectorLogprobs:
-		(*target).Logprobs = fpv.value.(bool)
-	case ChatParameters_FieldPathSelectorTopLogprobs:
-		(*target).TopLogprobs = fpv.value.(int32)
+		(*target).ResponseFormat = fpv.value.(*common_client.ResponseFormat)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", fpv.selector))
 	}
@@ -2099,90 +1862,8 @@ func (fpv *ChatParameters_FieldTerminalPathValue) CompareWith(source *ChatParame
 		} else {
 			return 1, true
 		}
-	case ChatParameters_FieldPathSelectorTemperature:
-		leftValue := fpv.value.(float32)
-		rightValue := source.GetTemperature()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case ChatParameters_FieldPathSelectorTopP:
-		leftValue := fpv.value.(float32)
-		rightValue := source.GetTopP()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case ChatParameters_FieldPathSelectorTopK:
-		leftValue := fpv.value.(int32)
-		rightValue := source.GetTopK()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case ChatParameters_FieldPathSelectorPresencePenalty:
-		leftValue := fpv.value.(float32)
-		rightValue := source.GetPresencePenalty()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case ChatParameters_FieldPathSelectorFrequencyPenalty:
-		leftValue := fpv.value.(float32)
-		rightValue := source.GetFrequencyPenalty()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case ChatParameters_FieldPathSelectorSeed:
-		leftValue := fpv.value.(int64)
-		rightValue := source.GetSeed()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case ChatParameters_FieldPathSelectorStopSequences:
-		return 0, false
 	case ChatParameters_FieldPathSelectorResponseFormat:
 		return 0, false
-	case ChatParameters_FieldPathSelectorLogprobs:
-		leftValue := fpv.value.(bool)
-		rightValue := source.GetLogprobs()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if !(leftValue) && (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case ChatParameters_FieldPathSelectorTopLogprobs:
-		leftValue := fpv.value.(int32)
-		rightValue := source.GetTopLogprobs()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", fpv.selector))
 	}
@@ -2190,52 +1871,6 @@ func (fpv *ChatParameters_FieldTerminalPathValue) CompareWith(source *ChatParame
 
 func (fpv *ChatParameters_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
 	return fpv.CompareWith(source.(*ChatParameters))
-}
-
-type ChatParameters_FieldSubPathValue struct {
-	ChatParameters_FieldPath
-	subPathValue gotenobject.FieldPathValue
-}
-
-var _ ChatParameters_FieldPathValue = (*ChatParameters_FieldSubPathValue)(nil)
-
-func (fpvs *ChatParameters_FieldSubPathValue) AsResponseFormatPathValue() (ResponseFormat_FieldPathValue, bool) {
-	res, ok := fpvs.subPathValue.(ResponseFormat_FieldPathValue)
-	return res, ok
-}
-
-func (fpvs *ChatParameters_FieldSubPathValue) SetTo(target **ChatParameters) {
-	if *target == nil {
-		*target = new(ChatParameters)
-	}
-	switch fpvs.Selector() {
-	case ChatParameters_FieldPathSelectorResponseFormat:
-		fpvs.subPathValue.(ResponseFormat_FieldPathValue).SetTo(&(*target).ResponseFormat)
-	default:
-		panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", fpvs.Selector()))
-	}
-}
-
-func (fpvs *ChatParameters_FieldSubPathValue) SetToRaw(target proto.Message) {
-	typedObject := target.(*ChatParameters)
-	fpvs.SetTo(&typedObject)
-}
-
-func (fpvs *ChatParameters_FieldSubPathValue) GetRawValue() interface{} {
-	return fpvs.subPathValue.GetRawValue()
-}
-
-func (fpvs *ChatParameters_FieldSubPathValue) CompareWith(source *ChatParameters) (int, bool) {
-	switch fpvs.Selector() {
-	case ChatParameters_FieldPathSelectorResponseFormat:
-		return fpvs.subPathValue.(ResponseFormat_FieldPathValue).CompareWith(source.GetResponseFormat())
-	default:
-		panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", fpvs.Selector()))
-	}
-}
-
-func (fpvs *ChatParameters_FieldSubPathValue) CompareWithRaw(source proto.Message) (int, bool) {
-	return fpvs.CompareWith(source.(*ChatParameters))
 }
 
 // ChatParameters_FieldPathArrayItemValue allows storing single item in Path-specific values for ChatParameters according to their type
@@ -2278,10 +1913,6 @@ var _ ChatParameters_FieldPathArrayItemValue = (*ChatParameters_FieldTerminalPat
 func (fpaiv *ChatParameters_FieldTerminalPathArrayItemValue) GetRawItemValue() interface{} {
 	return fpaiv.value
 }
-func (fpaiv *ChatParameters_FieldTerminalPathArrayItemValue) AsStopSequencesItemValue() (string, bool) {
-	res, ok := fpaiv.value.(string)
-	return res, ok
-}
 
 func (fpaiv *ChatParameters_FieldTerminalPathArrayItemValue) GetSingle(source *ChatParameters) (interface{}, bool) {
 	return nil, false
@@ -2304,30 +1935,6 @@ func (fpaiv *ChatParameters_FieldTerminalPathArrayItemValue) ContainsValue(sourc
 		}
 	}
 	return false
-}
-
-type ChatParameters_FieldSubPathArrayItemValue struct {
-	ChatParameters_FieldPath
-	subPathItemValue gotenobject.FieldPathArrayItemValue
-}
-
-// GetRawValue returns stored array item value
-func (fpaivs *ChatParameters_FieldSubPathArrayItemValue) GetRawItemValue() interface{} {
-	return fpaivs.subPathItemValue.GetRawItemValue()
-}
-func (fpaivs *ChatParameters_FieldSubPathArrayItemValue) AsResponseFormatPathItemValue() (ResponseFormat_FieldPathArrayItemValue, bool) {
-	res, ok := fpaivs.subPathItemValue.(ResponseFormat_FieldPathArrayItemValue)
-	return res, ok
-}
-
-// Contains returns a boolean indicating if value that is being held is present in given 'ChatParameters'
-func (fpaivs *ChatParameters_FieldSubPathArrayItemValue) ContainsValue(source *ChatParameters) bool {
-	switch fpaivs.Selector() {
-	case ChatParameters_FieldPathSelectorResponseFormat:
-		return fpaivs.subPathItemValue.(ResponseFormat_FieldPathArrayItemValue).ContainsValue(source.GetResponseFormat())
-	default:
-		panic(fmt.Sprintf("Invalid selector for ChatParameters: %d", fpaivs.Selector()))
-	}
 }
 
 // ChatParameters_FieldPathArrayOfValues allows storing slice of values for ChatParameters fields according to their type
@@ -2369,44 +1976,8 @@ func (fpaov *ChatParameters_FieldTerminalPathArrayOfValues) GetRawValues() (valu
 		for _, v := range fpaov.values.([]int32) {
 			values = append(values, v)
 		}
-	case ChatParameters_FieldPathSelectorTemperature:
-		for _, v := range fpaov.values.([]float32) {
-			values = append(values, v)
-		}
-	case ChatParameters_FieldPathSelectorTopP:
-		for _, v := range fpaov.values.([]float32) {
-			values = append(values, v)
-		}
-	case ChatParameters_FieldPathSelectorTopK:
-		for _, v := range fpaov.values.([]int32) {
-			values = append(values, v)
-		}
-	case ChatParameters_FieldPathSelectorPresencePenalty:
-		for _, v := range fpaov.values.([]float32) {
-			values = append(values, v)
-		}
-	case ChatParameters_FieldPathSelectorFrequencyPenalty:
-		for _, v := range fpaov.values.([]float32) {
-			values = append(values, v)
-		}
-	case ChatParameters_FieldPathSelectorSeed:
-		for _, v := range fpaov.values.([]int64) {
-			values = append(values, v)
-		}
-	case ChatParameters_FieldPathSelectorStopSequences:
-		for _, v := range fpaov.values.([][]string) {
-			values = append(values, v)
-		}
 	case ChatParameters_FieldPathSelectorResponseFormat:
-		for _, v := range fpaov.values.([]*ResponseFormat) {
-			values = append(values, v)
-		}
-	case ChatParameters_FieldPathSelectorLogprobs:
-		for _, v := range fpaov.values.([]bool) {
-			values = append(values, v)
-		}
-	case ChatParameters_FieldPathSelectorTopLogprobs:
-		for _, v := range fpaov.values.([]int32) {
+		for _, v := range fpaov.values.([]*common_client.ResponseFormat) {
 			values = append(values, v)
 		}
 	}
@@ -2416,759 +1987,311 @@ func (fpaov *ChatParameters_FieldTerminalPathArrayOfValues) AsMaxTokensArrayOfVa
 	res, ok := fpaov.values.([]int32)
 	return res, ok
 }
-func (fpaov *ChatParameters_FieldTerminalPathArrayOfValues) AsTemperatureArrayOfValues() ([]float32, bool) {
-	res, ok := fpaov.values.([]float32)
-	return res, ok
-}
-func (fpaov *ChatParameters_FieldTerminalPathArrayOfValues) AsTopPArrayOfValues() ([]float32, bool) {
-	res, ok := fpaov.values.([]float32)
-	return res, ok
-}
-func (fpaov *ChatParameters_FieldTerminalPathArrayOfValues) AsTopKArrayOfValues() ([]int32, bool) {
-	res, ok := fpaov.values.([]int32)
-	return res, ok
-}
-func (fpaov *ChatParameters_FieldTerminalPathArrayOfValues) AsPresencePenaltyArrayOfValues() ([]float32, bool) {
-	res, ok := fpaov.values.([]float32)
-	return res, ok
-}
-func (fpaov *ChatParameters_FieldTerminalPathArrayOfValues) AsFrequencyPenaltyArrayOfValues() ([]float32, bool) {
-	res, ok := fpaov.values.([]float32)
-	return res, ok
-}
-func (fpaov *ChatParameters_FieldTerminalPathArrayOfValues) AsSeedArrayOfValues() ([]int64, bool) {
-	res, ok := fpaov.values.([]int64)
-	return res, ok
-}
-func (fpaov *ChatParameters_FieldTerminalPathArrayOfValues) AsStopSequencesArrayOfValues() ([][]string, bool) {
-	res, ok := fpaov.values.([][]string)
-	return res, ok
-}
-func (fpaov *ChatParameters_FieldTerminalPathArrayOfValues) AsResponseFormatArrayOfValues() ([]*ResponseFormat, bool) {
-	res, ok := fpaov.values.([]*ResponseFormat)
-	return res, ok
-}
-func (fpaov *ChatParameters_FieldTerminalPathArrayOfValues) AsLogprobsArrayOfValues() ([]bool, bool) {
-	res, ok := fpaov.values.([]bool)
-	return res, ok
-}
-func (fpaov *ChatParameters_FieldTerminalPathArrayOfValues) AsTopLogprobsArrayOfValues() ([]int32, bool) {
-	res, ok := fpaov.values.([]int32)
-	return res, ok
-}
-
-type ChatParameters_FieldSubPathArrayOfValues struct {
-	ChatParameters_FieldPath
-	subPathArrayOfValues gotenobject.FieldPathArrayOfValues
-}
-
-var _ ChatParameters_FieldPathArrayOfValues = (*ChatParameters_FieldSubPathArrayOfValues)(nil)
-
-func (fpsaov *ChatParameters_FieldSubPathArrayOfValues) GetRawValues() []interface{} {
-	return fpsaov.subPathArrayOfValues.GetRawValues()
-}
-func (fpsaov *ChatParameters_FieldSubPathArrayOfValues) AsResponseFormatPathArrayOfValues() (ResponseFormat_FieldPathArrayOfValues, bool) {
-	res, ok := fpsaov.subPathArrayOfValues.(ResponseFormat_FieldPathArrayOfValues)
+func (fpaov *ChatParameters_FieldTerminalPathArrayOfValues) AsResponseFormatArrayOfValues() ([]*common_client.ResponseFormat, bool) {
+	res, ok := fpaov.values.([]*common_client.ResponseFormat)
 	return res, ok
 }
 
 // FieldPath provides implementation to handle
 // https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/field_mask.proto
-type ResponseFormat_FieldPath interface {
+type ProviderPartDelta_FieldPath interface {
 	gotenobject.FieldPath
-	Selector() ResponseFormat_FieldPathSelector
-	Get(source *ResponseFormat) []interface{}
-	GetSingle(source *ResponseFormat) (interface{}, bool)
-	ClearValue(item *ResponseFormat)
+	Selector() ProviderPartDelta_FieldPathSelector
+	Get(source *ProviderPartDelta) []interface{}
+	GetSingle(source *ProviderPartDelta) (interface{}, bool)
+	ClearValue(item *ProviderPartDelta)
 
-	// Those methods build corresponding ResponseFormat_FieldPathValue
+	// Those methods build corresponding ProviderPartDelta_FieldPathValue
 	// (or array of values) and holds passed value. Panics if injected type is incorrect.
-	WithIValue(value interface{}) ResponseFormat_FieldPathValue
-	WithIArrayOfValues(values interface{}) ResponseFormat_FieldPathArrayOfValues
-	WithIArrayItemValue(value interface{}) ResponseFormat_FieldPathArrayItemValue
+	WithIValue(value interface{}) ProviderPartDelta_FieldPathValue
+	WithIArrayOfValues(values interface{}) ProviderPartDelta_FieldPathArrayOfValues
+	WithIArrayItemValue(value interface{}) ProviderPartDelta_FieldPathArrayItemValue
 }
 
-type ResponseFormat_FieldPathSelector int32
+type ProviderPartDelta_FieldPathSelector int32
 
 const (
-	ResponseFormat_FieldPathSelectorMode       ResponseFormat_FieldPathSelector = 0
-	ResponseFormat_FieldPathSelectorJsonSchema ResponseFormat_FieldPathSelector = 1
+	ProviderPartDelta_FieldPathSelectorPartIndex ProviderPartDelta_FieldPathSelector = 0
+	ProviderPartDelta_FieldPathSelectorChannel   ProviderPartDelta_FieldPathSelector = 1
+	ProviderPartDelta_FieldPathSelectorText      ProviderPartDelta_FieldPathSelector = 2
 )
 
-func (s ResponseFormat_FieldPathSelector) String() string {
+func (s ProviderPartDelta_FieldPathSelector) String() string {
 	switch s {
-	case ResponseFormat_FieldPathSelectorMode:
-		return "mode"
-	case ResponseFormat_FieldPathSelectorJsonSchema:
-		return "json_schema"
-	default:
-		panic(fmt.Sprintf("Invalid selector for ResponseFormat: %d", s))
-	}
-}
-
-func BuildResponseFormat_FieldPath(fp gotenobject.RawFieldPath) (ResponseFormat_FieldPath, error) {
-	if len(fp) == 0 {
-		return nil, status.Error(codes.InvalidArgument, "empty field path for object ResponseFormat")
-	}
-	if len(fp) == 1 {
-		switch fp[0] {
-		case "mode":
-			return &ResponseFormat_FieldTerminalPath{selector: ResponseFormat_FieldPathSelectorMode}, nil
-		case "json_schema", "jsonSchema", "json-schema":
-			return &ResponseFormat_FieldTerminalPath{selector: ResponseFormat_FieldPathSelectorJsonSchema}, nil
-		}
-	}
-	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object ResponseFormat", fp)
-}
-
-func ParseResponseFormat_FieldPath(rawField string) (ResponseFormat_FieldPath, error) {
-	fp, err := gotenobject.ParseRawFieldPath(rawField)
-	if err != nil {
-		return nil, err
-	}
-	return BuildResponseFormat_FieldPath(fp)
-}
-
-func MustParseResponseFormat_FieldPath(rawField string) ResponseFormat_FieldPath {
-	fp, err := ParseResponseFormat_FieldPath(rawField)
-	if err != nil {
-		panic(err)
-	}
-	return fp
-}
-
-type ResponseFormat_FieldTerminalPath struct {
-	selector ResponseFormat_FieldPathSelector
-}
-
-var _ ResponseFormat_FieldPath = (*ResponseFormat_FieldTerminalPath)(nil)
-
-func (fp *ResponseFormat_FieldTerminalPath) Selector() ResponseFormat_FieldPathSelector {
-	return fp.selector
-}
-
-// String returns path representation in proto convention
-func (fp *ResponseFormat_FieldTerminalPath) String() string {
-	return fp.selector.String()
-}
-
-// JSONString returns path representation is JSON convention
-func (fp *ResponseFormat_FieldTerminalPath) JSONString() string {
-	return strcase.ToLowerCamel(fp.String())
-}
-
-// Get returns all values pointed by specific field from source ResponseFormat
-func (fp *ResponseFormat_FieldTerminalPath) Get(source *ResponseFormat) (values []interface{}) {
-	if source != nil {
-		switch fp.selector {
-		case ResponseFormat_FieldPathSelectorMode:
-			values = append(values, source.Mode)
-		case ResponseFormat_FieldPathSelectorJsonSchema:
-			values = append(values, source.JsonSchema)
-		default:
-			panic(fmt.Sprintf("Invalid selector for ResponseFormat: %d", fp.selector))
-		}
-	}
-	return
-}
-
-func (fp *ResponseFormat_FieldTerminalPath) GetRaw(source proto.Message) []interface{} {
-	return fp.Get(source.(*ResponseFormat))
-}
-
-// GetSingle returns value pointed by specific field of from source ResponseFormat
-func (fp *ResponseFormat_FieldTerminalPath) GetSingle(source *ResponseFormat) (interface{}, bool) {
-	switch fp.selector {
-	case ResponseFormat_FieldPathSelectorMode:
-		return source.GetMode(), source != nil
-	case ResponseFormat_FieldPathSelectorJsonSchema:
-		return source.GetJsonSchema(), source != nil
-	default:
-		panic(fmt.Sprintf("Invalid selector for ResponseFormat: %d", fp.selector))
-	}
-}
-
-func (fp *ResponseFormat_FieldTerminalPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fp.GetSingle(source.(*ResponseFormat))
-}
-
-// GetDefault returns a default value of the field type
-func (fp *ResponseFormat_FieldTerminalPath) GetDefault() interface{} {
-	switch fp.selector {
-	case ResponseFormat_FieldPathSelectorMode:
-		return ResponseFormat_MODE_UNSPECIFIED
-	case ResponseFormat_FieldPathSelectorJsonSchema:
-		return ""
-	default:
-		panic(fmt.Sprintf("Invalid selector for ResponseFormat: %d", fp.selector))
-	}
-}
-
-func (fp *ResponseFormat_FieldTerminalPath) ClearValue(item *ResponseFormat) {
-	if item != nil {
-		switch fp.selector {
-		case ResponseFormat_FieldPathSelectorMode:
-			item.Mode = ResponseFormat_MODE_UNSPECIFIED
-		case ResponseFormat_FieldPathSelectorJsonSchema:
-			item.JsonSchema = ""
-		default:
-			panic(fmt.Sprintf("Invalid selector for ResponseFormat: %d", fp.selector))
-		}
-	}
-}
-
-func (fp *ResponseFormat_FieldTerminalPath) ClearValueRaw(item proto.Message) {
-	fp.ClearValue(item.(*ResponseFormat))
-}
-
-// IsLeaf - whether field path is holds simple value
-func (fp *ResponseFormat_FieldTerminalPath) IsLeaf() bool {
-	return fp.selector == ResponseFormat_FieldPathSelectorMode ||
-		fp.selector == ResponseFormat_FieldPathSelectorJsonSchema
-}
-
-func (fp *ResponseFormat_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
-	return []gotenobject.FieldPath{fp}
-}
-
-func (fp *ResponseFormat_FieldTerminalPath) WithIValue(value interface{}) ResponseFormat_FieldPathValue {
-	switch fp.selector {
-	case ResponseFormat_FieldPathSelectorMode:
-		return &ResponseFormat_FieldTerminalPathValue{ResponseFormat_FieldTerminalPath: *fp, value: value.(ResponseFormat_Mode)}
-	case ResponseFormat_FieldPathSelectorJsonSchema:
-		return &ResponseFormat_FieldTerminalPathValue{ResponseFormat_FieldTerminalPath: *fp, value: value.(string)}
-	default:
-		panic(fmt.Sprintf("Invalid selector for ResponseFormat: %d", fp.selector))
-	}
-}
-
-func (fp *ResponseFormat_FieldTerminalPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
-	return fp.WithIValue(value)
-}
-
-func (fp *ResponseFormat_FieldTerminalPath) WithIArrayOfValues(values interface{}) ResponseFormat_FieldPathArrayOfValues {
-	fpaov := &ResponseFormat_FieldTerminalPathArrayOfValues{ResponseFormat_FieldTerminalPath: *fp}
-	switch fp.selector {
-	case ResponseFormat_FieldPathSelectorMode:
-		return &ResponseFormat_FieldTerminalPathArrayOfValues{ResponseFormat_FieldTerminalPath: *fp, values: values.([]ResponseFormat_Mode)}
-	case ResponseFormat_FieldPathSelectorJsonSchema:
-		return &ResponseFormat_FieldTerminalPathArrayOfValues{ResponseFormat_FieldTerminalPath: *fp, values: values.([]string)}
-	default:
-		panic(fmt.Sprintf("Invalid selector for ResponseFormat: %d", fp.selector))
-	}
-	return fpaov
-}
-
-func (fp *ResponseFormat_FieldTerminalPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
-	return fp.WithIArrayOfValues(values)
-}
-
-func (fp *ResponseFormat_FieldTerminalPath) WithIArrayItemValue(value interface{}) ResponseFormat_FieldPathArrayItemValue {
-	switch fp.selector {
-	default:
-		panic(fmt.Sprintf("Invalid selector for ResponseFormat: %d", fp.selector))
-	}
-}
-
-func (fp *ResponseFormat_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
-	return fp.WithIArrayItemValue(value)
-}
-
-// ResponseFormat_FieldPathValue allows storing values for ResponseFormat fields according to their type
-type ResponseFormat_FieldPathValue interface {
-	ResponseFormat_FieldPath
-	gotenobject.FieldPathValue
-	SetTo(target **ResponseFormat)
-	CompareWith(*ResponseFormat) (cmp int, comparable bool)
-}
-
-func ParseResponseFormat_FieldPathValue(pathStr, valueStr string) (ResponseFormat_FieldPathValue, error) {
-	fp, err := ParseResponseFormat_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpv, err := gotenobject.ParseFieldPathValue(fp, valueStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing ResponseFormat field path value from %s: %v", valueStr, err)
-	}
-	return fpv.(ResponseFormat_FieldPathValue), nil
-}
-
-func MustParseResponseFormat_FieldPathValue(pathStr, valueStr string) ResponseFormat_FieldPathValue {
-	fpv, err := ParseResponseFormat_FieldPathValue(pathStr, valueStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpv
-}
-
-type ResponseFormat_FieldTerminalPathValue struct {
-	ResponseFormat_FieldTerminalPath
-	value interface{}
-}
-
-var _ ResponseFormat_FieldPathValue = (*ResponseFormat_FieldTerminalPathValue)(nil)
-
-// GetRawValue returns raw value stored under selected path for 'ResponseFormat' as interface{}
-func (fpv *ResponseFormat_FieldTerminalPathValue) GetRawValue() interface{} {
-	return fpv.value
-}
-func (fpv *ResponseFormat_FieldTerminalPathValue) AsModeValue() (ResponseFormat_Mode, bool) {
-	res, ok := fpv.value.(ResponseFormat_Mode)
-	return res, ok
-}
-func (fpv *ResponseFormat_FieldTerminalPathValue) AsJsonSchemaValue() (string, bool) {
-	res, ok := fpv.value.(string)
-	return res, ok
-}
-
-// SetTo stores value for selected field for object ResponseFormat
-func (fpv *ResponseFormat_FieldTerminalPathValue) SetTo(target **ResponseFormat) {
-	if *target == nil {
-		*target = new(ResponseFormat)
-	}
-	switch fpv.selector {
-	case ResponseFormat_FieldPathSelectorMode:
-		(*target).Mode = fpv.value.(ResponseFormat_Mode)
-	case ResponseFormat_FieldPathSelectorJsonSchema:
-		(*target).JsonSchema = fpv.value.(string)
-	default:
-		panic(fmt.Sprintf("Invalid selector for ResponseFormat: %d", fpv.selector))
-	}
-}
-
-func (fpv *ResponseFormat_FieldTerminalPathValue) SetToRaw(target proto.Message) {
-	typedObject := target.(*ResponseFormat)
-	fpv.SetTo(&typedObject)
-}
-
-// CompareWith compares value in the 'ResponseFormat_FieldTerminalPathValue' with the value under path in 'ResponseFormat'.
-func (fpv *ResponseFormat_FieldTerminalPathValue) CompareWith(source *ResponseFormat) (int, bool) {
-	switch fpv.selector {
-	case ResponseFormat_FieldPathSelectorMode:
-		leftValue := fpv.value.(ResponseFormat_Mode)
-		rightValue := source.GetMode()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case ResponseFormat_FieldPathSelectorJsonSchema:
-		leftValue := fpv.value.(string)
-		rightValue := source.GetJsonSchema()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	default:
-		panic(fmt.Sprintf("Invalid selector for ResponseFormat: %d", fpv.selector))
-	}
-}
-
-func (fpv *ResponseFormat_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
-	return fpv.CompareWith(source.(*ResponseFormat))
-}
-
-// ResponseFormat_FieldPathArrayItemValue allows storing single item in Path-specific values for ResponseFormat according to their type
-// Present only for array (repeated) types.
-type ResponseFormat_FieldPathArrayItemValue interface {
-	gotenobject.FieldPathArrayItemValue
-	ResponseFormat_FieldPath
-	ContainsValue(*ResponseFormat) bool
-}
-
-// ParseResponseFormat_FieldPathArrayItemValue parses string and JSON-encoded value to its Value
-func ParseResponseFormat_FieldPathArrayItemValue(pathStr, valueStr string) (ResponseFormat_FieldPathArrayItemValue, error) {
-	fp, err := ParseResponseFormat_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpaiv, err := gotenobject.ParseFieldPathArrayItemValue(fp, valueStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing ResponseFormat field path array item value from %s: %v", valueStr, err)
-	}
-	return fpaiv.(ResponseFormat_FieldPathArrayItemValue), nil
-}
-
-func MustParseResponseFormat_FieldPathArrayItemValue(pathStr, valueStr string) ResponseFormat_FieldPathArrayItemValue {
-	fpaiv, err := ParseResponseFormat_FieldPathArrayItemValue(pathStr, valueStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpaiv
-}
-
-type ResponseFormat_FieldTerminalPathArrayItemValue struct {
-	ResponseFormat_FieldTerminalPath
-	value interface{}
-}
-
-var _ ResponseFormat_FieldPathArrayItemValue = (*ResponseFormat_FieldTerminalPathArrayItemValue)(nil)
-
-// GetRawValue returns stored element value for array in object ResponseFormat as interface{}
-func (fpaiv *ResponseFormat_FieldTerminalPathArrayItemValue) GetRawItemValue() interface{} {
-	return fpaiv.value
-}
-
-func (fpaiv *ResponseFormat_FieldTerminalPathArrayItemValue) GetSingle(source *ResponseFormat) (interface{}, bool) {
-	return nil, false
-}
-
-func (fpaiv *ResponseFormat_FieldTerminalPathArrayItemValue) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fpaiv.GetSingle(source.(*ResponseFormat))
-}
-
-// Contains returns a boolean indicating if value that is being held is present in given 'ResponseFormat'
-func (fpaiv *ResponseFormat_FieldTerminalPathArrayItemValue) ContainsValue(source *ResponseFormat) bool {
-	slice := fpaiv.ResponseFormat_FieldTerminalPath.Get(source)
-	for _, v := range slice {
-		if asProtoMsg, ok := fpaiv.value.(proto.Message); ok {
-			if proto.Equal(asProtoMsg, v.(proto.Message)) {
-				return true
-			}
-		} else if reflect.DeepEqual(v, fpaiv.value) {
-			return true
-		}
-	}
-	return false
-}
-
-// ResponseFormat_FieldPathArrayOfValues allows storing slice of values for ResponseFormat fields according to their type
-type ResponseFormat_FieldPathArrayOfValues interface {
-	gotenobject.FieldPathArrayOfValues
-	ResponseFormat_FieldPath
-}
-
-func ParseResponseFormat_FieldPathArrayOfValues(pathStr, valuesStr string) (ResponseFormat_FieldPathArrayOfValues, error) {
-	fp, err := ParseResponseFormat_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpaov, err := gotenobject.ParseFieldPathArrayOfValues(fp, valuesStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing ResponseFormat field path array of values from %s: %v", valuesStr, err)
-	}
-	return fpaov.(ResponseFormat_FieldPathArrayOfValues), nil
-}
-
-func MustParseResponseFormat_FieldPathArrayOfValues(pathStr, valuesStr string) ResponseFormat_FieldPathArrayOfValues {
-	fpaov, err := ParseResponseFormat_FieldPathArrayOfValues(pathStr, valuesStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpaov
-}
-
-type ResponseFormat_FieldTerminalPathArrayOfValues struct {
-	ResponseFormat_FieldTerminalPath
-	values interface{}
-}
-
-var _ ResponseFormat_FieldPathArrayOfValues = (*ResponseFormat_FieldTerminalPathArrayOfValues)(nil)
-
-func (fpaov *ResponseFormat_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
-	switch fpaov.selector {
-	case ResponseFormat_FieldPathSelectorMode:
-		for _, v := range fpaov.values.([]ResponseFormat_Mode) {
-			values = append(values, v)
-		}
-	case ResponseFormat_FieldPathSelectorJsonSchema:
-		for _, v := range fpaov.values.([]string) {
-			values = append(values, v)
-		}
-	}
-	return
-}
-func (fpaov *ResponseFormat_FieldTerminalPathArrayOfValues) AsModeArrayOfValues() ([]ResponseFormat_Mode, bool) {
-	res, ok := fpaov.values.([]ResponseFormat_Mode)
-	return res, ok
-}
-func (fpaov *ResponseFormat_FieldTerminalPathArrayOfValues) AsJsonSchemaArrayOfValues() ([]string, bool) {
-	res, ok := fpaov.values.([]string)
-	return res, ok
-}
-
-// FieldPath provides implementation to handle
-// https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/field_mask.proto
-type ProviderContentDelta_FieldPath interface {
-	gotenobject.FieldPath
-	Selector() ProviderContentDelta_FieldPathSelector
-	Get(source *ProviderContentDelta) []interface{}
-	GetSingle(source *ProviderContentDelta) (interface{}, bool)
-	ClearValue(item *ProviderContentDelta)
-
-	// Those methods build corresponding ProviderContentDelta_FieldPathValue
-	// (or array of values) and holds passed value. Panics if injected type is incorrect.
-	WithIValue(value interface{}) ProviderContentDelta_FieldPathValue
-	WithIArrayOfValues(values interface{}) ProviderContentDelta_FieldPathArrayOfValues
-	WithIArrayItemValue(value interface{}) ProviderContentDelta_FieldPathArrayItemValue
-}
-
-type ProviderContentDelta_FieldPathSelector int32
-
-const (
-	ProviderContentDelta_FieldPathSelectorText    ProviderContentDelta_FieldPathSelector = 0
-	ProviderContentDelta_FieldPathSelectorChannel ProviderContentDelta_FieldPathSelector = 1
-)
-
-func (s ProviderContentDelta_FieldPathSelector) String() string {
-	switch s {
-	case ProviderContentDelta_FieldPathSelectorText:
-		return "text"
-	case ProviderContentDelta_FieldPathSelectorChannel:
+	case ProviderPartDelta_FieldPathSelectorPartIndex:
+		return "part_index"
+	case ProviderPartDelta_FieldPathSelectorChannel:
 		return "channel"
+	case ProviderPartDelta_FieldPathSelectorText:
+		return "text"
 	default:
-		panic(fmt.Sprintf("Invalid selector for ProviderContentDelta: %d", s))
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDelta: %d", s))
 	}
 }
 
-func BuildProviderContentDelta_FieldPath(fp gotenobject.RawFieldPath) (ProviderContentDelta_FieldPath, error) {
+func BuildProviderPartDelta_FieldPath(fp gotenobject.RawFieldPath) (ProviderPartDelta_FieldPath, error) {
 	if len(fp) == 0 {
-		return nil, status.Error(codes.InvalidArgument, "empty field path for object ProviderContentDelta")
+		return nil, status.Error(codes.InvalidArgument, "empty field path for object ProviderPartDelta")
 	}
 	if len(fp) == 1 {
 		switch fp[0] {
-		case "text":
-			return &ProviderContentDelta_FieldTerminalPath{selector: ProviderContentDelta_FieldPathSelectorText}, nil
+		case "part_index", "partIndex", "part-index":
+			return &ProviderPartDelta_FieldTerminalPath{selector: ProviderPartDelta_FieldPathSelectorPartIndex}, nil
 		case "channel":
-			return &ProviderContentDelta_FieldTerminalPath{selector: ProviderContentDelta_FieldPathSelectorChannel}, nil
+			return &ProviderPartDelta_FieldTerminalPath{selector: ProviderPartDelta_FieldPathSelectorChannel}, nil
+		case "text":
+			return &ProviderPartDelta_FieldTerminalPath{selector: ProviderPartDelta_FieldPathSelectorText}, nil
 		}
 	}
-	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object ProviderContentDelta", fp)
+	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object ProviderPartDelta", fp)
 }
 
-func ParseProviderContentDelta_FieldPath(rawField string) (ProviderContentDelta_FieldPath, error) {
+func ParseProviderPartDelta_FieldPath(rawField string) (ProviderPartDelta_FieldPath, error) {
 	fp, err := gotenobject.ParseRawFieldPath(rawField)
 	if err != nil {
 		return nil, err
 	}
-	return BuildProviderContentDelta_FieldPath(fp)
+	return BuildProviderPartDelta_FieldPath(fp)
 }
 
-func MustParseProviderContentDelta_FieldPath(rawField string) ProviderContentDelta_FieldPath {
-	fp, err := ParseProviderContentDelta_FieldPath(rawField)
+func MustParseProviderPartDelta_FieldPath(rawField string) ProviderPartDelta_FieldPath {
+	fp, err := ParseProviderPartDelta_FieldPath(rawField)
 	if err != nil {
 		panic(err)
 	}
 	return fp
 }
 
-type ProviderContentDelta_FieldTerminalPath struct {
-	selector ProviderContentDelta_FieldPathSelector
+type ProviderPartDelta_FieldTerminalPath struct {
+	selector ProviderPartDelta_FieldPathSelector
 }
 
-var _ ProviderContentDelta_FieldPath = (*ProviderContentDelta_FieldTerminalPath)(nil)
+var _ ProviderPartDelta_FieldPath = (*ProviderPartDelta_FieldTerminalPath)(nil)
 
-func (fp *ProviderContentDelta_FieldTerminalPath) Selector() ProviderContentDelta_FieldPathSelector {
+func (fp *ProviderPartDelta_FieldTerminalPath) Selector() ProviderPartDelta_FieldPathSelector {
 	return fp.selector
 }
 
 // String returns path representation in proto convention
-func (fp *ProviderContentDelta_FieldTerminalPath) String() string {
+func (fp *ProviderPartDelta_FieldTerminalPath) String() string {
 	return fp.selector.String()
 }
 
 // JSONString returns path representation is JSON convention
-func (fp *ProviderContentDelta_FieldTerminalPath) JSONString() string {
+func (fp *ProviderPartDelta_FieldTerminalPath) JSONString() string {
 	return strcase.ToLowerCamel(fp.String())
 }
 
-// Get returns all values pointed by specific field from source ProviderContentDelta
-func (fp *ProviderContentDelta_FieldTerminalPath) Get(source *ProviderContentDelta) (values []interface{}) {
+// Get returns all values pointed by specific field from source ProviderPartDelta
+func (fp *ProviderPartDelta_FieldTerminalPath) Get(source *ProviderPartDelta) (values []interface{}) {
 	if source != nil {
 		switch fp.selector {
-		case ProviderContentDelta_FieldPathSelectorText:
-			values = append(values, source.Text)
-		case ProviderContentDelta_FieldPathSelectorChannel:
+		case ProviderPartDelta_FieldPathSelectorPartIndex:
+			values = append(values, source.PartIndex)
+		case ProviderPartDelta_FieldPathSelectorChannel:
 			values = append(values, source.Channel)
+		case ProviderPartDelta_FieldPathSelectorText:
+			values = append(values, source.Text)
 		default:
-			panic(fmt.Sprintf("Invalid selector for ProviderContentDelta: %d", fp.selector))
+			panic(fmt.Sprintf("Invalid selector for ProviderPartDelta: %d", fp.selector))
 		}
 	}
 	return
 }
 
-func (fp *ProviderContentDelta_FieldTerminalPath) GetRaw(source proto.Message) []interface{} {
-	return fp.Get(source.(*ProviderContentDelta))
+func (fp *ProviderPartDelta_FieldTerminalPath) GetRaw(source proto.Message) []interface{} {
+	return fp.Get(source.(*ProviderPartDelta))
 }
 
-// GetSingle returns value pointed by specific field of from source ProviderContentDelta
-func (fp *ProviderContentDelta_FieldTerminalPath) GetSingle(source *ProviderContentDelta) (interface{}, bool) {
+// GetSingle returns value pointed by specific field of from source ProviderPartDelta
+func (fp *ProviderPartDelta_FieldTerminalPath) GetSingle(source *ProviderPartDelta) (interface{}, bool) {
 	switch fp.selector {
-	case ProviderContentDelta_FieldPathSelectorText:
-		return source.GetText(), source != nil
-	case ProviderContentDelta_FieldPathSelectorChannel:
+	case ProviderPartDelta_FieldPathSelectorPartIndex:
+		return source.GetPartIndex(), source != nil
+	case ProviderPartDelta_FieldPathSelectorChannel:
 		return source.GetChannel(), source != nil
+	case ProviderPartDelta_FieldPathSelectorText:
+		return source.GetText(), source != nil
 	default:
-		panic(fmt.Sprintf("Invalid selector for ProviderContentDelta: %d", fp.selector))
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDelta: %d", fp.selector))
 	}
 }
 
-func (fp *ProviderContentDelta_FieldTerminalPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fp.GetSingle(source.(*ProviderContentDelta))
+func (fp *ProviderPartDelta_FieldTerminalPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
+	return fp.GetSingle(source.(*ProviderPartDelta))
 }
 
 // GetDefault returns a default value of the field type
-func (fp *ProviderContentDelta_FieldTerminalPath) GetDefault() interface{} {
+func (fp *ProviderPartDelta_FieldTerminalPath) GetDefault() interface{} {
 	switch fp.selector {
-	case ProviderContentDelta_FieldPathSelectorText:
-		return ""
-	case ProviderContentDelta_FieldPathSelectorChannel:
+	case ProviderPartDelta_FieldPathSelectorPartIndex:
+		return int32(0)
+	case ProviderPartDelta_FieldPathSelectorChannel:
 		return common_client.ContentChannel_CONTENT_CHANNEL_UNSPECIFIED
+	case ProviderPartDelta_FieldPathSelectorText:
+		return ""
 	default:
-		panic(fmt.Sprintf("Invalid selector for ProviderContentDelta: %d", fp.selector))
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDelta: %d", fp.selector))
 	}
 }
 
-func (fp *ProviderContentDelta_FieldTerminalPath) ClearValue(item *ProviderContentDelta) {
+func (fp *ProviderPartDelta_FieldTerminalPath) ClearValue(item *ProviderPartDelta) {
 	if item != nil {
 		switch fp.selector {
-		case ProviderContentDelta_FieldPathSelectorText:
-			item.Text = ""
-		case ProviderContentDelta_FieldPathSelectorChannel:
+		case ProviderPartDelta_FieldPathSelectorPartIndex:
+			item.PartIndex = int32(0)
+		case ProviderPartDelta_FieldPathSelectorChannel:
 			item.Channel = common_client.ContentChannel_CONTENT_CHANNEL_UNSPECIFIED
+		case ProviderPartDelta_FieldPathSelectorText:
+			item.Text = ""
 		default:
-			panic(fmt.Sprintf("Invalid selector for ProviderContentDelta: %d", fp.selector))
+			panic(fmt.Sprintf("Invalid selector for ProviderPartDelta: %d", fp.selector))
 		}
 	}
 }
 
-func (fp *ProviderContentDelta_FieldTerminalPath) ClearValueRaw(item proto.Message) {
-	fp.ClearValue(item.(*ProviderContentDelta))
+func (fp *ProviderPartDelta_FieldTerminalPath) ClearValueRaw(item proto.Message) {
+	fp.ClearValue(item.(*ProviderPartDelta))
 }
 
 // IsLeaf - whether field path is holds simple value
-func (fp *ProviderContentDelta_FieldTerminalPath) IsLeaf() bool {
-	return fp.selector == ProviderContentDelta_FieldPathSelectorText ||
-		fp.selector == ProviderContentDelta_FieldPathSelectorChannel
+func (fp *ProviderPartDelta_FieldTerminalPath) IsLeaf() bool {
+	return fp.selector == ProviderPartDelta_FieldPathSelectorPartIndex ||
+		fp.selector == ProviderPartDelta_FieldPathSelectorChannel ||
+		fp.selector == ProviderPartDelta_FieldPathSelectorText
 }
 
-func (fp *ProviderContentDelta_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
+func (fp *ProviderPartDelta_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
 	return []gotenobject.FieldPath{fp}
 }
 
-func (fp *ProviderContentDelta_FieldTerminalPath) WithIValue(value interface{}) ProviderContentDelta_FieldPathValue {
+func (fp *ProviderPartDelta_FieldTerminalPath) WithIValue(value interface{}) ProviderPartDelta_FieldPathValue {
 	switch fp.selector {
-	case ProviderContentDelta_FieldPathSelectorText:
-		return &ProviderContentDelta_FieldTerminalPathValue{ProviderContentDelta_FieldTerminalPath: *fp, value: value.(string)}
-	case ProviderContentDelta_FieldPathSelectorChannel:
-		return &ProviderContentDelta_FieldTerminalPathValue{ProviderContentDelta_FieldTerminalPath: *fp, value: value.(common_client.ContentChannel)}
+	case ProviderPartDelta_FieldPathSelectorPartIndex:
+		return &ProviderPartDelta_FieldTerminalPathValue{ProviderPartDelta_FieldTerminalPath: *fp, value: value.(int32)}
+	case ProviderPartDelta_FieldPathSelectorChannel:
+		return &ProviderPartDelta_FieldTerminalPathValue{ProviderPartDelta_FieldTerminalPath: *fp, value: value.(common_client.ContentChannel)}
+	case ProviderPartDelta_FieldPathSelectorText:
+		return &ProviderPartDelta_FieldTerminalPathValue{ProviderPartDelta_FieldTerminalPath: *fp, value: value.(string)}
 	default:
-		panic(fmt.Sprintf("Invalid selector for ProviderContentDelta: %d", fp.selector))
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDelta: %d", fp.selector))
 	}
 }
 
-func (fp *ProviderContentDelta_FieldTerminalPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
+func (fp *ProviderPartDelta_FieldTerminalPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
 	return fp.WithIValue(value)
 }
 
-func (fp *ProviderContentDelta_FieldTerminalPath) WithIArrayOfValues(values interface{}) ProviderContentDelta_FieldPathArrayOfValues {
-	fpaov := &ProviderContentDelta_FieldTerminalPathArrayOfValues{ProviderContentDelta_FieldTerminalPath: *fp}
+func (fp *ProviderPartDelta_FieldTerminalPath) WithIArrayOfValues(values interface{}) ProviderPartDelta_FieldPathArrayOfValues {
+	fpaov := &ProviderPartDelta_FieldTerminalPathArrayOfValues{ProviderPartDelta_FieldTerminalPath: *fp}
 	switch fp.selector {
-	case ProviderContentDelta_FieldPathSelectorText:
-		return &ProviderContentDelta_FieldTerminalPathArrayOfValues{ProviderContentDelta_FieldTerminalPath: *fp, values: values.([]string)}
-	case ProviderContentDelta_FieldPathSelectorChannel:
-		return &ProviderContentDelta_FieldTerminalPathArrayOfValues{ProviderContentDelta_FieldTerminalPath: *fp, values: values.([]common_client.ContentChannel)}
+	case ProviderPartDelta_FieldPathSelectorPartIndex:
+		return &ProviderPartDelta_FieldTerminalPathArrayOfValues{ProviderPartDelta_FieldTerminalPath: *fp, values: values.([]int32)}
+	case ProviderPartDelta_FieldPathSelectorChannel:
+		return &ProviderPartDelta_FieldTerminalPathArrayOfValues{ProviderPartDelta_FieldTerminalPath: *fp, values: values.([]common_client.ContentChannel)}
+	case ProviderPartDelta_FieldPathSelectorText:
+		return &ProviderPartDelta_FieldTerminalPathArrayOfValues{ProviderPartDelta_FieldTerminalPath: *fp, values: values.([]string)}
 	default:
-		panic(fmt.Sprintf("Invalid selector for ProviderContentDelta: %d", fp.selector))
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDelta: %d", fp.selector))
 	}
 	return fpaov
 }
 
-func (fp *ProviderContentDelta_FieldTerminalPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
+func (fp *ProviderPartDelta_FieldTerminalPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
 	return fp.WithIArrayOfValues(values)
 }
 
-func (fp *ProviderContentDelta_FieldTerminalPath) WithIArrayItemValue(value interface{}) ProviderContentDelta_FieldPathArrayItemValue {
+func (fp *ProviderPartDelta_FieldTerminalPath) WithIArrayItemValue(value interface{}) ProviderPartDelta_FieldPathArrayItemValue {
 	switch fp.selector {
 	default:
-		panic(fmt.Sprintf("Invalid selector for ProviderContentDelta: %d", fp.selector))
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDelta: %d", fp.selector))
 	}
 }
 
-func (fp *ProviderContentDelta_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
+func (fp *ProviderPartDelta_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
 	return fp.WithIArrayItemValue(value)
 }
 
-// ProviderContentDelta_FieldPathValue allows storing values for ProviderContentDelta fields according to their type
-type ProviderContentDelta_FieldPathValue interface {
-	ProviderContentDelta_FieldPath
+// ProviderPartDelta_FieldPathValue allows storing values for ProviderPartDelta fields according to their type
+type ProviderPartDelta_FieldPathValue interface {
+	ProviderPartDelta_FieldPath
 	gotenobject.FieldPathValue
-	SetTo(target **ProviderContentDelta)
-	CompareWith(*ProviderContentDelta) (cmp int, comparable bool)
+	SetTo(target **ProviderPartDelta)
+	CompareWith(*ProviderPartDelta) (cmp int, comparable bool)
 }
 
-func ParseProviderContentDelta_FieldPathValue(pathStr, valueStr string) (ProviderContentDelta_FieldPathValue, error) {
-	fp, err := ParseProviderContentDelta_FieldPath(pathStr)
+func ParseProviderPartDelta_FieldPathValue(pathStr, valueStr string) (ProviderPartDelta_FieldPathValue, error) {
+	fp, err := ParseProviderPartDelta_FieldPath(pathStr)
 	if err != nil {
 		return nil, err
 	}
 	fpv, err := gotenobject.ParseFieldPathValue(fp, valueStr)
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing ProviderContentDelta field path value from %s: %v", valueStr, err)
+		return nil, status.Errorf(codes.InvalidArgument, "error parsing ProviderPartDelta field path value from %s: %v", valueStr, err)
 	}
-	return fpv.(ProviderContentDelta_FieldPathValue), nil
+	return fpv.(ProviderPartDelta_FieldPathValue), nil
 }
 
-func MustParseProviderContentDelta_FieldPathValue(pathStr, valueStr string) ProviderContentDelta_FieldPathValue {
-	fpv, err := ParseProviderContentDelta_FieldPathValue(pathStr, valueStr)
+func MustParseProviderPartDelta_FieldPathValue(pathStr, valueStr string) ProviderPartDelta_FieldPathValue {
+	fpv, err := ParseProviderPartDelta_FieldPathValue(pathStr, valueStr)
 	if err != nil {
 		panic(err)
 	}
 	return fpv
 }
 
-type ProviderContentDelta_FieldTerminalPathValue struct {
-	ProviderContentDelta_FieldTerminalPath
+type ProviderPartDelta_FieldTerminalPathValue struct {
+	ProviderPartDelta_FieldTerminalPath
 	value interface{}
 }
 
-var _ ProviderContentDelta_FieldPathValue = (*ProviderContentDelta_FieldTerminalPathValue)(nil)
+var _ ProviderPartDelta_FieldPathValue = (*ProviderPartDelta_FieldTerminalPathValue)(nil)
 
-// GetRawValue returns raw value stored under selected path for 'ProviderContentDelta' as interface{}
-func (fpv *ProviderContentDelta_FieldTerminalPathValue) GetRawValue() interface{} {
+// GetRawValue returns raw value stored under selected path for 'ProviderPartDelta' as interface{}
+func (fpv *ProviderPartDelta_FieldTerminalPathValue) GetRawValue() interface{} {
 	return fpv.value
 }
-func (fpv *ProviderContentDelta_FieldTerminalPathValue) AsTextValue() (string, bool) {
-	res, ok := fpv.value.(string)
+func (fpv *ProviderPartDelta_FieldTerminalPathValue) AsPartIndexValue() (int32, bool) {
+	res, ok := fpv.value.(int32)
 	return res, ok
 }
-func (fpv *ProviderContentDelta_FieldTerminalPathValue) AsChannelValue() (common_client.ContentChannel, bool) {
+func (fpv *ProviderPartDelta_FieldTerminalPathValue) AsChannelValue() (common_client.ContentChannel, bool) {
 	res, ok := fpv.value.(common_client.ContentChannel)
 	return res, ok
 }
+func (fpv *ProviderPartDelta_FieldTerminalPathValue) AsTextValue() (string, bool) {
+	res, ok := fpv.value.(string)
+	return res, ok
+}
 
-// SetTo stores value for selected field for object ProviderContentDelta
-func (fpv *ProviderContentDelta_FieldTerminalPathValue) SetTo(target **ProviderContentDelta) {
+// SetTo stores value for selected field for object ProviderPartDelta
+func (fpv *ProviderPartDelta_FieldTerminalPathValue) SetTo(target **ProviderPartDelta) {
 	if *target == nil {
-		*target = new(ProviderContentDelta)
+		*target = new(ProviderPartDelta)
 	}
 	switch fpv.selector {
-	case ProviderContentDelta_FieldPathSelectorText:
-		(*target).Text = fpv.value.(string)
-	case ProviderContentDelta_FieldPathSelectorChannel:
+	case ProviderPartDelta_FieldPathSelectorPartIndex:
+		(*target).PartIndex = fpv.value.(int32)
+	case ProviderPartDelta_FieldPathSelectorChannel:
 		(*target).Channel = fpv.value.(common_client.ContentChannel)
+	case ProviderPartDelta_FieldPathSelectorText:
+		(*target).Text = fpv.value.(string)
 	default:
-		panic(fmt.Sprintf("Invalid selector for ProviderContentDelta: %d", fpv.selector))
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDelta: %d", fpv.selector))
 	}
 }
 
-func (fpv *ProviderContentDelta_FieldTerminalPathValue) SetToRaw(target proto.Message) {
-	typedObject := target.(*ProviderContentDelta)
+func (fpv *ProviderPartDelta_FieldTerminalPathValue) SetToRaw(target proto.Message) {
+	typedObject := target.(*ProviderPartDelta)
 	fpv.SetTo(&typedObject)
 }
 
-// CompareWith compares value in the 'ProviderContentDelta_FieldTerminalPathValue' with the value under path in 'ProviderContentDelta'.
-func (fpv *ProviderContentDelta_FieldTerminalPathValue) CompareWith(source *ProviderContentDelta) (int, bool) {
+// CompareWith compares value in the 'ProviderPartDelta_FieldTerminalPathValue' with the value under path in 'ProviderPartDelta'.
+func (fpv *ProviderPartDelta_FieldTerminalPathValue) CompareWith(source *ProviderPartDelta) (int, bool) {
 	switch fpv.selector {
-	case ProviderContentDelta_FieldPathSelectorText:
-		leftValue := fpv.value.(string)
-		rightValue := source.GetText()
+	case ProviderPartDelta_FieldPathSelectorPartIndex:
+		leftValue := fpv.value.(int32)
+		rightValue := source.GetPartIndex()
 		if (leftValue) == (rightValue) {
 			return 0, true
 		} else if (leftValue) < (rightValue) {
@@ -3176,7 +2299,7 @@ func (fpv *ProviderContentDelta_FieldTerminalPathValue) CompareWith(source *Prov
 		} else {
 			return 1, true
 		}
-	case ProviderContentDelta_FieldPathSelectorChannel:
+	case ProviderPartDelta_FieldPathSelectorChannel:
 		leftValue := fpv.value.(common_client.ContentChannel)
 		rightValue := source.GetChannel()
 		if (leftValue) == (rightValue) {
@@ -3186,67 +2309,77 @@ func (fpv *ProviderContentDelta_FieldTerminalPathValue) CompareWith(source *Prov
 		} else {
 			return 1, true
 		}
+	case ProviderPartDelta_FieldPathSelectorText:
+		leftValue := fpv.value.(string)
+		rightValue := source.GetText()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
 	default:
-		panic(fmt.Sprintf("Invalid selector for ProviderContentDelta: %d", fpv.selector))
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDelta: %d", fpv.selector))
 	}
 }
 
-func (fpv *ProviderContentDelta_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
-	return fpv.CompareWith(source.(*ProviderContentDelta))
+func (fpv *ProviderPartDelta_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
+	return fpv.CompareWith(source.(*ProviderPartDelta))
 }
 
-// ProviderContentDelta_FieldPathArrayItemValue allows storing single item in Path-specific values for ProviderContentDelta according to their type
+// ProviderPartDelta_FieldPathArrayItemValue allows storing single item in Path-specific values for ProviderPartDelta according to their type
 // Present only for array (repeated) types.
-type ProviderContentDelta_FieldPathArrayItemValue interface {
+type ProviderPartDelta_FieldPathArrayItemValue interface {
 	gotenobject.FieldPathArrayItemValue
-	ProviderContentDelta_FieldPath
-	ContainsValue(*ProviderContentDelta) bool
+	ProviderPartDelta_FieldPath
+	ContainsValue(*ProviderPartDelta) bool
 }
 
-// ParseProviderContentDelta_FieldPathArrayItemValue parses string and JSON-encoded value to its Value
-func ParseProviderContentDelta_FieldPathArrayItemValue(pathStr, valueStr string) (ProviderContentDelta_FieldPathArrayItemValue, error) {
-	fp, err := ParseProviderContentDelta_FieldPath(pathStr)
+// ParseProviderPartDelta_FieldPathArrayItemValue parses string and JSON-encoded value to its Value
+func ParseProviderPartDelta_FieldPathArrayItemValue(pathStr, valueStr string) (ProviderPartDelta_FieldPathArrayItemValue, error) {
+	fp, err := ParseProviderPartDelta_FieldPath(pathStr)
 	if err != nil {
 		return nil, err
 	}
 	fpaiv, err := gotenobject.ParseFieldPathArrayItemValue(fp, valueStr)
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing ProviderContentDelta field path array item value from %s: %v", valueStr, err)
+		return nil, status.Errorf(codes.InvalidArgument, "error parsing ProviderPartDelta field path array item value from %s: %v", valueStr, err)
 	}
-	return fpaiv.(ProviderContentDelta_FieldPathArrayItemValue), nil
+	return fpaiv.(ProviderPartDelta_FieldPathArrayItemValue), nil
 }
 
-func MustParseProviderContentDelta_FieldPathArrayItemValue(pathStr, valueStr string) ProviderContentDelta_FieldPathArrayItemValue {
-	fpaiv, err := ParseProviderContentDelta_FieldPathArrayItemValue(pathStr, valueStr)
+func MustParseProviderPartDelta_FieldPathArrayItemValue(pathStr, valueStr string) ProviderPartDelta_FieldPathArrayItemValue {
+	fpaiv, err := ParseProviderPartDelta_FieldPathArrayItemValue(pathStr, valueStr)
 	if err != nil {
 		panic(err)
 	}
 	return fpaiv
 }
 
-type ProviderContentDelta_FieldTerminalPathArrayItemValue struct {
-	ProviderContentDelta_FieldTerminalPath
+type ProviderPartDelta_FieldTerminalPathArrayItemValue struct {
+	ProviderPartDelta_FieldTerminalPath
 	value interface{}
 }
 
-var _ ProviderContentDelta_FieldPathArrayItemValue = (*ProviderContentDelta_FieldTerminalPathArrayItemValue)(nil)
+var _ ProviderPartDelta_FieldPathArrayItemValue = (*ProviderPartDelta_FieldTerminalPathArrayItemValue)(nil)
 
-// GetRawValue returns stored element value for array in object ProviderContentDelta as interface{}
-func (fpaiv *ProviderContentDelta_FieldTerminalPathArrayItemValue) GetRawItemValue() interface{} {
+// GetRawValue returns stored element value for array in object ProviderPartDelta as interface{}
+func (fpaiv *ProviderPartDelta_FieldTerminalPathArrayItemValue) GetRawItemValue() interface{} {
 	return fpaiv.value
 }
 
-func (fpaiv *ProviderContentDelta_FieldTerminalPathArrayItemValue) GetSingle(source *ProviderContentDelta) (interface{}, bool) {
+func (fpaiv *ProviderPartDelta_FieldTerminalPathArrayItemValue) GetSingle(source *ProviderPartDelta) (interface{}, bool) {
 	return nil, false
 }
 
-func (fpaiv *ProviderContentDelta_FieldTerminalPathArrayItemValue) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fpaiv.GetSingle(source.(*ProviderContentDelta))
+func (fpaiv *ProviderPartDelta_FieldTerminalPathArrayItemValue) GetSingleRaw(source proto.Message) (interface{}, bool) {
+	return fpaiv.GetSingle(source.(*ProviderPartDelta))
 }
 
-// Contains returns a boolean indicating if value that is being held is present in given 'ProviderContentDelta'
-func (fpaiv *ProviderContentDelta_FieldTerminalPathArrayItemValue) ContainsValue(source *ProviderContentDelta) bool {
-	slice := fpaiv.ProviderContentDelta_FieldTerminalPath.Get(source)
+// Contains returns a boolean indicating if value that is being held is present in given 'ProviderPartDelta'
+func (fpaiv *ProviderPartDelta_FieldTerminalPathArrayItemValue) ContainsValue(source *ProviderPartDelta) bool {
+	slice := fpaiv.ProviderPartDelta_FieldTerminalPath.Get(source)
 	for _, v := range slice {
 		if asProtoMsg, ok := fpaiv.value.(proto.Message); ok {
 			if proto.Equal(asProtoMsg, v.(proto.Message)) {
@@ -3259,58 +2392,482 @@ func (fpaiv *ProviderContentDelta_FieldTerminalPathArrayItemValue) ContainsValue
 	return false
 }
 
-// ProviderContentDelta_FieldPathArrayOfValues allows storing slice of values for ProviderContentDelta fields according to their type
-type ProviderContentDelta_FieldPathArrayOfValues interface {
+// ProviderPartDelta_FieldPathArrayOfValues allows storing slice of values for ProviderPartDelta fields according to their type
+type ProviderPartDelta_FieldPathArrayOfValues interface {
 	gotenobject.FieldPathArrayOfValues
-	ProviderContentDelta_FieldPath
+	ProviderPartDelta_FieldPath
 }
 
-func ParseProviderContentDelta_FieldPathArrayOfValues(pathStr, valuesStr string) (ProviderContentDelta_FieldPathArrayOfValues, error) {
-	fp, err := ParseProviderContentDelta_FieldPath(pathStr)
+func ParseProviderPartDelta_FieldPathArrayOfValues(pathStr, valuesStr string) (ProviderPartDelta_FieldPathArrayOfValues, error) {
+	fp, err := ParseProviderPartDelta_FieldPath(pathStr)
 	if err != nil {
 		return nil, err
 	}
 	fpaov, err := gotenobject.ParseFieldPathArrayOfValues(fp, valuesStr)
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing ProviderContentDelta field path array of values from %s: %v", valuesStr, err)
+		return nil, status.Errorf(codes.InvalidArgument, "error parsing ProviderPartDelta field path array of values from %s: %v", valuesStr, err)
 	}
-	return fpaov.(ProviderContentDelta_FieldPathArrayOfValues), nil
+	return fpaov.(ProviderPartDelta_FieldPathArrayOfValues), nil
 }
 
-func MustParseProviderContentDelta_FieldPathArrayOfValues(pathStr, valuesStr string) ProviderContentDelta_FieldPathArrayOfValues {
-	fpaov, err := ParseProviderContentDelta_FieldPathArrayOfValues(pathStr, valuesStr)
+func MustParseProviderPartDelta_FieldPathArrayOfValues(pathStr, valuesStr string) ProviderPartDelta_FieldPathArrayOfValues {
+	fpaov, err := ParseProviderPartDelta_FieldPathArrayOfValues(pathStr, valuesStr)
 	if err != nil {
 		panic(err)
 	}
 	return fpaov
 }
 
-type ProviderContentDelta_FieldTerminalPathArrayOfValues struct {
-	ProviderContentDelta_FieldTerminalPath
+type ProviderPartDelta_FieldTerminalPathArrayOfValues struct {
+	ProviderPartDelta_FieldTerminalPath
 	values interface{}
 }
 
-var _ ProviderContentDelta_FieldPathArrayOfValues = (*ProviderContentDelta_FieldTerminalPathArrayOfValues)(nil)
+var _ ProviderPartDelta_FieldPathArrayOfValues = (*ProviderPartDelta_FieldTerminalPathArrayOfValues)(nil)
 
-func (fpaov *ProviderContentDelta_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
+func (fpaov *ProviderPartDelta_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
 	switch fpaov.selector {
-	case ProviderContentDelta_FieldPathSelectorText:
-		for _, v := range fpaov.values.([]string) {
+	case ProviderPartDelta_FieldPathSelectorPartIndex:
+		for _, v := range fpaov.values.([]int32) {
 			values = append(values, v)
 		}
-	case ProviderContentDelta_FieldPathSelectorChannel:
+	case ProviderPartDelta_FieldPathSelectorChannel:
 		for _, v := range fpaov.values.([]common_client.ContentChannel) {
+			values = append(values, v)
+		}
+	case ProviderPartDelta_FieldPathSelectorText:
+		for _, v := range fpaov.values.([]string) {
 			values = append(values, v)
 		}
 	}
 	return
 }
-func (fpaov *ProviderContentDelta_FieldTerminalPathArrayOfValues) AsTextArrayOfValues() ([]string, bool) {
+func (fpaov *ProviderPartDelta_FieldTerminalPathArrayOfValues) AsPartIndexArrayOfValues() ([]int32, bool) {
+	res, ok := fpaov.values.([]int32)
+	return res, ok
+}
+func (fpaov *ProviderPartDelta_FieldTerminalPathArrayOfValues) AsChannelArrayOfValues() ([]common_client.ContentChannel, bool) {
+	res, ok := fpaov.values.([]common_client.ContentChannel)
+	return res, ok
+}
+func (fpaov *ProviderPartDelta_FieldTerminalPathArrayOfValues) AsTextArrayOfValues() ([]string, bool) {
 	res, ok := fpaov.values.([]string)
 	return res, ok
 }
-func (fpaov *ProviderContentDelta_FieldTerminalPathArrayOfValues) AsChannelArrayOfValues() ([]common_client.ContentChannel, bool) {
-	res, ok := fpaov.values.([]common_client.ContentChannel)
+
+// FieldPath provides implementation to handle
+// https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/field_mask.proto
+type ProviderPartDone_FieldPath interface {
+	gotenobject.FieldPath
+	Selector() ProviderPartDone_FieldPathSelector
+	Get(source *ProviderPartDone) []interface{}
+	GetSingle(source *ProviderPartDone) (interface{}, bool)
+	ClearValue(item *ProviderPartDone)
+
+	// Those methods build corresponding ProviderPartDone_FieldPathValue
+	// (or array of values) and holds passed value. Panics if injected type is incorrect.
+	WithIValue(value interface{}) ProviderPartDone_FieldPathValue
+	WithIArrayOfValues(values interface{}) ProviderPartDone_FieldPathArrayOfValues
+	WithIArrayItemValue(value interface{}) ProviderPartDone_FieldPathArrayItemValue
+}
+
+type ProviderPartDone_FieldPathSelector int32
+
+const (
+	ProviderPartDone_FieldPathSelectorPartIndex ProviderPartDone_FieldPathSelector = 0
+	ProviderPartDone_FieldPathSelectorPart      ProviderPartDone_FieldPathSelector = 1
+)
+
+func (s ProviderPartDone_FieldPathSelector) String() string {
+	switch s {
+	case ProviderPartDone_FieldPathSelectorPartIndex:
+		return "part_index"
+	case ProviderPartDone_FieldPathSelectorPart:
+		return "part"
+	default:
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDone: %d", s))
+	}
+}
+
+func BuildProviderPartDone_FieldPath(fp gotenobject.RawFieldPath) (ProviderPartDone_FieldPath, error) {
+	if len(fp) == 0 {
+		return nil, status.Error(codes.InvalidArgument, "empty field path for object ProviderPartDone")
+	}
+	if len(fp) == 1 {
+		switch fp[0] {
+		case "part_index", "partIndex", "part-index":
+			return &ProviderPartDone_FieldTerminalPath{selector: ProviderPartDone_FieldPathSelectorPartIndex}, nil
+		case "part":
+			return &ProviderPartDone_FieldTerminalPath{selector: ProviderPartDone_FieldPathSelectorPart}, nil
+		}
+	}
+	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object ProviderPartDone", fp)
+}
+
+func ParseProviderPartDone_FieldPath(rawField string) (ProviderPartDone_FieldPath, error) {
+	fp, err := gotenobject.ParseRawFieldPath(rawField)
+	if err != nil {
+		return nil, err
+	}
+	return BuildProviderPartDone_FieldPath(fp)
+}
+
+func MustParseProviderPartDone_FieldPath(rawField string) ProviderPartDone_FieldPath {
+	fp, err := ParseProviderPartDone_FieldPath(rawField)
+	if err != nil {
+		panic(err)
+	}
+	return fp
+}
+
+type ProviderPartDone_FieldTerminalPath struct {
+	selector ProviderPartDone_FieldPathSelector
+}
+
+var _ ProviderPartDone_FieldPath = (*ProviderPartDone_FieldTerminalPath)(nil)
+
+func (fp *ProviderPartDone_FieldTerminalPath) Selector() ProviderPartDone_FieldPathSelector {
+	return fp.selector
+}
+
+// String returns path representation in proto convention
+func (fp *ProviderPartDone_FieldTerminalPath) String() string {
+	return fp.selector.String()
+}
+
+// JSONString returns path representation is JSON convention
+func (fp *ProviderPartDone_FieldTerminalPath) JSONString() string {
+	return strcase.ToLowerCamel(fp.String())
+}
+
+// Get returns all values pointed by specific field from source ProviderPartDone
+func (fp *ProviderPartDone_FieldTerminalPath) Get(source *ProviderPartDone) (values []interface{}) {
+	if source != nil {
+		switch fp.selector {
+		case ProviderPartDone_FieldPathSelectorPartIndex:
+			values = append(values, source.PartIndex)
+		case ProviderPartDone_FieldPathSelectorPart:
+			if source.Part != nil {
+				values = append(values, source.Part)
+			}
+		default:
+			panic(fmt.Sprintf("Invalid selector for ProviderPartDone: %d", fp.selector))
+		}
+	}
+	return
+}
+
+func (fp *ProviderPartDone_FieldTerminalPath) GetRaw(source proto.Message) []interface{} {
+	return fp.Get(source.(*ProviderPartDone))
+}
+
+// GetSingle returns value pointed by specific field of from source ProviderPartDone
+func (fp *ProviderPartDone_FieldTerminalPath) GetSingle(source *ProviderPartDone) (interface{}, bool) {
+	switch fp.selector {
+	case ProviderPartDone_FieldPathSelectorPartIndex:
+		return source.GetPartIndex(), source != nil
+	case ProviderPartDone_FieldPathSelectorPart:
+		res := source.GetPart()
+		return res, res != nil
+	default:
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDone: %d", fp.selector))
+	}
+}
+
+func (fp *ProviderPartDone_FieldTerminalPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
+	return fp.GetSingle(source.(*ProviderPartDone))
+}
+
+// GetDefault returns a default value of the field type
+func (fp *ProviderPartDone_FieldTerminalPath) GetDefault() interface{} {
+	switch fp.selector {
+	case ProviderPartDone_FieldPathSelectorPartIndex:
+		return int32(0)
+	case ProviderPartDone_FieldPathSelectorPart:
+		return (*common_client.ContentPart)(nil)
+	default:
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDone: %d", fp.selector))
+	}
+}
+
+func (fp *ProviderPartDone_FieldTerminalPath) ClearValue(item *ProviderPartDone) {
+	if item != nil {
+		switch fp.selector {
+		case ProviderPartDone_FieldPathSelectorPartIndex:
+			item.PartIndex = int32(0)
+		case ProviderPartDone_FieldPathSelectorPart:
+			item.Part = nil
+		default:
+			panic(fmt.Sprintf("Invalid selector for ProviderPartDone: %d", fp.selector))
+		}
+	}
+}
+
+func (fp *ProviderPartDone_FieldTerminalPath) ClearValueRaw(item proto.Message) {
+	fp.ClearValue(item.(*ProviderPartDone))
+}
+
+// IsLeaf - whether field path is holds simple value
+func (fp *ProviderPartDone_FieldTerminalPath) IsLeaf() bool {
+	return fp.selector == ProviderPartDone_FieldPathSelectorPartIndex ||
+		fp.selector == ProviderPartDone_FieldPathSelectorPart
+}
+
+func (fp *ProviderPartDone_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
+	return []gotenobject.FieldPath{fp}
+}
+
+func (fp *ProviderPartDone_FieldTerminalPath) WithIValue(value interface{}) ProviderPartDone_FieldPathValue {
+	switch fp.selector {
+	case ProviderPartDone_FieldPathSelectorPartIndex:
+		return &ProviderPartDone_FieldTerminalPathValue{ProviderPartDone_FieldTerminalPath: *fp, value: value.(int32)}
+	case ProviderPartDone_FieldPathSelectorPart:
+		return &ProviderPartDone_FieldTerminalPathValue{ProviderPartDone_FieldTerminalPath: *fp, value: value.(*common_client.ContentPart)}
+	default:
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDone: %d", fp.selector))
+	}
+}
+
+func (fp *ProviderPartDone_FieldTerminalPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
+	return fp.WithIValue(value)
+}
+
+func (fp *ProviderPartDone_FieldTerminalPath) WithIArrayOfValues(values interface{}) ProviderPartDone_FieldPathArrayOfValues {
+	fpaov := &ProviderPartDone_FieldTerminalPathArrayOfValues{ProviderPartDone_FieldTerminalPath: *fp}
+	switch fp.selector {
+	case ProviderPartDone_FieldPathSelectorPartIndex:
+		return &ProviderPartDone_FieldTerminalPathArrayOfValues{ProviderPartDone_FieldTerminalPath: *fp, values: values.([]int32)}
+	case ProviderPartDone_FieldPathSelectorPart:
+		return &ProviderPartDone_FieldTerminalPathArrayOfValues{ProviderPartDone_FieldTerminalPath: *fp, values: values.([]*common_client.ContentPart)}
+	default:
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDone: %d", fp.selector))
+	}
+	return fpaov
+}
+
+func (fp *ProviderPartDone_FieldTerminalPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
+	return fp.WithIArrayOfValues(values)
+}
+
+func (fp *ProviderPartDone_FieldTerminalPath) WithIArrayItemValue(value interface{}) ProviderPartDone_FieldPathArrayItemValue {
+	switch fp.selector {
+	default:
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDone: %d", fp.selector))
+	}
+}
+
+func (fp *ProviderPartDone_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
+	return fp.WithIArrayItemValue(value)
+}
+
+// ProviderPartDone_FieldPathValue allows storing values for ProviderPartDone fields according to their type
+type ProviderPartDone_FieldPathValue interface {
+	ProviderPartDone_FieldPath
+	gotenobject.FieldPathValue
+	SetTo(target **ProviderPartDone)
+	CompareWith(*ProviderPartDone) (cmp int, comparable bool)
+}
+
+func ParseProviderPartDone_FieldPathValue(pathStr, valueStr string) (ProviderPartDone_FieldPathValue, error) {
+	fp, err := ParseProviderPartDone_FieldPath(pathStr)
+	if err != nil {
+		return nil, err
+	}
+	fpv, err := gotenobject.ParseFieldPathValue(fp, valueStr)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "error parsing ProviderPartDone field path value from %s: %v", valueStr, err)
+	}
+	return fpv.(ProviderPartDone_FieldPathValue), nil
+}
+
+func MustParseProviderPartDone_FieldPathValue(pathStr, valueStr string) ProviderPartDone_FieldPathValue {
+	fpv, err := ParseProviderPartDone_FieldPathValue(pathStr, valueStr)
+	if err != nil {
+		panic(err)
+	}
+	return fpv
+}
+
+type ProviderPartDone_FieldTerminalPathValue struct {
+	ProviderPartDone_FieldTerminalPath
+	value interface{}
+}
+
+var _ ProviderPartDone_FieldPathValue = (*ProviderPartDone_FieldTerminalPathValue)(nil)
+
+// GetRawValue returns raw value stored under selected path for 'ProviderPartDone' as interface{}
+func (fpv *ProviderPartDone_FieldTerminalPathValue) GetRawValue() interface{} {
+	return fpv.value
+}
+func (fpv *ProviderPartDone_FieldTerminalPathValue) AsPartIndexValue() (int32, bool) {
+	res, ok := fpv.value.(int32)
+	return res, ok
+}
+func (fpv *ProviderPartDone_FieldTerminalPathValue) AsPartValue() (*common_client.ContentPart, bool) {
+	res, ok := fpv.value.(*common_client.ContentPart)
+	return res, ok
+}
+
+// SetTo stores value for selected field for object ProviderPartDone
+func (fpv *ProviderPartDone_FieldTerminalPathValue) SetTo(target **ProviderPartDone) {
+	if *target == nil {
+		*target = new(ProviderPartDone)
+	}
+	switch fpv.selector {
+	case ProviderPartDone_FieldPathSelectorPartIndex:
+		(*target).PartIndex = fpv.value.(int32)
+	case ProviderPartDone_FieldPathSelectorPart:
+		(*target).Part = fpv.value.(*common_client.ContentPart)
+	default:
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDone: %d", fpv.selector))
+	}
+}
+
+func (fpv *ProviderPartDone_FieldTerminalPathValue) SetToRaw(target proto.Message) {
+	typedObject := target.(*ProviderPartDone)
+	fpv.SetTo(&typedObject)
+}
+
+// CompareWith compares value in the 'ProviderPartDone_FieldTerminalPathValue' with the value under path in 'ProviderPartDone'.
+func (fpv *ProviderPartDone_FieldTerminalPathValue) CompareWith(source *ProviderPartDone) (int, bool) {
+	switch fpv.selector {
+	case ProviderPartDone_FieldPathSelectorPartIndex:
+		leftValue := fpv.value.(int32)
+		rightValue := source.GetPartIndex()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case ProviderPartDone_FieldPathSelectorPart:
+		return 0, false
+	default:
+		panic(fmt.Sprintf("Invalid selector for ProviderPartDone: %d", fpv.selector))
+	}
+}
+
+func (fpv *ProviderPartDone_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
+	return fpv.CompareWith(source.(*ProviderPartDone))
+}
+
+// ProviderPartDone_FieldPathArrayItemValue allows storing single item in Path-specific values for ProviderPartDone according to their type
+// Present only for array (repeated) types.
+type ProviderPartDone_FieldPathArrayItemValue interface {
+	gotenobject.FieldPathArrayItemValue
+	ProviderPartDone_FieldPath
+	ContainsValue(*ProviderPartDone) bool
+}
+
+// ParseProviderPartDone_FieldPathArrayItemValue parses string and JSON-encoded value to its Value
+func ParseProviderPartDone_FieldPathArrayItemValue(pathStr, valueStr string) (ProviderPartDone_FieldPathArrayItemValue, error) {
+	fp, err := ParseProviderPartDone_FieldPath(pathStr)
+	if err != nil {
+		return nil, err
+	}
+	fpaiv, err := gotenobject.ParseFieldPathArrayItemValue(fp, valueStr)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "error parsing ProviderPartDone field path array item value from %s: %v", valueStr, err)
+	}
+	return fpaiv.(ProviderPartDone_FieldPathArrayItemValue), nil
+}
+
+func MustParseProviderPartDone_FieldPathArrayItemValue(pathStr, valueStr string) ProviderPartDone_FieldPathArrayItemValue {
+	fpaiv, err := ParseProviderPartDone_FieldPathArrayItemValue(pathStr, valueStr)
+	if err != nil {
+		panic(err)
+	}
+	return fpaiv
+}
+
+type ProviderPartDone_FieldTerminalPathArrayItemValue struct {
+	ProviderPartDone_FieldTerminalPath
+	value interface{}
+}
+
+var _ ProviderPartDone_FieldPathArrayItemValue = (*ProviderPartDone_FieldTerminalPathArrayItemValue)(nil)
+
+// GetRawValue returns stored element value for array in object ProviderPartDone as interface{}
+func (fpaiv *ProviderPartDone_FieldTerminalPathArrayItemValue) GetRawItemValue() interface{} {
+	return fpaiv.value
+}
+
+func (fpaiv *ProviderPartDone_FieldTerminalPathArrayItemValue) GetSingle(source *ProviderPartDone) (interface{}, bool) {
+	return nil, false
+}
+
+func (fpaiv *ProviderPartDone_FieldTerminalPathArrayItemValue) GetSingleRaw(source proto.Message) (interface{}, bool) {
+	return fpaiv.GetSingle(source.(*ProviderPartDone))
+}
+
+// Contains returns a boolean indicating if value that is being held is present in given 'ProviderPartDone'
+func (fpaiv *ProviderPartDone_FieldTerminalPathArrayItemValue) ContainsValue(source *ProviderPartDone) bool {
+	slice := fpaiv.ProviderPartDone_FieldTerminalPath.Get(source)
+	for _, v := range slice {
+		if asProtoMsg, ok := fpaiv.value.(proto.Message); ok {
+			if proto.Equal(asProtoMsg, v.(proto.Message)) {
+				return true
+			}
+		} else if reflect.DeepEqual(v, fpaiv.value) {
+			return true
+		}
+	}
+	return false
+}
+
+// ProviderPartDone_FieldPathArrayOfValues allows storing slice of values for ProviderPartDone fields according to their type
+type ProviderPartDone_FieldPathArrayOfValues interface {
+	gotenobject.FieldPathArrayOfValues
+	ProviderPartDone_FieldPath
+}
+
+func ParseProviderPartDone_FieldPathArrayOfValues(pathStr, valuesStr string) (ProviderPartDone_FieldPathArrayOfValues, error) {
+	fp, err := ParseProviderPartDone_FieldPath(pathStr)
+	if err != nil {
+		return nil, err
+	}
+	fpaov, err := gotenobject.ParseFieldPathArrayOfValues(fp, valuesStr)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "error parsing ProviderPartDone field path array of values from %s: %v", valuesStr, err)
+	}
+	return fpaov.(ProviderPartDone_FieldPathArrayOfValues), nil
+}
+
+func MustParseProviderPartDone_FieldPathArrayOfValues(pathStr, valuesStr string) ProviderPartDone_FieldPathArrayOfValues {
+	fpaov, err := ParseProviderPartDone_FieldPathArrayOfValues(pathStr, valuesStr)
+	if err != nil {
+		panic(err)
+	}
+	return fpaov
+}
+
+type ProviderPartDone_FieldTerminalPathArrayOfValues struct {
+	ProviderPartDone_FieldTerminalPath
+	values interface{}
+}
+
+var _ ProviderPartDone_FieldPathArrayOfValues = (*ProviderPartDone_FieldTerminalPathArrayOfValues)(nil)
+
+func (fpaov *ProviderPartDone_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
+	switch fpaov.selector {
+	case ProviderPartDone_FieldPathSelectorPartIndex:
+		for _, v := range fpaov.values.([]int32) {
+			values = append(values, v)
+		}
+	case ProviderPartDone_FieldPathSelectorPart:
+		for _, v := range fpaov.values.([]*common_client.ContentPart) {
+			values = append(values, v)
+		}
+	}
+	return
+}
+func (fpaov *ProviderPartDone_FieldTerminalPathArrayOfValues) AsPartIndexArrayOfValues() ([]int32, bool) {
+	res, ok := fpaov.values.([]int32)
+	return res, ok
+}
+func (fpaov *ProviderPartDone_FieldTerminalPathArrayOfValues) AsPartArrayOfValues() ([]*common_client.ContentPart, bool) {
+	res, ok := fpaov.values.([]*common_client.ContentPart)
 	return res, ok
 }
 
@@ -3737,427 +3294,6 @@ func (fpaov *StreamError_FieldTerminalPathArrayOfValues) AsMessageArrayOfValues(
 
 // FieldPath provides implementation to handle
 // https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/field_mask.proto
-type BlockEnd_FieldPath interface {
-	gotenobject.FieldPath
-	Selector() BlockEnd_FieldPathSelector
-	Get(source *BlockEnd) []interface{}
-	GetSingle(source *BlockEnd) (interface{}, bool)
-	ClearValue(item *BlockEnd)
-
-	// Those methods build corresponding BlockEnd_FieldPathValue
-	// (or array of values) and holds passed value. Panics if injected type is incorrect.
-	WithIValue(value interface{}) BlockEnd_FieldPathValue
-	WithIArrayOfValues(values interface{}) BlockEnd_FieldPathArrayOfValues
-	WithIArrayItemValue(value interface{}) BlockEnd_FieldPathArrayItemValue
-}
-
-type BlockEnd_FieldPathSelector int32
-
-const (
-	BlockEnd_FieldPathSelectorChannel   BlockEnd_FieldPathSelector = 0
-	BlockEnd_FieldPathSelectorSignature BlockEnd_FieldPathSelector = 1
-)
-
-func (s BlockEnd_FieldPathSelector) String() string {
-	switch s {
-	case BlockEnd_FieldPathSelectorChannel:
-		return "channel"
-	case BlockEnd_FieldPathSelectorSignature:
-		return "signature"
-	default:
-		panic(fmt.Sprintf("Invalid selector for BlockEnd: %d", s))
-	}
-}
-
-func BuildBlockEnd_FieldPath(fp gotenobject.RawFieldPath) (BlockEnd_FieldPath, error) {
-	if len(fp) == 0 {
-		return nil, status.Error(codes.InvalidArgument, "empty field path for object BlockEnd")
-	}
-	if len(fp) == 1 {
-		switch fp[0] {
-		case "channel":
-			return &BlockEnd_FieldTerminalPath{selector: BlockEnd_FieldPathSelectorChannel}, nil
-		case "signature":
-			return &BlockEnd_FieldTerminalPath{selector: BlockEnd_FieldPathSelectorSignature}, nil
-		}
-	}
-	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object BlockEnd", fp)
-}
-
-func ParseBlockEnd_FieldPath(rawField string) (BlockEnd_FieldPath, error) {
-	fp, err := gotenobject.ParseRawFieldPath(rawField)
-	if err != nil {
-		return nil, err
-	}
-	return BuildBlockEnd_FieldPath(fp)
-}
-
-func MustParseBlockEnd_FieldPath(rawField string) BlockEnd_FieldPath {
-	fp, err := ParseBlockEnd_FieldPath(rawField)
-	if err != nil {
-		panic(err)
-	}
-	return fp
-}
-
-type BlockEnd_FieldTerminalPath struct {
-	selector BlockEnd_FieldPathSelector
-}
-
-var _ BlockEnd_FieldPath = (*BlockEnd_FieldTerminalPath)(nil)
-
-func (fp *BlockEnd_FieldTerminalPath) Selector() BlockEnd_FieldPathSelector {
-	return fp.selector
-}
-
-// String returns path representation in proto convention
-func (fp *BlockEnd_FieldTerminalPath) String() string {
-	return fp.selector.String()
-}
-
-// JSONString returns path representation is JSON convention
-func (fp *BlockEnd_FieldTerminalPath) JSONString() string {
-	return strcase.ToLowerCamel(fp.String())
-}
-
-// Get returns all values pointed by specific field from source BlockEnd
-func (fp *BlockEnd_FieldTerminalPath) Get(source *BlockEnd) (values []interface{}) {
-	if source != nil {
-		switch fp.selector {
-		case BlockEnd_FieldPathSelectorChannel:
-			values = append(values, source.Channel)
-		case BlockEnd_FieldPathSelectorSignature:
-			values = append(values, source.Signature)
-		default:
-			panic(fmt.Sprintf("Invalid selector for BlockEnd: %d", fp.selector))
-		}
-	}
-	return
-}
-
-func (fp *BlockEnd_FieldTerminalPath) GetRaw(source proto.Message) []interface{} {
-	return fp.Get(source.(*BlockEnd))
-}
-
-// GetSingle returns value pointed by specific field of from source BlockEnd
-func (fp *BlockEnd_FieldTerminalPath) GetSingle(source *BlockEnd) (interface{}, bool) {
-	switch fp.selector {
-	case BlockEnd_FieldPathSelectorChannel:
-		return source.GetChannel(), source != nil
-	case BlockEnd_FieldPathSelectorSignature:
-		return source.GetSignature(), source != nil
-	default:
-		panic(fmt.Sprintf("Invalid selector for BlockEnd: %d", fp.selector))
-	}
-}
-
-func (fp *BlockEnd_FieldTerminalPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fp.GetSingle(source.(*BlockEnd))
-}
-
-// GetDefault returns a default value of the field type
-func (fp *BlockEnd_FieldTerminalPath) GetDefault() interface{} {
-	switch fp.selector {
-	case BlockEnd_FieldPathSelectorChannel:
-		return common_client.ContentChannel_CONTENT_CHANNEL_UNSPECIFIED
-	case BlockEnd_FieldPathSelectorSignature:
-		return ""
-	default:
-		panic(fmt.Sprintf("Invalid selector for BlockEnd: %d", fp.selector))
-	}
-}
-
-func (fp *BlockEnd_FieldTerminalPath) ClearValue(item *BlockEnd) {
-	if item != nil {
-		switch fp.selector {
-		case BlockEnd_FieldPathSelectorChannel:
-			item.Channel = common_client.ContentChannel_CONTENT_CHANNEL_UNSPECIFIED
-		case BlockEnd_FieldPathSelectorSignature:
-			item.Signature = ""
-		default:
-			panic(fmt.Sprintf("Invalid selector for BlockEnd: %d", fp.selector))
-		}
-	}
-}
-
-func (fp *BlockEnd_FieldTerminalPath) ClearValueRaw(item proto.Message) {
-	fp.ClearValue(item.(*BlockEnd))
-}
-
-// IsLeaf - whether field path is holds simple value
-func (fp *BlockEnd_FieldTerminalPath) IsLeaf() bool {
-	return fp.selector == BlockEnd_FieldPathSelectorChannel ||
-		fp.selector == BlockEnd_FieldPathSelectorSignature
-}
-
-func (fp *BlockEnd_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
-	return []gotenobject.FieldPath{fp}
-}
-
-func (fp *BlockEnd_FieldTerminalPath) WithIValue(value interface{}) BlockEnd_FieldPathValue {
-	switch fp.selector {
-	case BlockEnd_FieldPathSelectorChannel:
-		return &BlockEnd_FieldTerminalPathValue{BlockEnd_FieldTerminalPath: *fp, value: value.(common_client.ContentChannel)}
-	case BlockEnd_FieldPathSelectorSignature:
-		return &BlockEnd_FieldTerminalPathValue{BlockEnd_FieldTerminalPath: *fp, value: value.(string)}
-	default:
-		panic(fmt.Sprintf("Invalid selector for BlockEnd: %d", fp.selector))
-	}
-}
-
-func (fp *BlockEnd_FieldTerminalPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
-	return fp.WithIValue(value)
-}
-
-func (fp *BlockEnd_FieldTerminalPath) WithIArrayOfValues(values interface{}) BlockEnd_FieldPathArrayOfValues {
-	fpaov := &BlockEnd_FieldTerminalPathArrayOfValues{BlockEnd_FieldTerminalPath: *fp}
-	switch fp.selector {
-	case BlockEnd_FieldPathSelectorChannel:
-		return &BlockEnd_FieldTerminalPathArrayOfValues{BlockEnd_FieldTerminalPath: *fp, values: values.([]common_client.ContentChannel)}
-	case BlockEnd_FieldPathSelectorSignature:
-		return &BlockEnd_FieldTerminalPathArrayOfValues{BlockEnd_FieldTerminalPath: *fp, values: values.([]string)}
-	default:
-		panic(fmt.Sprintf("Invalid selector for BlockEnd: %d", fp.selector))
-	}
-	return fpaov
-}
-
-func (fp *BlockEnd_FieldTerminalPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
-	return fp.WithIArrayOfValues(values)
-}
-
-func (fp *BlockEnd_FieldTerminalPath) WithIArrayItemValue(value interface{}) BlockEnd_FieldPathArrayItemValue {
-	switch fp.selector {
-	default:
-		panic(fmt.Sprintf("Invalid selector for BlockEnd: %d", fp.selector))
-	}
-}
-
-func (fp *BlockEnd_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
-	return fp.WithIArrayItemValue(value)
-}
-
-// BlockEnd_FieldPathValue allows storing values for BlockEnd fields according to their type
-type BlockEnd_FieldPathValue interface {
-	BlockEnd_FieldPath
-	gotenobject.FieldPathValue
-	SetTo(target **BlockEnd)
-	CompareWith(*BlockEnd) (cmp int, comparable bool)
-}
-
-func ParseBlockEnd_FieldPathValue(pathStr, valueStr string) (BlockEnd_FieldPathValue, error) {
-	fp, err := ParseBlockEnd_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpv, err := gotenobject.ParseFieldPathValue(fp, valueStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing BlockEnd field path value from %s: %v", valueStr, err)
-	}
-	return fpv.(BlockEnd_FieldPathValue), nil
-}
-
-func MustParseBlockEnd_FieldPathValue(pathStr, valueStr string) BlockEnd_FieldPathValue {
-	fpv, err := ParseBlockEnd_FieldPathValue(pathStr, valueStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpv
-}
-
-type BlockEnd_FieldTerminalPathValue struct {
-	BlockEnd_FieldTerminalPath
-	value interface{}
-}
-
-var _ BlockEnd_FieldPathValue = (*BlockEnd_FieldTerminalPathValue)(nil)
-
-// GetRawValue returns raw value stored under selected path for 'BlockEnd' as interface{}
-func (fpv *BlockEnd_FieldTerminalPathValue) GetRawValue() interface{} {
-	return fpv.value
-}
-func (fpv *BlockEnd_FieldTerminalPathValue) AsChannelValue() (common_client.ContentChannel, bool) {
-	res, ok := fpv.value.(common_client.ContentChannel)
-	return res, ok
-}
-func (fpv *BlockEnd_FieldTerminalPathValue) AsSignatureValue() (string, bool) {
-	res, ok := fpv.value.(string)
-	return res, ok
-}
-
-// SetTo stores value for selected field for object BlockEnd
-func (fpv *BlockEnd_FieldTerminalPathValue) SetTo(target **BlockEnd) {
-	if *target == nil {
-		*target = new(BlockEnd)
-	}
-	switch fpv.selector {
-	case BlockEnd_FieldPathSelectorChannel:
-		(*target).Channel = fpv.value.(common_client.ContentChannel)
-	case BlockEnd_FieldPathSelectorSignature:
-		(*target).Signature = fpv.value.(string)
-	default:
-		panic(fmt.Sprintf("Invalid selector for BlockEnd: %d", fpv.selector))
-	}
-}
-
-func (fpv *BlockEnd_FieldTerminalPathValue) SetToRaw(target proto.Message) {
-	typedObject := target.(*BlockEnd)
-	fpv.SetTo(&typedObject)
-}
-
-// CompareWith compares value in the 'BlockEnd_FieldTerminalPathValue' with the value under path in 'BlockEnd'.
-func (fpv *BlockEnd_FieldTerminalPathValue) CompareWith(source *BlockEnd) (int, bool) {
-	switch fpv.selector {
-	case BlockEnd_FieldPathSelectorChannel:
-		leftValue := fpv.value.(common_client.ContentChannel)
-		rightValue := source.GetChannel()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case BlockEnd_FieldPathSelectorSignature:
-		leftValue := fpv.value.(string)
-		rightValue := source.GetSignature()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	default:
-		panic(fmt.Sprintf("Invalid selector for BlockEnd: %d", fpv.selector))
-	}
-}
-
-func (fpv *BlockEnd_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
-	return fpv.CompareWith(source.(*BlockEnd))
-}
-
-// BlockEnd_FieldPathArrayItemValue allows storing single item in Path-specific values for BlockEnd according to their type
-// Present only for array (repeated) types.
-type BlockEnd_FieldPathArrayItemValue interface {
-	gotenobject.FieldPathArrayItemValue
-	BlockEnd_FieldPath
-	ContainsValue(*BlockEnd) bool
-}
-
-// ParseBlockEnd_FieldPathArrayItemValue parses string and JSON-encoded value to its Value
-func ParseBlockEnd_FieldPathArrayItemValue(pathStr, valueStr string) (BlockEnd_FieldPathArrayItemValue, error) {
-	fp, err := ParseBlockEnd_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpaiv, err := gotenobject.ParseFieldPathArrayItemValue(fp, valueStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing BlockEnd field path array item value from %s: %v", valueStr, err)
-	}
-	return fpaiv.(BlockEnd_FieldPathArrayItemValue), nil
-}
-
-func MustParseBlockEnd_FieldPathArrayItemValue(pathStr, valueStr string) BlockEnd_FieldPathArrayItemValue {
-	fpaiv, err := ParseBlockEnd_FieldPathArrayItemValue(pathStr, valueStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpaiv
-}
-
-type BlockEnd_FieldTerminalPathArrayItemValue struct {
-	BlockEnd_FieldTerminalPath
-	value interface{}
-}
-
-var _ BlockEnd_FieldPathArrayItemValue = (*BlockEnd_FieldTerminalPathArrayItemValue)(nil)
-
-// GetRawValue returns stored element value for array in object BlockEnd as interface{}
-func (fpaiv *BlockEnd_FieldTerminalPathArrayItemValue) GetRawItemValue() interface{} {
-	return fpaiv.value
-}
-
-func (fpaiv *BlockEnd_FieldTerminalPathArrayItemValue) GetSingle(source *BlockEnd) (interface{}, bool) {
-	return nil, false
-}
-
-func (fpaiv *BlockEnd_FieldTerminalPathArrayItemValue) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fpaiv.GetSingle(source.(*BlockEnd))
-}
-
-// Contains returns a boolean indicating if value that is being held is present in given 'BlockEnd'
-func (fpaiv *BlockEnd_FieldTerminalPathArrayItemValue) ContainsValue(source *BlockEnd) bool {
-	slice := fpaiv.BlockEnd_FieldTerminalPath.Get(source)
-	for _, v := range slice {
-		if asProtoMsg, ok := fpaiv.value.(proto.Message); ok {
-			if proto.Equal(asProtoMsg, v.(proto.Message)) {
-				return true
-			}
-		} else if reflect.DeepEqual(v, fpaiv.value) {
-			return true
-		}
-	}
-	return false
-}
-
-// BlockEnd_FieldPathArrayOfValues allows storing slice of values for BlockEnd fields according to their type
-type BlockEnd_FieldPathArrayOfValues interface {
-	gotenobject.FieldPathArrayOfValues
-	BlockEnd_FieldPath
-}
-
-func ParseBlockEnd_FieldPathArrayOfValues(pathStr, valuesStr string) (BlockEnd_FieldPathArrayOfValues, error) {
-	fp, err := ParseBlockEnd_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpaov, err := gotenobject.ParseFieldPathArrayOfValues(fp, valuesStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing BlockEnd field path array of values from %s: %v", valuesStr, err)
-	}
-	return fpaov.(BlockEnd_FieldPathArrayOfValues), nil
-}
-
-func MustParseBlockEnd_FieldPathArrayOfValues(pathStr, valuesStr string) BlockEnd_FieldPathArrayOfValues {
-	fpaov, err := ParseBlockEnd_FieldPathArrayOfValues(pathStr, valuesStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpaov
-}
-
-type BlockEnd_FieldTerminalPathArrayOfValues struct {
-	BlockEnd_FieldTerminalPath
-	values interface{}
-}
-
-var _ BlockEnd_FieldPathArrayOfValues = (*BlockEnd_FieldTerminalPathArrayOfValues)(nil)
-
-func (fpaov *BlockEnd_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
-	switch fpaov.selector {
-	case BlockEnd_FieldPathSelectorChannel:
-		for _, v := range fpaov.values.([]common_client.ContentChannel) {
-			values = append(values, v)
-		}
-	case BlockEnd_FieldPathSelectorSignature:
-		for _, v := range fpaov.values.([]string) {
-			values = append(values, v)
-		}
-	}
-	return
-}
-func (fpaov *BlockEnd_FieldTerminalPathArrayOfValues) AsChannelArrayOfValues() ([]common_client.ContentChannel, bool) {
-	res, ok := fpaov.values.([]common_client.ContentChannel)
-	return res, ok
-}
-func (fpaov *BlockEnd_FieldTerminalPathArrayOfValues) AsSignatureArrayOfValues() ([]string, bool) {
-	res, ok := fpaov.values.([]string)
-	return res, ok
-}
-
-// FieldPath provides implementation to handle
-// https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/field_mask.proto
 type ProviderStreamEvent_FieldPath interface {
 	gotenobject.FieldPath
 	Selector() ProviderStreamEvent_FieldPathSelector
@@ -4175,31 +3311,25 @@ type ProviderStreamEvent_FieldPath interface {
 type ProviderStreamEvent_FieldPathSelector int32
 
 const (
-	ProviderStreamEvent_FieldPathSelectorDelta     ProviderStreamEvent_FieldPathSelector = 0
-	ProviderStreamEvent_FieldPathSelectorUsage     ProviderStreamEvent_FieldPathSelector = 1
-	ProviderStreamEvent_FieldPathSelectorError     ProviderStreamEvent_FieldPathSelector = 2
-	ProviderStreamEvent_FieldPathSelectorDone      ProviderStreamEvent_FieldPathSelector = 3
-	ProviderStreamEvent_FieldPathSelectorToolCalls ProviderStreamEvent_FieldPathSelector = 4
-	ProviderStreamEvent_FieldPathSelectorCitation  ProviderStreamEvent_FieldPathSelector = 5
-	ProviderStreamEvent_FieldPathSelectorBlockEnd  ProviderStreamEvent_FieldPathSelector = 6
+	ProviderStreamEvent_FieldPathSelectorPartDelta ProviderStreamEvent_FieldPathSelector = 0
+	ProviderStreamEvent_FieldPathSelectorPartDone  ProviderStreamEvent_FieldPathSelector = 1
+	ProviderStreamEvent_FieldPathSelectorUsage     ProviderStreamEvent_FieldPathSelector = 2
+	ProviderStreamEvent_FieldPathSelectorError     ProviderStreamEvent_FieldPathSelector = 3
+	ProviderStreamEvent_FieldPathSelectorDone      ProviderStreamEvent_FieldPathSelector = 4
 )
 
 func (s ProviderStreamEvent_FieldPathSelector) String() string {
 	switch s {
-	case ProviderStreamEvent_FieldPathSelectorDelta:
-		return "delta"
+	case ProviderStreamEvent_FieldPathSelectorPartDelta:
+		return "part_delta"
+	case ProviderStreamEvent_FieldPathSelectorPartDone:
+		return "part_done"
 	case ProviderStreamEvent_FieldPathSelectorUsage:
 		return "usage"
 	case ProviderStreamEvent_FieldPathSelectorError:
 		return "error"
 	case ProviderStreamEvent_FieldPathSelectorDone:
 		return "done"
-	case ProviderStreamEvent_FieldPathSelectorToolCalls:
-		return "tool_calls"
-	case ProviderStreamEvent_FieldPathSelectorCitation:
-		return "citation"
-	case ProviderStreamEvent_FieldPathSelectorBlockEnd:
-		return "block_end"
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderStreamEvent: %d", s))
 	}
@@ -4211,28 +3341,30 @@ func BuildProviderStreamEvent_FieldPath(fp gotenobject.RawFieldPath) (ProviderSt
 	}
 	if len(fp) == 1 {
 		switch fp[0] {
-		case "delta":
-			return &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorDelta}, nil
+		case "part_delta", "partDelta", "part-delta":
+			return &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorPartDelta}, nil
+		case "part_done", "partDone", "part-done":
+			return &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorPartDone}, nil
 		case "usage":
 			return &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorUsage}, nil
 		case "error":
 			return &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorError}, nil
 		case "done":
 			return &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorDone}, nil
-		case "tool_calls", "toolCalls", "tool-calls":
-			return &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorToolCalls}, nil
-		case "citation":
-			return &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorCitation}, nil
-		case "block_end", "blockEnd", "block-end":
-			return &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorBlockEnd}, nil
 		}
 	} else {
 		switch fp[0] {
-		case "delta":
-			if subpath, err := BuildProviderContentDelta_FieldPath(fp[1:]); err != nil {
+		case "part_delta", "partDelta", "part-delta":
+			if subpath, err := BuildProviderPartDelta_FieldPath(fp[1:]); err != nil {
 				return nil, err
 			} else {
-				return &ProviderStreamEvent_FieldSubPath{selector: ProviderStreamEvent_FieldPathSelectorDelta, subPath: subpath}, nil
+				return &ProviderStreamEvent_FieldSubPath{selector: ProviderStreamEvent_FieldPathSelectorPartDelta, subPath: subpath}, nil
+			}
+		case "part_done", "partDone", "part-done":
+			if subpath, err := BuildProviderPartDone_FieldPath(fp[1:]); err != nil {
+				return nil, err
+			} else {
+				return &ProviderStreamEvent_FieldSubPath{selector: ProviderStreamEvent_FieldPathSelectorPartDone, subPath: subpath}, nil
 			}
 		case "error":
 			if subpath, err := BuildStreamError_FieldPath(fp[1:]); err != nil {
@@ -4245,12 +3377,6 @@ func BuildProviderStreamEvent_FieldPath(fp gotenobject.RawFieldPath) (ProviderSt
 				return nil, err
 			} else {
 				return &ProviderStreamEvent_FieldSubPath{selector: ProviderStreamEvent_FieldPathSelectorDone, subPath: subpath}, nil
-			}
-		case "block_end", "blockEnd", "block-end":
-			if subpath, err := BuildBlockEnd_FieldPath(fp[1:]); err != nil {
-				return nil, err
-			} else {
-				return &ProviderStreamEvent_FieldSubPath{selector: ProviderStreamEvent_FieldPathSelectorBlockEnd, subPath: subpath}, nil
 			}
 		}
 	}
@@ -4297,10 +3423,16 @@ func (fp *ProviderStreamEvent_FieldTerminalPath) JSONString() string {
 func (fp *ProviderStreamEvent_FieldTerminalPath) Get(source *ProviderStreamEvent) (values []interface{}) {
 	if source != nil {
 		switch fp.selector {
-		case ProviderStreamEvent_FieldPathSelectorDelta:
-			if source, ok := source.Event.(*ProviderStreamEvent_Delta); ok && source != nil {
-				if source.Delta != nil {
-					values = append(values, source.Delta)
+		case ProviderStreamEvent_FieldPathSelectorPartDelta:
+			if source, ok := source.Event.(*ProviderStreamEvent_PartDelta); ok && source != nil {
+				if source.PartDelta != nil {
+					values = append(values, source.PartDelta)
+				}
+			}
+		case ProviderStreamEvent_FieldPathSelectorPartDone:
+			if source, ok := source.Event.(*ProviderStreamEvent_PartDone); ok && source != nil {
+				if source.PartDone != nil {
+					values = append(values, source.PartDone)
 				}
 			}
 		case ProviderStreamEvent_FieldPathSelectorUsage:
@@ -4321,24 +3453,6 @@ func (fp *ProviderStreamEvent_FieldTerminalPath) Get(source *ProviderStreamEvent
 					values = append(values, source.Done)
 				}
 			}
-		case ProviderStreamEvent_FieldPathSelectorToolCalls:
-			if source, ok := source.Event.(*ProviderStreamEvent_ToolCalls); ok && source != nil {
-				if source.ToolCalls != nil {
-					values = append(values, source.ToolCalls)
-				}
-			}
-		case ProviderStreamEvent_FieldPathSelectorCitation:
-			if source, ok := source.Event.(*ProviderStreamEvent_Citation); ok && source != nil {
-				if source.Citation != nil {
-					values = append(values, source.Citation)
-				}
-			}
-		case ProviderStreamEvent_FieldPathSelectorBlockEnd:
-			if source, ok := source.Event.(*ProviderStreamEvent_BlockEnd); ok && source != nil {
-				if source.BlockEnd != nil {
-					values = append(values, source.BlockEnd)
-				}
-			}
 		default:
 			panic(fmt.Sprintf("Invalid selector for ProviderStreamEvent: %d", fp.selector))
 		}
@@ -4353,16 +3467,27 @@ func (fp *ProviderStreamEvent_FieldTerminalPath) GetRaw(source proto.Message) []
 // GetSingle returns value pointed by specific field of from source ProviderStreamEvent
 func (fp *ProviderStreamEvent_FieldTerminalPath) GetSingle(source *ProviderStreamEvent) (interface{}, bool) {
 	switch fp.selector {
-	case ProviderStreamEvent_FieldPathSelectorDelta:
+	case ProviderStreamEvent_FieldPathSelectorPartDelta:
 		// if object nil or oneof not active, return "default" type with false flag.
 		if source == nil {
-			return source.GetDelta(), false
+			return source.GetPartDelta(), false
 		}
-		_, oneOfSelected := source.Event.(*ProviderStreamEvent_Delta)
+		_, oneOfSelected := source.Event.(*ProviderStreamEvent_PartDelta)
 		if !oneOfSelected {
-			return source.GetDelta(), false // to return "type" information
+			return source.GetPartDelta(), false // to return "type" information
 		}
-		res := source.GetDelta()
+		res := source.GetPartDelta()
+		return res, res != nil
+	case ProviderStreamEvent_FieldPathSelectorPartDone:
+		// if object nil or oneof not active, return "default" type with false flag.
+		if source == nil {
+			return source.GetPartDone(), false
+		}
+		_, oneOfSelected := source.Event.(*ProviderStreamEvent_PartDone)
+		if !oneOfSelected {
+			return source.GetPartDone(), false // to return "type" information
+		}
+		res := source.GetPartDone()
 		return res, res != nil
 	case ProviderStreamEvent_FieldPathSelectorUsage:
 		// if object nil or oneof not active, return "default" type with false flag.
@@ -4397,39 +3522,6 @@ func (fp *ProviderStreamEvent_FieldTerminalPath) GetSingle(source *ProviderStrea
 		}
 		res := source.GetDone()
 		return res, res != nil
-	case ProviderStreamEvent_FieldPathSelectorToolCalls:
-		// if object nil or oneof not active, return "default" type with false flag.
-		if source == nil {
-			return source.GetToolCalls(), false
-		}
-		_, oneOfSelected := source.Event.(*ProviderStreamEvent_ToolCalls)
-		if !oneOfSelected {
-			return source.GetToolCalls(), false // to return "type" information
-		}
-		res := source.GetToolCalls()
-		return res, res != nil
-	case ProviderStreamEvent_FieldPathSelectorCitation:
-		// if object nil or oneof not active, return "default" type with false flag.
-		if source == nil {
-			return source.GetCitation(), false
-		}
-		_, oneOfSelected := source.Event.(*ProviderStreamEvent_Citation)
-		if !oneOfSelected {
-			return source.GetCitation(), false // to return "type" information
-		}
-		res := source.GetCitation()
-		return res, res != nil
-	case ProviderStreamEvent_FieldPathSelectorBlockEnd:
-		// if object nil or oneof not active, return "default" type with false flag.
-		if source == nil {
-			return source.GetBlockEnd(), false
-		}
-		_, oneOfSelected := source.Event.(*ProviderStreamEvent_BlockEnd)
-		if !oneOfSelected {
-			return source.GetBlockEnd(), false // to return "type" information
-		}
-		res := source.GetBlockEnd()
-		return res, res != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderStreamEvent: %d", fp.selector))
 	}
@@ -4442,20 +3534,16 @@ func (fp *ProviderStreamEvent_FieldTerminalPath) GetSingleRaw(source proto.Messa
 // GetDefault returns a default value of the field type
 func (fp *ProviderStreamEvent_FieldTerminalPath) GetDefault() interface{} {
 	switch fp.selector {
-	case ProviderStreamEvent_FieldPathSelectorDelta:
-		return (*ProviderContentDelta)(nil)
+	case ProviderStreamEvent_FieldPathSelectorPartDelta:
+		return (*ProviderPartDelta)(nil)
+	case ProviderStreamEvent_FieldPathSelectorPartDone:
+		return (*ProviderPartDone)(nil)
 	case ProviderStreamEvent_FieldPathSelectorUsage:
 		return (*common_client.TokenUsage)(nil)
 	case ProviderStreamEvent_FieldPathSelectorError:
 		return (*StreamError)(nil)
 	case ProviderStreamEvent_FieldPathSelectorDone:
 		return (*ProviderDone)(nil)
-	case ProviderStreamEvent_FieldPathSelectorToolCalls:
-		return (*common_client.ToolCalls)(nil)
-	case ProviderStreamEvent_FieldPathSelectorCitation:
-		return (*common_client.Citation)(nil)
-	case ProviderStreamEvent_FieldPathSelectorBlockEnd:
-		return (*BlockEnd)(nil)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderStreamEvent: %d", fp.selector))
 	}
@@ -4464,9 +3552,13 @@ func (fp *ProviderStreamEvent_FieldTerminalPath) GetDefault() interface{} {
 func (fp *ProviderStreamEvent_FieldTerminalPath) ClearValue(item *ProviderStreamEvent) {
 	if item != nil {
 		switch fp.selector {
-		case ProviderStreamEvent_FieldPathSelectorDelta:
-			if item, ok := item.Event.(*ProviderStreamEvent_Delta); ok {
-				item.Delta = nil
+		case ProviderStreamEvent_FieldPathSelectorPartDelta:
+			if item, ok := item.Event.(*ProviderStreamEvent_PartDelta); ok {
+				item.PartDelta = nil
+			}
+		case ProviderStreamEvent_FieldPathSelectorPartDone:
+			if item, ok := item.Event.(*ProviderStreamEvent_PartDone); ok {
+				item.PartDone = nil
 			}
 		case ProviderStreamEvent_FieldPathSelectorUsage:
 			if item, ok := item.Event.(*ProviderStreamEvent_Usage); ok {
@@ -4480,18 +3572,6 @@ func (fp *ProviderStreamEvent_FieldTerminalPath) ClearValue(item *ProviderStream
 			if item, ok := item.Event.(*ProviderStreamEvent_Done); ok {
 				item.Done = nil
 			}
-		case ProviderStreamEvent_FieldPathSelectorToolCalls:
-			if item, ok := item.Event.(*ProviderStreamEvent_ToolCalls); ok {
-				item.ToolCalls = nil
-			}
-		case ProviderStreamEvent_FieldPathSelectorCitation:
-			if item, ok := item.Event.(*ProviderStreamEvent_Citation); ok {
-				item.Citation = nil
-			}
-		case ProviderStreamEvent_FieldPathSelectorBlockEnd:
-			if item, ok := item.Event.(*ProviderStreamEvent_BlockEnd); ok {
-				item.BlockEnd = nil
-			}
 		default:
 			panic(fmt.Sprintf("Invalid selector for ProviderStreamEvent: %d", fp.selector))
 		}
@@ -4504,9 +3584,7 @@ func (fp *ProviderStreamEvent_FieldTerminalPath) ClearValueRaw(item proto.Messag
 
 // IsLeaf - whether field path is holds simple value
 func (fp *ProviderStreamEvent_FieldTerminalPath) IsLeaf() bool {
-	return fp.selector == ProviderStreamEvent_FieldPathSelectorUsage ||
-		fp.selector == ProviderStreamEvent_FieldPathSelectorToolCalls ||
-		fp.selector == ProviderStreamEvent_FieldPathSelectorCitation
+	return fp.selector == ProviderStreamEvent_FieldPathSelectorUsage
 }
 
 func (fp *ProviderStreamEvent_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -4515,20 +3593,16 @@ func (fp *ProviderStreamEvent_FieldTerminalPath) SplitIntoTerminalIPaths() []got
 
 func (fp *ProviderStreamEvent_FieldTerminalPath) WithIValue(value interface{}) ProviderStreamEvent_FieldPathValue {
 	switch fp.selector {
-	case ProviderStreamEvent_FieldPathSelectorDelta:
-		return &ProviderStreamEvent_FieldTerminalPathValue{ProviderStreamEvent_FieldTerminalPath: *fp, value: value.(*ProviderContentDelta)}
+	case ProviderStreamEvent_FieldPathSelectorPartDelta:
+		return &ProviderStreamEvent_FieldTerminalPathValue{ProviderStreamEvent_FieldTerminalPath: *fp, value: value.(*ProviderPartDelta)}
+	case ProviderStreamEvent_FieldPathSelectorPartDone:
+		return &ProviderStreamEvent_FieldTerminalPathValue{ProviderStreamEvent_FieldTerminalPath: *fp, value: value.(*ProviderPartDone)}
 	case ProviderStreamEvent_FieldPathSelectorUsage:
 		return &ProviderStreamEvent_FieldTerminalPathValue{ProviderStreamEvent_FieldTerminalPath: *fp, value: value.(*common_client.TokenUsage)}
 	case ProviderStreamEvent_FieldPathSelectorError:
 		return &ProviderStreamEvent_FieldTerminalPathValue{ProviderStreamEvent_FieldTerminalPath: *fp, value: value.(*StreamError)}
 	case ProviderStreamEvent_FieldPathSelectorDone:
 		return &ProviderStreamEvent_FieldTerminalPathValue{ProviderStreamEvent_FieldTerminalPath: *fp, value: value.(*ProviderDone)}
-	case ProviderStreamEvent_FieldPathSelectorToolCalls:
-		return &ProviderStreamEvent_FieldTerminalPathValue{ProviderStreamEvent_FieldTerminalPath: *fp, value: value.(*common_client.ToolCalls)}
-	case ProviderStreamEvent_FieldPathSelectorCitation:
-		return &ProviderStreamEvent_FieldTerminalPathValue{ProviderStreamEvent_FieldTerminalPath: *fp, value: value.(*common_client.Citation)}
-	case ProviderStreamEvent_FieldPathSelectorBlockEnd:
-		return &ProviderStreamEvent_FieldTerminalPathValue{ProviderStreamEvent_FieldTerminalPath: *fp, value: value.(*BlockEnd)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderStreamEvent: %d", fp.selector))
 	}
@@ -4541,20 +3615,16 @@ func (fp *ProviderStreamEvent_FieldTerminalPath) WithRawIValue(value interface{}
 func (fp *ProviderStreamEvent_FieldTerminalPath) WithIArrayOfValues(values interface{}) ProviderStreamEvent_FieldPathArrayOfValues {
 	fpaov := &ProviderStreamEvent_FieldTerminalPathArrayOfValues{ProviderStreamEvent_FieldTerminalPath: *fp}
 	switch fp.selector {
-	case ProviderStreamEvent_FieldPathSelectorDelta:
-		return &ProviderStreamEvent_FieldTerminalPathArrayOfValues{ProviderStreamEvent_FieldTerminalPath: *fp, values: values.([]*ProviderContentDelta)}
+	case ProviderStreamEvent_FieldPathSelectorPartDelta:
+		return &ProviderStreamEvent_FieldTerminalPathArrayOfValues{ProviderStreamEvent_FieldTerminalPath: *fp, values: values.([]*ProviderPartDelta)}
+	case ProviderStreamEvent_FieldPathSelectorPartDone:
+		return &ProviderStreamEvent_FieldTerminalPathArrayOfValues{ProviderStreamEvent_FieldTerminalPath: *fp, values: values.([]*ProviderPartDone)}
 	case ProviderStreamEvent_FieldPathSelectorUsage:
 		return &ProviderStreamEvent_FieldTerminalPathArrayOfValues{ProviderStreamEvent_FieldTerminalPath: *fp, values: values.([]*common_client.TokenUsage)}
 	case ProviderStreamEvent_FieldPathSelectorError:
 		return &ProviderStreamEvent_FieldTerminalPathArrayOfValues{ProviderStreamEvent_FieldTerminalPath: *fp, values: values.([]*StreamError)}
 	case ProviderStreamEvent_FieldPathSelectorDone:
 		return &ProviderStreamEvent_FieldTerminalPathArrayOfValues{ProviderStreamEvent_FieldTerminalPath: *fp, values: values.([]*ProviderDone)}
-	case ProviderStreamEvent_FieldPathSelectorToolCalls:
-		return &ProviderStreamEvent_FieldTerminalPathArrayOfValues{ProviderStreamEvent_FieldTerminalPath: *fp, values: values.([]*common_client.ToolCalls)}
-	case ProviderStreamEvent_FieldPathSelectorCitation:
-		return &ProviderStreamEvent_FieldTerminalPathArrayOfValues{ProviderStreamEvent_FieldTerminalPath: *fp, values: values.([]*common_client.Citation)}
-	case ProviderStreamEvent_FieldPathSelectorBlockEnd:
-		return &ProviderStreamEvent_FieldTerminalPathArrayOfValues{ProviderStreamEvent_FieldTerminalPath: *fp, values: values.([]*BlockEnd)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderStreamEvent: %d", fp.selector))
 	}
@@ -4586,8 +3656,12 @@ var _ ProviderStreamEvent_FieldPath = (*ProviderStreamEvent_FieldSubPath)(nil)
 func (fps *ProviderStreamEvent_FieldSubPath) Selector() ProviderStreamEvent_FieldPathSelector {
 	return fps.selector
 }
-func (fps *ProviderStreamEvent_FieldSubPath) AsDeltaSubPath() (ProviderContentDelta_FieldPath, bool) {
-	res, ok := fps.subPath.(ProviderContentDelta_FieldPath)
+func (fps *ProviderStreamEvent_FieldSubPath) AsPartDeltaSubPath() (ProviderPartDelta_FieldPath, bool) {
+	res, ok := fps.subPath.(ProviderPartDelta_FieldPath)
+	return res, ok
+}
+func (fps *ProviderStreamEvent_FieldSubPath) AsPartDoneSubPath() (ProviderPartDone_FieldPath, bool) {
+	res, ok := fps.subPath.(ProviderPartDone_FieldPath)
 	return res, ok
 }
 func (fps *ProviderStreamEvent_FieldSubPath) AsErrorSubPath() (StreamError_FieldPath, bool) {
@@ -4596,10 +3670,6 @@ func (fps *ProviderStreamEvent_FieldSubPath) AsErrorSubPath() (StreamError_Field
 }
 func (fps *ProviderStreamEvent_FieldSubPath) AsDoneSubPath() (ProviderDone_FieldPath, bool) {
 	res, ok := fps.subPath.(ProviderDone_FieldPath)
-	return res, ok
-}
-func (fps *ProviderStreamEvent_FieldSubPath) AsBlockEndSubPath() (BlockEnd_FieldPath, bool) {
-	res, ok := fps.subPath.(BlockEnd_FieldPath)
 	return res, ok
 }
 
@@ -4616,14 +3686,14 @@ func (fps *ProviderStreamEvent_FieldSubPath) JSONString() string {
 // Get returns all values pointed by selected field from source ProviderStreamEvent
 func (fps *ProviderStreamEvent_FieldSubPath) Get(source *ProviderStreamEvent) (values []interface{}) {
 	switch fps.selector {
-	case ProviderStreamEvent_FieldPathSelectorDelta:
-		values = append(values, fps.subPath.GetRaw(source.GetDelta())...)
+	case ProviderStreamEvent_FieldPathSelectorPartDelta:
+		values = append(values, fps.subPath.GetRaw(source.GetPartDelta())...)
+	case ProviderStreamEvent_FieldPathSelectorPartDone:
+		values = append(values, fps.subPath.GetRaw(source.GetPartDone())...)
 	case ProviderStreamEvent_FieldPathSelectorError:
 		values = append(values, fps.subPath.GetRaw(source.GetError())...)
 	case ProviderStreamEvent_FieldPathSelectorDone:
 		values = append(values, fps.subPath.GetRaw(source.GetDone())...)
-	case ProviderStreamEvent_FieldPathSelectorBlockEnd:
-		values = append(values, fps.subPath.GetRaw(source.GetBlockEnd())...)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderStreamEvent: %d", fps.selector))
 	}
@@ -4637,11 +3707,16 @@ func (fps *ProviderStreamEvent_FieldSubPath) GetRaw(source proto.Message) []inte
 // GetSingle returns value of selected field from source ProviderStreamEvent
 func (fps *ProviderStreamEvent_FieldSubPath) GetSingle(source *ProviderStreamEvent) (interface{}, bool) {
 	switch fps.selector {
-	case ProviderStreamEvent_FieldPathSelectorDelta:
-		if source.GetDelta() == nil {
+	case ProviderStreamEvent_FieldPathSelectorPartDelta:
+		if source.GetPartDelta() == nil {
 			return nil, false
 		}
-		return fps.subPath.GetSingleRaw(source.GetDelta())
+		return fps.subPath.GetSingleRaw(source.GetPartDelta())
+	case ProviderStreamEvent_FieldPathSelectorPartDone:
+		if source.GetPartDone() == nil {
+			return nil, false
+		}
+		return fps.subPath.GetSingleRaw(source.GetPartDone())
 	case ProviderStreamEvent_FieldPathSelectorError:
 		if source.GetError() == nil {
 			return nil, false
@@ -4652,11 +3727,6 @@ func (fps *ProviderStreamEvent_FieldSubPath) GetSingle(source *ProviderStreamEve
 			return nil, false
 		}
 		return fps.subPath.GetSingleRaw(source.GetDone())
-	case ProviderStreamEvent_FieldPathSelectorBlockEnd:
-		if source.GetBlockEnd() == nil {
-			return nil, false
-		}
-		return fps.subPath.GetSingleRaw(source.GetBlockEnd())
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderStreamEvent: %d", fps.selector))
 	}
@@ -4674,10 +3744,16 @@ func (fps *ProviderStreamEvent_FieldSubPath) GetDefault() interface{} {
 func (fps *ProviderStreamEvent_FieldSubPath) ClearValue(item *ProviderStreamEvent) {
 	if item != nil {
 		switch fps.selector {
-		case ProviderStreamEvent_FieldPathSelectorDelta:
+		case ProviderStreamEvent_FieldPathSelectorPartDelta:
 			if item.Event != nil {
-				if item, ok := item.Event.(*ProviderStreamEvent_Delta); ok {
-					fps.subPath.ClearValueRaw(item.Delta)
+				if item, ok := item.Event.(*ProviderStreamEvent_PartDelta); ok {
+					fps.subPath.ClearValueRaw(item.PartDelta)
+				}
+			}
+		case ProviderStreamEvent_FieldPathSelectorPartDone:
+			if item.Event != nil {
+				if item, ok := item.Event.(*ProviderStreamEvent_PartDone); ok {
+					fps.subPath.ClearValueRaw(item.PartDone)
 				}
 			}
 		case ProviderStreamEvent_FieldPathSelectorError:
@@ -4690,12 +3766,6 @@ func (fps *ProviderStreamEvent_FieldSubPath) ClearValue(item *ProviderStreamEven
 			if item.Event != nil {
 				if item, ok := item.Event.(*ProviderStreamEvent_Done); ok {
 					fps.subPath.ClearValueRaw(item.Done)
-				}
-			}
-		case ProviderStreamEvent_FieldPathSelectorBlockEnd:
-			if item.Event != nil {
-				if item, ok := item.Event.(*ProviderStreamEvent_BlockEnd); ok {
-					fps.subPath.ClearValueRaw(item.BlockEnd)
 				}
 			}
 		default:
@@ -4782,8 +3852,12 @@ var _ ProviderStreamEvent_FieldPathValue = (*ProviderStreamEvent_FieldTerminalPa
 func (fpv *ProviderStreamEvent_FieldTerminalPathValue) GetRawValue() interface{} {
 	return fpv.value
 }
-func (fpv *ProviderStreamEvent_FieldTerminalPathValue) AsDeltaValue() (*ProviderContentDelta, bool) {
-	res, ok := fpv.value.(*ProviderContentDelta)
+func (fpv *ProviderStreamEvent_FieldTerminalPathValue) AsPartDeltaValue() (*ProviderPartDelta, bool) {
+	res, ok := fpv.value.(*ProviderPartDelta)
+	return res, ok
+}
+func (fpv *ProviderStreamEvent_FieldTerminalPathValue) AsPartDoneValue() (*ProviderPartDone, bool) {
+	res, ok := fpv.value.(*ProviderPartDone)
 	return res, ok
 }
 func (fpv *ProviderStreamEvent_FieldTerminalPathValue) AsUsageValue() (*common_client.TokenUsage, bool) {
@@ -4798,18 +3872,6 @@ func (fpv *ProviderStreamEvent_FieldTerminalPathValue) AsDoneValue() (*ProviderD
 	res, ok := fpv.value.(*ProviderDone)
 	return res, ok
 }
-func (fpv *ProviderStreamEvent_FieldTerminalPathValue) AsToolCallsValue() (*common_client.ToolCalls, bool) {
-	res, ok := fpv.value.(*common_client.ToolCalls)
-	return res, ok
-}
-func (fpv *ProviderStreamEvent_FieldTerminalPathValue) AsCitationValue() (*common_client.Citation, bool) {
-	res, ok := fpv.value.(*common_client.Citation)
-	return res, ok
-}
-func (fpv *ProviderStreamEvent_FieldTerminalPathValue) AsBlockEndValue() (*BlockEnd, bool) {
-	res, ok := fpv.value.(*BlockEnd)
-	return res, ok
-}
 
 // SetTo stores value for selected field for object ProviderStreamEvent
 func (fpv *ProviderStreamEvent_FieldTerminalPathValue) SetTo(target **ProviderStreamEvent) {
@@ -4817,11 +3879,16 @@ func (fpv *ProviderStreamEvent_FieldTerminalPathValue) SetTo(target **ProviderSt
 		*target = new(ProviderStreamEvent)
 	}
 	switch fpv.selector {
-	case ProviderStreamEvent_FieldPathSelectorDelta:
-		if _, ok := (*target).Event.(*ProviderStreamEvent_Delta); !ok {
-			(*target).Event = &ProviderStreamEvent_Delta{}
+	case ProviderStreamEvent_FieldPathSelectorPartDelta:
+		if _, ok := (*target).Event.(*ProviderStreamEvent_PartDelta); !ok {
+			(*target).Event = &ProviderStreamEvent_PartDelta{}
 		}
-		(*target).Event.(*ProviderStreamEvent_Delta).Delta = fpv.value.(*ProviderContentDelta)
+		(*target).Event.(*ProviderStreamEvent_PartDelta).PartDelta = fpv.value.(*ProviderPartDelta)
+	case ProviderStreamEvent_FieldPathSelectorPartDone:
+		if _, ok := (*target).Event.(*ProviderStreamEvent_PartDone); !ok {
+			(*target).Event = &ProviderStreamEvent_PartDone{}
+		}
+		(*target).Event.(*ProviderStreamEvent_PartDone).PartDone = fpv.value.(*ProviderPartDone)
 	case ProviderStreamEvent_FieldPathSelectorUsage:
 		if _, ok := (*target).Event.(*ProviderStreamEvent_Usage); !ok {
 			(*target).Event = &ProviderStreamEvent_Usage{}
@@ -4837,21 +3904,6 @@ func (fpv *ProviderStreamEvent_FieldTerminalPathValue) SetTo(target **ProviderSt
 			(*target).Event = &ProviderStreamEvent_Done{}
 		}
 		(*target).Event.(*ProviderStreamEvent_Done).Done = fpv.value.(*ProviderDone)
-	case ProviderStreamEvent_FieldPathSelectorToolCalls:
-		if _, ok := (*target).Event.(*ProviderStreamEvent_ToolCalls); !ok {
-			(*target).Event = &ProviderStreamEvent_ToolCalls{}
-		}
-		(*target).Event.(*ProviderStreamEvent_ToolCalls).ToolCalls = fpv.value.(*common_client.ToolCalls)
-	case ProviderStreamEvent_FieldPathSelectorCitation:
-		if _, ok := (*target).Event.(*ProviderStreamEvent_Citation); !ok {
-			(*target).Event = &ProviderStreamEvent_Citation{}
-		}
-		(*target).Event.(*ProviderStreamEvent_Citation).Citation = fpv.value.(*common_client.Citation)
-	case ProviderStreamEvent_FieldPathSelectorBlockEnd:
-		if _, ok := (*target).Event.(*ProviderStreamEvent_BlockEnd); !ok {
-			(*target).Event = &ProviderStreamEvent_BlockEnd{}
-		}
-		(*target).Event.(*ProviderStreamEvent_BlockEnd).BlockEnd = fpv.value.(*BlockEnd)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderStreamEvent: %d", fpv.selector))
 	}
@@ -4865,19 +3917,15 @@ func (fpv *ProviderStreamEvent_FieldTerminalPathValue) SetToRaw(target proto.Mes
 // CompareWith compares value in the 'ProviderStreamEvent_FieldTerminalPathValue' with the value under path in 'ProviderStreamEvent'.
 func (fpv *ProviderStreamEvent_FieldTerminalPathValue) CompareWith(source *ProviderStreamEvent) (int, bool) {
 	switch fpv.selector {
-	case ProviderStreamEvent_FieldPathSelectorDelta:
+	case ProviderStreamEvent_FieldPathSelectorPartDelta:
+		return 0, false
+	case ProviderStreamEvent_FieldPathSelectorPartDone:
 		return 0, false
 	case ProviderStreamEvent_FieldPathSelectorUsage:
 		return 0, false
 	case ProviderStreamEvent_FieldPathSelectorError:
 		return 0, false
 	case ProviderStreamEvent_FieldPathSelectorDone:
-		return 0, false
-	case ProviderStreamEvent_FieldPathSelectorToolCalls:
-		return 0, false
-	case ProviderStreamEvent_FieldPathSelectorCitation:
-		return 0, false
-	case ProviderStreamEvent_FieldPathSelectorBlockEnd:
 		return 0, false
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderStreamEvent: %d", fpv.selector))
@@ -4895,8 +3943,12 @@ type ProviderStreamEvent_FieldSubPathValue struct {
 
 var _ ProviderStreamEvent_FieldPathValue = (*ProviderStreamEvent_FieldSubPathValue)(nil)
 
-func (fpvs *ProviderStreamEvent_FieldSubPathValue) AsDeltaPathValue() (ProviderContentDelta_FieldPathValue, bool) {
-	res, ok := fpvs.subPathValue.(ProviderContentDelta_FieldPathValue)
+func (fpvs *ProviderStreamEvent_FieldSubPathValue) AsPartDeltaPathValue() (ProviderPartDelta_FieldPathValue, bool) {
+	res, ok := fpvs.subPathValue.(ProviderPartDelta_FieldPathValue)
+	return res, ok
+}
+func (fpvs *ProviderStreamEvent_FieldSubPathValue) AsPartDonePathValue() (ProviderPartDone_FieldPathValue, bool) {
+	res, ok := fpvs.subPathValue.(ProviderPartDone_FieldPathValue)
 	return res, ok
 }
 func (fpvs *ProviderStreamEvent_FieldSubPathValue) AsErrorPathValue() (StreamError_FieldPathValue, bool) {
@@ -4907,21 +3959,22 @@ func (fpvs *ProviderStreamEvent_FieldSubPathValue) AsDonePathValue() (ProviderDo
 	res, ok := fpvs.subPathValue.(ProviderDone_FieldPathValue)
 	return res, ok
 }
-func (fpvs *ProviderStreamEvent_FieldSubPathValue) AsBlockEndPathValue() (BlockEnd_FieldPathValue, bool) {
-	res, ok := fpvs.subPathValue.(BlockEnd_FieldPathValue)
-	return res, ok
-}
 
 func (fpvs *ProviderStreamEvent_FieldSubPathValue) SetTo(target **ProviderStreamEvent) {
 	if *target == nil {
 		*target = new(ProviderStreamEvent)
 	}
 	switch fpvs.Selector() {
-	case ProviderStreamEvent_FieldPathSelectorDelta:
-		if _, ok := (*target).Event.(*ProviderStreamEvent_Delta); !ok {
-			(*target).Event = &ProviderStreamEvent_Delta{}
+	case ProviderStreamEvent_FieldPathSelectorPartDelta:
+		if _, ok := (*target).Event.(*ProviderStreamEvent_PartDelta); !ok {
+			(*target).Event = &ProviderStreamEvent_PartDelta{}
 		}
-		fpvs.subPathValue.(ProviderContentDelta_FieldPathValue).SetTo(&(*target).Event.(*ProviderStreamEvent_Delta).Delta)
+		fpvs.subPathValue.(ProviderPartDelta_FieldPathValue).SetTo(&(*target).Event.(*ProviderStreamEvent_PartDelta).PartDelta)
+	case ProviderStreamEvent_FieldPathSelectorPartDone:
+		if _, ok := (*target).Event.(*ProviderStreamEvent_PartDone); !ok {
+			(*target).Event = &ProviderStreamEvent_PartDone{}
+		}
+		fpvs.subPathValue.(ProviderPartDone_FieldPathValue).SetTo(&(*target).Event.(*ProviderStreamEvent_PartDone).PartDone)
 	case ProviderStreamEvent_FieldPathSelectorError:
 		if _, ok := (*target).Event.(*ProviderStreamEvent_Error); !ok {
 			(*target).Event = &ProviderStreamEvent_Error{}
@@ -4932,11 +3985,6 @@ func (fpvs *ProviderStreamEvent_FieldSubPathValue) SetTo(target **ProviderStream
 			(*target).Event = &ProviderStreamEvent_Done{}
 		}
 		fpvs.subPathValue.(ProviderDone_FieldPathValue).SetTo(&(*target).Event.(*ProviderStreamEvent_Done).Done)
-	case ProviderStreamEvent_FieldPathSelectorBlockEnd:
-		if _, ok := (*target).Event.(*ProviderStreamEvent_BlockEnd); !ok {
-			(*target).Event = &ProviderStreamEvent_BlockEnd{}
-		}
-		fpvs.subPathValue.(BlockEnd_FieldPathValue).SetTo(&(*target).Event.(*ProviderStreamEvent_BlockEnd).BlockEnd)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderStreamEvent: %d", fpvs.Selector()))
 	}
@@ -4953,14 +4001,14 @@ func (fpvs *ProviderStreamEvent_FieldSubPathValue) GetRawValue() interface{} {
 
 func (fpvs *ProviderStreamEvent_FieldSubPathValue) CompareWith(source *ProviderStreamEvent) (int, bool) {
 	switch fpvs.Selector() {
-	case ProviderStreamEvent_FieldPathSelectorDelta:
-		return fpvs.subPathValue.(ProviderContentDelta_FieldPathValue).CompareWith(source.GetDelta())
+	case ProviderStreamEvent_FieldPathSelectorPartDelta:
+		return fpvs.subPathValue.(ProviderPartDelta_FieldPathValue).CompareWith(source.GetPartDelta())
+	case ProviderStreamEvent_FieldPathSelectorPartDone:
+		return fpvs.subPathValue.(ProviderPartDone_FieldPathValue).CompareWith(source.GetPartDone())
 	case ProviderStreamEvent_FieldPathSelectorError:
 		return fpvs.subPathValue.(StreamError_FieldPathValue).CompareWith(source.GetError())
 	case ProviderStreamEvent_FieldPathSelectorDone:
 		return fpvs.subPathValue.(ProviderDone_FieldPathValue).CompareWith(source.GetDone())
-	case ProviderStreamEvent_FieldPathSelectorBlockEnd:
-		return fpvs.subPathValue.(BlockEnd_FieldPathValue).CompareWith(source.GetBlockEnd())
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderStreamEvent: %d", fpvs.Selector()))
 	}
@@ -5043,8 +4091,12 @@ type ProviderStreamEvent_FieldSubPathArrayItemValue struct {
 func (fpaivs *ProviderStreamEvent_FieldSubPathArrayItemValue) GetRawItemValue() interface{} {
 	return fpaivs.subPathItemValue.GetRawItemValue()
 }
-func (fpaivs *ProviderStreamEvent_FieldSubPathArrayItemValue) AsDeltaPathItemValue() (ProviderContentDelta_FieldPathArrayItemValue, bool) {
-	res, ok := fpaivs.subPathItemValue.(ProviderContentDelta_FieldPathArrayItemValue)
+func (fpaivs *ProviderStreamEvent_FieldSubPathArrayItemValue) AsPartDeltaPathItemValue() (ProviderPartDelta_FieldPathArrayItemValue, bool) {
+	res, ok := fpaivs.subPathItemValue.(ProviderPartDelta_FieldPathArrayItemValue)
+	return res, ok
+}
+func (fpaivs *ProviderStreamEvent_FieldSubPathArrayItemValue) AsPartDonePathItemValue() (ProviderPartDone_FieldPathArrayItemValue, bool) {
+	res, ok := fpaivs.subPathItemValue.(ProviderPartDone_FieldPathArrayItemValue)
 	return res, ok
 }
 func (fpaivs *ProviderStreamEvent_FieldSubPathArrayItemValue) AsErrorPathItemValue() (StreamError_FieldPathArrayItemValue, bool) {
@@ -5055,22 +4107,18 @@ func (fpaivs *ProviderStreamEvent_FieldSubPathArrayItemValue) AsDonePathItemValu
 	res, ok := fpaivs.subPathItemValue.(ProviderDone_FieldPathArrayItemValue)
 	return res, ok
 }
-func (fpaivs *ProviderStreamEvent_FieldSubPathArrayItemValue) AsBlockEndPathItemValue() (BlockEnd_FieldPathArrayItemValue, bool) {
-	res, ok := fpaivs.subPathItemValue.(BlockEnd_FieldPathArrayItemValue)
-	return res, ok
-}
 
 // Contains returns a boolean indicating if value that is being held is present in given 'ProviderStreamEvent'
 func (fpaivs *ProviderStreamEvent_FieldSubPathArrayItemValue) ContainsValue(source *ProviderStreamEvent) bool {
 	switch fpaivs.Selector() {
-	case ProviderStreamEvent_FieldPathSelectorDelta:
-		return fpaivs.subPathItemValue.(ProviderContentDelta_FieldPathArrayItemValue).ContainsValue(source.GetDelta())
+	case ProviderStreamEvent_FieldPathSelectorPartDelta:
+		return fpaivs.subPathItemValue.(ProviderPartDelta_FieldPathArrayItemValue).ContainsValue(source.GetPartDelta())
+	case ProviderStreamEvent_FieldPathSelectorPartDone:
+		return fpaivs.subPathItemValue.(ProviderPartDone_FieldPathArrayItemValue).ContainsValue(source.GetPartDone())
 	case ProviderStreamEvent_FieldPathSelectorError:
 		return fpaivs.subPathItemValue.(StreamError_FieldPathArrayItemValue).ContainsValue(source.GetError())
 	case ProviderStreamEvent_FieldPathSelectorDone:
 		return fpaivs.subPathItemValue.(ProviderDone_FieldPathArrayItemValue).ContainsValue(source.GetDone())
-	case ProviderStreamEvent_FieldPathSelectorBlockEnd:
-		return fpaivs.subPathItemValue.(BlockEnd_FieldPathArrayItemValue).ContainsValue(source.GetBlockEnd())
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderStreamEvent: %d", fpaivs.Selector()))
 	}
@@ -5111,8 +4159,12 @@ var _ ProviderStreamEvent_FieldPathArrayOfValues = (*ProviderStreamEvent_FieldTe
 
 func (fpaov *ProviderStreamEvent_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
 	switch fpaov.selector {
-	case ProviderStreamEvent_FieldPathSelectorDelta:
-		for _, v := range fpaov.values.([]*ProviderContentDelta) {
+	case ProviderStreamEvent_FieldPathSelectorPartDelta:
+		for _, v := range fpaov.values.([]*ProviderPartDelta) {
+			values = append(values, v)
+		}
+	case ProviderStreamEvent_FieldPathSelectorPartDone:
+		for _, v := range fpaov.values.([]*ProviderPartDone) {
 			values = append(values, v)
 		}
 	case ProviderStreamEvent_FieldPathSelectorUsage:
@@ -5127,23 +4179,15 @@ func (fpaov *ProviderStreamEvent_FieldTerminalPathArrayOfValues) GetRawValues() 
 		for _, v := range fpaov.values.([]*ProviderDone) {
 			values = append(values, v)
 		}
-	case ProviderStreamEvent_FieldPathSelectorToolCalls:
-		for _, v := range fpaov.values.([]*common_client.ToolCalls) {
-			values = append(values, v)
-		}
-	case ProviderStreamEvent_FieldPathSelectorCitation:
-		for _, v := range fpaov.values.([]*common_client.Citation) {
-			values = append(values, v)
-		}
-	case ProviderStreamEvent_FieldPathSelectorBlockEnd:
-		for _, v := range fpaov.values.([]*BlockEnd) {
-			values = append(values, v)
-		}
 	}
 	return
 }
-func (fpaov *ProviderStreamEvent_FieldTerminalPathArrayOfValues) AsDeltaArrayOfValues() ([]*ProviderContentDelta, bool) {
-	res, ok := fpaov.values.([]*ProviderContentDelta)
+func (fpaov *ProviderStreamEvent_FieldTerminalPathArrayOfValues) AsPartDeltaArrayOfValues() ([]*ProviderPartDelta, bool) {
+	res, ok := fpaov.values.([]*ProviderPartDelta)
+	return res, ok
+}
+func (fpaov *ProviderStreamEvent_FieldTerminalPathArrayOfValues) AsPartDoneArrayOfValues() ([]*ProviderPartDone, bool) {
+	res, ok := fpaov.values.([]*ProviderPartDone)
 	return res, ok
 }
 func (fpaov *ProviderStreamEvent_FieldTerminalPathArrayOfValues) AsUsageArrayOfValues() ([]*common_client.TokenUsage, bool) {
@@ -5158,18 +4202,6 @@ func (fpaov *ProviderStreamEvent_FieldTerminalPathArrayOfValues) AsDoneArrayOfVa
 	res, ok := fpaov.values.([]*ProviderDone)
 	return res, ok
 }
-func (fpaov *ProviderStreamEvent_FieldTerminalPathArrayOfValues) AsToolCallsArrayOfValues() ([]*common_client.ToolCalls, bool) {
-	res, ok := fpaov.values.([]*common_client.ToolCalls)
-	return res, ok
-}
-func (fpaov *ProviderStreamEvent_FieldTerminalPathArrayOfValues) AsCitationArrayOfValues() ([]*common_client.Citation, bool) {
-	res, ok := fpaov.values.([]*common_client.Citation)
-	return res, ok
-}
-func (fpaov *ProviderStreamEvent_FieldTerminalPathArrayOfValues) AsBlockEndArrayOfValues() ([]*BlockEnd, bool) {
-	res, ok := fpaov.values.([]*BlockEnd)
-	return res, ok
-}
 
 type ProviderStreamEvent_FieldSubPathArrayOfValues struct {
 	ProviderStreamEvent_FieldPath
@@ -5181,8 +4213,12 @@ var _ ProviderStreamEvent_FieldPathArrayOfValues = (*ProviderStreamEvent_FieldSu
 func (fpsaov *ProviderStreamEvent_FieldSubPathArrayOfValues) GetRawValues() []interface{} {
 	return fpsaov.subPathArrayOfValues.GetRawValues()
 }
-func (fpsaov *ProviderStreamEvent_FieldSubPathArrayOfValues) AsDeltaPathArrayOfValues() (ProviderContentDelta_FieldPathArrayOfValues, bool) {
-	res, ok := fpsaov.subPathArrayOfValues.(ProviderContentDelta_FieldPathArrayOfValues)
+func (fpsaov *ProviderStreamEvent_FieldSubPathArrayOfValues) AsPartDeltaPathArrayOfValues() (ProviderPartDelta_FieldPathArrayOfValues, bool) {
+	res, ok := fpsaov.subPathArrayOfValues.(ProviderPartDelta_FieldPathArrayOfValues)
+	return res, ok
+}
+func (fpsaov *ProviderStreamEvent_FieldSubPathArrayOfValues) AsPartDonePathArrayOfValues() (ProviderPartDone_FieldPathArrayOfValues, bool) {
+	res, ok := fpsaov.subPathArrayOfValues.(ProviderPartDone_FieldPathArrayOfValues)
 	return res, ok
 }
 func (fpsaov *ProviderStreamEvent_FieldSubPathArrayOfValues) AsErrorPathArrayOfValues() (StreamError_FieldPathArrayOfValues, bool) {
@@ -5191,10 +4227,6 @@ func (fpsaov *ProviderStreamEvent_FieldSubPathArrayOfValues) AsErrorPathArrayOfV
 }
 func (fpsaov *ProviderStreamEvent_FieldSubPathArrayOfValues) AsDonePathArrayOfValues() (ProviderDone_FieldPathArrayOfValues, bool) {
 	res, ok := fpsaov.subPathArrayOfValues.(ProviderDone_FieldPathArrayOfValues)
-	return res, ok
-}
-func (fpsaov *ProviderStreamEvent_FieldSubPathArrayOfValues) AsBlockEndPathArrayOfValues() (BlockEnd_FieldPathArrayOfValues, bool) {
-	res, ok := fpsaov.subPathArrayOfValues.(BlockEnd_FieldPathArrayOfValues)
 	return res, ok
 }
 
@@ -5217,13 +4249,16 @@ type ProviderDone_FieldPath interface {
 type ProviderDone_FieldPathSelector int32
 
 const (
-	ProviderDone_FieldPathSelectorStopReason ProviderDone_FieldPathSelector = 0
+	ProviderDone_FieldPathSelectorStopReason  ProviderDone_FieldPathSelector = 0
+	ProviderDone_FieldPathSelectorStopDetails ProviderDone_FieldPathSelector = 1
 )
 
 func (s ProviderDone_FieldPathSelector) String() string {
 	switch s {
 	case ProviderDone_FieldPathSelectorStopReason:
 		return "stop_reason"
+	case ProviderDone_FieldPathSelectorStopDetails:
+		return "stop_details"
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderDone: %d", s))
 	}
@@ -5237,6 +4272,8 @@ func BuildProviderDone_FieldPath(fp gotenobject.RawFieldPath) (ProviderDone_Fiel
 		switch fp[0] {
 		case "stop_reason", "stopReason", "stop-reason":
 			return &ProviderDone_FieldTerminalPath{selector: ProviderDone_FieldPathSelectorStopReason}, nil
+		case "stop_details", "stopDetails", "stop-details":
+			return &ProviderDone_FieldTerminalPath{selector: ProviderDone_FieldPathSelectorStopDetails}, nil
 		}
 	}
 	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object ProviderDone", fp)
@@ -5284,6 +4321,10 @@ func (fp *ProviderDone_FieldTerminalPath) Get(source *ProviderDone) (values []in
 		switch fp.selector {
 		case ProviderDone_FieldPathSelectorStopReason:
 			values = append(values, source.StopReason)
+		case ProviderDone_FieldPathSelectorStopDetails:
+			if source.StopDetails != nil {
+				values = append(values, source.StopDetails)
+			}
 		default:
 			panic(fmt.Sprintf("Invalid selector for ProviderDone: %d", fp.selector))
 		}
@@ -5300,6 +4341,9 @@ func (fp *ProviderDone_FieldTerminalPath) GetSingle(source *ProviderDone) (inter
 	switch fp.selector {
 	case ProviderDone_FieldPathSelectorStopReason:
 		return source.GetStopReason(), source != nil
+	case ProviderDone_FieldPathSelectorStopDetails:
+		res := source.GetStopDetails()
+		return res, res != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderDone: %d", fp.selector))
 	}
@@ -5313,7 +4357,9 @@ func (fp *ProviderDone_FieldTerminalPath) GetSingleRaw(source proto.Message) (in
 func (fp *ProviderDone_FieldTerminalPath) GetDefault() interface{} {
 	switch fp.selector {
 	case ProviderDone_FieldPathSelectorStopReason:
-		return ProviderDone_STOP_REASON_UNSPECIFIED
+		return common_client.StopReason_STOP_REASON_UNSPECIFIED
+	case ProviderDone_FieldPathSelectorStopDetails:
+		return (*common_client.StopDetails)(nil)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderDone: %d", fp.selector))
 	}
@@ -5323,7 +4369,9 @@ func (fp *ProviderDone_FieldTerminalPath) ClearValue(item *ProviderDone) {
 	if item != nil {
 		switch fp.selector {
 		case ProviderDone_FieldPathSelectorStopReason:
-			item.StopReason = ProviderDone_STOP_REASON_UNSPECIFIED
+			item.StopReason = common_client.StopReason_STOP_REASON_UNSPECIFIED
+		case ProviderDone_FieldPathSelectorStopDetails:
+			item.StopDetails = nil
 		default:
 			panic(fmt.Sprintf("Invalid selector for ProviderDone: %d", fp.selector))
 		}
@@ -5336,7 +4384,8 @@ func (fp *ProviderDone_FieldTerminalPath) ClearValueRaw(item proto.Message) {
 
 // IsLeaf - whether field path is holds simple value
 func (fp *ProviderDone_FieldTerminalPath) IsLeaf() bool {
-	return fp.selector == ProviderDone_FieldPathSelectorStopReason
+	return fp.selector == ProviderDone_FieldPathSelectorStopReason ||
+		fp.selector == ProviderDone_FieldPathSelectorStopDetails
 }
 
 func (fp *ProviderDone_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -5346,7 +4395,9 @@ func (fp *ProviderDone_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobjec
 func (fp *ProviderDone_FieldTerminalPath) WithIValue(value interface{}) ProviderDone_FieldPathValue {
 	switch fp.selector {
 	case ProviderDone_FieldPathSelectorStopReason:
-		return &ProviderDone_FieldTerminalPathValue{ProviderDone_FieldTerminalPath: *fp, value: value.(ProviderDone_StopReason)}
+		return &ProviderDone_FieldTerminalPathValue{ProviderDone_FieldTerminalPath: *fp, value: value.(common_client.StopReason)}
+	case ProviderDone_FieldPathSelectorStopDetails:
+		return &ProviderDone_FieldTerminalPathValue{ProviderDone_FieldTerminalPath: *fp, value: value.(*common_client.StopDetails)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderDone: %d", fp.selector))
 	}
@@ -5360,7 +4411,9 @@ func (fp *ProviderDone_FieldTerminalPath) WithIArrayOfValues(values interface{})
 	fpaov := &ProviderDone_FieldTerminalPathArrayOfValues{ProviderDone_FieldTerminalPath: *fp}
 	switch fp.selector {
 	case ProviderDone_FieldPathSelectorStopReason:
-		return &ProviderDone_FieldTerminalPathArrayOfValues{ProviderDone_FieldTerminalPath: *fp, values: values.([]ProviderDone_StopReason)}
+		return &ProviderDone_FieldTerminalPathArrayOfValues{ProviderDone_FieldTerminalPath: *fp, values: values.([]common_client.StopReason)}
+	case ProviderDone_FieldPathSelectorStopDetails:
+		return &ProviderDone_FieldTerminalPathArrayOfValues{ProviderDone_FieldTerminalPath: *fp, values: values.([]*common_client.StopDetails)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderDone: %d", fp.selector))
 	}
@@ -5421,8 +4474,12 @@ var _ ProviderDone_FieldPathValue = (*ProviderDone_FieldTerminalPathValue)(nil)
 func (fpv *ProviderDone_FieldTerminalPathValue) GetRawValue() interface{} {
 	return fpv.value
 }
-func (fpv *ProviderDone_FieldTerminalPathValue) AsStopReasonValue() (ProviderDone_StopReason, bool) {
-	res, ok := fpv.value.(ProviderDone_StopReason)
+func (fpv *ProviderDone_FieldTerminalPathValue) AsStopReasonValue() (common_client.StopReason, bool) {
+	res, ok := fpv.value.(common_client.StopReason)
+	return res, ok
+}
+func (fpv *ProviderDone_FieldTerminalPathValue) AsStopDetailsValue() (*common_client.StopDetails, bool) {
+	res, ok := fpv.value.(*common_client.StopDetails)
 	return res, ok
 }
 
@@ -5433,7 +4490,9 @@ func (fpv *ProviderDone_FieldTerminalPathValue) SetTo(target **ProviderDone) {
 	}
 	switch fpv.selector {
 	case ProviderDone_FieldPathSelectorStopReason:
-		(*target).StopReason = fpv.value.(ProviderDone_StopReason)
+		(*target).StopReason = fpv.value.(common_client.StopReason)
+	case ProviderDone_FieldPathSelectorStopDetails:
+		(*target).StopDetails = fpv.value.(*common_client.StopDetails)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderDone: %d", fpv.selector))
 	}
@@ -5448,7 +4507,7 @@ func (fpv *ProviderDone_FieldTerminalPathValue) SetToRaw(target proto.Message) {
 func (fpv *ProviderDone_FieldTerminalPathValue) CompareWith(source *ProviderDone) (int, bool) {
 	switch fpv.selector {
 	case ProviderDone_FieldPathSelectorStopReason:
-		leftValue := fpv.value.(ProviderDone_StopReason)
+		leftValue := fpv.value.(common_client.StopReason)
 		rightValue := source.GetStopReason()
 		if (leftValue) == (rightValue) {
 			return 0, true
@@ -5457,6 +4516,8 @@ func (fpv *ProviderDone_FieldTerminalPathValue) CompareWith(source *ProviderDone
 		} else {
 			return 1, true
 		}
+	case ProviderDone_FieldPathSelectorStopDetails:
+		return 0, false
 	default:
 		panic(fmt.Sprintf("Invalid selector for ProviderDone: %d", fpv.selector))
 	}
@@ -5566,14 +4627,22 @@ var _ ProviderDone_FieldPathArrayOfValues = (*ProviderDone_FieldTerminalPathArra
 func (fpaov *ProviderDone_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
 	switch fpaov.selector {
 	case ProviderDone_FieldPathSelectorStopReason:
-		for _, v := range fpaov.values.([]ProviderDone_StopReason) {
+		for _, v := range fpaov.values.([]common_client.StopReason) {
+			values = append(values, v)
+		}
+	case ProviderDone_FieldPathSelectorStopDetails:
+		for _, v := range fpaov.values.([]*common_client.StopDetails) {
 			values = append(values, v)
 		}
 	}
 	return
 }
-func (fpaov *ProviderDone_FieldTerminalPathArrayOfValues) AsStopReasonArrayOfValues() ([]ProviderDone_StopReason, bool) {
-	res, ok := fpaov.values.([]ProviderDone_StopReason)
+func (fpaov *ProviderDone_FieldTerminalPathArrayOfValues) AsStopReasonArrayOfValues() ([]common_client.StopReason, bool) {
+	res, ok := fpaov.values.([]common_client.StopReason)
+	return res, ok
+}
+func (fpaov *ProviderDone_FieldTerminalPathArrayOfValues) AsStopDetailsArrayOfValues() ([]*common_client.StopDetails, bool) {
+	res, ok := fpaov.values.([]*common_client.StopDetails)
 	return res, ok
 }
 
@@ -5596,19 +4665,13 @@ type OpenAIConfig_FieldPath interface {
 type OpenAIConfig_FieldPathSelector int32
 
 const (
-	OpenAIConfig_FieldPathSelectorParallelToolCalls   OpenAIConfig_FieldPathSelector = 0
-	OpenAIConfig_FieldPathSelectorMaxCompletionTokens OpenAIConfig_FieldPathSelector = 1
-	OpenAIConfig_FieldPathSelectorReasoningEffort     OpenAIConfig_FieldPathSelector = 2
+	OpenAIConfig_FieldPathSelectorDisableReasoning OpenAIConfig_FieldPathSelector = 0
 )
 
 func (s OpenAIConfig_FieldPathSelector) String() string {
 	switch s {
-	case OpenAIConfig_FieldPathSelectorParallelToolCalls:
-		return "parallel_tool_calls"
-	case OpenAIConfig_FieldPathSelectorMaxCompletionTokens:
-		return "max_completion_tokens"
-	case OpenAIConfig_FieldPathSelectorReasoningEffort:
-		return "reasoning_effort"
+	case OpenAIConfig_FieldPathSelectorDisableReasoning:
+		return "disable_reasoning"
 	default:
 		panic(fmt.Sprintf("Invalid selector for OpenAIConfig: %d", s))
 	}
@@ -5620,12 +4683,8 @@ func BuildOpenAIConfig_FieldPath(fp gotenobject.RawFieldPath) (OpenAIConfig_Fiel
 	}
 	if len(fp) == 1 {
 		switch fp[0] {
-		case "parallel_tool_calls", "parallelToolCalls", "parallel-tool-calls":
-			return &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorParallelToolCalls}, nil
-		case "max_completion_tokens", "maxCompletionTokens", "max-completion-tokens":
-			return &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorMaxCompletionTokens}, nil
-		case "reasoning_effort", "reasoningEffort", "reasoning-effort":
-			return &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorReasoningEffort}, nil
+		case "disable_reasoning", "disableReasoning", "disable-reasoning":
+			return &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorDisableReasoning}, nil
 		}
 	}
 	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object OpenAIConfig", fp)
@@ -5671,12 +4730,8 @@ func (fp *OpenAIConfig_FieldTerminalPath) JSONString() string {
 func (fp *OpenAIConfig_FieldTerminalPath) Get(source *OpenAIConfig) (values []interface{}) {
 	if source != nil {
 		switch fp.selector {
-		case OpenAIConfig_FieldPathSelectorParallelToolCalls:
-			values = append(values, source.ParallelToolCalls)
-		case OpenAIConfig_FieldPathSelectorMaxCompletionTokens:
-			values = append(values, source.MaxCompletionTokens)
-		case OpenAIConfig_FieldPathSelectorReasoningEffort:
-			values = append(values, source.ReasoningEffort)
+		case OpenAIConfig_FieldPathSelectorDisableReasoning:
+			values = append(values, source.DisableReasoning)
 		default:
 			panic(fmt.Sprintf("Invalid selector for OpenAIConfig: %d", fp.selector))
 		}
@@ -5691,12 +4746,8 @@ func (fp *OpenAIConfig_FieldTerminalPath) GetRaw(source proto.Message) []interfa
 // GetSingle returns value pointed by specific field of from source OpenAIConfig
 func (fp *OpenAIConfig_FieldTerminalPath) GetSingle(source *OpenAIConfig) (interface{}, bool) {
 	switch fp.selector {
-	case OpenAIConfig_FieldPathSelectorParallelToolCalls:
-		return source.GetParallelToolCalls(), source != nil
-	case OpenAIConfig_FieldPathSelectorMaxCompletionTokens:
-		return source.GetMaxCompletionTokens(), source != nil
-	case OpenAIConfig_FieldPathSelectorReasoningEffort:
-		return source.GetReasoningEffort(), source != nil
+	case OpenAIConfig_FieldPathSelectorDisableReasoning:
+		return source.GetDisableReasoning(), source != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for OpenAIConfig: %d", fp.selector))
 	}
@@ -5709,12 +4760,8 @@ func (fp *OpenAIConfig_FieldTerminalPath) GetSingleRaw(source proto.Message) (in
 // GetDefault returns a default value of the field type
 func (fp *OpenAIConfig_FieldTerminalPath) GetDefault() interface{} {
 	switch fp.selector {
-	case OpenAIConfig_FieldPathSelectorParallelToolCalls:
+	case OpenAIConfig_FieldPathSelectorDisableReasoning:
 		return false
-	case OpenAIConfig_FieldPathSelectorMaxCompletionTokens:
-		return int32(0)
-	case OpenAIConfig_FieldPathSelectorReasoningEffort:
-		return ""
 	default:
 		panic(fmt.Sprintf("Invalid selector for OpenAIConfig: %d", fp.selector))
 	}
@@ -5723,12 +4770,8 @@ func (fp *OpenAIConfig_FieldTerminalPath) GetDefault() interface{} {
 func (fp *OpenAIConfig_FieldTerminalPath) ClearValue(item *OpenAIConfig) {
 	if item != nil {
 		switch fp.selector {
-		case OpenAIConfig_FieldPathSelectorParallelToolCalls:
-			item.ParallelToolCalls = false
-		case OpenAIConfig_FieldPathSelectorMaxCompletionTokens:
-			item.MaxCompletionTokens = int32(0)
-		case OpenAIConfig_FieldPathSelectorReasoningEffort:
-			item.ReasoningEffort = ""
+		case OpenAIConfig_FieldPathSelectorDisableReasoning:
+			item.DisableReasoning = false
 		default:
 			panic(fmt.Sprintf("Invalid selector for OpenAIConfig: %d", fp.selector))
 		}
@@ -5741,9 +4784,7 @@ func (fp *OpenAIConfig_FieldTerminalPath) ClearValueRaw(item proto.Message) {
 
 // IsLeaf - whether field path is holds simple value
 func (fp *OpenAIConfig_FieldTerminalPath) IsLeaf() bool {
-	return fp.selector == OpenAIConfig_FieldPathSelectorParallelToolCalls ||
-		fp.selector == OpenAIConfig_FieldPathSelectorMaxCompletionTokens ||
-		fp.selector == OpenAIConfig_FieldPathSelectorReasoningEffort
+	return fp.selector == OpenAIConfig_FieldPathSelectorDisableReasoning
 }
 
 func (fp *OpenAIConfig_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -5752,12 +4793,8 @@ func (fp *OpenAIConfig_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobjec
 
 func (fp *OpenAIConfig_FieldTerminalPath) WithIValue(value interface{}) OpenAIConfig_FieldPathValue {
 	switch fp.selector {
-	case OpenAIConfig_FieldPathSelectorParallelToolCalls:
+	case OpenAIConfig_FieldPathSelectorDisableReasoning:
 		return &OpenAIConfig_FieldTerminalPathValue{OpenAIConfig_FieldTerminalPath: *fp, value: value.(bool)}
-	case OpenAIConfig_FieldPathSelectorMaxCompletionTokens:
-		return &OpenAIConfig_FieldTerminalPathValue{OpenAIConfig_FieldTerminalPath: *fp, value: value.(int32)}
-	case OpenAIConfig_FieldPathSelectorReasoningEffort:
-		return &OpenAIConfig_FieldTerminalPathValue{OpenAIConfig_FieldTerminalPath: *fp, value: value.(string)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for OpenAIConfig: %d", fp.selector))
 	}
@@ -5770,12 +4807,8 @@ func (fp *OpenAIConfig_FieldTerminalPath) WithRawIValue(value interface{}) goten
 func (fp *OpenAIConfig_FieldTerminalPath) WithIArrayOfValues(values interface{}) OpenAIConfig_FieldPathArrayOfValues {
 	fpaov := &OpenAIConfig_FieldTerminalPathArrayOfValues{OpenAIConfig_FieldTerminalPath: *fp}
 	switch fp.selector {
-	case OpenAIConfig_FieldPathSelectorParallelToolCalls:
+	case OpenAIConfig_FieldPathSelectorDisableReasoning:
 		return &OpenAIConfig_FieldTerminalPathArrayOfValues{OpenAIConfig_FieldTerminalPath: *fp, values: values.([]bool)}
-	case OpenAIConfig_FieldPathSelectorMaxCompletionTokens:
-		return &OpenAIConfig_FieldTerminalPathArrayOfValues{OpenAIConfig_FieldTerminalPath: *fp, values: values.([]int32)}
-	case OpenAIConfig_FieldPathSelectorReasoningEffort:
-		return &OpenAIConfig_FieldTerminalPathArrayOfValues{OpenAIConfig_FieldTerminalPath: *fp, values: values.([]string)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for OpenAIConfig: %d", fp.selector))
 	}
@@ -5836,16 +4869,8 @@ var _ OpenAIConfig_FieldPathValue = (*OpenAIConfig_FieldTerminalPathValue)(nil)
 func (fpv *OpenAIConfig_FieldTerminalPathValue) GetRawValue() interface{} {
 	return fpv.value
 }
-func (fpv *OpenAIConfig_FieldTerminalPathValue) AsParallelToolCallsValue() (bool, bool) {
+func (fpv *OpenAIConfig_FieldTerminalPathValue) AsDisableReasoningValue() (bool, bool) {
 	res, ok := fpv.value.(bool)
-	return res, ok
-}
-func (fpv *OpenAIConfig_FieldTerminalPathValue) AsMaxCompletionTokensValue() (int32, bool) {
-	res, ok := fpv.value.(int32)
-	return res, ok
-}
-func (fpv *OpenAIConfig_FieldTerminalPathValue) AsReasoningEffortValue() (string, bool) {
-	res, ok := fpv.value.(string)
 	return res, ok
 }
 
@@ -5855,12 +4880,8 @@ func (fpv *OpenAIConfig_FieldTerminalPathValue) SetTo(target **OpenAIConfig) {
 		*target = new(OpenAIConfig)
 	}
 	switch fpv.selector {
-	case OpenAIConfig_FieldPathSelectorParallelToolCalls:
-		(*target).ParallelToolCalls = fpv.value.(bool)
-	case OpenAIConfig_FieldPathSelectorMaxCompletionTokens:
-		(*target).MaxCompletionTokens = fpv.value.(int32)
-	case OpenAIConfig_FieldPathSelectorReasoningEffort:
-		(*target).ReasoningEffort = fpv.value.(string)
+	case OpenAIConfig_FieldPathSelectorDisableReasoning:
+		(*target).DisableReasoning = fpv.value.(bool)
 	default:
 		panic(fmt.Sprintf("Invalid selector for OpenAIConfig: %d", fpv.selector))
 	}
@@ -5874,32 +4895,12 @@ func (fpv *OpenAIConfig_FieldTerminalPathValue) SetToRaw(target proto.Message) {
 // CompareWith compares value in the 'OpenAIConfig_FieldTerminalPathValue' with the value under path in 'OpenAIConfig'.
 func (fpv *OpenAIConfig_FieldTerminalPathValue) CompareWith(source *OpenAIConfig) (int, bool) {
 	switch fpv.selector {
-	case OpenAIConfig_FieldPathSelectorParallelToolCalls:
+	case OpenAIConfig_FieldPathSelectorDisableReasoning:
 		leftValue := fpv.value.(bool)
-		rightValue := source.GetParallelToolCalls()
+		rightValue := source.GetDisableReasoning()
 		if (leftValue) == (rightValue) {
 			return 0, true
 		} else if !(leftValue) && (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case OpenAIConfig_FieldPathSelectorMaxCompletionTokens:
-		leftValue := fpv.value.(int32)
-		rightValue := source.GetMaxCompletionTokens()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case OpenAIConfig_FieldPathSelectorReasoningEffort:
-		leftValue := fpv.value.(string)
-		rightValue := source.GetReasoningEffort()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
 			return -1, true
 		} else {
 			return 1, true
@@ -6012,31 +5013,15 @@ var _ OpenAIConfig_FieldPathArrayOfValues = (*OpenAIConfig_FieldTerminalPathArra
 
 func (fpaov *OpenAIConfig_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
 	switch fpaov.selector {
-	case OpenAIConfig_FieldPathSelectorParallelToolCalls:
+	case OpenAIConfig_FieldPathSelectorDisableReasoning:
 		for _, v := range fpaov.values.([]bool) {
-			values = append(values, v)
-		}
-	case OpenAIConfig_FieldPathSelectorMaxCompletionTokens:
-		for _, v := range fpaov.values.([]int32) {
-			values = append(values, v)
-		}
-	case OpenAIConfig_FieldPathSelectorReasoningEffort:
-		for _, v := range fpaov.values.([]string) {
 			values = append(values, v)
 		}
 	}
 	return
 }
-func (fpaov *OpenAIConfig_FieldTerminalPathArrayOfValues) AsParallelToolCallsArrayOfValues() ([]bool, bool) {
+func (fpaov *OpenAIConfig_FieldTerminalPathArrayOfValues) AsDisableReasoningArrayOfValues() ([]bool, bool) {
 	res, ok := fpaov.values.([]bool)
-	return res, ok
-}
-func (fpaov *OpenAIConfig_FieldTerminalPathArrayOfValues) AsMaxCompletionTokensArrayOfValues() ([]int32, bool) {
-	res, ok := fpaov.values.([]int32)
-	return res, ok
-}
-func (fpaov *OpenAIConfig_FieldTerminalPathArrayOfValues) AsReasoningEffortArrayOfValues() ([]string, bool) {
-	res, ok := fpaov.values.([]string)
 	return res, ok
 }
 
@@ -6059,22 +5044,13 @@ type AzureConfig_FieldPath interface {
 type AzureConfig_FieldPathSelector int32
 
 const (
-	AzureConfig_FieldPathSelectorSearch              AzureConfig_FieldPathSelector = 0
-	AzureConfig_FieldPathSelectorParallelToolCalls   AzureConfig_FieldPathSelector = 1
-	AzureConfig_FieldPathSelectorMaxCompletionTokens AzureConfig_FieldPathSelector = 2
-	AzureConfig_FieldPathSelectorReasoningEffort     AzureConfig_FieldPathSelector = 3
+	AzureConfig_FieldPathSelectorDisableReasoning AzureConfig_FieldPathSelector = 0
 )
 
 func (s AzureConfig_FieldPathSelector) String() string {
 	switch s {
-	case AzureConfig_FieldPathSelectorSearch:
-		return "search"
-	case AzureConfig_FieldPathSelectorParallelToolCalls:
-		return "parallel_tool_calls"
-	case AzureConfig_FieldPathSelectorMaxCompletionTokens:
-		return "max_completion_tokens"
-	case AzureConfig_FieldPathSelectorReasoningEffort:
-		return "reasoning_effort"
+	case AzureConfig_FieldPathSelectorDisableReasoning:
+		return "disable_reasoning"
 	default:
 		panic(fmt.Sprintf("Invalid selector for AzureConfig: %d", s))
 	}
@@ -6086,23 +5062,8 @@ func BuildAzureConfig_FieldPath(fp gotenobject.RawFieldPath) (AzureConfig_FieldP
 	}
 	if len(fp) == 1 {
 		switch fp[0] {
-		case "search":
-			return &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorSearch}, nil
-		case "parallel_tool_calls", "parallelToolCalls", "parallel-tool-calls":
-			return &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorParallelToolCalls}, nil
-		case "max_completion_tokens", "maxCompletionTokens", "max-completion-tokens":
-			return &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorMaxCompletionTokens}, nil
-		case "reasoning_effort", "reasoningEffort", "reasoning-effort":
-			return &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorReasoningEffort}, nil
-		}
-	} else {
-		switch fp[0] {
-		case "search":
-			if subpath, err := BuildAzureSearchConfig_FieldPath(fp[1:]); err != nil {
-				return nil, err
-			} else {
-				return &AzureConfig_FieldSubPath{selector: AzureConfig_FieldPathSelectorSearch, subPath: subpath}, nil
-			}
+		case "disable_reasoning", "disableReasoning", "disable-reasoning":
+			return &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorDisableReasoning}, nil
 		}
 	}
 	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object AzureConfig", fp)
@@ -6148,16 +5109,8 @@ func (fp *AzureConfig_FieldTerminalPath) JSONString() string {
 func (fp *AzureConfig_FieldTerminalPath) Get(source *AzureConfig) (values []interface{}) {
 	if source != nil {
 		switch fp.selector {
-		case AzureConfig_FieldPathSelectorSearch:
-			if source.Search != nil {
-				values = append(values, source.Search)
-			}
-		case AzureConfig_FieldPathSelectorParallelToolCalls:
-			values = append(values, source.ParallelToolCalls)
-		case AzureConfig_FieldPathSelectorMaxCompletionTokens:
-			values = append(values, source.MaxCompletionTokens)
-		case AzureConfig_FieldPathSelectorReasoningEffort:
-			values = append(values, source.ReasoningEffort)
+		case AzureConfig_FieldPathSelectorDisableReasoning:
+			values = append(values, source.DisableReasoning)
 		default:
 			panic(fmt.Sprintf("Invalid selector for AzureConfig: %d", fp.selector))
 		}
@@ -6172,15 +5125,8 @@ func (fp *AzureConfig_FieldTerminalPath) GetRaw(source proto.Message) []interfac
 // GetSingle returns value pointed by specific field of from source AzureConfig
 func (fp *AzureConfig_FieldTerminalPath) GetSingle(source *AzureConfig) (interface{}, bool) {
 	switch fp.selector {
-	case AzureConfig_FieldPathSelectorSearch:
-		res := source.GetSearch()
-		return res, res != nil
-	case AzureConfig_FieldPathSelectorParallelToolCalls:
-		return source.GetParallelToolCalls(), source != nil
-	case AzureConfig_FieldPathSelectorMaxCompletionTokens:
-		return source.GetMaxCompletionTokens(), source != nil
-	case AzureConfig_FieldPathSelectorReasoningEffort:
-		return source.GetReasoningEffort(), source != nil
+	case AzureConfig_FieldPathSelectorDisableReasoning:
+		return source.GetDisableReasoning(), source != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for AzureConfig: %d", fp.selector))
 	}
@@ -6193,14 +5139,8 @@ func (fp *AzureConfig_FieldTerminalPath) GetSingleRaw(source proto.Message) (int
 // GetDefault returns a default value of the field type
 func (fp *AzureConfig_FieldTerminalPath) GetDefault() interface{} {
 	switch fp.selector {
-	case AzureConfig_FieldPathSelectorSearch:
-		return (*AzureSearchConfig)(nil)
-	case AzureConfig_FieldPathSelectorParallelToolCalls:
+	case AzureConfig_FieldPathSelectorDisableReasoning:
 		return false
-	case AzureConfig_FieldPathSelectorMaxCompletionTokens:
-		return int32(0)
-	case AzureConfig_FieldPathSelectorReasoningEffort:
-		return ""
 	default:
 		panic(fmt.Sprintf("Invalid selector for AzureConfig: %d", fp.selector))
 	}
@@ -6209,14 +5149,8 @@ func (fp *AzureConfig_FieldTerminalPath) GetDefault() interface{} {
 func (fp *AzureConfig_FieldTerminalPath) ClearValue(item *AzureConfig) {
 	if item != nil {
 		switch fp.selector {
-		case AzureConfig_FieldPathSelectorSearch:
-			item.Search = nil
-		case AzureConfig_FieldPathSelectorParallelToolCalls:
-			item.ParallelToolCalls = false
-		case AzureConfig_FieldPathSelectorMaxCompletionTokens:
-			item.MaxCompletionTokens = int32(0)
-		case AzureConfig_FieldPathSelectorReasoningEffort:
-			item.ReasoningEffort = ""
+		case AzureConfig_FieldPathSelectorDisableReasoning:
+			item.DisableReasoning = false
 		default:
 			panic(fmt.Sprintf("Invalid selector for AzureConfig: %d", fp.selector))
 		}
@@ -6229,9 +5163,7 @@ func (fp *AzureConfig_FieldTerminalPath) ClearValueRaw(item proto.Message) {
 
 // IsLeaf - whether field path is holds simple value
 func (fp *AzureConfig_FieldTerminalPath) IsLeaf() bool {
-	return fp.selector == AzureConfig_FieldPathSelectorParallelToolCalls ||
-		fp.selector == AzureConfig_FieldPathSelectorMaxCompletionTokens ||
-		fp.selector == AzureConfig_FieldPathSelectorReasoningEffort
+	return fp.selector == AzureConfig_FieldPathSelectorDisableReasoning
 }
 
 func (fp *AzureConfig_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -6240,14 +5172,8 @@ func (fp *AzureConfig_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject
 
 func (fp *AzureConfig_FieldTerminalPath) WithIValue(value interface{}) AzureConfig_FieldPathValue {
 	switch fp.selector {
-	case AzureConfig_FieldPathSelectorSearch:
-		return &AzureConfig_FieldTerminalPathValue{AzureConfig_FieldTerminalPath: *fp, value: value.(*AzureSearchConfig)}
-	case AzureConfig_FieldPathSelectorParallelToolCalls:
+	case AzureConfig_FieldPathSelectorDisableReasoning:
 		return &AzureConfig_FieldTerminalPathValue{AzureConfig_FieldTerminalPath: *fp, value: value.(bool)}
-	case AzureConfig_FieldPathSelectorMaxCompletionTokens:
-		return &AzureConfig_FieldTerminalPathValue{AzureConfig_FieldTerminalPath: *fp, value: value.(int32)}
-	case AzureConfig_FieldPathSelectorReasoningEffort:
-		return &AzureConfig_FieldTerminalPathValue{AzureConfig_FieldTerminalPath: *fp, value: value.(string)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for AzureConfig: %d", fp.selector))
 	}
@@ -6260,14 +5186,8 @@ func (fp *AzureConfig_FieldTerminalPath) WithRawIValue(value interface{}) goteno
 func (fp *AzureConfig_FieldTerminalPath) WithIArrayOfValues(values interface{}) AzureConfig_FieldPathArrayOfValues {
 	fpaov := &AzureConfig_FieldTerminalPathArrayOfValues{AzureConfig_FieldTerminalPath: *fp}
 	switch fp.selector {
-	case AzureConfig_FieldPathSelectorSearch:
-		return &AzureConfig_FieldTerminalPathArrayOfValues{AzureConfig_FieldTerminalPath: *fp, values: values.([]*AzureSearchConfig)}
-	case AzureConfig_FieldPathSelectorParallelToolCalls:
+	case AzureConfig_FieldPathSelectorDisableReasoning:
 		return &AzureConfig_FieldTerminalPathArrayOfValues{AzureConfig_FieldTerminalPath: *fp, values: values.([]bool)}
-	case AzureConfig_FieldPathSelectorMaxCompletionTokens:
-		return &AzureConfig_FieldTerminalPathArrayOfValues{AzureConfig_FieldTerminalPath: *fp, values: values.([]int32)}
-	case AzureConfig_FieldPathSelectorReasoningEffort:
-		return &AzureConfig_FieldTerminalPathArrayOfValues{AzureConfig_FieldTerminalPath: *fp, values: values.([]string)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for AzureConfig: %d", fp.selector))
 	}
@@ -6287,118 +5207,6 @@ func (fp *AzureConfig_FieldTerminalPath) WithIArrayItemValue(value interface{}) 
 
 func (fp *AzureConfig_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
 	return fp.WithIArrayItemValue(value)
-}
-
-type AzureConfig_FieldSubPath struct {
-	selector AzureConfig_FieldPathSelector
-	subPath  gotenobject.FieldPath
-}
-
-var _ AzureConfig_FieldPath = (*AzureConfig_FieldSubPath)(nil)
-
-func (fps *AzureConfig_FieldSubPath) Selector() AzureConfig_FieldPathSelector {
-	return fps.selector
-}
-func (fps *AzureConfig_FieldSubPath) AsSearchSubPath() (AzureSearchConfig_FieldPath, bool) {
-	res, ok := fps.subPath.(AzureSearchConfig_FieldPath)
-	return res, ok
-}
-
-// String returns path representation in proto convention
-func (fps *AzureConfig_FieldSubPath) String() string {
-	return fps.selector.String() + "." + fps.subPath.String()
-}
-
-// JSONString returns path representation is JSON convention
-func (fps *AzureConfig_FieldSubPath) JSONString() string {
-	return strcase.ToLowerCamel(fps.selector.String()) + "." + fps.subPath.JSONString()
-}
-
-// Get returns all values pointed by selected field from source AzureConfig
-func (fps *AzureConfig_FieldSubPath) Get(source *AzureConfig) (values []interface{}) {
-	switch fps.selector {
-	case AzureConfig_FieldPathSelectorSearch:
-		values = append(values, fps.subPath.GetRaw(source.GetSearch())...)
-	default:
-		panic(fmt.Sprintf("Invalid selector for AzureConfig: %d", fps.selector))
-	}
-	return
-}
-
-func (fps *AzureConfig_FieldSubPath) GetRaw(source proto.Message) []interface{} {
-	return fps.Get(source.(*AzureConfig))
-}
-
-// GetSingle returns value of selected field from source AzureConfig
-func (fps *AzureConfig_FieldSubPath) GetSingle(source *AzureConfig) (interface{}, bool) {
-	switch fps.selector {
-	case AzureConfig_FieldPathSelectorSearch:
-		if source.GetSearch() == nil {
-			return nil, false
-		}
-		return fps.subPath.GetSingleRaw(source.GetSearch())
-	default:
-		panic(fmt.Sprintf("Invalid selector for AzureConfig: %d", fps.selector))
-	}
-}
-
-func (fps *AzureConfig_FieldSubPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fps.GetSingle(source.(*AzureConfig))
-}
-
-// GetDefault returns a default value of the field type
-func (fps *AzureConfig_FieldSubPath) GetDefault() interface{} {
-	return fps.subPath.GetDefault()
-}
-
-func (fps *AzureConfig_FieldSubPath) ClearValue(item *AzureConfig) {
-	if item != nil {
-		switch fps.selector {
-		case AzureConfig_FieldPathSelectorSearch:
-			fps.subPath.ClearValueRaw(item.Search)
-		default:
-			panic(fmt.Sprintf("Invalid selector for AzureConfig: %d", fps.selector))
-		}
-	}
-}
-
-func (fps *AzureConfig_FieldSubPath) ClearValueRaw(item proto.Message) {
-	fps.ClearValue(item.(*AzureConfig))
-}
-
-// IsLeaf - whether field path is holds simple value
-func (fps *AzureConfig_FieldSubPath) IsLeaf() bool {
-	return fps.subPath.IsLeaf()
-}
-
-func (fps *AzureConfig_FieldSubPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
-	iPaths := []gotenobject.FieldPath{&AzureConfig_FieldTerminalPath{selector: fps.selector}}
-	iPaths = append(iPaths, fps.subPath.SplitIntoTerminalIPaths()...)
-	return iPaths
-}
-
-func (fps *AzureConfig_FieldSubPath) WithIValue(value interface{}) AzureConfig_FieldPathValue {
-	return &AzureConfig_FieldSubPathValue{fps, fps.subPath.WithRawIValue(value)}
-}
-
-func (fps *AzureConfig_FieldSubPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
-	return fps.WithIValue(value)
-}
-
-func (fps *AzureConfig_FieldSubPath) WithIArrayOfValues(values interface{}) AzureConfig_FieldPathArrayOfValues {
-	return &AzureConfig_FieldSubPathArrayOfValues{fps, fps.subPath.WithRawIArrayOfValues(values)}
-}
-
-func (fps *AzureConfig_FieldSubPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
-	return fps.WithIArrayOfValues(values)
-}
-
-func (fps *AzureConfig_FieldSubPath) WithIArrayItemValue(value interface{}) AzureConfig_FieldPathArrayItemValue {
-	return &AzureConfig_FieldSubPathArrayItemValue{fps, fps.subPath.WithRawIArrayItemValue(value)}
-}
-
-func (fps *AzureConfig_FieldSubPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
-	return fps.WithIArrayItemValue(value)
 }
 
 // AzureConfig_FieldPathValue allows storing values for AzureConfig fields according to their type
@@ -6440,20 +5248,8 @@ var _ AzureConfig_FieldPathValue = (*AzureConfig_FieldTerminalPathValue)(nil)
 func (fpv *AzureConfig_FieldTerminalPathValue) GetRawValue() interface{} {
 	return fpv.value
 }
-func (fpv *AzureConfig_FieldTerminalPathValue) AsSearchValue() (*AzureSearchConfig, bool) {
-	res, ok := fpv.value.(*AzureSearchConfig)
-	return res, ok
-}
-func (fpv *AzureConfig_FieldTerminalPathValue) AsParallelToolCallsValue() (bool, bool) {
+func (fpv *AzureConfig_FieldTerminalPathValue) AsDisableReasoningValue() (bool, bool) {
 	res, ok := fpv.value.(bool)
-	return res, ok
-}
-func (fpv *AzureConfig_FieldTerminalPathValue) AsMaxCompletionTokensValue() (int32, bool) {
-	res, ok := fpv.value.(int32)
-	return res, ok
-}
-func (fpv *AzureConfig_FieldTerminalPathValue) AsReasoningEffortValue() (string, bool) {
-	res, ok := fpv.value.(string)
 	return res, ok
 }
 
@@ -6463,14 +5259,8 @@ func (fpv *AzureConfig_FieldTerminalPathValue) SetTo(target **AzureConfig) {
 		*target = new(AzureConfig)
 	}
 	switch fpv.selector {
-	case AzureConfig_FieldPathSelectorSearch:
-		(*target).Search = fpv.value.(*AzureSearchConfig)
-	case AzureConfig_FieldPathSelectorParallelToolCalls:
-		(*target).ParallelToolCalls = fpv.value.(bool)
-	case AzureConfig_FieldPathSelectorMaxCompletionTokens:
-		(*target).MaxCompletionTokens = fpv.value.(int32)
-	case AzureConfig_FieldPathSelectorReasoningEffort:
-		(*target).ReasoningEffort = fpv.value.(string)
+	case AzureConfig_FieldPathSelectorDisableReasoning:
+		(*target).DisableReasoning = fpv.value.(bool)
 	default:
 		panic(fmt.Sprintf("Invalid selector for AzureConfig: %d", fpv.selector))
 	}
@@ -6484,34 +5274,12 @@ func (fpv *AzureConfig_FieldTerminalPathValue) SetToRaw(target proto.Message) {
 // CompareWith compares value in the 'AzureConfig_FieldTerminalPathValue' with the value under path in 'AzureConfig'.
 func (fpv *AzureConfig_FieldTerminalPathValue) CompareWith(source *AzureConfig) (int, bool) {
 	switch fpv.selector {
-	case AzureConfig_FieldPathSelectorSearch:
-		return 0, false
-	case AzureConfig_FieldPathSelectorParallelToolCalls:
+	case AzureConfig_FieldPathSelectorDisableReasoning:
 		leftValue := fpv.value.(bool)
-		rightValue := source.GetParallelToolCalls()
+		rightValue := source.GetDisableReasoning()
 		if (leftValue) == (rightValue) {
 			return 0, true
 		} else if !(leftValue) && (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case AzureConfig_FieldPathSelectorMaxCompletionTokens:
-		leftValue := fpv.value.(int32)
-		rightValue := source.GetMaxCompletionTokens()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case AzureConfig_FieldPathSelectorReasoningEffort:
-		leftValue := fpv.value.(string)
-		rightValue := source.GetReasoningEffort()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
 			return -1, true
 		} else {
 			return 1, true
@@ -6523,52 +5291,6 @@ func (fpv *AzureConfig_FieldTerminalPathValue) CompareWith(source *AzureConfig) 
 
 func (fpv *AzureConfig_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
 	return fpv.CompareWith(source.(*AzureConfig))
-}
-
-type AzureConfig_FieldSubPathValue struct {
-	AzureConfig_FieldPath
-	subPathValue gotenobject.FieldPathValue
-}
-
-var _ AzureConfig_FieldPathValue = (*AzureConfig_FieldSubPathValue)(nil)
-
-func (fpvs *AzureConfig_FieldSubPathValue) AsSearchPathValue() (AzureSearchConfig_FieldPathValue, bool) {
-	res, ok := fpvs.subPathValue.(AzureSearchConfig_FieldPathValue)
-	return res, ok
-}
-
-func (fpvs *AzureConfig_FieldSubPathValue) SetTo(target **AzureConfig) {
-	if *target == nil {
-		*target = new(AzureConfig)
-	}
-	switch fpvs.Selector() {
-	case AzureConfig_FieldPathSelectorSearch:
-		fpvs.subPathValue.(AzureSearchConfig_FieldPathValue).SetTo(&(*target).Search)
-	default:
-		panic(fmt.Sprintf("Invalid selector for AzureConfig: %d", fpvs.Selector()))
-	}
-}
-
-func (fpvs *AzureConfig_FieldSubPathValue) SetToRaw(target proto.Message) {
-	typedObject := target.(*AzureConfig)
-	fpvs.SetTo(&typedObject)
-}
-
-func (fpvs *AzureConfig_FieldSubPathValue) GetRawValue() interface{} {
-	return fpvs.subPathValue.GetRawValue()
-}
-
-func (fpvs *AzureConfig_FieldSubPathValue) CompareWith(source *AzureConfig) (int, bool) {
-	switch fpvs.Selector() {
-	case AzureConfig_FieldPathSelectorSearch:
-		return fpvs.subPathValue.(AzureSearchConfig_FieldPathValue).CompareWith(source.GetSearch())
-	default:
-		panic(fmt.Sprintf("Invalid selector for AzureConfig: %d", fpvs.Selector()))
-	}
-}
-
-func (fpvs *AzureConfig_FieldSubPathValue) CompareWithRaw(source proto.Message) (int, bool) {
-	return fpvs.CompareWith(source.(*AzureConfig))
 }
 
 // AzureConfig_FieldPathArrayItemValue allows storing single item in Path-specific values for AzureConfig according to their type
@@ -6635,30 +5357,6 @@ func (fpaiv *AzureConfig_FieldTerminalPathArrayItemValue) ContainsValue(source *
 	return false
 }
 
-type AzureConfig_FieldSubPathArrayItemValue struct {
-	AzureConfig_FieldPath
-	subPathItemValue gotenobject.FieldPathArrayItemValue
-}
-
-// GetRawValue returns stored array item value
-func (fpaivs *AzureConfig_FieldSubPathArrayItemValue) GetRawItemValue() interface{} {
-	return fpaivs.subPathItemValue.GetRawItemValue()
-}
-func (fpaivs *AzureConfig_FieldSubPathArrayItemValue) AsSearchPathItemValue() (AzureSearchConfig_FieldPathArrayItemValue, bool) {
-	res, ok := fpaivs.subPathItemValue.(AzureSearchConfig_FieldPathArrayItemValue)
-	return res, ok
-}
-
-// Contains returns a boolean indicating if value that is being held is present in given 'AzureConfig'
-func (fpaivs *AzureConfig_FieldSubPathArrayItemValue) ContainsValue(source *AzureConfig) bool {
-	switch fpaivs.Selector() {
-	case AzureConfig_FieldPathSelectorSearch:
-		return fpaivs.subPathItemValue.(AzureSearchConfig_FieldPathArrayItemValue).ContainsValue(source.GetSearch())
-	default:
-		panic(fmt.Sprintf("Invalid selector for AzureConfig: %d", fpaivs.Selector()))
-	}
-}
-
 // AzureConfig_FieldPathArrayOfValues allows storing slice of values for AzureConfig fields according to their type
 type AzureConfig_FieldPathArrayOfValues interface {
 	gotenobject.FieldPathArrayOfValues
@@ -6694,558 +5392,14 @@ var _ AzureConfig_FieldPathArrayOfValues = (*AzureConfig_FieldTerminalPathArrayO
 
 func (fpaov *AzureConfig_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
 	switch fpaov.selector {
-	case AzureConfig_FieldPathSelectorSearch:
-		for _, v := range fpaov.values.([]*AzureSearchConfig) {
-			values = append(values, v)
-		}
-	case AzureConfig_FieldPathSelectorParallelToolCalls:
-		for _, v := range fpaov.values.([]bool) {
-			values = append(values, v)
-		}
-	case AzureConfig_FieldPathSelectorMaxCompletionTokens:
-		for _, v := range fpaov.values.([]int32) {
-			values = append(values, v)
-		}
-	case AzureConfig_FieldPathSelectorReasoningEffort:
-		for _, v := range fpaov.values.([]string) {
-			values = append(values, v)
-		}
-	}
-	return
-}
-func (fpaov *AzureConfig_FieldTerminalPathArrayOfValues) AsSearchArrayOfValues() ([]*AzureSearchConfig, bool) {
-	res, ok := fpaov.values.([]*AzureSearchConfig)
-	return res, ok
-}
-func (fpaov *AzureConfig_FieldTerminalPathArrayOfValues) AsParallelToolCallsArrayOfValues() ([]bool, bool) {
-	res, ok := fpaov.values.([]bool)
-	return res, ok
-}
-func (fpaov *AzureConfig_FieldTerminalPathArrayOfValues) AsMaxCompletionTokensArrayOfValues() ([]int32, bool) {
-	res, ok := fpaov.values.([]int32)
-	return res, ok
-}
-func (fpaov *AzureConfig_FieldTerminalPathArrayOfValues) AsReasoningEffortArrayOfValues() ([]string, bool) {
-	res, ok := fpaov.values.([]string)
-	return res, ok
-}
-
-type AzureConfig_FieldSubPathArrayOfValues struct {
-	AzureConfig_FieldPath
-	subPathArrayOfValues gotenobject.FieldPathArrayOfValues
-}
-
-var _ AzureConfig_FieldPathArrayOfValues = (*AzureConfig_FieldSubPathArrayOfValues)(nil)
-
-func (fpsaov *AzureConfig_FieldSubPathArrayOfValues) GetRawValues() []interface{} {
-	return fpsaov.subPathArrayOfValues.GetRawValues()
-}
-func (fpsaov *AzureConfig_FieldSubPathArrayOfValues) AsSearchPathArrayOfValues() (AzureSearchConfig_FieldPathArrayOfValues, bool) {
-	res, ok := fpsaov.subPathArrayOfValues.(AzureSearchConfig_FieldPathArrayOfValues)
-	return res, ok
-}
-
-// FieldPath provides implementation to handle
-// https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/field_mask.proto
-type AzureSearchConfig_FieldPath interface {
-	gotenobject.FieldPath
-	Selector() AzureSearchConfig_FieldPathSelector
-	Get(source *AzureSearchConfig) []interface{}
-	GetSingle(source *AzureSearchConfig) (interface{}, bool)
-	ClearValue(item *AzureSearchConfig)
-
-	// Those methods build corresponding AzureSearchConfig_FieldPathValue
-	// (or array of values) and holds passed value. Panics if injected type is incorrect.
-	WithIValue(value interface{}) AzureSearchConfig_FieldPathValue
-	WithIArrayOfValues(values interface{}) AzureSearchConfig_FieldPathArrayOfValues
-	WithIArrayItemValue(value interface{}) AzureSearchConfig_FieldPathArrayItemValue
-}
-
-type AzureSearchConfig_FieldPathSelector int32
-
-const (
-	AzureSearchConfig_FieldPathSelectorEndpoint       AzureSearchConfig_FieldPathSelector = 0
-	AzureSearchConfig_FieldPathSelectorIndex          AzureSearchConfig_FieldPathSelector = 1
-	AzureSearchConfig_FieldPathSelectorApiKey         AzureSearchConfig_FieldPathSelector = 2
-	AzureSearchConfig_FieldPathSelectorEnableSemantic AzureSearchConfig_FieldPathSelector = 3
-)
-
-func (s AzureSearchConfig_FieldPathSelector) String() string {
-	switch s {
-	case AzureSearchConfig_FieldPathSelectorEndpoint:
-		return "endpoint"
-	case AzureSearchConfig_FieldPathSelectorIndex:
-		return "index"
-	case AzureSearchConfig_FieldPathSelectorApiKey:
-		return "api_key"
-	case AzureSearchConfig_FieldPathSelectorEnableSemantic:
-		return "enable_semantic"
-	default:
-		panic(fmt.Sprintf("Invalid selector for AzureSearchConfig: %d", s))
-	}
-}
-
-func BuildAzureSearchConfig_FieldPath(fp gotenobject.RawFieldPath) (AzureSearchConfig_FieldPath, error) {
-	if len(fp) == 0 {
-		return nil, status.Error(codes.InvalidArgument, "empty field path for object AzureSearchConfig")
-	}
-	if len(fp) == 1 {
-		switch fp[0] {
-		case "endpoint":
-			return &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorEndpoint}, nil
-		case "index":
-			return &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorIndex}, nil
-		case "api_key", "apiKey", "api-key":
-			return &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorApiKey}, nil
-		case "enable_semantic", "enableSemantic", "enable-semantic":
-			return &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorEnableSemantic}, nil
-		}
-	}
-	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object AzureSearchConfig", fp)
-}
-
-func ParseAzureSearchConfig_FieldPath(rawField string) (AzureSearchConfig_FieldPath, error) {
-	fp, err := gotenobject.ParseRawFieldPath(rawField)
-	if err != nil {
-		return nil, err
-	}
-	return BuildAzureSearchConfig_FieldPath(fp)
-}
-
-func MustParseAzureSearchConfig_FieldPath(rawField string) AzureSearchConfig_FieldPath {
-	fp, err := ParseAzureSearchConfig_FieldPath(rawField)
-	if err != nil {
-		panic(err)
-	}
-	return fp
-}
-
-type AzureSearchConfig_FieldTerminalPath struct {
-	selector AzureSearchConfig_FieldPathSelector
-}
-
-var _ AzureSearchConfig_FieldPath = (*AzureSearchConfig_FieldTerminalPath)(nil)
-
-func (fp *AzureSearchConfig_FieldTerminalPath) Selector() AzureSearchConfig_FieldPathSelector {
-	return fp.selector
-}
-
-// String returns path representation in proto convention
-func (fp *AzureSearchConfig_FieldTerminalPath) String() string {
-	return fp.selector.String()
-}
-
-// JSONString returns path representation is JSON convention
-func (fp *AzureSearchConfig_FieldTerminalPath) JSONString() string {
-	return strcase.ToLowerCamel(fp.String())
-}
-
-// Get returns all values pointed by specific field from source AzureSearchConfig
-func (fp *AzureSearchConfig_FieldTerminalPath) Get(source *AzureSearchConfig) (values []interface{}) {
-	if source != nil {
-		switch fp.selector {
-		case AzureSearchConfig_FieldPathSelectorEndpoint:
-			values = append(values, source.Endpoint)
-		case AzureSearchConfig_FieldPathSelectorIndex:
-			values = append(values, source.Index)
-		case AzureSearchConfig_FieldPathSelectorApiKey:
-			values = append(values, source.ApiKey)
-		case AzureSearchConfig_FieldPathSelectorEnableSemantic:
-			values = append(values, source.EnableSemantic)
-		default:
-			panic(fmt.Sprintf("Invalid selector for AzureSearchConfig: %d", fp.selector))
-		}
-	}
-	return
-}
-
-func (fp *AzureSearchConfig_FieldTerminalPath) GetRaw(source proto.Message) []interface{} {
-	return fp.Get(source.(*AzureSearchConfig))
-}
-
-// GetSingle returns value pointed by specific field of from source AzureSearchConfig
-func (fp *AzureSearchConfig_FieldTerminalPath) GetSingle(source *AzureSearchConfig) (interface{}, bool) {
-	switch fp.selector {
-	case AzureSearchConfig_FieldPathSelectorEndpoint:
-		return source.GetEndpoint(), source != nil
-	case AzureSearchConfig_FieldPathSelectorIndex:
-		return source.GetIndex(), source != nil
-	case AzureSearchConfig_FieldPathSelectorApiKey:
-		return source.GetApiKey(), source != nil
-	case AzureSearchConfig_FieldPathSelectorEnableSemantic:
-		return source.GetEnableSemantic(), source != nil
-	default:
-		panic(fmt.Sprintf("Invalid selector for AzureSearchConfig: %d", fp.selector))
-	}
-}
-
-func (fp *AzureSearchConfig_FieldTerminalPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fp.GetSingle(source.(*AzureSearchConfig))
-}
-
-// GetDefault returns a default value of the field type
-func (fp *AzureSearchConfig_FieldTerminalPath) GetDefault() interface{} {
-	switch fp.selector {
-	case AzureSearchConfig_FieldPathSelectorEndpoint:
-		return ""
-	case AzureSearchConfig_FieldPathSelectorIndex:
-		return ""
-	case AzureSearchConfig_FieldPathSelectorApiKey:
-		return ""
-	case AzureSearchConfig_FieldPathSelectorEnableSemantic:
-		return false
-	default:
-		panic(fmt.Sprintf("Invalid selector for AzureSearchConfig: %d", fp.selector))
-	}
-}
-
-func (fp *AzureSearchConfig_FieldTerminalPath) ClearValue(item *AzureSearchConfig) {
-	if item != nil {
-		switch fp.selector {
-		case AzureSearchConfig_FieldPathSelectorEndpoint:
-			item.Endpoint = ""
-		case AzureSearchConfig_FieldPathSelectorIndex:
-			item.Index = ""
-		case AzureSearchConfig_FieldPathSelectorApiKey:
-			item.ApiKey = ""
-		case AzureSearchConfig_FieldPathSelectorEnableSemantic:
-			item.EnableSemantic = false
-		default:
-			panic(fmt.Sprintf("Invalid selector for AzureSearchConfig: %d", fp.selector))
-		}
-	}
-}
-
-func (fp *AzureSearchConfig_FieldTerminalPath) ClearValueRaw(item proto.Message) {
-	fp.ClearValue(item.(*AzureSearchConfig))
-}
-
-// IsLeaf - whether field path is holds simple value
-func (fp *AzureSearchConfig_FieldTerminalPath) IsLeaf() bool {
-	return fp.selector == AzureSearchConfig_FieldPathSelectorEndpoint ||
-		fp.selector == AzureSearchConfig_FieldPathSelectorIndex ||
-		fp.selector == AzureSearchConfig_FieldPathSelectorApiKey ||
-		fp.selector == AzureSearchConfig_FieldPathSelectorEnableSemantic
-}
-
-func (fp *AzureSearchConfig_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
-	return []gotenobject.FieldPath{fp}
-}
-
-func (fp *AzureSearchConfig_FieldTerminalPath) WithIValue(value interface{}) AzureSearchConfig_FieldPathValue {
-	switch fp.selector {
-	case AzureSearchConfig_FieldPathSelectorEndpoint:
-		return &AzureSearchConfig_FieldTerminalPathValue{AzureSearchConfig_FieldTerminalPath: *fp, value: value.(string)}
-	case AzureSearchConfig_FieldPathSelectorIndex:
-		return &AzureSearchConfig_FieldTerminalPathValue{AzureSearchConfig_FieldTerminalPath: *fp, value: value.(string)}
-	case AzureSearchConfig_FieldPathSelectorApiKey:
-		return &AzureSearchConfig_FieldTerminalPathValue{AzureSearchConfig_FieldTerminalPath: *fp, value: value.(string)}
-	case AzureSearchConfig_FieldPathSelectorEnableSemantic:
-		return &AzureSearchConfig_FieldTerminalPathValue{AzureSearchConfig_FieldTerminalPath: *fp, value: value.(bool)}
-	default:
-		panic(fmt.Sprintf("Invalid selector for AzureSearchConfig: %d", fp.selector))
-	}
-}
-
-func (fp *AzureSearchConfig_FieldTerminalPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
-	return fp.WithIValue(value)
-}
-
-func (fp *AzureSearchConfig_FieldTerminalPath) WithIArrayOfValues(values interface{}) AzureSearchConfig_FieldPathArrayOfValues {
-	fpaov := &AzureSearchConfig_FieldTerminalPathArrayOfValues{AzureSearchConfig_FieldTerminalPath: *fp}
-	switch fp.selector {
-	case AzureSearchConfig_FieldPathSelectorEndpoint:
-		return &AzureSearchConfig_FieldTerminalPathArrayOfValues{AzureSearchConfig_FieldTerminalPath: *fp, values: values.([]string)}
-	case AzureSearchConfig_FieldPathSelectorIndex:
-		return &AzureSearchConfig_FieldTerminalPathArrayOfValues{AzureSearchConfig_FieldTerminalPath: *fp, values: values.([]string)}
-	case AzureSearchConfig_FieldPathSelectorApiKey:
-		return &AzureSearchConfig_FieldTerminalPathArrayOfValues{AzureSearchConfig_FieldTerminalPath: *fp, values: values.([]string)}
-	case AzureSearchConfig_FieldPathSelectorEnableSemantic:
-		return &AzureSearchConfig_FieldTerminalPathArrayOfValues{AzureSearchConfig_FieldTerminalPath: *fp, values: values.([]bool)}
-	default:
-		panic(fmt.Sprintf("Invalid selector for AzureSearchConfig: %d", fp.selector))
-	}
-	return fpaov
-}
-
-func (fp *AzureSearchConfig_FieldTerminalPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
-	return fp.WithIArrayOfValues(values)
-}
-
-func (fp *AzureSearchConfig_FieldTerminalPath) WithIArrayItemValue(value interface{}) AzureSearchConfig_FieldPathArrayItemValue {
-	switch fp.selector {
-	default:
-		panic(fmt.Sprintf("Invalid selector for AzureSearchConfig: %d", fp.selector))
-	}
-}
-
-func (fp *AzureSearchConfig_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
-	return fp.WithIArrayItemValue(value)
-}
-
-// AzureSearchConfig_FieldPathValue allows storing values for AzureSearchConfig fields according to their type
-type AzureSearchConfig_FieldPathValue interface {
-	AzureSearchConfig_FieldPath
-	gotenobject.FieldPathValue
-	SetTo(target **AzureSearchConfig)
-	CompareWith(*AzureSearchConfig) (cmp int, comparable bool)
-}
-
-func ParseAzureSearchConfig_FieldPathValue(pathStr, valueStr string) (AzureSearchConfig_FieldPathValue, error) {
-	fp, err := ParseAzureSearchConfig_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpv, err := gotenobject.ParseFieldPathValue(fp, valueStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing AzureSearchConfig field path value from %s: %v", valueStr, err)
-	}
-	return fpv.(AzureSearchConfig_FieldPathValue), nil
-}
-
-func MustParseAzureSearchConfig_FieldPathValue(pathStr, valueStr string) AzureSearchConfig_FieldPathValue {
-	fpv, err := ParseAzureSearchConfig_FieldPathValue(pathStr, valueStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpv
-}
-
-type AzureSearchConfig_FieldTerminalPathValue struct {
-	AzureSearchConfig_FieldTerminalPath
-	value interface{}
-}
-
-var _ AzureSearchConfig_FieldPathValue = (*AzureSearchConfig_FieldTerminalPathValue)(nil)
-
-// GetRawValue returns raw value stored under selected path for 'AzureSearchConfig' as interface{}
-func (fpv *AzureSearchConfig_FieldTerminalPathValue) GetRawValue() interface{} {
-	return fpv.value
-}
-func (fpv *AzureSearchConfig_FieldTerminalPathValue) AsEndpointValue() (string, bool) {
-	res, ok := fpv.value.(string)
-	return res, ok
-}
-func (fpv *AzureSearchConfig_FieldTerminalPathValue) AsIndexValue() (string, bool) {
-	res, ok := fpv.value.(string)
-	return res, ok
-}
-func (fpv *AzureSearchConfig_FieldTerminalPathValue) AsApiKeyValue() (string, bool) {
-	res, ok := fpv.value.(string)
-	return res, ok
-}
-func (fpv *AzureSearchConfig_FieldTerminalPathValue) AsEnableSemanticValue() (bool, bool) {
-	res, ok := fpv.value.(bool)
-	return res, ok
-}
-
-// SetTo stores value for selected field for object AzureSearchConfig
-func (fpv *AzureSearchConfig_FieldTerminalPathValue) SetTo(target **AzureSearchConfig) {
-	if *target == nil {
-		*target = new(AzureSearchConfig)
-	}
-	switch fpv.selector {
-	case AzureSearchConfig_FieldPathSelectorEndpoint:
-		(*target).Endpoint = fpv.value.(string)
-	case AzureSearchConfig_FieldPathSelectorIndex:
-		(*target).Index = fpv.value.(string)
-	case AzureSearchConfig_FieldPathSelectorApiKey:
-		(*target).ApiKey = fpv.value.(string)
-	case AzureSearchConfig_FieldPathSelectorEnableSemantic:
-		(*target).EnableSemantic = fpv.value.(bool)
-	default:
-		panic(fmt.Sprintf("Invalid selector for AzureSearchConfig: %d", fpv.selector))
-	}
-}
-
-func (fpv *AzureSearchConfig_FieldTerminalPathValue) SetToRaw(target proto.Message) {
-	typedObject := target.(*AzureSearchConfig)
-	fpv.SetTo(&typedObject)
-}
-
-// CompareWith compares value in the 'AzureSearchConfig_FieldTerminalPathValue' with the value under path in 'AzureSearchConfig'.
-func (fpv *AzureSearchConfig_FieldTerminalPathValue) CompareWith(source *AzureSearchConfig) (int, bool) {
-	switch fpv.selector {
-	case AzureSearchConfig_FieldPathSelectorEndpoint:
-		leftValue := fpv.value.(string)
-		rightValue := source.GetEndpoint()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case AzureSearchConfig_FieldPathSelectorIndex:
-		leftValue := fpv.value.(string)
-		rightValue := source.GetIndex()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case AzureSearchConfig_FieldPathSelectorApiKey:
-		leftValue := fpv.value.(string)
-		rightValue := source.GetApiKey()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case AzureSearchConfig_FieldPathSelectorEnableSemantic:
-		leftValue := fpv.value.(bool)
-		rightValue := source.GetEnableSemantic()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if !(leftValue) && (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	default:
-		panic(fmt.Sprintf("Invalid selector for AzureSearchConfig: %d", fpv.selector))
-	}
-}
-
-func (fpv *AzureSearchConfig_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
-	return fpv.CompareWith(source.(*AzureSearchConfig))
-}
-
-// AzureSearchConfig_FieldPathArrayItemValue allows storing single item in Path-specific values for AzureSearchConfig according to their type
-// Present only for array (repeated) types.
-type AzureSearchConfig_FieldPathArrayItemValue interface {
-	gotenobject.FieldPathArrayItemValue
-	AzureSearchConfig_FieldPath
-	ContainsValue(*AzureSearchConfig) bool
-}
-
-// ParseAzureSearchConfig_FieldPathArrayItemValue parses string and JSON-encoded value to its Value
-func ParseAzureSearchConfig_FieldPathArrayItemValue(pathStr, valueStr string) (AzureSearchConfig_FieldPathArrayItemValue, error) {
-	fp, err := ParseAzureSearchConfig_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpaiv, err := gotenobject.ParseFieldPathArrayItemValue(fp, valueStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing AzureSearchConfig field path array item value from %s: %v", valueStr, err)
-	}
-	return fpaiv.(AzureSearchConfig_FieldPathArrayItemValue), nil
-}
-
-func MustParseAzureSearchConfig_FieldPathArrayItemValue(pathStr, valueStr string) AzureSearchConfig_FieldPathArrayItemValue {
-	fpaiv, err := ParseAzureSearchConfig_FieldPathArrayItemValue(pathStr, valueStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpaiv
-}
-
-type AzureSearchConfig_FieldTerminalPathArrayItemValue struct {
-	AzureSearchConfig_FieldTerminalPath
-	value interface{}
-}
-
-var _ AzureSearchConfig_FieldPathArrayItemValue = (*AzureSearchConfig_FieldTerminalPathArrayItemValue)(nil)
-
-// GetRawValue returns stored element value for array in object AzureSearchConfig as interface{}
-func (fpaiv *AzureSearchConfig_FieldTerminalPathArrayItemValue) GetRawItemValue() interface{} {
-	return fpaiv.value
-}
-
-func (fpaiv *AzureSearchConfig_FieldTerminalPathArrayItemValue) GetSingle(source *AzureSearchConfig) (interface{}, bool) {
-	return nil, false
-}
-
-func (fpaiv *AzureSearchConfig_FieldTerminalPathArrayItemValue) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fpaiv.GetSingle(source.(*AzureSearchConfig))
-}
-
-// Contains returns a boolean indicating if value that is being held is present in given 'AzureSearchConfig'
-func (fpaiv *AzureSearchConfig_FieldTerminalPathArrayItemValue) ContainsValue(source *AzureSearchConfig) bool {
-	slice := fpaiv.AzureSearchConfig_FieldTerminalPath.Get(source)
-	for _, v := range slice {
-		if asProtoMsg, ok := fpaiv.value.(proto.Message); ok {
-			if proto.Equal(asProtoMsg, v.(proto.Message)) {
-				return true
-			}
-		} else if reflect.DeepEqual(v, fpaiv.value) {
-			return true
-		}
-	}
-	return false
-}
-
-// AzureSearchConfig_FieldPathArrayOfValues allows storing slice of values for AzureSearchConfig fields according to their type
-type AzureSearchConfig_FieldPathArrayOfValues interface {
-	gotenobject.FieldPathArrayOfValues
-	AzureSearchConfig_FieldPath
-}
-
-func ParseAzureSearchConfig_FieldPathArrayOfValues(pathStr, valuesStr string) (AzureSearchConfig_FieldPathArrayOfValues, error) {
-	fp, err := ParseAzureSearchConfig_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpaov, err := gotenobject.ParseFieldPathArrayOfValues(fp, valuesStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing AzureSearchConfig field path array of values from %s: %v", valuesStr, err)
-	}
-	return fpaov.(AzureSearchConfig_FieldPathArrayOfValues), nil
-}
-
-func MustParseAzureSearchConfig_FieldPathArrayOfValues(pathStr, valuesStr string) AzureSearchConfig_FieldPathArrayOfValues {
-	fpaov, err := ParseAzureSearchConfig_FieldPathArrayOfValues(pathStr, valuesStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpaov
-}
-
-type AzureSearchConfig_FieldTerminalPathArrayOfValues struct {
-	AzureSearchConfig_FieldTerminalPath
-	values interface{}
-}
-
-var _ AzureSearchConfig_FieldPathArrayOfValues = (*AzureSearchConfig_FieldTerminalPathArrayOfValues)(nil)
-
-func (fpaov *AzureSearchConfig_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
-	switch fpaov.selector {
-	case AzureSearchConfig_FieldPathSelectorEndpoint:
-		for _, v := range fpaov.values.([]string) {
-			values = append(values, v)
-		}
-	case AzureSearchConfig_FieldPathSelectorIndex:
-		for _, v := range fpaov.values.([]string) {
-			values = append(values, v)
-		}
-	case AzureSearchConfig_FieldPathSelectorApiKey:
-		for _, v := range fpaov.values.([]string) {
-			values = append(values, v)
-		}
-	case AzureSearchConfig_FieldPathSelectorEnableSemantic:
+	case AzureConfig_FieldPathSelectorDisableReasoning:
 		for _, v := range fpaov.values.([]bool) {
 			values = append(values, v)
 		}
 	}
 	return
 }
-func (fpaov *AzureSearchConfig_FieldTerminalPathArrayOfValues) AsEndpointArrayOfValues() ([]string, bool) {
-	res, ok := fpaov.values.([]string)
-	return res, ok
-}
-func (fpaov *AzureSearchConfig_FieldTerminalPathArrayOfValues) AsIndexArrayOfValues() ([]string, bool) {
-	res, ok := fpaov.values.([]string)
-	return res, ok
-}
-func (fpaov *AzureSearchConfig_FieldTerminalPathArrayOfValues) AsApiKeyArrayOfValues() ([]string, bool) {
-	res, ok := fpaov.values.([]string)
-	return res, ok
-}
-func (fpaov *AzureSearchConfig_FieldTerminalPathArrayOfValues) AsEnableSemanticArrayOfValues() ([]bool, bool) {
+func (fpaov *AzureConfig_FieldTerminalPathArrayOfValues) AsDisableReasoningArrayOfValues() ([]bool, bool) {
 	res, ok := fpaov.values.([]bool)
 	return res, ok
 }
@@ -7269,15 +5423,15 @@ type AnthropicConfig_FieldPath interface {
 type AnthropicConfig_FieldPathSelector int32
 
 const (
-	AnthropicConfig_FieldPathSelectorThinking               AnthropicConfig_FieldPathSelector = 0
+	AnthropicConfig_FieldPathSelectorThinkingMode           AnthropicConfig_FieldPathSelector = 0
 	AnthropicConfig_FieldPathSelectorBetaFeatures           AnthropicConfig_FieldPathSelector = 1
 	AnthropicConfig_FieldPathSelectorDisableInputTokenCache AnthropicConfig_FieldPathSelector = 2
 )
 
 func (s AnthropicConfig_FieldPathSelector) String() string {
 	switch s {
-	case AnthropicConfig_FieldPathSelectorThinking:
-		return "thinking"
+	case AnthropicConfig_FieldPathSelectorThinkingMode:
+		return "thinking_mode"
 	case AnthropicConfig_FieldPathSelectorBetaFeatures:
 		return "beta_features"
 	case AnthropicConfig_FieldPathSelectorDisableInputTokenCache:
@@ -7293,22 +5447,17 @@ func BuildAnthropicConfig_FieldPath(fp gotenobject.RawFieldPath) (AnthropicConfi
 	}
 	if len(fp) == 1 {
 		switch fp[0] {
-		case "thinking":
-			return &AnthropicConfig_FieldTerminalPath{selector: AnthropicConfig_FieldPathSelectorThinking}, nil
+		case "thinking_mode", "thinkingMode", "thinking-mode":
+			return &AnthropicConfig_FieldTerminalPath{selector: AnthropicConfig_FieldPathSelectorThinkingMode}, nil
 		case "beta_features", "betaFeatures", "beta-features":
 			return &AnthropicConfig_FieldTerminalPath{selector: AnthropicConfig_FieldPathSelectorBetaFeatures}, nil
 		case "disable_input_token_cache", "disableInputTokenCache", "disable-input-token-cache":
 			return &AnthropicConfig_FieldTerminalPath{selector: AnthropicConfig_FieldPathSelectorDisableInputTokenCache}, nil
 		}
-	} else {
-		switch fp[0] {
-		case "thinking":
-			if subpath, err := BuildThinkingConfig_FieldPath(fp[1:]); err != nil {
-				return nil, err
-			} else {
-				return &AnthropicConfig_FieldSubPath{selector: AnthropicConfig_FieldPathSelectorThinking, subPath: subpath}, nil
-			}
-		}
+	}
+	switch fp[0] {
+	case "budget_tokens", "budgetTokens", "budget-tokens":
+		return nil, gotenobject.ReservedFieldPathError()
 	}
 	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object AnthropicConfig", fp)
 }
@@ -7353,10 +5502,8 @@ func (fp *AnthropicConfig_FieldTerminalPath) JSONString() string {
 func (fp *AnthropicConfig_FieldTerminalPath) Get(source *AnthropicConfig) (values []interface{}) {
 	if source != nil {
 		switch fp.selector {
-		case AnthropicConfig_FieldPathSelectorThinking:
-			if source.Thinking != nil {
-				values = append(values, source.Thinking)
-			}
+		case AnthropicConfig_FieldPathSelectorThinkingMode:
+			values = append(values, source.ThinkingMode)
 		case AnthropicConfig_FieldPathSelectorBetaFeatures:
 			for _, value := range source.GetBetaFeatures() {
 				values = append(values, value)
@@ -7377,9 +5524,8 @@ func (fp *AnthropicConfig_FieldTerminalPath) GetRaw(source proto.Message) []inte
 // GetSingle returns value pointed by specific field of from source AnthropicConfig
 func (fp *AnthropicConfig_FieldTerminalPath) GetSingle(source *AnthropicConfig) (interface{}, bool) {
 	switch fp.selector {
-	case AnthropicConfig_FieldPathSelectorThinking:
-		res := source.GetThinking()
-		return res, res != nil
+	case AnthropicConfig_FieldPathSelectorThinkingMode:
+		return source.GetThinkingMode(), source != nil
 	case AnthropicConfig_FieldPathSelectorBetaFeatures:
 		res := source.GetBetaFeatures()
 		return res, res != nil
@@ -7397,8 +5543,8 @@ func (fp *AnthropicConfig_FieldTerminalPath) GetSingleRaw(source proto.Message) 
 // GetDefault returns a default value of the field type
 func (fp *AnthropicConfig_FieldTerminalPath) GetDefault() interface{} {
 	switch fp.selector {
-	case AnthropicConfig_FieldPathSelectorThinking:
-		return (*ThinkingConfig)(nil)
+	case AnthropicConfig_FieldPathSelectorThinkingMode:
+		return AnthropicConfig_THINKING_MODE_UNSPECIFIED
 	case AnthropicConfig_FieldPathSelectorBetaFeatures:
 		return ([]string)(nil)
 	case AnthropicConfig_FieldPathSelectorDisableInputTokenCache:
@@ -7411,8 +5557,8 @@ func (fp *AnthropicConfig_FieldTerminalPath) GetDefault() interface{} {
 func (fp *AnthropicConfig_FieldTerminalPath) ClearValue(item *AnthropicConfig) {
 	if item != nil {
 		switch fp.selector {
-		case AnthropicConfig_FieldPathSelectorThinking:
-			item.Thinking = nil
+		case AnthropicConfig_FieldPathSelectorThinkingMode:
+			item.ThinkingMode = AnthropicConfig_THINKING_MODE_UNSPECIFIED
 		case AnthropicConfig_FieldPathSelectorBetaFeatures:
 			item.BetaFeatures = nil
 		case AnthropicConfig_FieldPathSelectorDisableInputTokenCache:
@@ -7429,7 +5575,8 @@ func (fp *AnthropicConfig_FieldTerminalPath) ClearValueRaw(item proto.Message) {
 
 // IsLeaf - whether field path is holds simple value
 func (fp *AnthropicConfig_FieldTerminalPath) IsLeaf() bool {
-	return fp.selector == AnthropicConfig_FieldPathSelectorBetaFeatures ||
+	return fp.selector == AnthropicConfig_FieldPathSelectorThinkingMode ||
+		fp.selector == AnthropicConfig_FieldPathSelectorBetaFeatures ||
 		fp.selector == AnthropicConfig_FieldPathSelectorDisableInputTokenCache
 }
 
@@ -7439,8 +5586,8 @@ func (fp *AnthropicConfig_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenob
 
 func (fp *AnthropicConfig_FieldTerminalPath) WithIValue(value interface{}) AnthropicConfig_FieldPathValue {
 	switch fp.selector {
-	case AnthropicConfig_FieldPathSelectorThinking:
-		return &AnthropicConfig_FieldTerminalPathValue{AnthropicConfig_FieldTerminalPath: *fp, value: value.(*ThinkingConfig)}
+	case AnthropicConfig_FieldPathSelectorThinkingMode:
+		return &AnthropicConfig_FieldTerminalPathValue{AnthropicConfig_FieldTerminalPath: *fp, value: value.(AnthropicConfig_ThinkingMode)}
 	case AnthropicConfig_FieldPathSelectorBetaFeatures:
 		return &AnthropicConfig_FieldTerminalPathValue{AnthropicConfig_FieldTerminalPath: *fp, value: value.([]string)}
 	case AnthropicConfig_FieldPathSelectorDisableInputTokenCache:
@@ -7457,8 +5604,8 @@ func (fp *AnthropicConfig_FieldTerminalPath) WithRawIValue(value interface{}) go
 func (fp *AnthropicConfig_FieldTerminalPath) WithIArrayOfValues(values interface{}) AnthropicConfig_FieldPathArrayOfValues {
 	fpaov := &AnthropicConfig_FieldTerminalPathArrayOfValues{AnthropicConfig_FieldTerminalPath: *fp}
 	switch fp.selector {
-	case AnthropicConfig_FieldPathSelectorThinking:
-		return &AnthropicConfig_FieldTerminalPathArrayOfValues{AnthropicConfig_FieldTerminalPath: *fp, values: values.([]*ThinkingConfig)}
+	case AnthropicConfig_FieldPathSelectorThinkingMode:
+		return &AnthropicConfig_FieldTerminalPathArrayOfValues{AnthropicConfig_FieldTerminalPath: *fp, values: values.([]AnthropicConfig_ThinkingMode)}
 	case AnthropicConfig_FieldPathSelectorBetaFeatures:
 		return &AnthropicConfig_FieldTerminalPathArrayOfValues{AnthropicConfig_FieldTerminalPath: *fp, values: values.([][]string)}
 	case AnthropicConfig_FieldPathSelectorDisableInputTokenCache:
@@ -7484,118 +5631,6 @@ func (fp *AnthropicConfig_FieldTerminalPath) WithIArrayItemValue(value interface
 
 func (fp *AnthropicConfig_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
 	return fp.WithIArrayItemValue(value)
-}
-
-type AnthropicConfig_FieldSubPath struct {
-	selector AnthropicConfig_FieldPathSelector
-	subPath  gotenobject.FieldPath
-}
-
-var _ AnthropicConfig_FieldPath = (*AnthropicConfig_FieldSubPath)(nil)
-
-func (fps *AnthropicConfig_FieldSubPath) Selector() AnthropicConfig_FieldPathSelector {
-	return fps.selector
-}
-func (fps *AnthropicConfig_FieldSubPath) AsThinkingSubPath() (ThinkingConfig_FieldPath, bool) {
-	res, ok := fps.subPath.(ThinkingConfig_FieldPath)
-	return res, ok
-}
-
-// String returns path representation in proto convention
-func (fps *AnthropicConfig_FieldSubPath) String() string {
-	return fps.selector.String() + "." + fps.subPath.String()
-}
-
-// JSONString returns path representation is JSON convention
-func (fps *AnthropicConfig_FieldSubPath) JSONString() string {
-	return strcase.ToLowerCamel(fps.selector.String()) + "." + fps.subPath.JSONString()
-}
-
-// Get returns all values pointed by selected field from source AnthropicConfig
-func (fps *AnthropicConfig_FieldSubPath) Get(source *AnthropicConfig) (values []interface{}) {
-	switch fps.selector {
-	case AnthropicConfig_FieldPathSelectorThinking:
-		values = append(values, fps.subPath.GetRaw(source.GetThinking())...)
-	default:
-		panic(fmt.Sprintf("Invalid selector for AnthropicConfig: %d", fps.selector))
-	}
-	return
-}
-
-func (fps *AnthropicConfig_FieldSubPath) GetRaw(source proto.Message) []interface{} {
-	return fps.Get(source.(*AnthropicConfig))
-}
-
-// GetSingle returns value of selected field from source AnthropicConfig
-func (fps *AnthropicConfig_FieldSubPath) GetSingle(source *AnthropicConfig) (interface{}, bool) {
-	switch fps.selector {
-	case AnthropicConfig_FieldPathSelectorThinking:
-		if source.GetThinking() == nil {
-			return nil, false
-		}
-		return fps.subPath.GetSingleRaw(source.GetThinking())
-	default:
-		panic(fmt.Sprintf("Invalid selector for AnthropicConfig: %d", fps.selector))
-	}
-}
-
-func (fps *AnthropicConfig_FieldSubPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fps.GetSingle(source.(*AnthropicConfig))
-}
-
-// GetDefault returns a default value of the field type
-func (fps *AnthropicConfig_FieldSubPath) GetDefault() interface{} {
-	return fps.subPath.GetDefault()
-}
-
-func (fps *AnthropicConfig_FieldSubPath) ClearValue(item *AnthropicConfig) {
-	if item != nil {
-		switch fps.selector {
-		case AnthropicConfig_FieldPathSelectorThinking:
-			fps.subPath.ClearValueRaw(item.Thinking)
-		default:
-			panic(fmt.Sprintf("Invalid selector for AnthropicConfig: %d", fps.selector))
-		}
-	}
-}
-
-func (fps *AnthropicConfig_FieldSubPath) ClearValueRaw(item proto.Message) {
-	fps.ClearValue(item.(*AnthropicConfig))
-}
-
-// IsLeaf - whether field path is holds simple value
-func (fps *AnthropicConfig_FieldSubPath) IsLeaf() bool {
-	return fps.subPath.IsLeaf()
-}
-
-func (fps *AnthropicConfig_FieldSubPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
-	iPaths := []gotenobject.FieldPath{&AnthropicConfig_FieldTerminalPath{selector: fps.selector}}
-	iPaths = append(iPaths, fps.subPath.SplitIntoTerminalIPaths()...)
-	return iPaths
-}
-
-func (fps *AnthropicConfig_FieldSubPath) WithIValue(value interface{}) AnthropicConfig_FieldPathValue {
-	return &AnthropicConfig_FieldSubPathValue{fps, fps.subPath.WithRawIValue(value)}
-}
-
-func (fps *AnthropicConfig_FieldSubPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
-	return fps.WithIValue(value)
-}
-
-func (fps *AnthropicConfig_FieldSubPath) WithIArrayOfValues(values interface{}) AnthropicConfig_FieldPathArrayOfValues {
-	return &AnthropicConfig_FieldSubPathArrayOfValues{fps, fps.subPath.WithRawIArrayOfValues(values)}
-}
-
-func (fps *AnthropicConfig_FieldSubPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
-	return fps.WithIArrayOfValues(values)
-}
-
-func (fps *AnthropicConfig_FieldSubPath) WithIArrayItemValue(value interface{}) AnthropicConfig_FieldPathArrayItemValue {
-	return &AnthropicConfig_FieldSubPathArrayItemValue{fps, fps.subPath.WithRawIArrayItemValue(value)}
-}
-
-func (fps *AnthropicConfig_FieldSubPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
-	return fps.WithIArrayItemValue(value)
 }
 
 // AnthropicConfig_FieldPathValue allows storing values for AnthropicConfig fields according to their type
@@ -7637,8 +5672,8 @@ var _ AnthropicConfig_FieldPathValue = (*AnthropicConfig_FieldTerminalPathValue)
 func (fpv *AnthropicConfig_FieldTerminalPathValue) GetRawValue() interface{} {
 	return fpv.value
 }
-func (fpv *AnthropicConfig_FieldTerminalPathValue) AsThinkingValue() (*ThinkingConfig, bool) {
-	res, ok := fpv.value.(*ThinkingConfig)
+func (fpv *AnthropicConfig_FieldTerminalPathValue) AsThinkingModeValue() (AnthropicConfig_ThinkingMode, bool) {
+	res, ok := fpv.value.(AnthropicConfig_ThinkingMode)
 	return res, ok
 }
 func (fpv *AnthropicConfig_FieldTerminalPathValue) AsBetaFeaturesValue() ([]string, bool) {
@@ -7656,8 +5691,8 @@ func (fpv *AnthropicConfig_FieldTerminalPathValue) SetTo(target **AnthropicConfi
 		*target = new(AnthropicConfig)
 	}
 	switch fpv.selector {
-	case AnthropicConfig_FieldPathSelectorThinking:
-		(*target).Thinking = fpv.value.(*ThinkingConfig)
+	case AnthropicConfig_FieldPathSelectorThinkingMode:
+		(*target).ThinkingMode = fpv.value.(AnthropicConfig_ThinkingMode)
 	case AnthropicConfig_FieldPathSelectorBetaFeatures:
 		(*target).BetaFeatures = fpv.value.([]string)
 	case AnthropicConfig_FieldPathSelectorDisableInputTokenCache:
@@ -7675,8 +5710,16 @@ func (fpv *AnthropicConfig_FieldTerminalPathValue) SetToRaw(target proto.Message
 // CompareWith compares value in the 'AnthropicConfig_FieldTerminalPathValue' with the value under path in 'AnthropicConfig'.
 func (fpv *AnthropicConfig_FieldTerminalPathValue) CompareWith(source *AnthropicConfig) (int, bool) {
 	switch fpv.selector {
-	case AnthropicConfig_FieldPathSelectorThinking:
-		return 0, false
+	case AnthropicConfig_FieldPathSelectorThinkingMode:
+		leftValue := fpv.value.(AnthropicConfig_ThinkingMode)
+		rightValue := source.GetThinkingMode()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
 	case AnthropicConfig_FieldPathSelectorBetaFeatures:
 		return 0, false
 	case AnthropicConfig_FieldPathSelectorDisableInputTokenCache:
@@ -7696,52 +5739,6 @@ func (fpv *AnthropicConfig_FieldTerminalPathValue) CompareWith(source *Anthropic
 
 func (fpv *AnthropicConfig_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
 	return fpv.CompareWith(source.(*AnthropicConfig))
-}
-
-type AnthropicConfig_FieldSubPathValue struct {
-	AnthropicConfig_FieldPath
-	subPathValue gotenobject.FieldPathValue
-}
-
-var _ AnthropicConfig_FieldPathValue = (*AnthropicConfig_FieldSubPathValue)(nil)
-
-func (fpvs *AnthropicConfig_FieldSubPathValue) AsThinkingPathValue() (ThinkingConfig_FieldPathValue, bool) {
-	res, ok := fpvs.subPathValue.(ThinkingConfig_FieldPathValue)
-	return res, ok
-}
-
-func (fpvs *AnthropicConfig_FieldSubPathValue) SetTo(target **AnthropicConfig) {
-	if *target == nil {
-		*target = new(AnthropicConfig)
-	}
-	switch fpvs.Selector() {
-	case AnthropicConfig_FieldPathSelectorThinking:
-		fpvs.subPathValue.(ThinkingConfig_FieldPathValue).SetTo(&(*target).Thinking)
-	default:
-		panic(fmt.Sprintf("Invalid selector for AnthropicConfig: %d", fpvs.Selector()))
-	}
-}
-
-func (fpvs *AnthropicConfig_FieldSubPathValue) SetToRaw(target proto.Message) {
-	typedObject := target.(*AnthropicConfig)
-	fpvs.SetTo(&typedObject)
-}
-
-func (fpvs *AnthropicConfig_FieldSubPathValue) GetRawValue() interface{} {
-	return fpvs.subPathValue.GetRawValue()
-}
-
-func (fpvs *AnthropicConfig_FieldSubPathValue) CompareWith(source *AnthropicConfig) (int, bool) {
-	switch fpvs.Selector() {
-	case AnthropicConfig_FieldPathSelectorThinking:
-		return fpvs.subPathValue.(ThinkingConfig_FieldPathValue).CompareWith(source.GetThinking())
-	default:
-		panic(fmt.Sprintf("Invalid selector for AnthropicConfig: %d", fpvs.Selector()))
-	}
-}
-
-func (fpvs *AnthropicConfig_FieldSubPathValue) CompareWithRaw(source proto.Message) (int, bool) {
-	return fpvs.CompareWith(source.(*AnthropicConfig))
 }
 
 // AnthropicConfig_FieldPathArrayItemValue allows storing single item in Path-specific values for AnthropicConfig according to their type
@@ -7812,30 +5809,6 @@ func (fpaiv *AnthropicConfig_FieldTerminalPathArrayItemValue) ContainsValue(sour
 	return false
 }
 
-type AnthropicConfig_FieldSubPathArrayItemValue struct {
-	AnthropicConfig_FieldPath
-	subPathItemValue gotenobject.FieldPathArrayItemValue
-}
-
-// GetRawValue returns stored array item value
-func (fpaivs *AnthropicConfig_FieldSubPathArrayItemValue) GetRawItemValue() interface{} {
-	return fpaivs.subPathItemValue.GetRawItemValue()
-}
-func (fpaivs *AnthropicConfig_FieldSubPathArrayItemValue) AsThinkingPathItemValue() (ThinkingConfig_FieldPathArrayItemValue, bool) {
-	res, ok := fpaivs.subPathItemValue.(ThinkingConfig_FieldPathArrayItemValue)
-	return res, ok
-}
-
-// Contains returns a boolean indicating if value that is being held is present in given 'AnthropicConfig'
-func (fpaivs *AnthropicConfig_FieldSubPathArrayItemValue) ContainsValue(source *AnthropicConfig) bool {
-	switch fpaivs.Selector() {
-	case AnthropicConfig_FieldPathSelectorThinking:
-		return fpaivs.subPathItemValue.(ThinkingConfig_FieldPathArrayItemValue).ContainsValue(source.GetThinking())
-	default:
-		panic(fmt.Sprintf("Invalid selector for AnthropicConfig: %d", fpaivs.Selector()))
-	}
-}
-
 // AnthropicConfig_FieldPathArrayOfValues allows storing slice of values for AnthropicConfig fields according to their type
 type AnthropicConfig_FieldPathArrayOfValues interface {
 	gotenobject.FieldPathArrayOfValues
@@ -7871,8 +5844,8 @@ var _ AnthropicConfig_FieldPathArrayOfValues = (*AnthropicConfig_FieldTerminalPa
 
 func (fpaov *AnthropicConfig_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
 	switch fpaov.selector {
-	case AnthropicConfig_FieldPathSelectorThinking:
-		for _, v := range fpaov.values.([]*ThinkingConfig) {
+	case AnthropicConfig_FieldPathSelectorThinkingMode:
+		for _, v := range fpaov.values.([]AnthropicConfig_ThinkingMode) {
 			values = append(values, v)
 		}
 	case AnthropicConfig_FieldPathSelectorBetaFeatures:
@@ -7886,8 +5859,8 @@ func (fpaov *AnthropicConfig_FieldTerminalPathArrayOfValues) GetRawValues() (val
 	}
 	return
 }
-func (fpaov *AnthropicConfig_FieldTerminalPathArrayOfValues) AsThinkingArrayOfValues() ([]*ThinkingConfig, bool) {
-	res, ok := fpaov.values.([]*ThinkingConfig)
+func (fpaov *AnthropicConfig_FieldTerminalPathArrayOfValues) AsThinkingModeArrayOfValues() ([]AnthropicConfig_ThinkingMode, bool) {
+	res, ok := fpaov.values.([]AnthropicConfig_ThinkingMode)
 	return res, ok
 }
 func (fpaov *AnthropicConfig_FieldTerminalPathArrayOfValues) AsBetaFeaturesArrayOfValues() ([][]string, bool) {
@@ -7896,442 +5869,6 @@ func (fpaov *AnthropicConfig_FieldTerminalPathArrayOfValues) AsBetaFeaturesArray
 }
 func (fpaov *AnthropicConfig_FieldTerminalPathArrayOfValues) AsDisableInputTokenCacheArrayOfValues() ([]bool, bool) {
 	res, ok := fpaov.values.([]bool)
-	return res, ok
-}
-
-type AnthropicConfig_FieldSubPathArrayOfValues struct {
-	AnthropicConfig_FieldPath
-	subPathArrayOfValues gotenobject.FieldPathArrayOfValues
-}
-
-var _ AnthropicConfig_FieldPathArrayOfValues = (*AnthropicConfig_FieldSubPathArrayOfValues)(nil)
-
-func (fpsaov *AnthropicConfig_FieldSubPathArrayOfValues) GetRawValues() []interface{} {
-	return fpsaov.subPathArrayOfValues.GetRawValues()
-}
-func (fpsaov *AnthropicConfig_FieldSubPathArrayOfValues) AsThinkingPathArrayOfValues() (ThinkingConfig_FieldPathArrayOfValues, bool) {
-	res, ok := fpsaov.subPathArrayOfValues.(ThinkingConfig_FieldPathArrayOfValues)
-	return res, ok
-}
-
-// FieldPath provides implementation to handle
-// https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/field_mask.proto
-type ThinkingConfig_FieldPath interface {
-	gotenobject.FieldPath
-	Selector() ThinkingConfig_FieldPathSelector
-	Get(source *ThinkingConfig) []interface{}
-	GetSingle(source *ThinkingConfig) (interface{}, bool)
-	ClearValue(item *ThinkingConfig)
-
-	// Those methods build corresponding ThinkingConfig_FieldPathValue
-	// (or array of values) and holds passed value. Panics if injected type is incorrect.
-	WithIValue(value interface{}) ThinkingConfig_FieldPathValue
-	WithIArrayOfValues(values interface{}) ThinkingConfig_FieldPathArrayOfValues
-	WithIArrayItemValue(value interface{}) ThinkingConfig_FieldPathArrayItemValue
-}
-
-type ThinkingConfig_FieldPathSelector int32
-
-const (
-	ThinkingConfig_FieldPathSelectorType         ThinkingConfig_FieldPathSelector = 0
-	ThinkingConfig_FieldPathSelectorBudgetTokens ThinkingConfig_FieldPathSelector = 1
-)
-
-func (s ThinkingConfig_FieldPathSelector) String() string {
-	switch s {
-	case ThinkingConfig_FieldPathSelectorType:
-		return "type"
-	case ThinkingConfig_FieldPathSelectorBudgetTokens:
-		return "budget_tokens"
-	default:
-		panic(fmt.Sprintf("Invalid selector for ThinkingConfig: %d", s))
-	}
-}
-
-func BuildThinkingConfig_FieldPath(fp gotenobject.RawFieldPath) (ThinkingConfig_FieldPath, error) {
-	if len(fp) == 0 {
-		return nil, status.Error(codes.InvalidArgument, "empty field path for object ThinkingConfig")
-	}
-	if len(fp) == 1 {
-		switch fp[0] {
-		case "type":
-			return &ThinkingConfig_FieldTerminalPath{selector: ThinkingConfig_FieldPathSelectorType}, nil
-		case "budget_tokens", "budgetTokens", "budget-tokens":
-			return &ThinkingConfig_FieldTerminalPath{selector: ThinkingConfig_FieldPathSelectorBudgetTokens}, nil
-		}
-	}
-	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object ThinkingConfig", fp)
-}
-
-func ParseThinkingConfig_FieldPath(rawField string) (ThinkingConfig_FieldPath, error) {
-	fp, err := gotenobject.ParseRawFieldPath(rawField)
-	if err != nil {
-		return nil, err
-	}
-	return BuildThinkingConfig_FieldPath(fp)
-}
-
-func MustParseThinkingConfig_FieldPath(rawField string) ThinkingConfig_FieldPath {
-	fp, err := ParseThinkingConfig_FieldPath(rawField)
-	if err != nil {
-		panic(err)
-	}
-	return fp
-}
-
-type ThinkingConfig_FieldTerminalPath struct {
-	selector ThinkingConfig_FieldPathSelector
-}
-
-var _ ThinkingConfig_FieldPath = (*ThinkingConfig_FieldTerminalPath)(nil)
-
-func (fp *ThinkingConfig_FieldTerminalPath) Selector() ThinkingConfig_FieldPathSelector {
-	return fp.selector
-}
-
-// String returns path representation in proto convention
-func (fp *ThinkingConfig_FieldTerminalPath) String() string {
-	return fp.selector.String()
-}
-
-// JSONString returns path representation is JSON convention
-func (fp *ThinkingConfig_FieldTerminalPath) JSONString() string {
-	return strcase.ToLowerCamel(fp.String())
-}
-
-// Get returns all values pointed by specific field from source ThinkingConfig
-func (fp *ThinkingConfig_FieldTerminalPath) Get(source *ThinkingConfig) (values []interface{}) {
-	if source != nil {
-		switch fp.selector {
-		case ThinkingConfig_FieldPathSelectorType:
-			values = append(values, source.Type)
-		case ThinkingConfig_FieldPathSelectorBudgetTokens:
-			values = append(values, source.BudgetTokens)
-		default:
-			panic(fmt.Sprintf("Invalid selector for ThinkingConfig: %d", fp.selector))
-		}
-	}
-	return
-}
-
-func (fp *ThinkingConfig_FieldTerminalPath) GetRaw(source proto.Message) []interface{} {
-	return fp.Get(source.(*ThinkingConfig))
-}
-
-// GetSingle returns value pointed by specific field of from source ThinkingConfig
-func (fp *ThinkingConfig_FieldTerminalPath) GetSingle(source *ThinkingConfig) (interface{}, bool) {
-	switch fp.selector {
-	case ThinkingConfig_FieldPathSelectorType:
-		return source.GetType(), source != nil
-	case ThinkingConfig_FieldPathSelectorBudgetTokens:
-		return source.GetBudgetTokens(), source != nil
-	default:
-		panic(fmt.Sprintf("Invalid selector for ThinkingConfig: %d", fp.selector))
-	}
-}
-
-func (fp *ThinkingConfig_FieldTerminalPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fp.GetSingle(source.(*ThinkingConfig))
-}
-
-// GetDefault returns a default value of the field type
-func (fp *ThinkingConfig_FieldTerminalPath) GetDefault() interface{} {
-	switch fp.selector {
-	case ThinkingConfig_FieldPathSelectorType:
-		return ThinkingConfig_TYPE_UNSPECIFIED
-	case ThinkingConfig_FieldPathSelectorBudgetTokens:
-		return int32(0)
-	default:
-		panic(fmt.Sprintf("Invalid selector for ThinkingConfig: %d", fp.selector))
-	}
-}
-
-func (fp *ThinkingConfig_FieldTerminalPath) ClearValue(item *ThinkingConfig) {
-	if item != nil {
-		switch fp.selector {
-		case ThinkingConfig_FieldPathSelectorType:
-			item.Type = ThinkingConfig_TYPE_UNSPECIFIED
-		case ThinkingConfig_FieldPathSelectorBudgetTokens:
-			item.BudgetTokens = int32(0)
-		default:
-			panic(fmt.Sprintf("Invalid selector for ThinkingConfig: %d", fp.selector))
-		}
-	}
-}
-
-func (fp *ThinkingConfig_FieldTerminalPath) ClearValueRaw(item proto.Message) {
-	fp.ClearValue(item.(*ThinkingConfig))
-}
-
-// IsLeaf - whether field path is holds simple value
-func (fp *ThinkingConfig_FieldTerminalPath) IsLeaf() bool {
-	return fp.selector == ThinkingConfig_FieldPathSelectorType ||
-		fp.selector == ThinkingConfig_FieldPathSelectorBudgetTokens
-}
-
-func (fp *ThinkingConfig_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
-	return []gotenobject.FieldPath{fp}
-}
-
-func (fp *ThinkingConfig_FieldTerminalPath) WithIValue(value interface{}) ThinkingConfig_FieldPathValue {
-	switch fp.selector {
-	case ThinkingConfig_FieldPathSelectorType:
-		return &ThinkingConfig_FieldTerminalPathValue{ThinkingConfig_FieldTerminalPath: *fp, value: value.(ThinkingConfig_Type)}
-	case ThinkingConfig_FieldPathSelectorBudgetTokens:
-		return &ThinkingConfig_FieldTerminalPathValue{ThinkingConfig_FieldTerminalPath: *fp, value: value.(int32)}
-	default:
-		panic(fmt.Sprintf("Invalid selector for ThinkingConfig: %d", fp.selector))
-	}
-}
-
-func (fp *ThinkingConfig_FieldTerminalPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
-	return fp.WithIValue(value)
-}
-
-func (fp *ThinkingConfig_FieldTerminalPath) WithIArrayOfValues(values interface{}) ThinkingConfig_FieldPathArrayOfValues {
-	fpaov := &ThinkingConfig_FieldTerminalPathArrayOfValues{ThinkingConfig_FieldTerminalPath: *fp}
-	switch fp.selector {
-	case ThinkingConfig_FieldPathSelectorType:
-		return &ThinkingConfig_FieldTerminalPathArrayOfValues{ThinkingConfig_FieldTerminalPath: *fp, values: values.([]ThinkingConfig_Type)}
-	case ThinkingConfig_FieldPathSelectorBudgetTokens:
-		return &ThinkingConfig_FieldTerminalPathArrayOfValues{ThinkingConfig_FieldTerminalPath: *fp, values: values.([]int32)}
-	default:
-		panic(fmt.Sprintf("Invalid selector for ThinkingConfig: %d", fp.selector))
-	}
-	return fpaov
-}
-
-func (fp *ThinkingConfig_FieldTerminalPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
-	return fp.WithIArrayOfValues(values)
-}
-
-func (fp *ThinkingConfig_FieldTerminalPath) WithIArrayItemValue(value interface{}) ThinkingConfig_FieldPathArrayItemValue {
-	switch fp.selector {
-	default:
-		panic(fmt.Sprintf("Invalid selector for ThinkingConfig: %d", fp.selector))
-	}
-}
-
-func (fp *ThinkingConfig_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
-	return fp.WithIArrayItemValue(value)
-}
-
-// ThinkingConfig_FieldPathValue allows storing values for ThinkingConfig fields according to their type
-type ThinkingConfig_FieldPathValue interface {
-	ThinkingConfig_FieldPath
-	gotenobject.FieldPathValue
-	SetTo(target **ThinkingConfig)
-	CompareWith(*ThinkingConfig) (cmp int, comparable bool)
-}
-
-func ParseThinkingConfig_FieldPathValue(pathStr, valueStr string) (ThinkingConfig_FieldPathValue, error) {
-	fp, err := ParseThinkingConfig_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpv, err := gotenobject.ParseFieldPathValue(fp, valueStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing ThinkingConfig field path value from %s: %v", valueStr, err)
-	}
-	return fpv.(ThinkingConfig_FieldPathValue), nil
-}
-
-func MustParseThinkingConfig_FieldPathValue(pathStr, valueStr string) ThinkingConfig_FieldPathValue {
-	fpv, err := ParseThinkingConfig_FieldPathValue(pathStr, valueStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpv
-}
-
-type ThinkingConfig_FieldTerminalPathValue struct {
-	ThinkingConfig_FieldTerminalPath
-	value interface{}
-}
-
-var _ ThinkingConfig_FieldPathValue = (*ThinkingConfig_FieldTerminalPathValue)(nil)
-
-// GetRawValue returns raw value stored under selected path for 'ThinkingConfig' as interface{}
-func (fpv *ThinkingConfig_FieldTerminalPathValue) GetRawValue() interface{} {
-	return fpv.value
-}
-func (fpv *ThinkingConfig_FieldTerminalPathValue) AsTypeValue() (ThinkingConfig_Type, bool) {
-	res, ok := fpv.value.(ThinkingConfig_Type)
-	return res, ok
-}
-func (fpv *ThinkingConfig_FieldTerminalPathValue) AsBudgetTokensValue() (int32, bool) {
-	res, ok := fpv.value.(int32)
-	return res, ok
-}
-
-// SetTo stores value for selected field for object ThinkingConfig
-func (fpv *ThinkingConfig_FieldTerminalPathValue) SetTo(target **ThinkingConfig) {
-	if *target == nil {
-		*target = new(ThinkingConfig)
-	}
-	switch fpv.selector {
-	case ThinkingConfig_FieldPathSelectorType:
-		(*target).Type = fpv.value.(ThinkingConfig_Type)
-	case ThinkingConfig_FieldPathSelectorBudgetTokens:
-		(*target).BudgetTokens = fpv.value.(int32)
-	default:
-		panic(fmt.Sprintf("Invalid selector for ThinkingConfig: %d", fpv.selector))
-	}
-}
-
-func (fpv *ThinkingConfig_FieldTerminalPathValue) SetToRaw(target proto.Message) {
-	typedObject := target.(*ThinkingConfig)
-	fpv.SetTo(&typedObject)
-}
-
-// CompareWith compares value in the 'ThinkingConfig_FieldTerminalPathValue' with the value under path in 'ThinkingConfig'.
-func (fpv *ThinkingConfig_FieldTerminalPathValue) CompareWith(source *ThinkingConfig) (int, bool) {
-	switch fpv.selector {
-	case ThinkingConfig_FieldPathSelectorType:
-		leftValue := fpv.value.(ThinkingConfig_Type)
-		rightValue := source.GetType()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	case ThinkingConfig_FieldPathSelectorBudgetTokens:
-		leftValue := fpv.value.(int32)
-		rightValue := source.GetBudgetTokens()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if (leftValue) < (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
-	default:
-		panic(fmt.Sprintf("Invalid selector for ThinkingConfig: %d", fpv.selector))
-	}
-}
-
-func (fpv *ThinkingConfig_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
-	return fpv.CompareWith(source.(*ThinkingConfig))
-}
-
-// ThinkingConfig_FieldPathArrayItemValue allows storing single item in Path-specific values for ThinkingConfig according to their type
-// Present only for array (repeated) types.
-type ThinkingConfig_FieldPathArrayItemValue interface {
-	gotenobject.FieldPathArrayItemValue
-	ThinkingConfig_FieldPath
-	ContainsValue(*ThinkingConfig) bool
-}
-
-// ParseThinkingConfig_FieldPathArrayItemValue parses string and JSON-encoded value to its Value
-func ParseThinkingConfig_FieldPathArrayItemValue(pathStr, valueStr string) (ThinkingConfig_FieldPathArrayItemValue, error) {
-	fp, err := ParseThinkingConfig_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpaiv, err := gotenobject.ParseFieldPathArrayItemValue(fp, valueStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing ThinkingConfig field path array item value from %s: %v", valueStr, err)
-	}
-	return fpaiv.(ThinkingConfig_FieldPathArrayItemValue), nil
-}
-
-func MustParseThinkingConfig_FieldPathArrayItemValue(pathStr, valueStr string) ThinkingConfig_FieldPathArrayItemValue {
-	fpaiv, err := ParseThinkingConfig_FieldPathArrayItemValue(pathStr, valueStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpaiv
-}
-
-type ThinkingConfig_FieldTerminalPathArrayItemValue struct {
-	ThinkingConfig_FieldTerminalPath
-	value interface{}
-}
-
-var _ ThinkingConfig_FieldPathArrayItemValue = (*ThinkingConfig_FieldTerminalPathArrayItemValue)(nil)
-
-// GetRawValue returns stored element value for array in object ThinkingConfig as interface{}
-func (fpaiv *ThinkingConfig_FieldTerminalPathArrayItemValue) GetRawItemValue() interface{} {
-	return fpaiv.value
-}
-
-func (fpaiv *ThinkingConfig_FieldTerminalPathArrayItemValue) GetSingle(source *ThinkingConfig) (interface{}, bool) {
-	return nil, false
-}
-
-func (fpaiv *ThinkingConfig_FieldTerminalPathArrayItemValue) GetSingleRaw(source proto.Message) (interface{}, bool) {
-	return fpaiv.GetSingle(source.(*ThinkingConfig))
-}
-
-// Contains returns a boolean indicating if value that is being held is present in given 'ThinkingConfig'
-func (fpaiv *ThinkingConfig_FieldTerminalPathArrayItemValue) ContainsValue(source *ThinkingConfig) bool {
-	slice := fpaiv.ThinkingConfig_FieldTerminalPath.Get(source)
-	for _, v := range slice {
-		if asProtoMsg, ok := fpaiv.value.(proto.Message); ok {
-			if proto.Equal(asProtoMsg, v.(proto.Message)) {
-				return true
-			}
-		} else if reflect.DeepEqual(v, fpaiv.value) {
-			return true
-		}
-	}
-	return false
-}
-
-// ThinkingConfig_FieldPathArrayOfValues allows storing slice of values for ThinkingConfig fields according to their type
-type ThinkingConfig_FieldPathArrayOfValues interface {
-	gotenobject.FieldPathArrayOfValues
-	ThinkingConfig_FieldPath
-}
-
-func ParseThinkingConfig_FieldPathArrayOfValues(pathStr, valuesStr string) (ThinkingConfig_FieldPathArrayOfValues, error) {
-	fp, err := ParseThinkingConfig_FieldPath(pathStr)
-	if err != nil {
-		return nil, err
-	}
-	fpaov, err := gotenobject.ParseFieldPathArrayOfValues(fp, valuesStr)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "error parsing ThinkingConfig field path array of values from %s: %v", valuesStr, err)
-	}
-	return fpaov.(ThinkingConfig_FieldPathArrayOfValues), nil
-}
-
-func MustParseThinkingConfig_FieldPathArrayOfValues(pathStr, valuesStr string) ThinkingConfig_FieldPathArrayOfValues {
-	fpaov, err := ParseThinkingConfig_FieldPathArrayOfValues(pathStr, valuesStr)
-	if err != nil {
-		panic(err)
-	}
-	return fpaov
-}
-
-type ThinkingConfig_FieldTerminalPathArrayOfValues struct {
-	ThinkingConfig_FieldTerminalPath
-	values interface{}
-}
-
-var _ ThinkingConfig_FieldPathArrayOfValues = (*ThinkingConfig_FieldTerminalPathArrayOfValues)(nil)
-
-func (fpaov *ThinkingConfig_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
-	switch fpaov.selector {
-	case ThinkingConfig_FieldPathSelectorType:
-		for _, v := range fpaov.values.([]ThinkingConfig_Type) {
-			values = append(values, v)
-		}
-	case ThinkingConfig_FieldPathSelectorBudgetTokens:
-		for _, v := range fpaov.values.([]int32) {
-			values = append(values, v)
-		}
-	}
-	return
-}
-func (fpaov *ThinkingConfig_FieldTerminalPathArrayOfValues) AsTypeArrayOfValues() ([]ThinkingConfig_Type, bool) {
-	res, ok := fpaov.values.([]ThinkingConfig_Type)
-	return res, ok
-}
-func (fpaov *ThinkingConfig_FieldTerminalPathArrayOfValues) AsBudgetTokensArrayOfValues() ([]int32, bool) {
-	res, ok := fpaov.values.([]int32)
 	return res, ok
 }
 
@@ -8353,8 +5890,14 @@ type GeminiConfig_FieldPath interface {
 
 type GeminiConfig_FieldPathSelector int32
 
+const (
+	GeminiConfig_FieldPathSelectorDisableReasoning GeminiConfig_FieldPathSelector = 0
+)
+
 func (s GeminiConfig_FieldPathSelector) String() string {
 	switch s {
+	case GeminiConfig_FieldPathSelectorDisableReasoning:
+		return "disable_reasoning"
 	default:
 		panic(fmt.Sprintf("Invalid selector for GeminiConfig: %d", s))
 	}
@@ -8366,6 +5909,8 @@ func BuildGeminiConfig_FieldPath(fp gotenobject.RawFieldPath) (GeminiConfig_Fiel
 	}
 	if len(fp) == 1 {
 		switch fp[0] {
+		case "disable_reasoning", "disableReasoning", "disable-reasoning":
+			return &GeminiConfig_FieldTerminalPath{selector: GeminiConfig_FieldPathSelectorDisableReasoning}, nil
 		}
 	}
 	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object GeminiConfig", fp)
@@ -8411,6 +5956,8 @@ func (fp *GeminiConfig_FieldTerminalPath) JSONString() string {
 func (fp *GeminiConfig_FieldTerminalPath) Get(source *GeminiConfig) (values []interface{}) {
 	if source != nil {
 		switch fp.selector {
+		case GeminiConfig_FieldPathSelectorDisableReasoning:
+			values = append(values, source.DisableReasoning)
 		default:
 			panic(fmt.Sprintf("Invalid selector for GeminiConfig: %d", fp.selector))
 		}
@@ -8425,6 +5972,8 @@ func (fp *GeminiConfig_FieldTerminalPath) GetRaw(source proto.Message) []interfa
 // GetSingle returns value pointed by specific field of from source GeminiConfig
 func (fp *GeminiConfig_FieldTerminalPath) GetSingle(source *GeminiConfig) (interface{}, bool) {
 	switch fp.selector {
+	case GeminiConfig_FieldPathSelectorDisableReasoning:
+		return source.GetDisableReasoning(), source != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for GeminiConfig: %d", fp.selector))
 	}
@@ -8437,6 +5986,8 @@ func (fp *GeminiConfig_FieldTerminalPath) GetSingleRaw(source proto.Message) (in
 // GetDefault returns a default value of the field type
 func (fp *GeminiConfig_FieldTerminalPath) GetDefault() interface{} {
 	switch fp.selector {
+	case GeminiConfig_FieldPathSelectorDisableReasoning:
+		return false
 	default:
 		panic(fmt.Sprintf("Invalid selector for GeminiConfig: %d", fp.selector))
 	}
@@ -8445,6 +5996,8 @@ func (fp *GeminiConfig_FieldTerminalPath) GetDefault() interface{} {
 func (fp *GeminiConfig_FieldTerminalPath) ClearValue(item *GeminiConfig) {
 	if item != nil {
 		switch fp.selector {
+		case GeminiConfig_FieldPathSelectorDisableReasoning:
+			item.DisableReasoning = false
 		default:
 			panic(fmt.Sprintf("Invalid selector for GeminiConfig: %d", fp.selector))
 		}
@@ -8457,7 +6010,7 @@ func (fp *GeminiConfig_FieldTerminalPath) ClearValueRaw(item proto.Message) {
 
 // IsLeaf - whether field path is holds simple value
 func (fp *GeminiConfig_FieldTerminalPath) IsLeaf() bool {
-	return false
+	return fp.selector == GeminiConfig_FieldPathSelectorDisableReasoning
 }
 
 func (fp *GeminiConfig_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -8466,6 +6019,8 @@ func (fp *GeminiConfig_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobjec
 
 func (fp *GeminiConfig_FieldTerminalPath) WithIValue(value interface{}) GeminiConfig_FieldPathValue {
 	switch fp.selector {
+	case GeminiConfig_FieldPathSelectorDisableReasoning:
+		return &GeminiConfig_FieldTerminalPathValue{GeminiConfig_FieldTerminalPath: *fp, value: value.(bool)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for GeminiConfig: %d", fp.selector))
 	}
@@ -8478,6 +6033,8 @@ func (fp *GeminiConfig_FieldTerminalPath) WithRawIValue(value interface{}) goten
 func (fp *GeminiConfig_FieldTerminalPath) WithIArrayOfValues(values interface{}) GeminiConfig_FieldPathArrayOfValues {
 	fpaov := &GeminiConfig_FieldTerminalPathArrayOfValues{GeminiConfig_FieldTerminalPath: *fp}
 	switch fp.selector {
+	case GeminiConfig_FieldPathSelectorDisableReasoning:
+		return &GeminiConfig_FieldTerminalPathArrayOfValues{GeminiConfig_FieldTerminalPath: *fp, values: values.([]bool)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for GeminiConfig: %d", fp.selector))
 	}
@@ -8538,6 +6095,10 @@ var _ GeminiConfig_FieldPathValue = (*GeminiConfig_FieldTerminalPathValue)(nil)
 func (fpv *GeminiConfig_FieldTerminalPathValue) GetRawValue() interface{} {
 	return fpv.value
 }
+func (fpv *GeminiConfig_FieldTerminalPathValue) AsDisableReasoningValue() (bool, bool) {
+	res, ok := fpv.value.(bool)
+	return res, ok
+}
 
 // SetTo stores value for selected field for object GeminiConfig
 func (fpv *GeminiConfig_FieldTerminalPathValue) SetTo(target **GeminiConfig) {
@@ -8545,6 +6106,8 @@ func (fpv *GeminiConfig_FieldTerminalPathValue) SetTo(target **GeminiConfig) {
 		*target = new(GeminiConfig)
 	}
 	switch fpv.selector {
+	case GeminiConfig_FieldPathSelectorDisableReasoning:
+		(*target).DisableReasoning = fpv.value.(bool)
 	default:
 		panic(fmt.Sprintf("Invalid selector for GeminiConfig: %d", fpv.selector))
 	}
@@ -8558,6 +6121,16 @@ func (fpv *GeminiConfig_FieldTerminalPathValue) SetToRaw(target proto.Message) {
 // CompareWith compares value in the 'GeminiConfig_FieldTerminalPathValue' with the value under path in 'GeminiConfig'.
 func (fpv *GeminiConfig_FieldTerminalPathValue) CompareWith(source *GeminiConfig) (int, bool) {
 	switch fpv.selector {
+	case GeminiConfig_FieldPathSelectorDisableReasoning:
+		leftValue := fpv.value.(bool)
+		rightValue := source.GetDisableReasoning()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if !(leftValue) && (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
 	default:
 		panic(fmt.Sprintf("Invalid selector for GeminiConfig: %d", fpv.selector))
 	}
@@ -8666,6 +6239,14 @@ var _ GeminiConfig_FieldPathArrayOfValues = (*GeminiConfig_FieldTerminalPathArra
 
 func (fpaov *GeminiConfig_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
 	switch fpaov.selector {
+	case GeminiConfig_FieldPathSelectorDisableReasoning:
+		for _, v := range fpaov.values.([]bool) {
+			values = append(values, v)
+		}
 	}
 	return
+}
+func (fpaov *GeminiConfig_FieldTerminalPathArrayOfValues) AsDisableReasoningArrayOfValues() ([]bool, bool) {
+	res, ok := fpaov.values.([]bool)
+	return res, ok
 }

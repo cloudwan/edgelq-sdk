@@ -2684,10 +2684,6 @@ func (b *filterCndBuilderRagConfig) RetrievalLimits() *filterCndBuilderRagConfig
 	return &filterCndBuilderRagConfigRetrievalLimits{builder: b.builder}
 }
 
-func (b *filterCndBuilderRagConfig) UseAzureNativeRag() *filterCndBuilderRagConfigUseAzureNativeRag {
-	return &filterCndBuilderRagConfigUseAzureNativeRag{builder: b.builder}
-}
-
 type filterCndBuilderRagConfigSearchIndices struct {
 	builder *FilterBuilder
 }
@@ -3400,65 +3396,6 @@ func (b *filterCndBuilderRagConfigRetrievalLimitsRequireCitations) compare(op go
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                          op,
 		CapabilityTemplate_FieldPathValue: NewCapabilityTemplateFieldPathBuilder().RagConfig().RetrievalLimits().RequireCitations().WithValue(value),
-	})
-}
-
-type filterCndBuilderRagConfigUseAzureNativeRag struct {
-	builder *FilterBuilder
-}
-
-func (b *filterCndBuilderRagConfigUseAzureNativeRag) Eq(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Eq, value)
-}
-
-func (b *filterCndBuilderRagConfigUseAzureNativeRag) Neq(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Neq, value)
-}
-
-func (b *filterCndBuilderRagConfigUseAzureNativeRag) Gt(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Gt, value)
-}
-
-func (b *filterCndBuilderRagConfigUseAzureNativeRag) Gte(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Gte, value)
-}
-
-func (b *filterCndBuilderRagConfigUseAzureNativeRag) Lt(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Lt, value)
-}
-
-func (b *filterCndBuilderRagConfigUseAzureNativeRag) Lte(value bool) *FilterBuilder {
-	return b.compare(gotenfilter.Lte, value)
-}
-
-func (b *filterCndBuilderRagConfigUseAzureNativeRag) In(values []bool) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIn{
-		CapabilityTemplate_FieldPathArrayOfValues: NewCapabilityTemplateFieldPathBuilder().RagConfig().UseAzureNativeRag().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderRagConfigUseAzureNativeRag) NotIn(values []bool) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionNotIn{
-		CapabilityTemplate_FieldPathArrayOfValues: NewCapabilityTemplateFieldPathBuilder().RagConfig().UseAzureNativeRag().WithArrayOfValues(values),
-	})
-}
-
-func (b *filterCndBuilderRagConfigUseAzureNativeRag) IsNull() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewCapabilityTemplateFieldPathBuilder().RagConfig().UseAzureNativeRag().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderRagConfigUseAzureNativeRag) IsNan() *FilterBuilder {
-	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewCapabilityTemplateFieldPathBuilder().RagConfig().UseAzureNativeRag().FieldPath(),
-	})
-}
-
-func (b *filterCndBuilderRagConfigUseAzureNativeRag) compare(op gotenfilter.CompareOperator, value bool) *FilterBuilder {
-	return b.builder.addCond(&FilterConditionCompare{
-		Operator:                          op,
-		CapabilityTemplate_FieldPathValue: NewCapabilityTemplateFieldPathBuilder().RagConfig().UseAzureNativeRag().WithValue(value),
 	})
 }
 
