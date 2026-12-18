@@ -147,6 +147,9 @@ func (o *Conversation) MakeDiffFieldMask(other *Conversation) *Conversation_Fiel
 	if o.GetCapabilityTemplate().String() != other.GetCapabilityTemplate().String() {
 		res.Paths = append(res.Paths, &Conversation_FieldTerminalPath{selector: Conversation_FieldPathSelectorCapabilityTemplate})
 	}
+	if o.GetResolvedSystemPrompt() != other.GetResolvedSystemPrompt() {
+		res.Paths = append(res.Paths, &Conversation_FieldTerminalPath{selector: Conversation_FieldPathSelectorResolvedSystemPrompt})
+	}
 	return res
 }
 
@@ -201,6 +204,7 @@ func (o *Conversation) Clone() *Conversation {
 			panic(err)
 		}
 	}
+	result.ResolvedSystemPrompt = o.ResolvedSystemPrompt
 	return result
 }
 
@@ -316,6 +320,7 @@ func (o *Conversation) Merge(source *Conversation) {
 	} else {
 		o.CapabilityTemplate = nil
 	}
+	o.ResolvedSystemPrompt = source.GetResolvedSystemPrompt()
 }
 
 func (o *Conversation) MergeRaw(source gotenobject.GotenObjectExt) {
@@ -396,6 +401,12 @@ func (o *ConversationTurn) MakeDiffFieldMask(other *ConversationTurn) *Conversat
 	if o.GetErrorDetails() != other.GetErrorDetails() {
 		res.Paths = append(res.Paths, &ConversationTurn_FieldTerminalPath{selector: ConversationTurn_FieldPathSelectorErrorDetails})
 	}
+	if !proto.Equal(o.GetStopDetails(), other.GetStopDetails()) {
+		res.Paths = append(res.Paths, &ConversationTurn_FieldTerminalPath{selector: ConversationTurn_FieldPathSelectorStopDetails})
+	}
+	if o.GetToolsHash() != other.GetToolsHash() {
+		res.Paths = append(res.Paths, &ConversationTurn_FieldTerminalPath{selector: ConversationTurn_FieldPathSelectorToolsHash})
+	}
 	return res
 }
 
@@ -424,6 +435,8 @@ func (o *ConversationTurn) Clone() *ConversationTurn {
 	}
 	result.ReplacedTurnNumber = o.ReplacedTurnNumber
 	result.ErrorDetails = o.ErrorDetails
+	result.StopDetails = proto.Clone(o.StopDetails).(*common_client.StopDetails)
+	result.ToolsHash = o.ToolsHash
 	return result
 }
 
@@ -496,6 +509,13 @@ func (o *ConversationTurn) Merge(source *ConversationTurn) {
 
 	o.ReplacedTurnNumber = source.GetReplacedTurnNumber()
 	o.ErrorDetails = source.GetErrorDetails()
+	if source.GetStopDetails() != nil {
+		if o.StopDetails == nil {
+			o.StopDetails = new(common_client.StopDetails)
+		}
+		proto.Merge(o.StopDetails, source.GetStopDetails())
+	}
+	o.ToolsHash = source.GetToolsHash()
 }
 
 func (o *ConversationTurn) MergeRaw(source gotenobject.GotenObjectExt) {
@@ -699,39 +719,11 @@ func (o *TurnConfig) MakeDiffFieldMask(other *TurnConfig) *TurnConfig_FieldMask 
 	if o.GetModel().String() != other.GetModel().String() {
 		res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorModel})
 	}
-	if o.GetModelUsed() != other.GetModelUsed() {
-		res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorModelUsed})
-	}
-	if o.GetTemperature() != other.GetTemperature() {
-		res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorTemperature})
-	}
 	if o.GetMaxTokens() != other.GetMaxTokens() {
 		res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorMaxTokens})
 	}
 	if o.GetReasoningLevel() != other.GetReasoningLevel() {
 		res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorReasoningLevel})
-	}
-	{
-		_, leftSelected := o.ServerToolsConfig.(*TurnConfig_CapabilityTemplate)
-		_, rightSelected := other.ServerToolsConfig.(*TurnConfig_CapabilityTemplate)
-		if leftSelected == rightSelected {
-			if o.GetCapabilityTemplate().String() != other.GetCapabilityTemplate().String() {
-				res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorCapabilityTemplate})
-			}
-		} else {
-			res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorCapabilityTemplate})
-		}
-	}
-	{
-		_, leftSelected := o.ServerToolsConfig.(*TurnConfig_Connectors)
-		_, rightSelected := other.ServerToolsConfig.(*TurnConfig_Connectors)
-		if leftSelected == rightSelected {
-			if !proto.Equal(o.GetConnectors(), other.GetConnectors()) {
-				res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorConnectors})
-			}
-		} else {
-			res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorConnectors})
-		}
 	}
 	return res
 }
@@ -755,35 +747,8 @@ func (o *TurnConfig) Clone() *TurnConfig {
 			panic(err)
 		}
 	}
-	result.ModelUsed = o.ModelUsed
-	result.Temperature = o.Temperature
 	result.MaxTokens = o.MaxTokens
 	result.ReasoningLevel = o.ReasoningLevel
-	if o, ok := o.ServerToolsConfig.(*TurnConfig_CapabilityTemplate); ok {
-		result.ServerToolsConfig = (*TurnConfig_CapabilityTemplate)(nil)
-		if o != nil {
-			result.ServerToolsConfig = &TurnConfig_CapabilityTemplate{}
-			result := result.ServerToolsConfig.(*TurnConfig_CapabilityTemplate)
-			if o.CapabilityTemplate == nil {
-				result.CapabilityTemplate = nil
-			} else if data, err := o.CapabilityTemplate.ProtoString(); err != nil {
-				panic(err)
-			} else {
-				result.CapabilityTemplate = &capability_template.Name{}
-				if err := result.CapabilityTemplate.ParseProtoString(data); err != nil {
-					panic(err)
-				}
-			}
-		}
-	}
-	if o, ok := o.ServerToolsConfig.(*TurnConfig_Connectors); ok {
-		result.ServerToolsConfig = (*TurnConfig_Connectors)(nil)
-		if o != nil {
-			result.ServerToolsConfig = &TurnConfig_Connectors{}
-			result := result.ServerToolsConfig.(*TurnConfig_Connectors)
-			result.Connectors = proto.Clone(o.Connectors).(*common_client.ConnectorsList)
-		}
-	}
 	return result
 }
 
@@ -804,44 +769,8 @@ func (o *TurnConfig) Merge(source *TurnConfig) {
 	} else {
 		o.Model = nil
 	}
-	o.ModelUsed = source.GetModelUsed()
-	o.Temperature = source.GetTemperature()
 	o.MaxTokens = source.GetMaxTokens()
 	o.ReasoningLevel = source.GetReasoningLevel()
-	if source, ok := source.GetServerToolsConfig().(*TurnConfig_CapabilityTemplate); ok {
-		if dstOneOf, ok := o.ServerToolsConfig.(*TurnConfig_CapabilityTemplate); !ok || dstOneOf == nil {
-			o.ServerToolsConfig = &TurnConfig_CapabilityTemplate{}
-		}
-		if source != nil {
-			o := o.ServerToolsConfig.(*TurnConfig_CapabilityTemplate)
-			if source.CapabilityTemplate != nil {
-				if data, err := source.CapabilityTemplate.ProtoString(); err != nil {
-					panic(err)
-				} else {
-					o.CapabilityTemplate = &capability_template.Name{}
-					if err := o.CapabilityTemplate.ParseProtoString(data); err != nil {
-						panic(err)
-					}
-				}
-			} else {
-				o.CapabilityTemplate = nil
-			}
-		}
-	}
-	if source, ok := source.GetServerToolsConfig().(*TurnConfig_Connectors); ok {
-		if dstOneOf, ok := o.ServerToolsConfig.(*TurnConfig_Connectors); !ok || dstOneOf == nil {
-			o.ServerToolsConfig = &TurnConfig_Connectors{}
-		}
-		if source != nil {
-			o := o.ServerToolsConfig.(*TurnConfig_Connectors)
-			if source.Connectors != nil {
-				if o.Connectors == nil {
-					o.Connectors = new(common_client.ConnectorsList)
-				}
-				proto.Merge(o.Connectors, source.Connectors)
-			}
-		}
-	}
 }
 
 func (o *TurnConfig) MergeRaw(source gotenobject.GotenObjectExt) {

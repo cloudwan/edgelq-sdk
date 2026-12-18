@@ -687,7 +687,6 @@ func FullRAGConfig_FieldMask() *RAGConfig_FieldMask {
 	res.Paths = append(res.Paths, &RAGConfig_FieldTerminalPath{selector: RAGConfig_FieldPathSelectorSearchIndices})
 	res.Paths = append(res.Paths, &RAGConfig_FieldTerminalPath{selector: RAGConfig_FieldPathSelectorIndexingPolicy})
 	res.Paths = append(res.Paths, &RAGConfig_FieldTerminalPath{selector: RAGConfig_FieldPathSelectorRetrievalLimits})
-	res.Paths = append(res.Paths, &RAGConfig_FieldTerminalPath{selector: RAGConfig_FieldPathSelectorUseAzureNativeRag})
 	return res
 }
 
@@ -706,7 +705,7 @@ func (fieldMask *RAGConfig_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 4)
+	presentSelectors := make([]bool, 3)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*RAGConfig_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -736,7 +735,7 @@ func (fieldMask *RAGConfig_FieldMask) Reset() {
 
 func (fieldMask *RAGConfig_FieldMask) Subtract(other *RAGConfig_FieldMask) *RAGConfig_FieldMask {
 	result := &RAGConfig_FieldMask{}
-	removedSelectors := make([]bool, 4)
+	removedSelectors := make([]bool, 3)
 	otherSubMasks := map[RAGConfig_FieldPathSelector]gotenobject.FieldMask{
 		RAGConfig_FieldPathSelectorIndexingPolicy:  &IndexingPolicy_FieldMask{},
 		RAGConfig_FieldPathSelectorRetrievalLimits: &RetrievalLimits_FieldMask{},
@@ -935,8 +934,6 @@ func (fieldMask *RAGConfig_FieldMask) Project(source *RAGConfig) *RAGConfig {
 			case RAGConfig_FieldPathSelectorRetrievalLimits:
 				result.RetrievalLimits = source.RetrievalLimits
 				wholeRetrievalLimitsAccepted = true
-			case RAGConfig_FieldPathSelectorUseAzureNativeRag:
-				result.UseAzureNativeRag = source.UseAzureNativeRag
 			}
 		case *RAGConfig_FieldSubPath:
 			switch tp.selector {

@@ -173,6 +173,12 @@ func (o *ProviderChatRequest) MakeDiffFieldMask(other *ProviderChatRequest) *Pro
 	if o.GetReasoningLevel() != other.GetReasoningLevel() {
 		res.Paths = append(res.Paths, &ProviderChatRequest_FieldTerminalPath{selector: ProviderChatRequest_FieldPathSelectorReasoningLevel})
 	}
+	if o.GetSystemPrompt() != other.GetSystemPrompt() {
+		res.Paths = append(res.Paths, &ProviderChatRequest_FieldTerminalPath{selector: ProviderChatRequest_FieldPathSelectorSystemPrompt})
+	}
+	if o.GetReasoningVisibility() != other.GetReasoningVisibility() {
+		res.Paths = append(res.Paths, &ProviderChatRequest_FieldTerminalPath{selector: ProviderChatRequest_FieldPathSelectorReasoningVisibility})
+	}
 	return res
 }
 
@@ -233,6 +239,8 @@ func (o *ProviderChatRequest) Clone() *ProviderChatRequest {
 		}
 	}
 	result.ReasoningLevel = o.ReasoningLevel
+	result.SystemPrompt = o.SystemPrompt
+	result.ReasoningVisibility = o.ReasoningVisibility
 	return result
 }
 
@@ -350,6 +358,8 @@ func (o *ProviderChatRequest) Merge(source *ProviderChatRequest) {
 		}
 	}
 	o.ReasoningLevel = source.GetReasoningLevel()
+	o.SystemPrompt = source.GetSystemPrompt()
+	o.ReasoningVisibility = source.GetReasoningVisibility()
 }
 
 func (o *ProviderChatRequest) MergeRaw(source gotenobject.GotenObjectExt) {
@@ -378,51 +388,8 @@ func (o *ChatParameters) MakeDiffFieldMask(other *ChatParameters) *ChatParameter
 	if o.GetMaxTokens() != other.GetMaxTokens() {
 		res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorMaxTokens})
 	}
-	if o.GetTemperature() != other.GetTemperature() {
-		res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTemperature})
-	}
-	if o.GetTopP() != other.GetTopP() {
-		res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTopP})
-	}
-	if o.GetTopK() != other.GetTopK() {
-		res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTopK})
-	}
-	if o.GetPresencePenalty() != other.GetPresencePenalty() {
-		res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorPresencePenalty})
-	}
-	if o.GetFrequencyPenalty() != other.GetFrequencyPenalty() {
-		res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorFrequencyPenalty})
-	}
-	if o.GetSeed() != other.GetSeed() {
-		res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorSeed})
-	}
-
-	if len(o.GetStopSequences()) == len(other.GetStopSequences()) {
-		for i, lValue := range o.GetStopSequences() {
-			rValue := other.GetStopSequences()[i]
-			if lValue != rValue {
-				res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorStopSequences})
-				break
-			}
-		}
-	} else {
-		res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorStopSequences})
-	}
-	{
-		subMask := o.GetResponseFormat().MakeDiffFieldMask(other.GetResponseFormat())
-		if subMask.IsFull() {
-			res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorResponseFormat})
-		} else {
-			for _, subpath := range subMask.Paths {
-				res.Paths = append(res.Paths, &ChatParameters_FieldSubPath{selector: ChatParameters_FieldPathSelectorResponseFormat, subPath: subpath})
-			}
-		}
-	}
-	if o.GetLogprobs() != other.GetLogprobs() {
-		res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorLogprobs})
-	}
-	if o.GetTopLogprobs() != other.GetTopLogprobs() {
-		res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorTopLogprobs})
+	if !proto.Equal(o.GetResponseFormat(), other.GetResponseFormat()) {
+		res.Paths = append(res.Paths, &ChatParameters_FieldTerminalPath{selector: ChatParameters_FieldPathSelectorResponseFormat})
 	}
 	return res
 }
@@ -437,19 +404,7 @@ func (o *ChatParameters) Clone() *ChatParameters {
 	}
 	result := &ChatParameters{}
 	result.MaxTokens = o.MaxTokens
-	result.Temperature = o.Temperature
-	result.TopP = o.TopP
-	result.TopK = o.TopK
-	result.PresencePenalty = o.PresencePenalty
-	result.FrequencyPenalty = o.FrequencyPenalty
-	result.Seed = o.Seed
-	result.StopSequences = make([]string, len(o.StopSequences))
-	for i, sourceValue := range o.StopSequences {
-		result.StopSequences[i] = sourceValue
-	}
-	result.ResponseFormat = o.ResponseFormat.Clone()
-	result.Logprobs = o.Logprobs
-	result.TopLogprobs = o.TopLogprobs
+	result.ResponseFormat = proto.Clone(o.ResponseFormat).(*common_client.ResponseFormat)
 	return result
 }
 
@@ -459,149 +414,136 @@ func (o *ChatParameters) CloneRaw() gotenobject.GotenObjectExt {
 
 func (o *ChatParameters) Merge(source *ChatParameters) {
 	o.MaxTokens = source.GetMaxTokens()
-	o.Temperature = source.GetTemperature()
-	o.TopP = source.GetTopP()
-	o.TopK = source.GetTopK()
-	o.PresencePenalty = source.GetPresencePenalty()
-	o.FrequencyPenalty = source.GetFrequencyPenalty()
-	o.Seed = source.GetSeed()
-	for _, sourceValue := range source.GetStopSequences() {
-		exists := false
-		for _, currentValue := range o.StopSequences {
-			if currentValue == sourceValue {
-				exists = true
-				break
-			}
-		}
-		if !exists {
-			var newDstElement string
-			newDstElement = sourceValue
-			o.StopSequences = append(o.StopSequences, newDstElement)
-		}
-	}
-
 	if source.GetResponseFormat() != nil {
 		if o.ResponseFormat == nil {
-			o.ResponseFormat = new(ResponseFormat)
+			o.ResponseFormat = new(common_client.ResponseFormat)
 		}
-		o.ResponseFormat.Merge(source.GetResponseFormat())
+		proto.Merge(o.ResponseFormat, source.GetResponseFormat())
 	}
-	o.Logprobs = source.GetLogprobs()
-	o.TopLogprobs = source.GetTopLogprobs()
 }
 
 func (o *ChatParameters) MergeRaw(source gotenobject.GotenObjectExt) {
 	o.Merge(source.(*ChatParameters))
 }
 
-func (o *ResponseFormat) GotenObjectExt() {}
+func (o *ProviderPartDelta) GotenObjectExt() {}
 
-func (o *ResponseFormat) MakeFullFieldMask() *ResponseFormat_FieldMask {
-	return FullResponseFormat_FieldMask()
+func (o *ProviderPartDelta) MakeFullFieldMask() *ProviderPartDelta_FieldMask {
+	return FullProviderPartDelta_FieldMask()
 }
 
-func (o *ResponseFormat) MakeRawFullFieldMask() gotenobject.FieldMask {
-	return FullResponseFormat_FieldMask()
+func (o *ProviderPartDelta) MakeRawFullFieldMask() gotenobject.FieldMask {
+	return FullProviderPartDelta_FieldMask()
 }
 
-func (o *ResponseFormat) MakeDiffFieldMask(other *ResponseFormat) *ResponseFormat_FieldMask {
+func (o *ProviderPartDelta) MakeDiffFieldMask(other *ProviderPartDelta) *ProviderPartDelta_FieldMask {
 	if o == nil && other == nil {
-		return &ResponseFormat_FieldMask{}
+		return &ProviderPartDelta_FieldMask{}
 	}
 	if o == nil || other == nil {
-		return FullResponseFormat_FieldMask()
+		return FullProviderPartDelta_FieldMask()
 	}
 
-	res := &ResponseFormat_FieldMask{}
-	if o.GetMode() != other.GetMode() {
-		res.Paths = append(res.Paths, &ResponseFormat_FieldTerminalPath{selector: ResponseFormat_FieldPathSelectorMode})
-	}
-	if o.GetJsonSchema() != other.GetJsonSchema() {
-		res.Paths = append(res.Paths, &ResponseFormat_FieldTerminalPath{selector: ResponseFormat_FieldPathSelectorJsonSchema})
-	}
-	return res
-}
-
-func (o *ResponseFormat) MakeRawDiffFieldMask(other gotenobject.GotenObjectExt) gotenobject.FieldMask {
-	return o.MakeDiffFieldMask(other.(*ResponseFormat))
-}
-
-func (o *ResponseFormat) Clone() *ResponseFormat {
-	if o == nil {
-		return nil
-	}
-	result := &ResponseFormat{}
-	result.Mode = o.Mode
-	result.JsonSchema = o.JsonSchema
-	return result
-}
-
-func (o *ResponseFormat) CloneRaw() gotenobject.GotenObjectExt {
-	return o.Clone()
-}
-
-func (o *ResponseFormat) Merge(source *ResponseFormat) {
-	o.Mode = source.GetMode()
-	o.JsonSchema = source.GetJsonSchema()
-}
-
-func (o *ResponseFormat) MergeRaw(source gotenobject.GotenObjectExt) {
-	o.Merge(source.(*ResponseFormat))
-}
-
-func (o *ProviderContentDelta) GotenObjectExt() {}
-
-func (o *ProviderContentDelta) MakeFullFieldMask() *ProviderContentDelta_FieldMask {
-	return FullProviderContentDelta_FieldMask()
-}
-
-func (o *ProviderContentDelta) MakeRawFullFieldMask() gotenobject.FieldMask {
-	return FullProviderContentDelta_FieldMask()
-}
-
-func (o *ProviderContentDelta) MakeDiffFieldMask(other *ProviderContentDelta) *ProviderContentDelta_FieldMask {
-	if o == nil && other == nil {
-		return &ProviderContentDelta_FieldMask{}
-	}
-	if o == nil || other == nil {
-		return FullProviderContentDelta_FieldMask()
-	}
-
-	res := &ProviderContentDelta_FieldMask{}
-	if o.GetText() != other.GetText() {
-		res.Paths = append(res.Paths, &ProviderContentDelta_FieldTerminalPath{selector: ProviderContentDelta_FieldPathSelectorText})
+	res := &ProviderPartDelta_FieldMask{}
+	if o.GetPartIndex() != other.GetPartIndex() {
+		res.Paths = append(res.Paths, &ProviderPartDelta_FieldTerminalPath{selector: ProviderPartDelta_FieldPathSelectorPartIndex})
 	}
 	if o.GetChannel() != other.GetChannel() {
-		res.Paths = append(res.Paths, &ProviderContentDelta_FieldTerminalPath{selector: ProviderContentDelta_FieldPathSelectorChannel})
+		res.Paths = append(res.Paths, &ProviderPartDelta_FieldTerminalPath{selector: ProviderPartDelta_FieldPathSelectorChannel})
+	}
+	if o.GetText() != other.GetText() {
+		res.Paths = append(res.Paths, &ProviderPartDelta_FieldTerminalPath{selector: ProviderPartDelta_FieldPathSelectorText})
 	}
 	return res
 }
 
-func (o *ProviderContentDelta) MakeRawDiffFieldMask(other gotenobject.GotenObjectExt) gotenobject.FieldMask {
-	return o.MakeDiffFieldMask(other.(*ProviderContentDelta))
+func (o *ProviderPartDelta) MakeRawDiffFieldMask(other gotenobject.GotenObjectExt) gotenobject.FieldMask {
+	return o.MakeDiffFieldMask(other.(*ProviderPartDelta))
 }
 
-func (o *ProviderContentDelta) Clone() *ProviderContentDelta {
+func (o *ProviderPartDelta) Clone() *ProviderPartDelta {
 	if o == nil {
 		return nil
 	}
-	result := &ProviderContentDelta{}
-	result.Text = o.Text
+	result := &ProviderPartDelta{}
+	result.PartIndex = o.PartIndex
 	result.Channel = o.Channel
+	result.Text = o.Text
 	return result
 }
 
-func (o *ProviderContentDelta) CloneRaw() gotenobject.GotenObjectExt {
+func (o *ProviderPartDelta) CloneRaw() gotenobject.GotenObjectExt {
 	return o.Clone()
 }
 
-func (o *ProviderContentDelta) Merge(source *ProviderContentDelta) {
-	o.Text = source.GetText()
+func (o *ProviderPartDelta) Merge(source *ProviderPartDelta) {
+	o.PartIndex = source.GetPartIndex()
 	o.Channel = source.GetChannel()
+	o.Text = source.GetText()
 }
 
-func (o *ProviderContentDelta) MergeRaw(source gotenobject.GotenObjectExt) {
-	o.Merge(source.(*ProviderContentDelta))
+func (o *ProviderPartDelta) MergeRaw(source gotenobject.GotenObjectExt) {
+	o.Merge(source.(*ProviderPartDelta))
+}
+
+func (o *ProviderPartDone) GotenObjectExt() {}
+
+func (o *ProviderPartDone) MakeFullFieldMask() *ProviderPartDone_FieldMask {
+	return FullProviderPartDone_FieldMask()
+}
+
+func (o *ProviderPartDone) MakeRawFullFieldMask() gotenobject.FieldMask {
+	return FullProviderPartDone_FieldMask()
+}
+
+func (o *ProviderPartDone) MakeDiffFieldMask(other *ProviderPartDone) *ProviderPartDone_FieldMask {
+	if o == nil && other == nil {
+		return &ProviderPartDone_FieldMask{}
+	}
+	if o == nil || other == nil {
+		return FullProviderPartDone_FieldMask()
+	}
+
+	res := &ProviderPartDone_FieldMask{}
+	if o.GetPartIndex() != other.GetPartIndex() {
+		res.Paths = append(res.Paths, &ProviderPartDone_FieldTerminalPath{selector: ProviderPartDone_FieldPathSelectorPartIndex})
+	}
+	if !proto.Equal(o.GetPart(), other.GetPart()) {
+		res.Paths = append(res.Paths, &ProviderPartDone_FieldTerminalPath{selector: ProviderPartDone_FieldPathSelectorPart})
+	}
+	return res
+}
+
+func (o *ProviderPartDone) MakeRawDiffFieldMask(other gotenobject.GotenObjectExt) gotenobject.FieldMask {
+	return o.MakeDiffFieldMask(other.(*ProviderPartDone))
+}
+
+func (o *ProviderPartDone) Clone() *ProviderPartDone {
+	if o == nil {
+		return nil
+	}
+	result := &ProviderPartDone{}
+	result.PartIndex = o.PartIndex
+	result.Part = proto.Clone(o.Part).(*common_client.ContentPart)
+	return result
+}
+
+func (o *ProviderPartDone) CloneRaw() gotenobject.GotenObjectExt {
+	return o.Clone()
+}
+
+func (o *ProviderPartDone) Merge(source *ProviderPartDone) {
+	o.PartIndex = source.GetPartIndex()
+	if source.GetPart() != nil {
+		if o.Part == nil {
+			o.Part = new(common_client.ContentPart)
+		}
+		proto.Merge(o.Part, source.GetPart())
+	}
+}
+
+func (o *ProviderPartDone) MergeRaw(source gotenobject.GotenObjectExt) {
+	o.Merge(source.(*ProviderPartDone))
 }
 
 func (o *StreamError) GotenObjectExt() {}
@@ -659,61 +601,6 @@ func (o *StreamError) MergeRaw(source gotenobject.GotenObjectExt) {
 	o.Merge(source.(*StreamError))
 }
 
-func (o *BlockEnd) GotenObjectExt() {}
-
-func (o *BlockEnd) MakeFullFieldMask() *BlockEnd_FieldMask {
-	return FullBlockEnd_FieldMask()
-}
-
-func (o *BlockEnd) MakeRawFullFieldMask() gotenobject.FieldMask {
-	return FullBlockEnd_FieldMask()
-}
-
-func (o *BlockEnd) MakeDiffFieldMask(other *BlockEnd) *BlockEnd_FieldMask {
-	if o == nil && other == nil {
-		return &BlockEnd_FieldMask{}
-	}
-	if o == nil || other == nil {
-		return FullBlockEnd_FieldMask()
-	}
-
-	res := &BlockEnd_FieldMask{}
-	if o.GetChannel() != other.GetChannel() {
-		res.Paths = append(res.Paths, &BlockEnd_FieldTerminalPath{selector: BlockEnd_FieldPathSelectorChannel})
-	}
-	if o.GetSignature() != other.GetSignature() {
-		res.Paths = append(res.Paths, &BlockEnd_FieldTerminalPath{selector: BlockEnd_FieldPathSelectorSignature})
-	}
-	return res
-}
-
-func (o *BlockEnd) MakeRawDiffFieldMask(other gotenobject.GotenObjectExt) gotenobject.FieldMask {
-	return o.MakeDiffFieldMask(other.(*BlockEnd))
-}
-
-func (o *BlockEnd) Clone() *BlockEnd {
-	if o == nil {
-		return nil
-	}
-	result := &BlockEnd{}
-	result.Channel = o.Channel
-	result.Signature = o.Signature
-	return result
-}
-
-func (o *BlockEnd) CloneRaw() gotenobject.GotenObjectExt {
-	return o.Clone()
-}
-
-func (o *BlockEnd) Merge(source *BlockEnd) {
-	o.Channel = source.GetChannel()
-	o.Signature = source.GetSignature()
-}
-
-func (o *BlockEnd) MergeRaw(source gotenobject.GotenObjectExt) {
-	o.Merge(source.(*BlockEnd))
-}
-
 func (o *ProviderStreamEvent) GotenObjectExt() {}
 
 func (o *ProviderStreamEvent) MakeFullFieldMask() *ProviderStreamEvent_FieldMask {
@@ -734,19 +621,35 @@ func (o *ProviderStreamEvent) MakeDiffFieldMask(other *ProviderStreamEvent) *Pro
 
 	res := &ProviderStreamEvent_FieldMask{}
 	{
-		_, leftSelected := o.Event.(*ProviderStreamEvent_Delta)
-		_, rightSelected := other.Event.(*ProviderStreamEvent_Delta)
+		_, leftSelected := o.Event.(*ProviderStreamEvent_PartDelta)
+		_, rightSelected := other.Event.(*ProviderStreamEvent_PartDelta)
 		if leftSelected == rightSelected {
-			subMask := o.GetDelta().MakeDiffFieldMask(other.GetDelta())
+			subMask := o.GetPartDelta().MakeDiffFieldMask(other.GetPartDelta())
 			if subMask.IsFull() {
-				res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorDelta})
+				res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorPartDelta})
 			} else {
 				for _, subpath := range subMask.Paths {
-					res.Paths = append(res.Paths, &ProviderStreamEvent_FieldSubPath{selector: ProviderStreamEvent_FieldPathSelectorDelta, subPath: subpath})
+					res.Paths = append(res.Paths, &ProviderStreamEvent_FieldSubPath{selector: ProviderStreamEvent_FieldPathSelectorPartDelta, subPath: subpath})
 				}
 			}
 		} else {
-			res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorDelta})
+			res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorPartDelta})
+		}
+	}
+	{
+		_, leftSelected := o.Event.(*ProviderStreamEvent_PartDone)
+		_, rightSelected := other.Event.(*ProviderStreamEvent_PartDone)
+		if leftSelected == rightSelected {
+			subMask := o.GetPartDone().MakeDiffFieldMask(other.GetPartDone())
+			if subMask.IsFull() {
+				res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorPartDone})
+			} else {
+				for _, subpath := range subMask.Paths {
+					res.Paths = append(res.Paths, &ProviderStreamEvent_FieldSubPath{selector: ProviderStreamEvent_FieldPathSelectorPartDone, subPath: subpath})
+				}
+			}
+		} else {
+			res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorPartDone})
 		}
 	}
 	{
@@ -792,44 +695,6 @@ func (o *ProviderStreamEvent) MakeDiffFieldMask(other *ProviderStreamEvent) *Pro
 			res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorDone})
 		}
 	}
-	{
-		_, leftSelected := o.Event.(*ProviderStreamEvent_ToolCalls)
-		_, rightSelected := other.Event.(*ProviderStreamEvent_ToolCalls)
-		if leftSelected == rightSelected {
-			if !proto.Equal(o.GetToolCalls(), other.GetToolCalls()) {
-				res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorToolCalls})
-			}
-		} else {
-			res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorToolCalls})
-		}
-	}
-	{
-		_, leftSelected := o.Event.(*ProviderStreamEvent_Citation)
-		_, rightSelected := other.Event.(*ProviderStreamEvent_Citation)
-		if leftSelected == rightSelected {
-			if !proto.Equal(o.GetCitation(), other.GetCitation()) {
-				res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorCitation})
-			}
-		} else {
-			res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorCitation})
-		}
-	}
-	{
-		_, leftSelected := o.Event.(*ProviderStreamEvent_BlockEnd)
-		_, rightSelected := other.Event.(*ProviderStreamEvent_BlockEnd)
-		if leftSelected == rightSelected {
-			subMask := o.GetBlockEnd().MakeDiffFieldMask(other.GetBlockEnd())
-			if subMask.IsFull() {
-				res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorBlockEnd})
-			} else {
-				for _, subpath := range subMask.Paths {
-					res.Paths = append(res.Paths, &ProviderStreamEvent_FieldSubPath{selector: ProviderStreamEvent_FieldPathSelectorBlockEnd, subPath: subpath})
-				}
-			}
-		} else {
-			res.Paths = append(res.Paths, &ProviderStreamEvent_FieldTerminalPath{selector: ProviderStreamEvent_FieldPathSelectorBlockEnd})
-		}
-	}
 	return res
 }
 
@@ -842,12 +707,20 @@ func (o *ProviderStreamEvent) Clone() *ProviderStreamEvent {
 		return nil
 	}
 	result := &ProviderStreamEvent{}
-	if o, ok := o.Event.(*ProviderStreamEvent_Delta); ok {
-		result.Event = (*ProviderStreamEvent_Delta)(nil)
+	if o, ok := o.Event.(*ProviderStreamEvent_PartDelta); ok {
+		result.Event = (*ProviderStreamEvent_PartDelta)(nil)
 		if o != nil {
-			result.Event = &ProviderStreamEvent_Delta{}
-			result := result.Event.(*ProviderStreamEvent_Delta)
-			result.Delta = o.Delta.Clone()
+			result.Event = &ProviderStreamEvent_PartDelta{}
+			result := result.Event.(*ProviderStreamEvent_PartDelta)
+			result.PartDelta = o.PartDelta.Clone()
+		}
+	}
+	if o, ok := o.Event.(*ProviderStreamEvent_PartDone); ok {
+		result.Event = (*ProviderStreamEvent_PartDone)(nil)
+		if o != nil {
+			result.Event = &ProviderStreamEvent_PartDone{}
+			result := result.Event.(*ProviderStreamEvent_PartDone)
+			result.PartDone = o.PartDone.Clone()
 		}
 	}
 	if o, ok := o.Event.(*ProviderStreamEvent_Usage); ok {
@@ -874,30 +747,6 @@ func (o *ProviderStreamEvent) Clone() *ProviderStreamEvent {
 			result.Done = o.Done.Clone()
 		}
 	}
-	if o, ok := o.Event.(*ProviderStreamEvent_ToolCalls); ok {
-		result.Event = (*ProviderStreamEvent_ToolCalls)(nil)
-		if o != nil {
-			result.Event = &ProviderStreamEvent_ToolCalls{}
-			result := result.Event.(*ProviderStreamEvent_ToolCalls)
-			result.ToolCalls = proto.Clone(o.ToolCalls).(*common_client.ToolCalls)
-		}
-	}
-	if o, ok := o.Event.(*ProviderStreamEvent_Citation); ok {
-		result.Event = (*ProviderStreamEvent_Citation)(nil)
-		if o != nil {
-			result.Event = &ProviderStreamEvent_Citation{}
-			result := result.Event.(*ProviderStreamEvent_Citation)
-			result.Citation = proto.Clone(o.Citation).(*common_client.Citation)
-		}
-	}
-	if o, ok := o.Event.(*ProviderStreamEvent_BlockEnd); ok {
-		result.Event = (*ProviderStreamEvent_BlockEnd)(nil)
-		if o != nil {
-			result.Event = &ProviderStreamEvent_BlockEnd{}
-			result := result.Event.(*ProviderStreamEvent_BlockEnd)
-			result.BlockEnd = o.BlockEnd.Clone()
-		}
-	}
 	return result
 }
 
@@ -906,17 +755,31 @@ func (o *ProviderStreamEvent) CloneRaw() gotenobject.GotenObjectExt {
 }
 
 func (o *ProviderStreamEvent) Merge(source *ProviderStreamEvent) {
-	if source, ok := source.GetEvent().(*ProviderStreamEvent_Delta); ok {
-		if dstOneOf, ok := o.Event.(*ProviderStreamEvent_Delta); !ok || dstOneOf == nil {
-			o.Event = &ProviderStreamEvent_Delta{}
+	if source, ok := source.GetEvent().(*ProviderStreamEvent_PartDelta); ok {
+		if dstOneOf, ok := o.Event.(*ProviderStreamEvent_PartDelta); !ok || dstOneOf == nil {
+			o.Event = &ProviderStreamEvent_PartDelta{}
 		}
 		if source != nil {
-			o := o.Event.(*ProviderStreamEvent_Delta)
-			if source.Delta != nil {
-				if o.Delta == nil {
-					o.Delta = new(ProviderContentDelta)
+			o := o.Event.(*ProviderStreamEvent_PartDelta)
+			if source.PartDelta != nil {
+				if o.PartDelta == nil {
+					o.PartDelta = new(ProviderPartDelta)
 				}
-				o.Delta.Merge(source.Delta)
+				o.PartDelta.Merge(source.PartDelta)
+			}
+		}
+	}
+	if source, ok := source.GetEvent().(*ProviderStreamEvent_PartDone); ok {
+		if dstOneOf, ok := o.Event.(*ProviderStreamEvent_PartDone); !ok || dstOneOf == nil {
+			o.Event = &ProviderStreamEvent_PartDone{}
+		}
+		if source != nil {
+			o := o.Event.(*ProviderStreamEvent_PartDone)
+			if source.PartDone != nil {
+				if o.PartDone == nil {
+					o.PartDone = new(ProviderPartDone)
+				}
+				o.PartDone.Merge(source.PartDone)
 			}
 		}
 	}
@@ -962,48 +825,6 @@ func (o *ProviderStreamEvent) Merge(source *ProviderStreamEvent) {
 			}
 		}
 	}
-	if source, ok := source.GetEvent().(*ProviderStreamEvent_ToolCalls); ok {
-		if dstOneOf, ok := o.Event.(*ProviderStreamEvent_ToolCalls); !ok || dstOneOf == nil {
-			o.Event = &ProviderStreamEvent_ToolCalls{}
-		}
-		if source != nil {
-			o := o.Event.(*ProviderStreamEvent_ToolCalls)
-			if source.ToolCalls != nil {
-				if o.ToolCalls == nil {
-					o.ToolCalls = new(common_client.ToolCalls)
-				}
-				proto.Merge(o.ToolCalls, source.ToolCalls)
-			}
-		}
-	}
-	if source, ok := source.GetEvent().(*ProviderStreamEvent_Citation); ok {
-		if dstOneOf, ok := o.Event.(*ProviderStreamEvent_Citation); !ok || dstOneOf == nil {
-			o.Event = &ProviderStreamEvent_Citation{}
-		}
-		if source != nil {
-			o := o.Event.(*ProviderStreamEvent_Citation)
-			if source.Citation != nil {
-				if o.Citation == nil {
-					o.Citation = new(common_client.Citation)
-				}
-				proto.Merge(o.Citation, source.Citation)
-			}
-		}
-	}
-	if source, ok := source.GetEvent().(*ProviderStreamEvent_BlockEnd); ok {
-		if dstOneOf, ok := o.Event.(*ProviderStreamEvent_BlockEnd); !ok || dstOneOf == nil {
-			o.Event = &ProviderStreamEvent_BlockEnd{}
-		}
-		if source != nil {
-			o := o.Event.(*ProviderStreamEvent_BlockEnd)
-			if source.BlockEnd != nil {
-				if o.BlockEnd == nil {
-					o.BlockEnd = new(BlockEnd)
-				}
-				o.BlockEnd.Merge(source.BlockEnd)
-			}
-		}
-	}
 }
 
 func (o *ProviderStreamEvent) MergeRaw(source gotenobject.GotenObjectExt) {
@@ -1032,6 +853,9 @@ func (o *ProviderDone) MakeDiffFieldMask(other *ProviderDone) *ProviderDone_Fiel
 	if o.GetStopReason() != other.GetStopReason() {
 		res.Paths = append(res.Paths, &ProviderDone_FieldTerminalPath{selector: ProviderDone_FieldPathSelectorStopReason})
 	}
+	if !proto.Equal(o.GetStopDetails(), other.GetStopDetails()) {
+		res.Paths = append(res.Paths, &ProviderDone_FieldTerminalPath{selector: ProviderDone_FieldPathSelectorStopDetails})
+	}
 	return res
 }
 
@@ -1045,6 +869,7 @@ func (o *ProviderDone) Clone() *ProviderDone {
 	}
 	result := &ProviderDone{}
 	result.StopReason = o.StopReason
+	result.StopDetails = proto.Clone(o.StopDetails).(*common_client.StopDetails)
 	return result
 }
 
@@ -1054,6 +879,12 @@ func (o *ProviderDone) CloneRaw() gotenobject.GotenObjectExt {
 
 func (o *ProviderDone) Merge(source *ProviderDone) {
 	o.StopReason = source.GetStopReason()
+	if source.GetStopDetails() != nil {
+		if o.StopDetails == nil {
+			o.StopDetails = new(common_client.StopDetails)
+		}
+		proto.Merge(o.StopDetails, source.GetStopDetails())
+	}
 }
 
 func (o *ProviderDone) MergeRaw(source gotenobject.GotenObjectExt) {
@@ -1079,14 +910,8 @@ func (o *OpenAIConfig) MakeDiffFieldMask(other *OpenAIConfig) *OpenAIConfig_Fiel
 	}
 
 	res := &OpenAIConfig_FieldMask{}
-	if o.GetParallelToolCalls() != other.GetParallelToolCalls() {
-		res.Paths = append(res.Paths, &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorParallelToolCalls})
-	}
-	if o.GetMaxCompletionTokens() != other.GetMaxCompletionTokens() {
-		res.Paths = append(res.Paths, &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorMaxCompletionTokens})
-	}
-	if o.GetReasoningEffort() != other.GetReasoningEffort() {
-		res.Paths = append(res.Paths, &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorReasoningEffort})
+	if o.GetDisableReasoning() != other.GetDisableReasoning() {
+		res.Paths = append(res.Paths, &OpenAIConfig_FieldTerminalPath{selector: OpenAIConfig_FieldPathSelectorDisableReasoning})
 	}
 	return res
 }
@@ -1100,9 +925,7 @@ func (o *OpenAIConfig) Clone() *OpenAIConfig {
 		return nil
 	}
 	result := &OpenAIConfig{}
-	result.ParallelToolCalls = o.ParallelToolCalls
-	result.MaxCompletionTokens = o.MaxCompletionTokens
-	result.ReasoningEffort = o.ReasoningEffort
+	result.DisableReasoning = o.DisableReasoning
 	return result
 }
 
@@ -1111,9 +934,7 @@ func (o *OpenAIConfig) CloneRaw() gotenobject.GotenObjectExt {
 }
 
 func (o *OpenAIConfig) Merge(source *OpenAIConfig) {
-	o.ParallelToolCalls = source.GetParallelToolCalls()
-	o.MaxCompletionTokens = source.GetMaxCompletionTokens()
-	o.ReasoningEffort = source.GetReasoningEffort()
+	o.DisableReasoning = source.GetDisableReasoning()
 }
 
 func (o *OpenAIConfig) MergeRaw(source gotenobject.GotenObjectExt) {
@@ -1139,24 +960,8 @@ func (o *AzureConfig) MakeDiffFieldMask(other *AzureConfig) *AzureConfig_FieldMa
 	}
 
 	res := &AzureConfig_FieldMask{}
-	{
-		subMask := o.GetSearch().MakeDiffFieldMask(other.GetSearch())
-		if subMask.IsFull() {
-			res.Paths = append(res.Paths, &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorSearch})
-		} else {
-			for _, subpath := range subMask.Paths {
-				res.Paths = append(res.Paths, &AzureConfig_FieldSubPath{selector: AzureConfig_FieldPathSelectorSearch, subPath: subpath})
-			}
-		}
-	}
-	if o.GetParallelToolCalls() != other.GetParallelToolCalls() {
-		res.Paths = append(res.Paths, &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorParallelToolCalls})
-	}
-	if o.GetMaxCompletionTokens() != other.GetMaxCompletionTokens() {
-		res.Paths = append(res.Paths, &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorMaxCompletionTokens})
-	}
-	if o.GetReasoningEffort() != other.GetReasoningEffort() {
-		res.Paths = append(res.Paths, &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorReasoningEffort})
+	if o.GetDisableReasoning() != other.GetDisableReasoning() {
+		res.Paths = append(res.Paths, &AzureConfig_FieldTerminalPath{selector: AzureConfig_FieldPathSelectorDisableReasoning})
 	}
 	return res
 }
@@ -1170,10 +975,7 @@ func (o *AzureConfig) Clone() *AzureConfig {
 		return nil
 	}
 	result := &AzureConfig{}
-	result.Search = o.Search.Clone()
-	result.ParallelToolCalls = o.ParallelToolCalls
-	result.MaxCompletionTokens = o.MaxCompletionTokens
-	result.ReasoningEffort = o.ReasoningEffort
+	result.DisableReasoning = o.DisableReasoning
 	return result
 }
 
@@ -1182,84 +984,11 @@ func (o *AzureConfig) CloneRaw() gotenobject.GotenObjectExt {
 }
 
 func (o *AzureConfig) Merge(source *AzureConfig) {
-	if source.GetSearch() != nil {
-		if o.Search == nil {
-			o.Search = new(AzureSearchConfig)
-		}
-		o.Search.Merge(source.GetSearch())
-	}
-	o.ParallelToolCalls = source.GetParallelToolCalls()
-	o.MaxCompletionTokens = source.GetMaxCompletionTokens()
-	o.ReasoningEffort = source.GetReasoningEffort()
+	o.DisableReasoning = source.GetDisableReasoning()
 }
 
 func (o *AzureConfig) MergeRaw(source gotenobject.GotenObjectExt) {
 	o.Merge(source.(*AzureConfig))
-}
-
-func (o *AzureSearchConfig) GotenObjectExt() {}
-
-func (o *AzureSearchConfig) MakeFullFieldMask() *AzureSearchConfig_FieldMask {
-	return FullAzureSearchConfig_FieldMask()
-}
-
-func (o *AzureSearchConfig) MakeRawFullFieldMask() gotenobject.FieldMask {
-	return FullAzureSearchConfig_FieldMask()
-}
-
-func (o *AzureSearchConfig) MakeDiffFieldMask(other *AzureSearchConfig) *AzureSearchConfig_FieldMask {
-	if o == nil && other == nil {
-		return &AzureSearchConfig_FieldMask{}
-	}
-	if o == nil || other == nil {
-		return FullAzureSearchConfig_FieldMask()
-	}
-
-	res := &AzureSearchConfig_FieldMask{}
-	if o.GetEndpoint() != other.GetEndpoint() {
-		res.Paths = append(res.Paths, &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorEndpoint})
-	}
-	if o.GetIndex() != other.GetIndex() {
-		res.Paths = append(res.Paths, &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorIndex})
-	}
-	if o.GetApiKey() != other.GetApiKey() {
-		res.Paths = append(res.Paths, &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorApiKey})
-	}
-	if o.GetEnableSemantic() != other.GetEnableSemantic() {
-		res.Paths = append(res.Paths, &AzureSearchConfig_FieldTerminalPath{selector: AzureSearchConfig_FieldPathSelectorEnableSemantic})
-	}
-	return res
-}
-
-func (o *AzureSearchConfig) MakeRawDiffFieldMask(other gotenobject.GotenObjectExt) gotenobject.FieldMask {
-	return o.MakeDiffFieldMask(other.(*AzureSearchConfig))
-}
-
-func (o *AzureSearchConfig) Clone() *AzureSearchConfig {
-	if o == nil {
-		return nil
-	}
-	result := &AzureSearchConfig{}
-	result.Endpoint = o.Endpoint
-	result.Index = o.Index
-	result.ApiKey = o.ApiKey
-	result.EnableSemantic = o.EnableSemantic
-	return result
-}
-
-func (o *AzureSearchConfig) CloneRaw() gotenobject.GotenObjectExt {
-	return o.Clone()
-}
-
-func (o *AzureSearchConfig) Merge(source *AzureSearchConfig) {
-	o.Endpoint = source.GetEndpoint()
-	o.Index = source.GetIndex()
-	o.ApiKey = source.GetApiKey()
-	o.EnableSemantic = source.GetEnableSemantic()
-}
-
-func (o *AzureSearchConfig) MergeRaw(source gotenobject.GotenObjectExt) {
-	o.Merge(source.(*AzureSearchConfig))
 }
 
 func (o *AnthropicConfig) GotenObjectExt() {}
@@ -1281,15 +1010,8 @@ func (o *AnthropicConfig) MakeDiffFieldMask(other *AnthropicConfig) *AnthropicCo
 	}
 
 	res := &AnthropicConfig_FieldMask{}
-	{
-		subMask := o.GetThinking().MakeDiffFieldMask(other.GetThinking())
-		if subMask.IsFull() {
-			res.Paths = append(res.Paths, &AnthropicConfig_FieldTerminalPath{selector: AnthropicConfig_FieldPathSelectorThinking})
-		} else {
-			for _, subpath := range subMask.Paths {
-				res.Paths = append(res.Paths, &AnthropicConfig_FieldSubPath{selector: AnthropicConfig_FieldPathSelectorThinking, subPath: subpath})
-			}
-		}
+	if o.GetThinkingMode() != other.GetThinkingMode() {
+		res.Paths = append(res.Paths, &AnthropicConfig_FieldTerminalPath{selector: AnthropicConfig_FieldPathSelectorThinkingMode})
 	}
 
 	if len(o.GetBetaFeatures()) == len(other.GetBetaFeatures()) {
@@ -1318,7 +1040,7 @@ func (o *AnthropicConfig) Clone() *AnthropicConfig {
 		return nil
 	}
 	result := &AnthropicConfig{}
-	result.Thinking = o.Thinking.Clone()
+	result.ThinkingMode = o.ThinkingMode
 	result.BetaFeatures = make([]string, len(o.BetaFeatures))
 	for i, sourceValue := range o.BetaFeatures {
 		result.BetaFeatures[i] = sourceValue
@@ -1332,12 +1054,7 @@ func (o *AnthropicConfig) CloneRaw() gotenobject.GotenObjectExt {
 }
 
 func (o *AnthropicConfig) Merge(source *AnthropicConfig) {
-	if source.GetThinking() != nil {
-		if o.Thinking == nil {
-			o.Thinking = new(ThinkingConfig)
-		}
-		o.Thinking.Merge(source.GetThinking())
-	}
+	o.ThinkingMode = source.GetThinkingMode()
 	for _, sourceValue := range source.GetBetaFeatures() {
 		exists := false
 		for _, currentValue := range o.BetaFeatures {
@@ -1360,61 +1077,6 @@ func (o *AnthropicConfig) MergeRaw(source gotenobject.GotenObjectExt) {
 	o.Merge(source.(*AnthropicConfig))
 }
 
-func (o *ThinkingConfig) GotenObjectExt() {}
-
-func (o *ThinkingConfig) MakeFullFieldMask() *ThinkingConfig_FieldMask {
-	return FullThinkingConfig_FieldMask()
-}
-
-func (o *ThinkingConfig) MakeRawFullFieldMask() gotenobject.FieldMask {
-	return FullThinkingConfig_FieldMask()
-}
-
-func (o *ThinkingConfig) MakeDiffFieldMask(other *ThinkingConfig) *ThinkingConfig_FieldMask {
-	if o == nil && other == nil {
-		return &ThinkingConfig_FieldMask{}
-	}
-	if o == nil || other == nil {
-		return FullThinkingConfig_FieldMask()
-	}
-
-	res := &ThinkingConfig_FieldMask{}
-	if o.GetType() != other.GetType() {
-		res.Paths = append(res.Paths, &ThinkingConfig_FieldTerminalPath{selector: ThinkingConfig_FieldPathSelectorType})
-	}
-	if o.GetBudgetTokens() != other.GetBudgetTokens() {
-		res.Paths = append(res.Paths, &ThinkingConfig_FieldTerminalPath{selector: ThinkingConfig_FieldPathSelectorBudgetTokens})
-	}
-	return res
-}
-
-func (o *ThinkingConfig) MakeRawDiffFieldMask(other gotenobject.GotenObjectExt) gotenobject.FieldMask {
-	return o.MakeDiffFieldMask(other.(*ThinkingConfig))
-}
-
-func (o *ThinkingConfig) Clone() *ThinkingConfig {
-	if o == nil {
-		return nil
-	}
-	result := &ThinkingConfig{}
-	result.Type = o.Type
-	result.BudgetTokens = o.BudgetTokens
-	return result
-}
-
-func (o *ThinkingConfig) CloneRaw() gotenobject.GotenObjectExt {
-	return o.Clone()
-}
-
-func (o *ThinkingConfig) Merge(source *ThinkingConfig) {
-	o.Type = source.GetType()
-	o.BudgetTokens = source.GetBudgetTokens()
-}
-
-func (o *ThinkingConfig) MergeRaw(source gotenobject.GotenObjectExt) {
-	o.Merge(source.(*ThinkingConfig))
-}
-
 func (o *GeminiConfig) GotenObjectExt() {}
 
 func (o *GeminiConfig) MakeFullFieldMask() *GeminiConfig_FieldMask {
@@ -1434,6 +1096,9 @@ func (o *GeminiConfig) MakeDiffFieldMask(other *GeminiConfig) *GeminiConfig_Fiel
 	}
 
 	res := &GeminiConfig_FieldMask{}
+	if o.GetDisableReasoning() != other.GetDisableReasoning() {
+		res.Paths = append(res.Paths, &GeminiConfig_FieldTerminalPath{selector: GeminiConfig_FieldPathSelectorDisableReasoning})
+	}
 	return res
 }
 
@@ -1446,6 +1111,7 @@ func (o *GeminiConfig) Clone() *GeminiConfig {
 		return nil
 	}
 	result := &GeminiConfig{}
+	result.DisableReasoning = o.DisableReasoning
 	return result
 }
 
@@ -1454,6 +1120,7 @@ func (o *GeminiConfig) CloneRaw() gotenobject.GotenObjectExt {
 }
 
 func (o *GeminiConfig) Merge(source *GeminiConfig) {
+	o.DisableReasoning = source.GetDisableReasoning()
 }
 
 func (o *GeminiConfig) MergeRaw(source gotenobject.GotenObjectExt) {

@@ -118,6 +118,11 @@ func (obj *ConversationTurn) GotenValidate() error {
 			}
 		}
 	}
+	if subobj, ok := interface{}(obj.StopDetails).(gotenvalidate.Validator); ok {
+		if err := subobj.GotenValidate(); err != nil {
+			return gotenvalidate.NewValidationError("ConversationTurn", "stopDetails", obj.StopDetails, "nested object validation failed", err)
+		}
+	}
 	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
 		return cvobj.GotenCustomValidate()
 	}
@@ -157,17 +162,6 @@ func (obj *TurnToolsBySourceGroup) GotenValidate() error {
 func (obj *TurnConfig) GotenValidate() error {
 	if obj == nil {
 		return nil
-	}
-	switch opt := obj.ServerToolsConfig.(type) {
-	case *TurnConfig_CapabilityTemplate:
-	case *TurnConfig_Connectors:
-		if subobj, ok := interface{}(opt.Connectors).(gotenvalidate.Validator); ok {
-			if err := subobj.GotenValidate(); err != nil {
-				return gotenvalidate.NewValidationError("TurnConfig", "connectors", opt.Connectors, "nested object validation failed", err)
-			}
-		}
-	default:
-		_ = opt
 	}
 	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
 		return cvobj.GotenCustomValidate()

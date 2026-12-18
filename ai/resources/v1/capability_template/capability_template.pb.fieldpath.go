@@ -1899,10 +1899,9 @@ type RAGConfig_FieldPath interface {
 type RAGConfig_FieldPathSelector int32
 
 const (
-	RAGConfig_FieldPathSelectorSearchIndices     RAGConfig_FieldPathSelector = 0
-	RAGConfig_FieldPathSelectorIndexingPolicy    RAGConfig_FieldPathSelector = 1
-	RAGConfig_FieldPathSelectorRetrievalLimits   RAGConfig_FieldPathSelector = 2
-	RAGConfig_FieldPathSelectorUseAzureNativeRag RAGConfig_FieldPathSelector = 3
+	RAGConfig_FieldPathSelectorSearchIndices   RAGConfig_FieldPathSelector = 0
+	RAGConfig_FieldPathSelectorIndexingPolicy  RAGConfig_FieldPathSelector = 1
+	RAGConfig_FieldPathSelectorRetrievalLimits RAGConfig_FieldPathSelector = 2
 )
 
 func (s RAGConfig_FieldPathSelector) String() string {
@@ -1913,8 +1912,6 @@ func (s RAGConfig_FieldPathSelector) String() string {
 		return "indexing_policy"
 	case RAGConfig_FieldPathSelectorRetrievalLimits:
 		return "retrieval_limits"
-	case RAGConfig_FieldPathSelectorUseAzureNativeRag:
-		return "use_azure_native_rag"
 	default:
 		panic(fmt.Sprintf("Invalid selector for RAGConfig: %d", s))
 	}
@@ -1932,8 +1929,6 @@ func BuildRAGConfig_FieldPath(fp gotenobject.RawFieldPath) (RAGConfig_FieldPath,
 			return &RAGConfig_FieldTerminalPath{selector: RAGConfig_FieldPathSelectorIndexingPolicy}, nil
 		case "retrieval_limits", "retrievalLimits", "retrieval-limits":
 			return &RAGConfig_FieldTerminalPath{selector: RAGConfig_FieldPathSelectorRetrievalLimits}, nil
-		case "use_azure_native_rag", "useAzureNativeRag", "use-azure-native-rag":
-			return &RAGConfig_FieldTerminalPath{selector: RAGConfig_FieldPathSelectorUseAzureNativeRag}, nil
 		}
 	} else {
 		switch fp[0] {
@@ -1950,6 +1945,10 @@ func BuildRAGConfig_FieldPath(fp gotenobject.RawFieldPath) (RAGConfig_FieldPath,
 				return &RAGConfig_FieldSubPath{selector: RAGConfig_FieldPathSelectorRetrievalLimits, subPath: subpath}, nil
 			}
 		}
+	}
+	switch fp[0] {
+	case "use_azure_native_rag", "useAzureNativeRag", "use-azure-native-rag":
+		return nil, gotenobject.ReservedFieldPathError()
 	}
 	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object RAGConfig", fp)
 }
@@ -2006,8 +2005,6 @@ func (fp *RAGConfig_FieldTerminalPath) Get(source *RAGConfig) (values []interfac
 			if source.RetrievalLimits != nil {
 				values = append(values, source.RetrievalLimits)
 			}
-		case RAGConfig_FieldPathSelectorUseAzureNativeRag:
-			values = append(values, source.UseAzureNativeRag)
 		default:
 			panic(fmt.Sprintf("Invalid selector for RAGConfig: %d", fp.selector))
 		}
@@ -2031,8 +2028,6 @@ func (fp *RAGConfig_FieldTerminalPath) GetSingle(source *RAGConfig) (interface{}
 	case RAGConfig_FieldPathSelectorRetrievalLimits:
 		res := source.GetRetrievalLimits()
 		return res, res != nil
-	case RAGConfig_FieldPathSelectorUseAzureNativeRag:
-		return source.GetUseAzureNativeRag(), source != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for RAGConfig: %d", fp.selector))
 	}
@@ -2051,8 +2046,6 @@ func (fp *RAGConfig_FieldTerminalPath) GetDefault() interface{} {
 		return (*IndexingPolicy)(nil)
 	case RAGConfig_FieldPathSelectorRetrievalLimits:
 		return (*RetrievalLimits)(nil)
-	case RAGConfig_FieldPathSelectorUseAzureNativeRag:
-		return false
 	default:
 		panic(fmt.Sprintf("Invalid selector for RAGConfig: %d", fp.selector))
 	}
@@ -2067,8 +2060,6 @@ func (fp *RAGConfig_FieldTerminalPath) ClearValue(item *RAGConfig) {
 			item.IndexingPolicy = nil
 		case RAGConfig_FieldPathSelectorRetrievalLimits:
 			item.RetrievalLimits = nil
-		case RAGConfig_FieldPathSelectorUseAzureNativeRag:
-			item.UseAzureNativeRag = false
 		default:
 			panic(fmt.Sprintf("Invalid selector for RAGConfig: %d", fp.selector))
 		}
@@ -2081,8 +2072,7 @@ func (fp *RAGConfig_FieldTerminalPath) ClearValueRaw(item proto.Message) {
 
 // IsLeaf - whether field path is holds simple value
 func (fp *RAGConfig_FieldTerminalPath) IsLeaf() bool {
-	return fp.selector == RAGConfig_FieldPathSelectorSearchIndices ||
-		fp.selector == RAGConfig_FieldPathSelectorUseAzureNativeRag
+	return fp.selector == RAGConfig_FieldPathSelectorSearchIndices
 }
 
 func (fp *RAGConfig_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -2097,8 +2087,6 @@ func (fp *RAGConfig_FieldTerminalPath) WithIValue(value interface{}) RAGConfig_F
 		return &RAGConfig_FieldTerminalPathValue{RAGConfig_FieldTerminalPath: *fp, value: value.(*IndexingPolicy)}
 	case RAGConfig_FieldPathSelectorRetrievalLimits:
 		return &RAGConfig_FieldTerminalPathValue{RAGConfig_FieldTerminalPath: *fp, value: value.(*RetrievalLimits)}
-	case RAGConfig_FieldPathSelectorUseAzureNativeRag:
-		return &RAGConfig_FieldTerminalPathValue{RAGConfig_FieldTerminalPath: *fp, value: value.(bool)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for RAGConfig: %d", fp.selector))
 	}
@@ -2117,8 +2105,6 @@ func (fp *RAGConfig_FieldTerminalPath) WithIArrayOfValues(values interface{}) RA
 		return &RAGConfig_FieldTerminalPathArrayOfValues{RAGConfig_FieldTerminalPath: *fp, values: values.([]*IndexingPolicy)}
 	case RAGConfig_FieldPathSelectorRetrievalLimits:
 		return &RAGConfig_FieldTerminalPathArrayOfValues{RAGConfig_FieldTerminalPath: *fp, values: values.([]*RetrievalLimits)}
-	case RAGConfig_FieldPathSelectorUseAzureNativeRag:
-		return &RAGConfig_FieldTerminalPathArrayOfValues{RAGConfig_FieldTerminalPath: *fp, values: values.([]bool)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for RAGConfig: %d", fp.selector))
 	}
@@ -2318,10 +2304,6 @@ func (fpv *RAGConfig_FieldTerminalPathValue) AsRetrievalLimitsValue() (*Retrieva
 	res, ok := fpv.value.(*RetrievalLimits)
 	return res, ok
 }
-func (fpv *RAGConfig_FieldTerminalPathValue) AsUseAzureNativeRagValue() (bool, bool) {
-	res, ok := fpv.value.(bool)
-	return res, ok
-}
 
 // SetTo stores value for selected field for object RAGConfig
 func (fpv *RAGConfig_FieldTerminalPathValue) SetTo(target **RAGConfig) {
@@ -2335,8 +2317,6 @@ func (fpv *RAGConfig_FieldTerminalPathValue) SetTo(target **RAGConfig) {
 		(*target).IndexingPolicy = fpv.value.(*IndexingPolicy)
 	case RAGConfig_FieldPathSelectorRetrievalLimits:
 		(*target).RetrievalLimits = fpv.value.(*RetrievalLimits)
-	case RAGConfig_FieldPathSelectorUseAzureNativeRag:
-		(*target).UseAzureNativeRag = fpv.value.(bool)
 	default:
 		panic(fmt.Sprintf("Invalid selector for RAGConfig: %d", fpv.selector))
 	}
@@ -2356,16 +2336,6 @@ func (fpv *RAGConfig_FieldTerminalPathValue) CompareWith(source *RAGConfig) (int
 		return 0, false
 	case RAGConfig_FieldPathSelectorRetrievalLimits:
 		return 0, false
-	case RAGConfig_FieldPathSelectorUseAzureNativeRag:
-		leftValue := fpv.value.(bool)
-		rightValue := source.GetUseAzureNativeRag()
-		if (leftValue) == (rightValue) {
-			return 0, true
-		} else if !(leftValue) && (rightValue) {
-			return -1, true
-		} else {
-			return 1, true
-		}
 	default:
 		panic(fmt.Sprintf("Invalid selector for RAGConfig: %d", fpv.selector))
 	}
@@ -2574,10 +2544,6 @@ func (fpaov *RAGConfig_FieldTerminalPathArrayOfValues) GetRawValues() (values []
 		for _, v := range fpaov.values.([]*RetrievalLimits) {
 			values = append(values, v)
 		}
-	case RAGConfig_FieldPathSelectorUseAzureNativeRag:
-		for _, v := range fpaov.values.([]bool) {
-			values = append(values, v)
-		}
 	}
 	return
 }
@@ -2591,10 +2557,6 @@ func (fpaov *RAGConfig_FieldTerminalPathArrayOfValues) AsIndexingPolicyArrayOfVa
 }
 func (fpaov *RAGConfig_FieldTerminalPathArrayOfValues) AsRetrievalLimitsArrayOfValues() ([]*RetrievalLimits, bool) {
 	res, ok := fpaov.values.([]*RetrievalLimits)
-	return res, ok
-}
-func (fpaov *RAGConfig_FieldTerminalPathArrayOfValues) AsUseAzureNativeRagArrayOfValues() ([]bool, bool) {
-	res, ok := fpaov.values.([]bool)
 	return res, ok
 }
 

@@ -106,17 +106,6 @@ resources:
   - Conversation
 
 apis:
-- name: Chat
-  actions:
-  - name: Completion
-    streamingRequest: true
-    streamingResponse: true
-    multiRegionRouting:
-      skipCodeGenBasedRouting: true
-    withStoreHandle:
-      transaction: NONE
-      readOnly: true
-
 - name: Responses
   actions:
   - name: CreateResponse

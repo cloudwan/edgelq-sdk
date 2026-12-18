@@ -91,7 +91,7 @@ message CapabilityTemplate {
 // total, control chars stripped)
 //
 // Example (server variables - auto-detected):
-//   text: "User: {{.userEmail}}, Project: {{.projectName}}"
+//   text: "Project: {{.projectName}}"
 //   mode: MODE_SERVER
 //   on_missing: PROMPT_MISSING_VAR_POLICY_ERROR
 //
@@ -120,10 +120,9 @@ message RAGConfig {
   // Retrieval limits
   RetrievalLimits retrieval_limits = 3;
 
-  // When true and using Azure OpenAI models, use Azure's native
-  // "On Your Data" extensions instead of tool-based RAG.
-  // When false, RAG is exposed as "internal.rag.search" tool.
-  bool use_azure_native_rag = 4;
+  reserved 4;
+
+  reserved "use_azure_native_rag";
 }
 
 message IndexingPolicy {
@@ -228,11 +227,11 @@ enum PromptMissingVarPolicy {
 }
 
 // Variable source mode - determines where template variables come from
-// Variables are auto-detected from template text (e.g., {{.userEmail}})
+// Variables are auto-detected from template text (e.g., {{.projectName}})
 enum PromptVariableMode {
-  // Server-provided variables (trusted, from auth context)
+  // Server-provided variables (trusted, from project context)
   // Rendered text is injected into the system prompt
-  // Known server variables: userEmail, projectName
+  // Known server variables: projectName, projectTitle
   MODE_SERVER = 0;
 
   // Client-provided variables (untrusted, sanitized)

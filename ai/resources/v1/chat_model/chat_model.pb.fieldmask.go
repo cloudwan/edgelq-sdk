@@ -19,6 +19,7 @@ import (
 
 // proto imports
 import (
+	common_client "github.com/cloudwan/edgelq-sdk/ai/client/v1/common"
 	devices_device "github.com/cloudwan/edgelq-sdk/devices/resources/v1/device"
 	iam_project "github.com/cloudwan/edgelq-sdk/iam/resources/v1/project"
 	secrets_secret "github.com/cloudwan/edgelq-sdk/secrets/resources/v1/secret"
@@ -42,6 +43,7 @@ var (
 
 // make sure we're using proto imports
 var (
+	_ = &common_client.Message{}
 	_ = &devices_device.Device{}
 	_ = &iam_project.ProjectFeatureConfig{}
 	_ = &secrets_secret.Secret{}
@@ -64,6 +66,7 @@ func FullChatModel_FieldMask() *ChatModel_FieldMask {
 	res.Paths = append(res.Paths, &ChatModel_FieldTerminalPath{selector: ChatModel_FieldPathSelectorDisplayName})
 	res.Paths = append(res.Paths, &ChatModel_FieldTerminalPath{selector: ChatModel_FieldPathSelectorCost})
 	res.Paths = append(res.Paths, &ChatModel_FieldTerminalPath{selector: ChatModel_FieldPathSelectorRetired})
+	res.Paths = append(res.Paths, &ChatModel_FieldTerminalPath{selector: ChatModel_FieldPathSelectorReasoning})
 	return res
 }
 
@@ -82,7 +85,7 @@ func (fieldMask *ChatModel_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 9)
+	presentSelectors := make([]bool, 10)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*ChatModel_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -112,7 +115,7 @@ func (fieldMask *ChatModel_FieldMask) Reset() {
 
 func (fieldMask *ChatModel_FieldMask) Subtract(other *ChatModel_FieldMask) *ChatModel_FieldMask {
 	result := &ChatModel_FieldMask{}
-	removedSelectors := make([]bool, 9)
+	removedSelectors := make([]bool, 10)
 	otherSubMasks := map[ChatModel_FieldPathSelector]gotenobject.FieldMask{
 		ChatModel_FieldPathSelectorMetadata:         &meta.Meta_FieldMask{},
 		ChatModel_FieldPathSelectorAzureOpenAi:      &ChatModel_AzureOpenAi_FieldMask{},
@@ -120,6 +123,7 @@ func (fieldMask *ChatModel_FieldMask) Subtract(other *ChatModel_FieldMask) *Chat
 		ChatModel_FieldPathSelectorAnthropic:        &ChatModel_Anthropic_FieldMask{},
 		ChatModel_FieldPathSelectorGemini:           &ChatModel_Gemini_FieldMask{},
 		ChatModel_FieldPathSelectorCost:             &ChatModel_Cost_FieldMask{},
+		ChatModel_FieldPathSelectorReasoning:        &ChatModel_ReasoningConfig_FieldMask{},
 	}
 	mySubMasks := map[ChatModel_FieldPathSelector]gotenobject.FieldMask{
 		ChatModel_FieldPathSelectorMetadata:         &meta.Meta_FieldMask{},
@@ -128,6 +132,7 @@ func (fieldMask *ChatModel_FieldMask) Subtract(other *ChatModel_FieldMask) *Chat
 		ChatModel_FieldPathSelectorAnthropic:        &ChatModel_Anthropic_FieldMask{},
 		ChatModel_FieldPathSelectorGemini:           &ChatModel_Gemini_FieldMask{},
 		ChatModel_FieldPathSelectorCost:             &ChatModel_Cost_FieldMask{},
+		ChatModel_FieldPathSelectorReasoning:        &ChatModel_ReasoningConfig_FieldMask{},
 	}
 
 	for _, path := range other.GetPaths() {
@@ -155,6 +160,8 @@ func (fieldMask *ChatModel_FieldMask) Subtract(other *ChatModel_FieldMask) *Chat
 						mySubMasks[ChatModel_FieldPathSelectorGemini] = FullChatModel_Gemini_FieldMask()
 					case ChatModel_FieldPathSelectorCost:
 						mySubMasks[ChatModel_FieldPathSelectorCost] = FullChatModel_Cost_FieldMask()
+					case ChatModel_FieldPathSelectorReasoning:
+						mySubMasks[ChatModel_FieldPathSelectorReasoning] = FullChatModel_ReasoningConfig_FieldMask()
 					}
 				} else if tp, ok := path.(*ChatModel_FieldSubPath); ok {
 					mySubMasks[tp.selector].AppendRawPath(tp.subPath)
@@ -340,6 +347,8 @@ func (fieldMask *ChatModel_FieldMask) Project(source *ChatModel) *ChatModel {
 	wholeGeminiAccepted := false
 	costMask := &ChatModel_Cost_FieldMask{}
 	wholeCostAccepted := false
+	reasoningMask := &ChatModel_ReasoningConfig_FieldMask{}
+	wholeReasoningAccepted := false
 
 	for _, p := range fieldMask.Paths {
 		switch tp := p.(type) {
@@ -385,6 +394,9 @@ func (fieldMask *ChatModel_FieldMask) Project(source *ChatModel) *ChatModel {
 				wholeCostAccepted = true
 			case ChatModel_FieldPathSelectorRetired:
 				result.Retired = source.Retired
+			case ChatModel_FieldPathSelectorReasoning:
+				result.Reasoning = source.Reasoning
+				wholeReasoningAccepted = true
 			}
 		case *ChatModel_FieldSubPath:
 			switch tp.selector {
@@ -400,6 +412,8 @@ func (fieldMask *ChatModel_FieldMask) Project(source *ChatModel) *ChatModel {
 				geminiMask.AppendPath(tp.subPath.(ChatModelGemini_FieldPath))
 			case ChatModel_FieldPathSelectorCost:
 				costMask.AppendPath(tp.subPath.(ChatModelCost_FieldPath))
+			case ChatModel_FieldPathSelectorReasoning:
+				reasoningMask.AppendPath(tp.subPath.(ChatModelReasoningConfig_FieldPath))
 			}
 		}
 	}
@@ -449,6 +463,9 @@ func (fieldMask *ChatModel_FieldMask) Project(source *ChatModel) *ChatModel {
 	if wholeCostAccepted == false && len(costMask.Paths) > 0 {
 		result.Cost = costMask.Project(source.GetCost())
 	}
+	if wholeReasoningAccepted == false && len(reasoningMask.Paths) > 0 {
+		result.Reasoning = reasoningMask.Project(source.GetReasoning())
+	}
 	return result
 }
 
@@ -473,8 +490,6 @@ func FullChatModel_OpenAICompatible_FieldMask() *ChatModel_OpenAICompatible_Fiel
 	res.Paths = append(res.Paths, &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorModel})
 	res.Paths = append(res.Paths, &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorBaseUrl})
 	res.Paths = append(res.Paths, &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorOrganization})
-	res.Paths = append(res.Paths, &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint})
-	res.Paths = append(res.Paths, &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion})
 	res.Paths = append(res.Paths, &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens})
 	res.Paths = append(res.Paths, &ChatModelOpenAICompatible_FieldTerminalPath{selector: ChatModelOpenAICompatible_FieldPathSelectorDevice})
 	return res
@@ -495,7 +510,7 @@ func (fieldMask *ChatModel_OpenAICompatible_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 8)
+	presentSelectors := make([]bool, 6)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*ChatModelOpenAICompatible_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -525,7 +540,7 @@ func (fieldMask *ChatModel_OpenAICompatible_FieldMask) Reset() {
 
 func (fieldMask *ChatModel_OpenAICompatible_FieldMask) Subtract(other *ChatModel_OpenAICompatible_FieldMask) *ChatModel_OpenAICompatible_FieldMask {
 	result := &ChatModel_OpenAICompatible_FieldMask{}
-	removedSelectors := make([]bool, 8)
+	removedSelectors := make([]bool, 6)
 
 	for _, path := range other.GetPaths() {
 		switch tp := path.(type) {
@@ -690,10 +705,6 @@ func (fieldMask *ChatModel_OpenAICompatible_FieldMask) Project(source *ChatModel
 				result.BaseUrl = source.BaseUrl
 			case ChatModelOpenAICompatible_FieldPathSelectorOrganization:
 				result.Organization = source.Organization
-			case ChatModelOpenAICompatible_FieldPathSelectorAzureEndpoint:
-				result.AzureEndpoint = source.AzureEndpoint
-			case ChatModelOpenAICompatible_FieldPathSelectorAzureApiVersion:
-				result.AzureApiVersion = source.AzureApiVersion
 			case ChatModelOpenAICompatible_FieldPathSelectorMaxOutputTokens:
 				result.MaxOutputTokens = source.MaxOutputTokens
 			case ChatModelOpenAICompatible_FieldPathSelectorDevice:
@@ -1675,6 +1686,246 @@ func (fieldMask *ChatModel_Cost_FieldMask) ProjectRaw(source gotenobject.GotenOb
 }
 
 func (fieldMask *ChatModel_Cost_FieldMask) PathsCount() int {
+	if fieldMask == nil {
+		return 0
+	}
+	return len(fieldMask.Paths)
+}
+
+type ChatModel_ReasoningConfig_FieldMask struct {
+	Paths []ChatModelReasoningConfig_FieldPath
+}
+
+func FullChatModel_ReasoningConfig_FieldMask() *ChatModel_ReasoningConfig_FieldMask {
+	res := &ChatModel_ReasoningConfig_FieldMask{}
+	res.Paths = append(res.Paths, &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorDisabled})
+	res.Paths = append(res.Paths, &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorDefaultLevel})
+	res.Paths = append(res.Paths, &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorSupportedLevels})
+	res.Paths = append(res.Paths, &ChatModelReasoningConfig_FieldTerminalPath{selector: ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch})
+	return res
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) String() string {
+	if fieldMask == nil {
+		return "<nil>"
+	}
+	pathsStr := make([]string, 0, len(fieldMask.Paths))
+	for _, path := range fieldMask.Paths {
+		pathsStr = append(pathsStr, path.String())
+	}
+	return strings.Join(pathsStr, ", ")
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) IsFull() bool {
+	if fieldMask == nil {
+		return false
+	}
+	presentSelectors := make([]bool, 4)
+	for _, path := range fieldMask.Paths {
+		if asFinal, ok := path.(*ChatModelReasoningConfig_FieldTerminalPath); ok {
+			presentSelectors[int(asFinal.selector)] = true
+		}
+	}
+	for _, flag := range presentSelectors {
+		if !flag {
+			return false
+		}
+	}
+	return true
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) ProtoReflect() preflect.Message {
+	return gotenobject.MakeFieldMaskReflection(fieldMask, func(raw string) (gotenobject.FieldPath, error) {
+		return ParseChatModelReasoningConfig_FieldPath(raw)
+	})
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) ProtoMessage() {}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) Reset() {
+	if fieldMask != nil {
+		fieldMask.Paths = nil
+	}
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) Subtract(other *ChatModel_ReasoningConfig_FieldMask) *ChatModel_ReasoningConfig_FieldMask {
+	result := &ChatModel_ReasoningConfig_FieldMask{}
+	removedSelectors := make([]bool, 4)
+
+	for _, path := range other.GetPaths() {
+		switch tp := path.(type) {
+		case *ChatModelReasoningConfig_FieldTerminalPath:
+			removedSelectors[int(tp.selector)] = true
+		}
+	}
+	for _, path := range fieldMask.GetPaths() {
+		if !removedSelectors[int(path.Selector())] {
+			result.Paths = append(result.Paths, path)
+		}
+	}
+
+	if len(result.Paths) == 0 {
+		return nil
+	}
+	return result
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) SubtractRaw(other gotenobject.FieldMask) gotenobject.FieldMask {
+	return fieldMask.Subtract(other.(*ChatModel_ReasoningConfig_FieldMask))
+}
+
+// FilterInputFields generates copy of field paths with output_only field paths removed
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) FilterInputFields() *ChatModel_ReasoningConfig_FieldMask {
+	result := &ChatModel_ReasoningConfig_FieldMask{}
+	result.Paths = append(result.Paths, fieldMask.Paths...)
+	return result
+}
+
+// ToFieldMask is used for proto conversions
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) ToProtoFieldMask() *googlefieldmaskpb.FieldMask {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	for _, path := range fieldMask.Paths {
+		protoFieldMask.Paths = append(protoFieldMask.Paths, path.String())
+	}
+	return protoFieldMask
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) FromProtoFieldMask(protoFieldMask *googlefieldmaskpb.FieldMask) error {
+	if fieldMask == nil {
+		return status.Error(codes.Internal, "target field mask is nil")
+	}
+	fieldMask.Paths = make([]ChatModelReasoningConfig_FieldPath, 0, len(protoFieldMask.Paths))
+	for _, strPath := range protoFieldMask.Paths {
+		path, err := ParseChatModelReasoningConfig_FieldPath(strPath)
+		if gotenobject.IsReservedFieldPath(err) {
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		fieldMask.Paths = append(fieldMask.Paths, path)
+	}
+	return nil
+}
+
+// implement methods required by customType
+func (fieldMask ChatModel_ReasoningConfig_FieldMask) Marshal() ([]byte, error) {
+	protoFieldMask := fieldMask.ToProtoFieldMask()
+	return proto.Marshal(protoFieldMask)
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) Unmarshal(data []byte) error {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	if err := proto.Unmarshal(data, protoFieldMask); err != nil {
+		return err
+	}
+	if err := fieldMask.FromProtoFieldMask(protoFieldMask); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) Size() int {
+	return proto.Size(fieldMask.ToProtoFieldMask())
+}
+
+func (fieldMask ChatModel_ReasoningConfig_FieldMask) MarshalJSON() ([]byte, error) {
+	return json.Marshal(fieldMask.ToProtoFieldMask())
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) UnmarshalJSON(data []byte) error {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	if err := json.Unmarshal(data, protoFieldMask); err != nil {
+		return err
+	}
+	if err := fieldMask.FromProtoFieldMask(protoFieldMask); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) AppendPath(path ChatModelReasoningConfig_FieldPath) {
+	fieldMask.Paths = append(fieldMask.Paths, path)
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) AppendRawPath(path gotenobject.FieldPath) {
+	fieldMask.Paths = append(fieldMask.Paths, path.(ChatModelReasoningConfig_FieldPath))
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) GetPaths() []ChatModelReasoningConfig_FieldPath {
+	if fieldMask == nil {
+		return nil
+	}
+	return fieldMask.Paths
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) GetRawPaths() []gotenobject.FieldPath {
+	if fieldMask == nil {
+		return nil
+	}
+	rawPaths := make([]gotenobject.FieldPath, 0, len(fieldMask.Paths))
+	for _, path := range fieldMask.Paths {
+		rawPaths = append(rawPaths, path)
+	}
+	return rawPaths
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) SetFromCliFlag(raw string) error {
+	path, err := ParseChatModelReasoningConfig_FieldPath(raw)
+	if err != nil {
+		return err
+	}
+	fieldMask.Paths = append(fieldMask.Paths, path)
+	return nil
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) Set(target, source *ChatModel_ReasoningConfig) {
+	for _, path := range fieldMask.Paths {
+		val, _ := path.GetSingle(source)
+		// if val is nil, then field does not exist in source, skip
+		// otherwise, process (can still reflect.ValueOf(val).IsNil!)
+		if val != nil {
+			path.WithIValue(val).SetTo(&target)
+		}
+	}
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) SetRaw(target, source gotenobject.GotenObjectExt) {
+	fieldMask.Set(target.(*ChatModel_ReasoningConfig), source.(*ChatModel_ReasoningConfig))
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) Project(source *ChatModel_ReasoningConfig) *ChatModel_ReasoningConfig {
+	if source == nil {
+		return nil
+	}
+	if fieldMask == nil {
+		return source
+	}
+	result := &ChatModel_ReasoningConfig{}
+
+	for _, p := range fieldMask.Paths {
+		switch tp := p.(type) {
+		case *ChatModelReasoningConfig_FieldTerminalPath:
+			switch tp.selector {
+			case ChatModelReasoningConfig_FieldPathSelectorDisabled:
+				result.Disabled = source.Disabled
+			case ChatModelReasoningConfig_FieldPathSelectorDefaultLevel:
+				result.DefaultLevel = source.DefaultLevel
+			case ChatModelReasoningConfig_FieldPathSelectorSupportedLevels:
+				result.SupportedLevels = source.SupportedLevels
+			case ChatModelReasoningConfig_FieldPathSelectorRequirePrefixMatch:
+				result.RequirePrefixMatch = source.RequirePrefixMatch
+			}
+		}
+	}
+	return result
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) ProjectRaw(source gotenobject.GotenObjectExt) gotenobject.GotenObjectExt {
+	return fieldMask.Project(source.(*ChatModel_ReasoningConfig))
+}
+
+func (fieldMask *ChatModel_ReasoningConfig_FieldMask) PathsCount() int {
 	if fieldMask == nil {
 		return 0
 	}

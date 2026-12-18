@@ -73,6 +73,7 @@ func FullConversation_FieldMask() *Conversation_FieldMask {
 	res.Paths = append(res.Paths, &Conversation_FieldTerminalPath{selector: Conversation_FieldPathSelectorFailedTurns})
 	res.Paths = append(res.Paths, &Conversation_FieldTerminalPath{selector: Conversation_FieldPathSelectorReplacedTurnGroups})
 	res.Paths = append(res.Paths, &Conversation_FieldTerminalPath{selector: Conversation_FieldPathSelectorCapabilityTemplate})
+	res.Paths = append(res.Paths, &Conversation_FieldTerminalPath{selector: Conversation_FieldPathSelectorResolvedSystemPrompt})
 	return res
 }
 
@@ -91,7 +92,7 @@ func (fieldMask *Conversation_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 12)
+	presentSelectors := make([]bool, 13)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*Conversation_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -121,7 +122,7 @@ func (fieldMask *Conversation_FieldMask) Reset() {
 
 func (fieldMask *Conversation_FieldMask) Subtract(other *Conversation_FieldMask) *Conversation_FieldMask {
 	result := &Conversation_FieldMask{}
-	removedSelectors := make([]bool, 12)
+	removedSelectors := make([]bool, 13)
 	otherSubMasks := map[Conversation_FieldPathSelector]gotenobject.FieldMask{
 		Conversation_FieldPathSelectorMetadata:           &meta.Meta_FieldMask{},
 		Conversation_FieldPathSelectorTurns:              &ConversationTurn_FieldMask{},
@@ -188,6 +189,11 @@ func (fieldMask *Conversation_FieldMask) FilterInputFields() *Conversation_Field
 	result := &Conversation_FieldMask{}
 	for _, path := range fieldMask.Paths {
 		switch path.Selector() {
+		case Conversation_FieldPathSelectorTurns:
+		case Conversation_FieldPathSelectorUsageByModel:
+		case Conversation_FieldPathSelectorFailedTurns:
+		case Conversation_FieldPathSelectorReplacedTurnGroups:
+		case Conversation_FieldPathSelectorResolvedSystemPrompt:
 		case Conversation_FieldPathSelectorMetadata:
 			if _, ok := path.(*Conversation_FieldTerminalPath); ok {
 				for _, subpath := range meta.FullMeta_FieldMask().FilterInputFields().Paths {
@@ -373,6 +379,8 @@ func (fieldMask *Conversation_FieldMask) Project(source *Conversation) *Conversa
 				wholeReplacedTurnGroupsAccepted = true
 			case Conversation_FieldPathSelectorCapabilityTemplate:
 				result.CapabilityTemplate = source.CapabilityTemplate
+			case Conversation_FieldPathSelectorResolvedSystemPrompt:
+				result.ResolvedSystemPrompt = source.ResolvedSystemPrompt
 			}
 		case *Conversation_FieldSubPath:
 			switch tp.selector {
@@ -448,6 +456,8 @@ func FullConversationTurn_FieldMask() *ConversationTurn_FieldMask {
 	res.Paths = append(res.Paths, &ConversationTurn_FieldTerminalPath{selector: ConversationTurn_FieldPathSelectorAvailableToolsBySource})
 	res.Paths = append(res.Paths, &ConversationTurn_FieldTerminalPath{selector: ConversationTurn_FieldPathSelectorReplacedTurnNumber})
 	res.Paths = append(res.Paths, &ConversationTurn_FieldTerminalPath{selector: ConversationTurn_FieldPathSelectorErrorDetails})
+	res.Paths = append(res.Paths, &ConversationTurn_FieldTerminalPath{selector: ConversationTurn_FieldPathSelectorStopDetails})
+	res.Paths = append(res.Paths, &ConversationTurn_FieldTerminalPath{selector: ConversationTurn_FieldPathSelectorToolsHash})
 	return res
 }
 
@@ -466,7 +476,7 @@ func (fieldMask *ConversationTurn_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 10)
+	presentSelectors := make([]bool, 12)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*ConversationTurn_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -496,7 +506,7 @@ func (fieldMask *ConversationTurn_FieldMask) Reset() {
 
 func (fieldMask *ConversationTurn_FieldMask) Subtract(other *ConversationTurn_FieldMask) *ConversationTurn_FieldMask {
 	result := &ConversationTurn_FieldMask{}
-	removedSelectors := make([]bool, 10)
+	removedSelectors := make([]bool, 12)
 	otherSubMasks := map[ConversationTurn_FieldPathSelector]gotenobject.FieldMask{
 		ConversationTurn_FieldPathSelectorConfig:                 &TurnConfig_FieldMask{},
 		ConversationTurn_FieldPathSelectorAvailableToolsBySource: &TurnToolsBySourceGroup_FieldMask{},
@@ -709,6 +719,10 @@ func (fieldMask *ConversationTurn_FieldMask) Project(source *ConversationTurn) *
 				result.ReplacedTurnNumber = source.ReplacedTurnNumber
 			case ConversationTurn_FieldPathSelectorErrorDetails:
 				result.ErrorDetails = source.ErrorDetails
+			case ConversationTurn_FieldPathSelectorStopDetails:
+				result.StopDetails = source.StopDetails
+			case ConversationTurn_FieldPathSelectorToolsHash:
+				result.ToolsHash = source.ToolsHash
 			}
 		case *ConversationTurn_FieldSubPath:
 			switch tp.selector {
@@ -1000,12 +1014,8 @@ type TurnConfig_FieldMask struct {
 func FullTurnConfig_FieldMask() *TurnConfig_FieldMask {
 	res := &TurnConfig_FieldMask{}
 	res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorModel})
-	res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorModelUsed})
-	res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorTemperature})
 	res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorMaxTokens})
 	res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorReasoningLevel})
-	res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorCapabilityTemplate})
-	res.Paths = append(res.Paths, &TurnConfig_FieldTerminalPath{selector: TurnConfig_FieldPathSelectorConnectors})
 	return res
 }
 
@@ -1024,7 +1034,7 @@ func (fieldMask *TurnConfig_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 7)
+	presentSelectors := make([]bool, 3)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*TurnConfig_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -1054,7 +1064,7 @@ func (fieldMask *TurnConfig_FieldMask) Reset() {
 
 func (fieldMask *TurnConfig_FieldMask) Subtract(other *TurnConfig_FieldMask) *TurnConfig_FieldMask {
 	result := &TurnConfig_FieldMask{}
-	removedSelectors := make([]bool, 7)
+	removedSelectors := make([]bool, 3)
 
 	for _, path := range other.GetPaths() {
 		switch tp := path.(type) {
@@ -1213,26 +1223,10 @@ func (fieldMask *TurnConfig_FieldMask) Project(source *TurnConfig) *TurnConfig {
 			switch tp.selector {
 			case TurnConfig_FieldPathSelectorModel:
 				result.Model = source.Model
-			case TurnConfig_FieldPathSelectorModelUsed:
-				result.ModelUsed = source.ModelUsed
-			case TurnConfig_FieldPathSelectorTemperature:
-				result.Temperature = source.Temperature
 			case TurnConfig_FieldPathSelectorMaxTokens:
 				result.MaxTokens = source.MaxTokens
 			case TurnConfig_FieldPathSelectorReasoningLevel:
 				result.ReasoningLevel = source.ReasoningLevel
-			case TurnConfig_FieldPathSelectorCapabilityTemplate:
-				if source, ok := source.ServerToolsConfig.(*TurnConfig_CapabilityTemplate); ok {
-					result.ServerToolsConfig = &TurnConfig_CapabilityTemplate{
-						CapabilityTemplate: source.CapabilityTemplate,
-					}
-				}
-			case TurnConfig_FieldPathSelectorConnectors:
-				if source, ok := source.ServerToolsConfig.(*TurnConfig_Connectors); ok {
-					result.ServerToolsConfig = &TurnConfig_Connectors{
-						Connectors: source.Connectors,
-					}
-				}
 			}
 		}
 	}
