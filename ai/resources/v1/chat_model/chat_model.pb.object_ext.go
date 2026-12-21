@@ -722,20 +722,17 @@ func (o *ChatModel_Cost) MakeDiffFieldMask(other *ChatModel_Cost) *ChatModel_Cos
 	}
 
 	res := &ChatModel_Cost_FieldMask{}
-	if !proto.Equal(o.GetInputPerMillion(), other.GetInputPerMillion()) {
-		res.Paths = append(res.Paths, &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorInputPerMillion})
-	}
-	if !proto.Equal(o.GetCachedInputPerMillion(), other.GetCachedInputPerMillion()) {
-		res.Paths = append(res.Paths, &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorCachedInputPerMillion})
-	}
-	if !proto.Equal(o.GetCacheWriteFiveMinPerMillion(), other.GetCacheWriteFiveMinPerMillion()) {
-		res.Paths = append(res.Paths, &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion})
-	}
-	if !proto.Equal(o.GetCacheWriteOneHourPerMillion(), other.GetCacheWriteOneHourPerMillion()) {
-		res.Paths = append(res.Paths, &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion})
-	}
-	if !proto.Equal(o.GetOutputPerMillion(), other.GetOutputPerMillion()) {
-		res.Paths = append(res.Paths, &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorOutputPerMillion})
+
+	if len(o.GetTiers()) == len(other.GetTiers()) {
+		for i, lValue := range o.GetTiers() {
+			rValue := other.GetTiers()[i]
+			if len(lValue.MakeDiffFieldMask(rValue).Paths) > 0 {
+				res.Paths = append(res.Paths, &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorTiers})
+				break
+			}
+		}
+	} else {
+		res.Paths = append(res.Paths, &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorTiers})
 	}
 	return res
 }
@@ -749,11 +746,10 @@ func (o *ChatModel_Cost) Clone() *ChatModel_Cost {
 		return nil
 	}
 	result := &ChatModel_Cost{}
-	result.InputPerMillion = proto.Clone(o.InputPerMillion).(*money.Money)
-	result.CachedInputPerMillion = proto.Clone(o.CachedInputPerMillion).(*money.Money)
-	result.CacheWriteFiveMinPerMillion = proto.Clone(o.CacheWriteFiveMinPerMillion).(*money.Money)
-	result.CacheWriteOneHourPerMillion = proto.Clone(o.CacheWriteOneHourPerMillion).(*money.Money)
-	result.OutputPerMillion = proto.Clone(o.OutputPerMillion).(*money.Money)
+	result.Tiers = make([]*ChatModel_Cost_Tier, len(o.Tiers))
+	for i, sourceValue := range o.Tiers {
+		result.Tiers[i] = sourceValue.Clone()
+	}
 	return result
 }
 
@@ -762,36 +758,24 @@ func (o *ChatModel_Cost) CloneRaw() gotenobject.GotenObjectExt {
 }
 
 func (o *ChatModel_Cost) Merge(source *ChatModel_Cost) {
-	if source.GetInputPerMillion() != nil {
-		if o.InputPerMillion == nil {
-			o.InputPerMillion = new(money.Money)
+	for _, sourceValue := range source.GetTiers() {
+		exists := false
+		for _, currentValue := range o.Tiers {
+			if proto.Equal(sourceValue, currentValue) {
+				exists = true
+				break
+			}
 		}
-		proto.Merge(o.InputPerMillion, source.GetInputPerMillion())
-	}
-	if source.GetCachedInputPerMillion() != nil {
-		if o.CachedInputPerMillion == nil {
-			o.CachedInputPerMillion = new(money.Money)
+		if !exists {
+			var newDstElement *ChatModel_Cost_Tier
+			if sourceValue != nil {
+				newDstElement = new(ChatModel_Cost_Tier)
+				newDstElement.Merge(sourceValue)
+			}
+			o.Tiers = append(o.Tiers, newDstElement)
 		}
-		proto.Merge(o.CachedInputPerMillion, source.GetCachedInputPerMillion())
 	}
-	if source.GetCacheWriteFiveMinPerMillion() != nil {
-		if o.CacheWriteFiveMinPerMillion == nil {
-			o.CacheWriteFiveMinPerMillion = new(money.Money)
-		}
-		proto.Merge(o.CacheWriteFiveMinPerMillion, source.GetCacheWriteFiveMinPerMillion())
-	}
-	if source.GetCacheWriteOneHourPerMillion() != nil {
-		if o.CacheWriteOneHourPerMillion == nil {
-			o.CacheWriteOneHourPerMillion = new(money.Money)
-		}
-		proto.Merge(o.CacheWriteOneHourPerMillion, source.GetCacheWriteOneHourPerMillion())
-	}
-	if source.GetOutputPerMillion() != nil {
-		if o.OutputPerMillion == nil {
-			o.OutputPerMillion = new(money.Money)
-		}
-		proto.Merge(o.OutputPerMillion, source.GetOutputPerMillion())
-	}
+
 }
 
 func (o *ChatModel_Cost) MergeRaw(source gotenobject.GotenObjectExt) {
@@ -887,4 +871,113 @@ func (o *ChatModel_ReasoningConfig) Merge(source *ChatModel_ReasoningConfig) {
 
 func (o *ChatModel_ReasoningConfig) MergeRaw(source gotenobject.GotenObjectExt) {
 	o.Merge(source.(*ChatModel_ReasoningConfig))
+}
+
+func (o *ChatModel_Cost_Tier) GotenObjectExt() {}
+
+func (o *ChatModel_Cost_Tier) MakeFullFieldMask() *ChatModel_Cost_Tier_FieldMask {
+	return FullChatModel_Cost_Tier_FieldMask()
+}
+
+func (o *ChatModel_Cost_Tier) MakeRawFullFieldMask() gotenobject.FieldMask {
+	return FullChatModel_Cost_Tier_FieldMask()
+}
+
+func (o *ChatModel_Cost_Tier) MakeDiffFieldMask(other *ChatModel_Cost_Tier) *ChatModel_Cost_Tier_FieldMask {
+	if o == nil && other == nil {
+		return &ChatModel_Cost_Tier_FieldMask{}
+	}
+	if o == nil || other == nil {
+		return FullChatModel_Cost_Tier_FieldMask()
+	}
+
+	res := &ChatModel_Cost_Tier_FieldMask{}
+	if o.GetMaxInputTokens() != other.GetMaxInputTokens() {
+		res.Paths = append(res.Paths, &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorMaxInputTokens})
+	}
+	if !proto.Equal(o.GetInputPerMillion(), other.GetInputPerMillion()) {
+		res.Paths = append(res.Paths, &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorInputPerMillion})
+	}
+	if !proto.Equal(o.GetCachedInputPerMillion(), other.GetCachedInputPerMillion()) {
+		res.Paths = append(res.Paths, &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorCachedInputPerMillion})
+	}
+
+	if len(o.GetCacheWritePerMillion()) == len(other.GetCacheWritePerMillion()) {
+		for i, lValue := range o.GetCacheWritePerMillion() {
+			rValue := other.GetCacheWritePerMillion()[i]
+			if !proto.Equal(lValue, rValue) {
+				res.Paths = append(res.Paths, &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorCacheWritePerMillion})
+				break
+			}
+		}
+	} else {
+		res.Paths = append(res.Paths, &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorCacheWritePerMillion})
+	}
+	if !proto.Equal(o.GetOutputPerMillion(), other.GetOutputPerMillion()) {
+		res.Paths = append(res.Paths, &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorOutputPerMillion})
+	}
+	return res
+}
+
+func (o *ChatModel_Cost_Tier) MakeRawDiffFieldMask(other gotenobject.GotenObjectExt) gotenobject.FieldMask {
+	return o.MakeDiffFieldMask(other.(*ChatModel_Cost_Tier))
+}
+
+func (o *ChatModel_Cost_Tier) Clone() *ChatModel_Cost_Tier {
+	if o == nil {
+		return nil
+	}
+	result := &ChatModel_Cost_Tier{}
+	result.MaxInputTokens = o.MaxInputTokens
+	result.InputPerMillion = proto.Clone(o.InputPerMillion).(*money.Money)
+	result.CachedInputPerMillion = proto.Clone(o.CachedInputPerMillion).(*money.Money)
+	result.CacheWritePerMillion = map[string]*money.Money{}
+	for key, sourceValue := range o.CacheWritePerMillion {
+		result.CacheWritePerMillion[key] = proto.Clone(sourceValue).(*money.Money)
+	}
+	result.OutputPerMillion = proto.Clone(o.OutputPerMillion).(*money.Money)
+	return result
+}
+
+func (o *ChatModel_Cost_Tier) CloneRaw() gotenobject.GotenObjectExt {
+	return o.Clone()
+}
+
+func (o *ChatModel_Cost_Tier) Merge(source *ChatModel_Cost_Tier) {
+	o.MaxInputTokens = source.GetMaxInputTokens()
+	if source.GetInputPerMillion() != nil {
+		if o.InputPerMillion == nil {
+			o.InputPerMillion = new(money.Money)
+		}
+		proto.Merge(o.InputPerMillion, source.GetInputPerMillion())
+	}
+	if source.GetCachedInputPerMillion() != nil {
+		if o.CachedInputPerMillion == nil {
+			o.CachedInputPerMillion = new(money.Money)
+		}
+		proto.Merge(o.CachedInputPerMillion, source.GetCachedInputPerMillion())
+	}
+	if source.GetCacheWritePerMillion() != nil {
+		if o.CacheWritePerMillion == nil {
+			o.CacheWritePerMillion = make(map[string]*money.Money, len(source.GetCacheWritePerMillion()))
+		}
+		for key, sourceValue := range source.GetCacheWritePerMillion() {
+			if sourceValue != nil {
+				if o.CacheWritePerMillion[key] == nil {
+					o.CacheWritePerMillion[key] = new(money.Money)
+				}
+				proto.Merge(o.CacheWritePerMillion[key], sourceValue)
+			}
+		}
+	}
+	if source.GetOutputPerMillion() != nil {
+		if o.OutputPerMillion == nil {
+			o.OutputPerMillion = new(money.Money)
+		}
+		proto.Merge(o.OutputPerMillion, source.GetOutputPerMillion())
+	}
+}
+
+func (o *ChatModel_Cost_Tier) MergeRaw(source gotenobject.GotenObjectExt) {
+	o.Merge(source.(*ChatModel_Cost_Tier))
 }

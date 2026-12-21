@@ -1361,108 +1361,156 @@ func (s ChatModelPathSelectorCost) WithSubArrayItemValue(subPathArrayItemValue C
 	return &ChatModel_FieldSubPathArrayItemValue{ChatModel_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
 }
 
-func (ChatModelPathSelectorCost) InputPerMillion() ChatModelPathSelectorCostInputPerMillion {
-	return ChatModelPathSelectorCostInputPerMillion{}
+func (ChatModelPathSelectorCost) Tiers() ChatModelPathSelectorCostTiers {
+	return ChatModelPathSelectorCostTiers{}
 }
 
-func (ChatModelPathSelectorCost) CachedInputPerMillion() ChatModelPathSelectorCostCachedInputPerMillion {
-	return ChatModelPathSelectorCostCachedInputPerMillion{}
-}
+type ChatModelPathSelectorCostTiers struct{}
 
-func (ChatModelPathSelectorCost) CacheWriteFiveMinPerMillion() ChatModelPathSelectorCostCacheWriteFiveMinPerMillion {
-	return ChatModelPathSelectorCostCacheWriteFiveMinPerMillion{}
-}
-
-func (ChatModelPathSelectorCost) CacheWriteOneHourPerMillion() ChatModelPathSelectorCostCacheWriteOneHourPerMillion {
-	return ChatModelPathSelectorCostCacheWriteOneHourPerMillion{}
-}
-
-func (ChatModelPathSelectorCost) OutputPerMillion() ChatModelPathSelectorCostOutputPerMillion {
-	return ChatModelPathSelectorCostOutputPerMillion{}
-}
-
-type ChatModelPathSelectorCostInputPerMillion struct{}
-
-func (ChatModelPathSelectorCostInputPerMillion) FieldPath() *ChatModel_FieldSubPath {
+func (ChatModelPathSelectorCostTiers) FieldPath() *ChatModel_FieldSubPath {
 	return &ChatModel_FieldSubPath{
 		selector: ChatModel_FieldPathSelectorCost,
-		subPath:  NewChatModelCostFieldPathBuilder().InputPerMillion().FieldPath(),
+		subPath:  NewChatModelCostFieldPathBuilder().Tiers().FieldPath(),
 	}
 }
 
-func (s ChatModelPathSelectorCostInputPerMillion) WithValue(value *money.Money) *ChatModel_FieldSubPathValue {
+func (s ChatModelPathSelectorCostTiers) WithValue(value []*ChatModel_Cost_Tier) *ChatModel_FieldSubPathValue {
 	return s.FieldPath().WithIValue(value).(*ChatModel_FieldSubPathValue)
 }
 
-func (s ChatModelPathSelectorCostInputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModel_FieldSubPathArrayOfValues {
+func (s ChatModelPathSelectorCostTiers) WithArrayOfValues(values [][]*ChatModel_Cost_Tier) *ChatModel_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldSubPathArrayOfValues)
 }
 
-type ChatModelPathSelectorCostCachedInputPerMillion struct{}
+func (s ChatModelPathSelectorCostTiers) WithItemValue(value *ChatModel_Cost_Tier) *ChatModel_FieldSubPathArrayItemValue {
+	return s.FieldPath().WithIArrayItemValue(value).(*ChatModel_FieldSubPathArrayItemValue)
+}
 
-func (ChatModelPathSelectorCostCachedInputPerMillion) FieldPath() *ChatModel_FieldSubPath {
+func (ChatModelPathSelectorCostTiers) MaxInputTokens() ChatModelPathSelectorCostTiersMaxInputTokens {
+	return ChatModelPathSelectorCostTiersMaxInputTokens{}
+}
+
+func (ChatModelPathSelectorCostTiers) InputPerMillion() ChatModelPathSelectorCostTiersInputPerMillion {
+	return ChatModelPathSelectorCostTiersInputPerMillion{}
+}
+
+func (ChatModelPathSelectorCostTiers) CachedInputPerMillion() ChatModelPathSelectorCostTiersCachedInputPerMillion {
+	return ChatModelPathSelectorCostTiersCachedInputPerMillion{}
+}
+
+func (ChatModelPathSelectorCostTiers) CacheWritePerMillion() ChatModelPathSelectorCostTiersCacheWritePerMillion {
+	return ChatModelPathSelectorCostTiersCacheWritePerMillion{}
+}
+
+func (ChatModelPathSelectorCostTiers) OutputPerMillion() ChatModelPathSelectorCostTiersOutputPerMillion {
+	return ChatModelPathSelectorCostTiersOutputPerMillion{}
+}
+
+type ChatModelPathSelectorCostTiersMaxInputTokens struct{}
+
+func (ChatModelPathSelectorCostTiersMaxInputTokens) FieldPath() *ChatModel_FieldSubPath {
 	return &ChatModel_FieldSubPath{
 		selector: ChatModel_FieldPathSelectorCost,
-		subPath:  NewChatModelCostFieldPathBuilder().CachedInputPerMillion().FieldPath(),
+		subPath:  NewChatModelCostFieldPathBuilder().Tiers().MaxInputTokens().FieldPath(),
 	}
 }
 
-func (s ChatModelPathSelectorCostCachedInputPerMillion) WithValue(value *money.Money) *ChatModel_FieldSubPathValue {
+func (s ChatModelPathSelectorCostTiersMaxInputTokens) WithValue(value int32) *ChatModel_FieldSubPathValue {
 	return s.FieldPath().WithIValue(value).(*ChatModel_FieldSubPathValue)
 }
 
-func (s ChatModelPathSelectorCostCachedInputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModel_FieldSubPathArrayOfValues {
+func (s ChatModelPathSelectorCostTiersMaxInputTokens) WithArrayOfValues(values []int32) *ChatModel_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldSubPathArrayOfValues)
 }
 
-type ChatModelPathSelectorCostCacheWriteFiveMinPerMillion struct{}
+type ChatModelPathSelectorCostTiersInputPerMillion struct{}
 
-func (ChatModelPathSelectorCostCacheWriteFiveMinPerMillion) FieldPath() *ChatModel_FieldSubPath {
+func (ChatModelPathSelectorCostTiersInputPerMillion) FieldPath() *ChatModel_FieldSubPath {
 	return &ChatModel_FieldSubPath{
 		selector: ChatModel_FieldPathSelectorCost,
-		subPath:  NewChatModelCostFieldPathBuilder().CacheWriteFiveMinPerMillion().FieldPath(),
+		subPath:  NewChatModelCostFieldPathBuilder().Tiers().InputPerMillion().FieldPath(),
 	}
 }
 
-func (s ChatModelPathSelectorCostCacheWriteFiveMinPerMillion) WithValue(value *money.Money) *ChatModel_FieldSubPathValue {
+func (s ChatModelPathSelectorCostTiersInputPerMillion) WithValue(value *money.Money) *ChatModel_FieldSubPathValue {
 	return s.FieldPath().WithIValue(value).(*ChatModel_FieldSubPathValue)
 }
 
-func (s ChatModelPathSelectorCostCacheWriteFiveMinPerMillion) WithArrayOfValues(values []*money.Money) *ChatModel_FieldSubPathArrayOfValues {
+func (s ChatModelPathSelectorCostTiersInputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModel_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldSubPathArrayOfValues)
 }
 
-type ChatModelPathSelectorCostCacheWriteOneHourPerMillion struct{}
+type ChatModelPathSelectorCostTiersCachedInputPerMillion struct{}
 
-func (ChatModelPathSelectorCostCacheWriteOneHourPerMillion) FieldPath() *ChatModel_FieldSubPath {
+func (ChatModelPathSelectorCostTiersCachedInputPerMillion) FieldPath() *ChatModel_FieldSubPath {
 	return &ChatModel_FieldSubPath{
 		selector: ChatModel_FieldPathSelectorCost,
-		subPath:  NewChatModelCostFieldPathBuilder().CacheWriteOneHourPerMillion().FieldPath(),
+		subPath:  NewChatModelCostFieldPathBuilder().Tiers().CachedInputPerMillion().FieldPath(),
 	}
 }
 
-func (s ChatModelPathSelectorCostCacheWriteOneHourPerMillion) WithValue(value *money.Money) *ChatModel_FieldSubPathValue {
+func (s ChatModelPathSelectorCostTiersCachedInputPerMillion) WithValue(value *money.Money) *ChatModel_FieldSubPathValue {
 	return s.FieldPath().WithIValue(value).(*ChatModel_FieldSubPathValue)
 }
 
-func (s ChatModelPathSelectorCostCacheWriteOneHourPerMillion) WithArrayOfValues(values []*money.Money) *ChatModel_FieldSubPathArrayOfValues {
+func (s ChatModelPathSelectorCostTiersCachedInputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModel_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldSubPathArrayOfValues)
 }
 
-type ChatModelPathSelectorCostOutputPerMillion struct{}
+type ChatModelPathSelectorCostTiersCacheWritePerMillion struct{}
 
-func (ChatModelPathSelectorCostOutputPerMillion) FieldPath() *ChatModel_FieldSubPath {
+func (ChatModelPathSelectorCostTiersCacheWritePerMillion) FieldPath() *ChatModel_FieldSubPath {
 	return &ChatModel_FieldSubPath{
 		selector: ChatModel_FieldPathSelectorCost,
-		subPath:  NewChatModelCostFieldPathBuilder().OutputPerMillion().FieldPath(),
+		subPath:  NewChatModelCostFieldPathBuilder().Tiers().CacheWritePerMillion().FieldPath(),
 	}
 }
 
-func (s ChatModelPathSelectorCostOutputPerMillion) WithValue(value *money.Money) *ChatModel_FieldSubPathValue {
+func (s ChatModelPathSelectorCostTiersCacheWritePerMillion) WithValue(value map[string]*money.Money) *ChatModel_FieldSubPathValue {
 	return s.FieldPath().WithIValue(value).(*ChatModel_FieldSubPathValue)
 }
 
-func (s ChatModelPathSelectorCostOutputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModel_FieldSubPathArrayOfValues {
+func (s ChatModelPathSelectorCostTiersCacheWritePerMillion) WithArrayOfValues(values []map[string]*money.Money) *ChatModel_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldSubPathArrayOfValues)
+}
+
+func (ChatModelPathSelectorCostTiersCacheWritePerMillion) WithKey(key string) ChatModelMapPathSelectorCostTiersCacheWritePerMillion {
+	return ChatModelMapPathSelectorCostTiersCacheWritePerMillion{key: key}
+}
+
+type ChatModelMapPathSelectorCostTiersCacheWritePerMillion struct {
+	key string
+}
+
+func (s ChatModelMapPathSelectorCostTiersCacheWritePerMillion) FieldPath() *ChatModel_FieldSubPath {
+	return &ChatModel_FieldSubPath{
+		selector: ChatModel_FieldPathSelectorCost,
+		subPath:  NewChatModelCostFieldPathBuilder().Tiers().CacheWritePerMillion().WithKey(s.key).FieldPath(),
+	}
+}
+
+func (s ChatModelMapPathSelectorCostTiersCacheWritePerMillion) WithValue(value *money.Money) *ChatModel_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModel_FieldSubPathValue)
+}
+
+func (s ChatModelMapPathSelectorCostTiersCacheWritePerMillion) WithArrayOfValues(values []*money.Money) *ChatModel_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldSubPathArrayOfValues)
+}
+
+type ChatModelPathSelectorCostTiersOutputPerMillion struct{}
+
+func (ChatModelPathSelectorCostTiersOutputPerMillion) FieldPath() *ChatModel_FieldSubPath {
+	return &ChatModel_FieldSubPath{
+		selector: ChatModel_FieldPathSelectorCost,
+		subPath:  NewChatModelCostFieldPathBuilder().Tiers().OutputPerMillion().FieldPath(),
+	}
+}
+
+func (s ChatModelPathSelectorCostTiersOutputPerMillion) WithValue(value *money.Money) *ChatModel_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModel_FieldSubPathValue)
+}
+
+func (s ChatModelPathSelectorCostTiersOutputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModel_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ChatModel_FieldSubPathArrayOfValues)
 }
 
@@ -1950,90 +1998,169 @@ type ChatModelCostFieldPathBuilder struct{}
 func NewChatModelCostFieldPathBuilder() ChatModelCostFieldPathBuilder {
 	return ChatModelCostFieldPathBuilder{}
 }
-func (ChatModelCostFieldPathBuilder) InputPerMillion() ChatModel_CostPathSelectorInputPerMillion {
-	return ChatModel_CostPathSelectorInputPerMillion{}
-}
-func (ChatModelCostFieldPathBuilder) CachedInputPerMillion() ChatModel_CostPathSelectorCachedInputPerMillion {
-	return ChatModel_CostPathSelectorCachedInputPerMillion{}
-}
-func (ChatModelCostFieldPathBuilder) CacheWriteFiveMinPerMillion() ChatModel_CostPathSelectorCacheWriteFiveMinPerMillion {
-	return ChatModel_CostPathSelectorCacheWriteFiveMinPerMillion{}
-}
-func (ChatModelCostFieldPathBuilder) CacheWriteOneHourPerMillion() ChatModel_CostPathSelectorCacheWriteOneHourPerMillion {
-	return ChatModel_CostPathSelectorCacheWriteOneHourPerMillion{}
-}
-func (ChatModelCostFieldPathBuilder) OutputPerMillion() ChatModel_CostPathSelectorOutputPerMillion {
-	return ChatModel_CostPathSelectorOutputPerMillion{}
+func (ChatModelCostFieldPathBuilder) Tiers() ChatModel_CostPathSelectorTiers {
+	return ChatModel_CostPathSelectorTiers{}
 }
 
-type ChatModel_CostPathSelectorInputPerMillion struct{}
+type ChatModel_CostPathSelectorTiers struct{}
 
-func (ChatModel_CostPathSelectorInputPerMillion) FieldPath() *ChatModelCost_FieldTerminalPath {
-	return &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorInputPerMillion}
+func (ChatModel_CostPathSelectorTiers) FieldPath() *ChatModelCost_FieldTerminalPath {
+	return &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorTiers}
 }
 
-func (s ChatModel_CostPathSelectorInputPerMillion) WithValue(value *money.Money) *ChatModelCost_FieldTerminalPathValue {
+func (s ChatModel_CostPathSelectorTiers) WithValue(value []*ChatModel_Cost_Tier) *ChatModelCost_FieldTerminalPathValue {
 	return s.FieldPath().WithIValue(value).(*ChatModelCost_FieldTerminalPathValue)
 }
 
-func (s ChatModel_CostPathSelectorInputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModelCost_FieldTerminalPathArrayOfValues {
+func (s ChatModel_CostPathSelectorTiers) WithArrayOfValues(values [][]*ChatModel_Cost_Tier) *ChatModelCost_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCost_FieldTerminalPathArrayOfValues)
 }
 
-type ChatModel_CostPathSelectorCachedInputPerMillion struct{}
-
-func (ChatModel_CostPathSelectorCachedInputPerMillion) FieldPath() *ChatModelCost_FieldTerminalPath {
-	return &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorCachedInputPerMillion}
+func (s ChatModel_CostPathSelectorTiers) WithItemValue(value *ChatModel_Cost_Tier) *ChatModelCost_FieldTerminalPathArrayItemValue {
+	return s.FieldPath().WithIArrayItemValue(value).(*ChatModelCost_FieldTerminalPathArrayItemValue)
+}
+func (ChatModel_CostPathSelectorTiers) WithSubPath(subPath ChatModelCostTier_FieldPath) *ChatModelCost_FieldSubPath {
+	return &ChatModelCost_FieldSubPath{selector: ChatModelCost_FieldPathSelectorTiers, subPath: subPath}
 }
 
-func (s ChatModel_CostPathSelectorCachedInputPerMillion) WithValue(value *money.Money) *ChatModelCost_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ChatModelCost_FieldTerminalPathValue)
+func (s ChatModel_CostPathSelectorTiers) WithSubValue(subPathValue ChatModelCostTier_FieldPathValue) *ChatModelCost_FieldSubPathValue {
+	return &ChatModelCost_FieldSubPathValue{ChatModelCost_FieldPath: s.WithSubPath(subPathValue), subPathValue: subPathValue}
 }
 
-func (s ChatModel_CostPathSelectorCachedInputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModelCost_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCost_FieldTerminalPathArrayOfValues)
+func (s ChatModel_CostPathSelectorTiers) WithSubArrayOfValues(subPathArrayOfValues ChatModelCostTier_FieldPathArrayOfValues) *ChatModelCost_FieldSubPathArrayOfValues {
+	return &ChatModelCost_FieldSubPathArrayOfValues{ChatModelCost_FieldPath: s.WithSubPath(subPathArrayOfValues), subPathArrayOfValues: subPathArrayOfValues}
 }
 
-type ChatModel_CostPathSelectorCacheWriteFiveMinPerMillion struct{}
-
-func (ChatModel_CostPathSelectorCacheWriteFiveMinPerMillion) FieldPath() *ChatModelCost_FieldTerminalPath {
-	return &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion}
+func (s ChatModel_CostPathSelectorTiers) WithSubArrayItemValue(subPathArrayItemValue ChatModelCostTier_FieldPathArrayItemValue) *ChatModelCost_FieldSubPathArrayItemValue {
+	return &ChatModelCost_FieldSubPathArrayItemValue{ChatModelCost_FieldPath: s.WithSubPath(subPathArrayItemValue), subPathItemValue: subPathArrayItemValue}
 }
 
-func (s ChatModel_CostPathSelectorCacheWriteFiveMinPerMillion) WithValue(value *money.Money) *ChatModelCost_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ChatModelCost_FieldTerminalPathValue)
+func (ChatModel_CostPathSelectorTiers) MaxInputTokens() ChatModel_CostPathSelectorTiersMaxInputTokens {
+	return ChatModel_CostPathSelectorTiersMaxInputTokens{}
 }
 
-func (s ChatModel_CostPathSelectorCacheWriteFiveMinPerMillion) WithArrayOfValues(values []*money.Money) *ChatModelCost_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCost_FieldTerminalPathArrayOfValues)
+func (ChatModel_CostPathSelectorTiers) InputPerMillion() ChatModel_CostPathSelectorTiersInputPerMillion {
+	return ChatModel_CostPathSelectorTiersInputPerMillion{}
 }
 
-type ChatModel_CostPathSelectorCacheWriteOneHourPerMillion struct{}
-
-func (ChatModel_CostPathSelectorCacheWriteOneHourPerMillion) FieldPath() *ChatModelCost_FieldTerminalPath {
-	return &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion}
+func (ChatModel_CostPathSelectorTiers) CachedInputPerMillion() ChatModel_CostPathSelectorTiersCachedInputPerMillion {
+	return ChatModel_CostPathSelectorTiersCachedInputPerMillion{}
 }
 
-func (s ChatModel_CostPathSelectorCacheWriteOneHourPerMillion) WithValue(value *money.Money) *ChatModelCost_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ChatModelCost_FieldTerminalPathValue)
+func (ChatModel_CostPathSelectorTiers) CacheWritePerMillion() ChatModel_CostPathSelectorTiersCacheWritePerMillion {
+	return ChatModel_CostPathSelectorTiersCacheWritePerMillion{}
 }
 
-func (s ChatModel_CostPathSelectorCacheWriteOneHourPerMillion) WithArrayOfValues(values []*money.Money) *ChatModelCost_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCost_FieldTerminalPathArrayOfValues)
+func (ChatModel_CostPathSelectorTiers) OutputPerMillion() ChatModel_CostPathSelectorTiersOutputPerMillion {
+	return ChatModel_CostPathSelectorTiersOutputPerMillion{}
 }
 
-type ChatModel_CostPathSelectorOutputPerMillion struct{}
+type ChatModel_CostPathSelectorTiersMaxInputTokens struct{}
 
-func (ChatModel_CostPathSelectorOutputPerMillion) FieldPath() *ChatModelCost_FieldTerminalPath {
-	return &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorOutputPerMillion}
+func (ChatModel_CostPathSelectorTiersMaxInputTokens) FieldPath() *ChatModelCost_FieldSubPath {
+	return &ChatModelCost_FieldSubPath{
+		selector: ChatModelCost_FieldPathSelectorTiers,
+		subPath:  NewChatModelCostTierFieldPathBuilder().MaxInputTokens().FieldPath(),
+	}
 }
 
-func (s ChatModel_CostPathSelectorOutputPerMillion) WithValue(value *money.Money) *ChatModelCost_FieldTerminalPathValue {
-	return s.FieldPath().WithIValue(value).(*ChatModelCost_FieldTerminalPathValue)
+func (s ChatModel_CostPathSelectorTiersMaxInputTokens) WithValue(value int32) *ChatModelCost_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModelCost_FieldSubPathValue)
 }
 
-func (s ChatModel_CostPathSelectorOutputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModelCost_FieldTerminalPathArrayOfValues {
-	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCost_FieldTerminalPathArrayOfValues)
+func (s ChatModel_CostPathSelectorTiersMaxInputTokens) WithArrayOfValues(values []int32) *ChatModelCost_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCost_FieldSubPathArrayOfValues)
+}
+
+type ChatModel_CostPathSelectorTiersInputPerMillion struct{}
+
+func (ChatModel_CostPathSelectorTiersInputPerMillion) FieldPath() *ChatModelCost_FieldSubPath {
+	return &ChatModelCost_FieldSubPath{
+		selector: ChatModelCost_FieldPathSelectorTiers,
+		subPath:  NewChatModelCostTierFieldPathBuilder().InputPerMillion().FieldPath(),
+	}
+}
+
+func (s ChatModel_CostPathSelectorTiersInputPerMillion) WithValue(value *money.Money) *ChatModelCost_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModelCost_FieldSubPathValue)
+}
+
+func (s ChatModel_CostPathSelectorTiersInputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModelCost_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCost_FieldSubPathArrayOfValues)
+}
+
+type ChatModel_CostPathSelectorTiersCachedInputPerMillion struct{}
+
+func (ChatModel_CostPathSelectorTiersCachedInputPerMillion) FieldPath() *ChatModelCost_FieldSubPath {
+	return &ChatModelCost_FieldSubPath{
+		selector: ChatModelCost_FieldPathSelectorTiers,
+		subPath:  NewChatModelCostTierFieldPathBuilder().CachedInputPerMillion().FieldPath(),
+	}
+}
+
+func (s ChatModel_CostPathSelectorTiersCachedInputPerMillion) WithValue(value *money.Money) *ChatModelCost_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModelCost_FieldSubPathValue)
+}
+
+func (s ChatModel_CostPathSelectorTiersCachedInputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModelCost_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCost_FieldSubPathArrayOfValues)
+}
+
+type ChatModel_CostPathSelectorTiersCacheWritePerMillion struct{}
+
+func (ChatModel_CostPathSelectorTiersCacheWritePerMillion) FieldPath() *ChatModelCost_FieldSubPath {
+	return &ChatModelCost_FieldSubPath{
+		selector: ChatModelCost_FieldPathSelectorTiers,
+		subPath:  NewChatModelCostTierFieldPathBuilder().CacheWritePerMillion().FieldPath(),
+	}
+}
+
+func (s ChatModel_CostPathSelectorTiersCacheWritePerMillion) WithValue(value map[string]*money.Money) *ChatModelCost_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModelCost_FieldSubPathValue)
+}
+
+func (s ChatModel_CostPathSelectorTiersCacheWritePerMillion) WithArrayOfValues(values []map[string]*money.Money) *ChatModelCost_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCost_FieldSubPathArrayOfValues)
+}
+
+func (ChatModel_CostPathSelectorTiersCacheWritePerMillion) WithKey(key string) ChatModel_CostMapPathSelectorTiersCacheWritePerMillion {
+	return ChatModel_CostMapPathSelectorTiersCacheWritePerMillion{key: key}
+}
+
+type ChatModel_CostMapPathSelectorTiersCacheWritePerMillion struct {
+	key string
+}
+
+func (s ChatModel_CostMapPathSelectorTiersCacheWritePerMillion) FieldPath() *ChatModelCost_FieldSubPath {
+	return &ChatModelCost_FieldSubPath{
+		selector: ChatModelCost_FieldPathSelectorTiers,
+		subPath:  NewChatModelCostTierFieldPathBuilder().CacheWritePerMillion().WithKey(s.key).FieldPath(),
+	}
+}
+
+func (s ChatModel_CostMapPathSelectorTiersCacheWritePerMillion) WithValue(value *money.Money) *ChatModelCost_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModelCost_FieldSubPathValue)
+}
+
+func (s ChatModel_CostMapPathSelectorTiersCacheWritePerMillion) WithArrayOfValues(values []*money.Money) *ChatModelCost_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCost_FieldSubPathArrayOfValues)
+}
+
+type ChatModel_CostPathSelectorTiersOutputPerMillion struct{}
+
+func (ChatModel_CostPathSelectorTiersOutputPerMillion) FieldPath() *ChatModelCost_FieldSubPath {
+	return &ChatModelCost_FieldSubPath{
+		selector: ChatModelCost_FieldPathSelectorTiers,
+		subPath:  NewChatModelCostTierFieldPathBuilder().OutputPerMillion().FieldPath(),
+	}
+}
+
+func (s ChatModel_CostPathSelectorTiersOutputPerMillion) WithValue(value *money.Money) *ChatModelCost_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModelCost_FieldSubPathValue)
+}
+
+func (s ChatModel_CostPathSelectorTiersOutputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModelCost_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCost_FieldSubPathArrayOfValues)
 }
 
 type ChatModelReasoningConfigFieldPathBuilder struct{}
@@ -2112,4 +2239,115 @@ func (s ChatModel_ReasoningConfigPathSelectorRequirePrefixMatch) WithValue(value
 
 func (s ChatModel_ReasoningConfigPathSelectorRequirePrefixMatch) WithArrayOfValues(values []bool) *ChatModelReasoningConfig_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelReasoningConfig_FieldTerminalPathArrayOfValues)
+}
+
+type ChatModelCostTierFieldPathBuilder struct{}
+
+func NewChatModelCostTierFieldPathBuilder() ChatModelCostTierFieldPathBuilder {
+	return ChatModelCostTierFieldPathBuilder{}
+}
+func (ChatModelCostTierFieldPathBuilder) MaxInputTokens() ChatModel_Cost_TierPathSelectorMaxInputTokens {
+	return ChatModel_Cost_TierPathSelectorMaxInputTokens{}
+}
+func (ChatModelCostTierFieldPathBuilder) InputPerMillion() ChatModel_Cost_TierPathSelectorInputPerMillion {
+	return ChatModel_Cost_TierPathSelectorInputPerMillion{}
+}
+func (ChatModelCostTierFieldPathBuilder) CachedInputPerMillion() ChatModel_Cost_TierPathSelectorCachedInputPerMillion {
+	return ChatModel_Cost_TierPathSelectorCachedInputPerMillion{}
+}
+func (ChatModelCostTierFieldPathBuilder) CacheWritePerMillion() ChatModel_Cost_TierPathSelectorCacheWritePerMillion {
+	return ChatModel_Cost_TierPathSelectorCacheWritePerMillion{}
+}
+func (ChatModelCostTierFieldPathBuilder) OutputPerMillion() ChatModel_Cost_TierPathSelectorOutputPerMillion {
+	return ChatModel_Cost_TierPathSelectorOutputPerMillion{}
+}
+
+type ChatModel_Cost_TierPathSelectorMaxInputTokens struct{}
+
+func (ChatModel_Cost_TierPathSelectorMaxInputTokens) FieldPath() *ChatModelCostTier_FieldTerminalPath {
+	return &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorMaxInputTokens}
+}
+
+func (s ChatModel_Cost_TierPathSelectorMaxInputTokens) WithValue(value int32) *ChatModelCostTier_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModelCostTier_FieldTerminalPathValue)
+}
+
+func (s ChatModel_Cost_TierPathSelectorMaxInputTokens) WithArrayOfValues(values []int32) *ChatModelCostTier_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCostTier_FieldTerminalPathArrayOfValues)
+}
+
+type ChatModel_Cost_TierPathSelectorInputPerMillion struct{}
+
+func (ChatModel_Cost_TierPathSelectorInputPerMillion) FieldPath() *ChatModelCostTier_FieldTerminalPath {
+	return &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorInputPerMillion}
+}
+
+func (s ChatModel_Cost_TierPathSelectorInputPerMillion) WithValue(value *money.Money) *ChatModelCostTier_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModelCostTier_FieldTerminalPathValue)
+}
+
+func (s ChatModel_Cost_TierPathSelectorInputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModelCostTier_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCostTier_FieldTerminalPathArrayOfValues)
+}
+
+type ChatModel_Cost_TierPathSelectorCachedInputPerMillion struct{}
+
+func (ChatModel_Cost_TierPathSelectorCachedInputPerMillion) FieldPath() *ChatModelCostTier_FieldTerminalPath {
+	return &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorCachedInputPerMillion}
+}
+
+func (s ChatModel_Cost_TierPathSelectorCachedInputPerMillion) WithValue(value *money.Money) *ChatModelCostTier_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModelCostTier_FieldTerminalPathValue)
+}
+
+func (s ChatModel_Cost_TierPathSelectorCachedInputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModelCostTier_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCostTier_FieldTerminalPathArrayOfValues)
+}
+
+type ChatModel_Cost_TierPathSelectorCacheWritePerMillion struct{}
+
+func (ChatModel_Cost_TierPathSelectorCacheWritePerMillion) FieldPath() *ChatModelCostTier_FieldTerminalPath {
+	return &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorCacheWritePerMillion}
+}
+
+func (s ChatModel_Cost_TierPathSelectorCacheWritePerMillion) WithValue(value map[string]*money.Money) *ChatModelCostTier_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModelCostTier_FieldTerminalPathValue)
+}
+
+func (s ChatModel_Cost_TierPathSelectorCacheWritePerMillion) WithArrayOfValues(values []map[string]*money.Money) *ChatModelCostTier_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCostTier_FieldTerminalPathArrayOfValues)
+}
+
+func (ChatModel_Cost_TierPathSelectorCacheWritePerMillion) WithKey(key string) ChatModel_Cost_TierMapPathSelectorCacheWritePerMillion {
+	return ChatModel_Cost_TierMapPathSelectorCacheWritePerMillion{key: key}
+}
+
+type ChatModel_Cost_TierMapPathSelectorCacheWritePerMillion struct {
+	key string
+}
+
+func (s ChatModel_Cost_TierMapPathSelectorCacheWritePerMillion) FieldPath() *ChatModelCostTier_FieldPathMap {
+	return &ChatModelCostTier_FieldPathMap{selector: ChatModelCostTier_FieldPathSelectorCacheWritePerMillion, key: s.key}
+}
+
+func (s ChatModel_Cost_TierMapPathSelectorCacheWritePerMillion) WithValue(value *money.Money) *ChatModelCostTier_FieldPathMapValue {
+	return s.FieldPath().WithIValue(value).(*ChatModelCostTier_FieldPathMapValue)
+}
+
+func (s ChatModel_Cost_TierMapPathSelectorCacheWritePerMillion) WithArrayOfValues(values []*money.Money) *ChatModelCostTier_FieldPathMapArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCostTier_FieldPathMapArrayOfValues)
+}
+
+type ChatModel_Cost_TierPathSelectorOutputPerMillion struct{}
+
+func (ChatModel_Cost_TierPathSelectorOutputPerMillion) FieldPath() *ChatModelCostTier_FieldTerminalPath {
+	return &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorOutputPerMillion}
+}
+
+func (s ChatModel_Cost_TierPathSelectorOutputPerMillion) WithValue(value *money.Money) *ChatModelCostTier_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*ChatModelCostTier_FieldTerminalPathValue)
+}
+
+func (s ChatModel_Cost_TierPathSelectorOutputPerMillion) WithArrayOfValues(values []*money.Money) *ChatModelCostTier_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*ChatModelCostTier_FieldTerminalPathArrayOfValues)
 }

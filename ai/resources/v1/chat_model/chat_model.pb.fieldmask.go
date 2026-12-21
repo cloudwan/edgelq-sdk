@@ -1455,11 +1455,7 @@ type ChatModel_Cost_FieldMask struct {
 
 func FullChatModel_Cost_FieldMask() *ChatModel_Cost_FieldMask {
 	res := &ChatModel_Cost_FieldMask{}
-	res.Paths = append(res.Paths, &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorInputPerMillion})
-	res.Paths = append(res.Paths, &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorCachedInputPerMillion})
-	res.Paths = append(res.Paths, &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion})
-	res.Paths = append(res.Paths, &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion})
-	res.Paths = append(res.Paths, &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorOutputPerMillion})
+	res.Paths = append(res.Paths, &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorTiers})
 	return res
 }
 
@@ -1478,7 +1474,7 @@ func (fieldMask *ChatModel_Cost_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 5)
+	presentSelectors := make([]bool, 1)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*ChatModelCost_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -1508,17 +1504,43 @@ func (fieldMask *ChatModel_Cost_FieldMask) Reset() {
 
 func (fieldMask *ChatModel_Cost_FieldMask) Subtract(other *ChatModel_Cost_FieldMask) *ChatModel_Cost_FieldMask {
 	result := &ChatModel_Cost_FieldMask{}
-	removedSelectors := make([]bool, 5)
+	removedSelectors := make([]bool, 1)
+	otherSubMasks := map[ChatModelCost_FieldPathSelector]gotenobject.FieldMask{
+		ChatModelCost_FieldPathSelectorTiers: &ChatModel_Cost_Tier_FieldMask{},
+	}
+	mySubMasks := map[ChatModelCost_FieldPathSelector]gotenobject.FieldMask{
+		ChatModelCost_FieldPathSelectorTiers: &ChatModel_Cost_Tier_FieldMask{},
+	}
 
 	for _, path := range other.GetPaths() {
 		switch tp := path.(type) {
 		case *ChatModelCost_FieldTerminalPath:
 			removedSelectors[int(tp.selector)] = true
+		case *ChatModelCost_FieldSubPath:
+			otherSubMasks[tp.selector].AppendRawPath(tp.subPath)
 		}
 	}
 	for _, path := range fieldMask.GetPaths() {
 		if !removedSelectors[int(path.Selector())] {
-			result.Paths = append(result.Paths, path)
+			if otherSubMask := otherSubMasks[path.Selector()]; otherSubMask != nil && otherSubMask.PathsCount() > 0 {
+				if tp, ok := path.(*ChatModelCost_FieldTerminalPath); ok {
+					switch tp.selector {
+					case ChatModelCost_FieldPathSelectorTiers:
+						mySubMasks[ChatModelCost_FieldPathSelectorTiers] = FullChatModel_Cost_Tier_FieldMask()
+					}
+				} else if tp, ok := path.(*ChatModelCost_FieldSubPath); ok {
+					mySubMasks[tp.selector].AppendRawPath(tp.subPath)
+				}
+			} else {
+				result.Paths = append(result.Paths, path)
+			}
+		}
+	}
+	for selector, mySubMask := range mySubMasks {
+		if mySubMask.PathsCount() > 0 {
+			for _, allowedPath := range mySubMask.SubtractRaw(otherSubMasks[selector]).GetRawPaths() {
+				result.Paths = append(result.Paths, &ChatModelCost_FieldSubPath{selector: selector, subPath: allowedPath})
+			}
 		}
 	}
 
@@ -1660,22 +1682,27 @@ func (fieldMask *ChatModel_Cost_FieldMask) Project(source *ChatModel_Cost) *Chat
 		return source
 	}
 	result := &ChatModel_Cost{}
+	tiersMask := &ChatModel_Cost_Tier_FieldMask{}
+	wholeTiersAccepted := false
 
 	for _, p := range fieldMask.Paths {
 		switch tp := p.(type) {
 		case *ChatModelCost_FieldTerminalPath:
 			switch tp.selector {
-			case ChatModelCost_FieldPathSelectorInputPerMillion:
-				result.InputPerMillion = source.InputPerMillion
-			case ChatModelCost_FieldPathSelectorCachedInputPerMillion:
-				result.CachedInputPerMillion = source.CachedInputPerMillion
-			case ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion:
-				result.CacheWriteFiveMinPerMillion = source.CacheWriteFiveMinPerMillion
-			case ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion:
-				result.CacheWriteOneHourPerMillion = source.CacheWriteOneHourPerMillion
-			case ChatModelCost_FieldPathSelectorOutputPerMillion:
-				result.OutputPerMillion = source.OutputPerMillion
+			case ChatModelCost_FieldPathSelectorTiers:
+				result.Tiers = source.Tiers
+				wholeTiersAccepted = true
 			}
+		case *ChatModelCost_FieldSubPath:
+			switch tp.selector {
+			case ChatModelCost_FieldPathSelectorTiers:
+				tiersMask.AppendPath(tp.subPath.(ChatModelCostTier_FieldPath))
+			}
+		}
+	}
+	if wholeTiersAccepted == false && len(tiersMask.Paths) > 0 {
+		for _, sourceItem := range source.GetTiers() {
+			result.Tiers = append(result.Tiers, tiersMask.Project(sourceItem))
 		}
 	}
 	return result
@@ -1926,6 +1953,265 @@ func (fieldMask *ChatModel_ReasoningConfig_FieldMask) ProjectRaw(source gotenobj
 }
 
 func (fieldMask *ChatModel_ReasoningConfig_FieldMask) PathsCount() int {
+	if fieldMask == nil {
+		return 0
+	}
+	return len(fieldMask.Paths)
+}
+
+type ChatModel_Cost_Tier_FieldMask struct {
+	Paths []ChatModelCostTier_FieldPath
+}
+
+func FullChatModel_Cost_Tier_FieldMask() *ChatModel_Cost_Tier_FieldMask {
+	res := &ChatModel_Cost_Tier_FieldMask{}
+	res.Paths = append(res.Paths, &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorMaxInputTokens})
+	res.Paths = append(res.Paths, &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorInputPerMillion})
+	res.Paths = append(res.Paths, &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorCachedInputPerMillion})
+	res.Paths = append(res.Paths, &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorCacheWritePerMillion})
+	res.Paths = append(res.Paths, &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorOutputPerMillion})
+	return res
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) String() string {
+	if fieldMask == nil {
+		return "<nil>"
+	}
+	pathsStr := make([]string, 0, len(fieldMask.Paths))
+	for _, path := range fieldMask.Paths {
+		pathsStr = append(pathsStr, path.String())
+	}
+	return strings.Join(pathsStr, ", ")
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) IsFull() bool {
+	if fieldMask == nil {
+		return false
+	}
+	presentSelectors := make([]bool, 5)
+	for _, path := range fieldMask.Paths {
+		if asFinal, ok := path.(*ChatModelCostTier_FieldTerminalPath); ok {
+			presentSelectors[int(asFinal.selector)] = true
+		}
+	}
+	for _, flag := range presentSelectors {
+		if !flag {
+			return false
+		}
+	}
+	return true
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) ProtoReflect() preflect.Message {
+	return gotenobject.MakeFieldMaskReflection(fieldMask, func(raw string) (gotenobject.FieldPath, error) {
+		return ParseChatModelCostTier_FieldPath(raw)
+	})
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) ProtoMessage() {}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) Reset() {
+	if fieldMask != nil {
+		fieldMask.Paths = nil
+	}
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) Subtract(other *ChatModel_Cost_Tier_FieldMask) *ChatModel_Cost_Tier_FieldMask {
+	result := &ChatModel_Cost_Tier_FieldMask{}
+	removedSelectors := make([]bool, 5)
+
+	for _, path := range other.GetPaths() {
+		switch tp := path.(type) {
+		case *ChatModelCostTier_FieldTerminalPath:
+			removedSelectors[int(tp.selector)] = true
+		}
+	}
+	for _, path := range fieldMask.GetPaths() {
+		if !removedSelectors[int(path.Selector())] {
+			result.Paths = append(result.Paths, path)
+		}
+	}
+
+	if len(result.Paths) == 0 {
+		return nil
+	}
+	return result
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) SubtractRaw(other gotenobject.FieldMask) gotenobject.FieldMask {
+	return fieldMask.Subtract(other.(*ChatModel_Cost_Tier_FieldMask))
+}
+
+// FilterInputFields generates copy of field paths with output_only field paths removed
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) FilterInputFields() *ChatModel_Cost_Tier_FieldMask {
+	result := &ChatModel_Cost_Tier_FieldMask{}
+	result.Paths = append(result.Paths, fieldMask.Paths...)
+	return result
+}
+
+// ToFieldMask is used for proto conversions
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) ToProtoFieldMask() *googlefieldmaskpb.FieldMask {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	for _, path := range fieldMask.Paths {
+		protoFieldMask.Paths = append(protoFieldMask.Paths, path.String())
+	}
+	return protoFieldMask
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) FromProtoFieldMask(protoFieldMask *googlefieldmaskpb.FieldMask) error {
+	if fieldMask == nil {
+		return status.Error(codes.Internal, "target field mask is nil")
+	}
+	fieldMask.Paths = make([]ChatModelCostTier_FieldPath, 0, len(protoFieldMask.Paths))
+	for _, strPath := range protoFieldMask.Paths {
+		path, err := ParseChatModelCostTier_FieldPath(strPath)
+		if gotenobject.IsReservedFieldPath(err) {
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		fieldMask.Paths = append(fieldMask.Paths, path)
+	}
+	return nil
+}
+
+// implement methods required by customType
+func (fieldMask ChatModel_Cost_Tier_FieldMask) Marshal() ([]byte, error) {
+	protoFieldMask := fieldMask.ToProtoFieldMask()
+	return proto.Marshal(protoFieldMask)
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) Unmarshal(data []byte) error {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	if err := proto.Unmarshal(data, protoFieldMask); err != nil {
+		return err
+	}
+	if err := fieldMask.FromProtoFieldMask(protoFieldMask); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) Size() int {
+	return proto.Size(fieldMask.ToProtoFieldMask())
+}
+
+func (fieldMask ChatModel_Cost_Tier_FieldMask) MarshalJSON() ([]byte, error) {
+	return json.Marshal(fieldMask.ToProtoFieldMask())
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) UnmarshalJSON(data []byte) error {
+	protoFieldMask := &googlefieldmaskpb.FieldMask{}
+	if err := json.Unmarshal(data, protoFieldMask); err != nil {
+		return err
+	}
+	if err := fieldMask.FromProtoFieldMask(protoFieldMask); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) AppendPath(path ChatModelCostTier_FieldPath) {
+	fieldMask.Paths = append(fieldMask.Paths, path)
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) AppendRawPath(path gotenobject.FieldPath) {
+	fieldMask.Paths = append(fieldMask.Paths, path.(ChatModelCostTier_FieldPath))
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) GetPaths() []ChatModelCostTier_FieldPath {
+	if fieldMask == nil {
+		return nil
+	}
+	return fieldMask.Paths
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) GetRawPaths() []gotenobject.FieldPath {
+	if fieldMask == nil {
+		return nil
+	}
+	rawPaths := make([]gotenobject.FieldPath, 0, len(fieldMask.Paths))
+	for _, path := range fieldMask.Paths {
+		rawPaths = append(rawPaths, path)
+	}
+	return rawPaths
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) SetFromCliFlag(raw string) error {
+	path, err := ParseChatModelCostTier_FieldPath(raw)
+	if err != nil {
+		return err
+	}
+	fieldMask.Paths = append(fieldMask.Paths, path)
+	return nil
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) Set(target, source *ChatModel_Cost_Tier) {
+	for _, path := range fieldMask.Paths {
+		val, _ := path.GetSingle(source)
+		// if val is nil, then field does not exist in source, skip
+		// otherwise, process (can still reflect.ValueOf(val).IsNil!)
+		if val != nil {
+			path.WithIValue(val).SetTo(&target)
+		}
+	}
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) SetRaw(target, source gotenobject.GotenObjectExt) {
+	fieldMask.Set(target.(*ChatModel_Cost_Tier), source.(*ChatModel_Cost_Tier))
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) Project(source *ChatModel_Cost_Tier) *ChatModel_Cost_Tier {
+	if source == nil {
+		return nil
+	}
+	if fieldMask == nil {
+		return source
+	}
+	result := &ChatModel_Cost_Tier{}
+	var cacheWritePerMillionMapKeys []string
+	wholeCacheWritePerMillionAccepted := false
+
+	for _, p := range fieldMask.Paths {
+		switch tp := p.(type) {
+		case *ChatModelCostTier_FieldTerminalPath:
+			switch tp.selector {
+			case ChatModelCostTier_FieldPathSelectorMaxInputTokens:
+				result.MaxInputTokens = source.MaxInputTokens
+			case ChatModelCostTier_FieldPathSelectorInputPerMillion:
+				result.InputPerMillion = source.InputPerMillion
+			case ChatModelCostTier_FieldPathSelectorCachedInputPerMillion:
+				result.CachedInputPerMillion = source.CachedInputPerMillion
+			case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+				result.CacheWritePerMillion = source.CacheWritePerMillion
+				wholeCacheWritePerMillionAccepted = true
+			case ChatModelCostTier_FieldPathSelectorOutputPerMillion:
+				result.OutputPerMillion = source.OutputPerMillion
+			}
+		case *ChatModelCostTier_FieldPathMap:
+			switch tp.selector {
+			case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+				cacheWritePerMillionMapKeys = append(cacheWritePerMillionMapKeys, tp.key)
+			}
+		}
+	}
+	if wholeCacheWritePerMillionAccepted == false && len(cacheWritePerMillionMapKeys) > 0 && source.GetCacheWritePerMillion() != nil {
+		copiedMap := map[string]*money.Money{}
+		sourceMap := source.GetCacheWritePerMillion()
+		for _, key := range cacheWritePerMillionMapKeys {
+			copiedMap[key] = sourceMap[key]
+		}
+		result.CacheWritePerMillion = copiedMap
+	}
+	return result
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) ProjectRaw(source gotenobject.GotenObjectExt) gotenobject.GotenObjectExt {
+	return fieldMask.Project(source.(*ChatModel_Cost_Tier))
+}
+
+func (fieldMask *ChatModel_Cost_Tier_FieldMask) PathsCount() int {
 	if fieldMask == nil {
 		return 0
 	}

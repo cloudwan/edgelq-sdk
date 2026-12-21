@@ -3986,318 +3986,479 @@ func (b *filterCndBuilderCost) compare(op gotenfilter.CompareOperator, value *Ch
 	})
 }
 
-func (b *filterCndBuilderCost) InputPerMillion() *filterCndBuilderCostInputPerMillion {
-	return &filterCndBuilderCostInputPerMillion{builder: b.builder}
+func (b *filterCndBuilderCost) Tiers() *filterCndBuilderCostTiers {
+	return &filterCndBuilderCostTiers{builder: b.builder}
 }
 
-func (b *filterCndBuilderCost) CachedInputPerMillion() *filterCndBuilderCostCachedInputPerMillion {
-	return &filterCndBuilderCostCachedInputPerMillion{builder: b.builder}
-}
-
-func (b *filterCndBuilderCost) CacheWriteFiveMinPerMillion() *filterCndBuilderCostCacheWriteFiveMinPerMillion {
-	return &filterCndBuilderCostCacheWriteFiveMinPerMillion{builder: b.builder}
-}
-
-func (b *filterCndBuilderCost) CacheWriteOneHourPerMillion() *filterCndBuilderCostCacheWriteOneHourPerMillion {
-	return &filterCndBuilderCostCacheWriteOneHourPerMillion{builder: b.builder}
-}
-
-func (b *filterCndBuilderCost) OutputPerMillion() *filterCndBuilderCostOutputPerMillion {
-	return &filterCndBuilderCostOutputPerMillion{builder: b.builder}
-}
-
-type filterCndBuilderCostInputPerMillion struct {
+type filterCndBuilderCostTiers struct {
 	builder *FilterBuilder
 }
 
-func (b *filterCndBuilderCostInputPerMillion) Eq(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiers) Eq(value []*ChatModel_Cost_Tier) *FilterBuilder {
 	return b.compare(gotenfilter.Eq, value)
 }
 
-func (b *filterCndBuilderCostInputPerMillion) Neq(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiers) Neq(value []*ChatModel_Cost_Tier) *FilterBuilder {
 	return b.compare(gotenfilter.Neq, value)
 }
 
-func (b *filterCndBuilderCostInputPerMillion) Gt(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiers) Gt(value []*ChatModel_Cost_Tier) *FilterBuilder {
 	return b.compare(gotenfilter.Gt, value)
 }
 
-func (b *filterCndBuilderCostInputPerMillion) Gte(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiers) Gte(value []*ChatModel_Cost_Tier) *FilterBuilder {
 	return b.compare(gotenfilter.Gte, value)
 }
 
-func (b *filterCndBuilderCostInputPerMillion) Lt(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiers) Lt(value []*ChatModel_Cost_Tier) *FilterBuilder {
 	return b.compare(gotenfilter.Lt, value)
 }
 
-func (b *filterCndBuilderCostInputPerMillion) Lte(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiers) Lte(value []*ChatModel_Cost_Tier) *FilterBuilder {
 	return b.compare(gotenfilter.Lte, value)
 }
 
-func (b *filterCndBuilderCostInputPerMillion) In(values []*money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiers) In(values [][]*ChatModel_Cost_Tier) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().InputPerMillion().WithArrayOfValues(values),
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().Tiers().WithArrayOfValues(values),
 	})
 }
 
-func (b *filterCndBuilderCostInputPerMillion) NotIn(values []*money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiers) NotIn(values [][]*ChatModel_Cost_Tier) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionNotIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().InputPerMillion().WithArrayOfValues(values),
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().Tiers().WithArrayOfValues(values),
 	})
 }
 
-func (b *filterCndBuilderCostInputPerMillion) IsNull() *FilterBuilder {
+func (b *filterCndBuilderCostTiers) IsNull() *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewChatModelFieldPathBuilder().Cost().InputPerMillion().FieldPath(),
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().FieldPath(),
 	})
 }
 
-func (b *filterCndBuilderCostInputPerMillion) IsNan() *FilterBuilder {
+func (b *filterCndBuilderCostTiers) IsNan() *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewChatModelFieldPathBuilder().Cost().InputPerMillion().FieldPath(),
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().FieldPath(),
 	})
 }
 
-func (b *filterCndBuilderCostInputPerMillion) compare(op gotenfilter.CompareOperator, value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiers) Contains(value *ChatModel_Cost_Tier) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionContains{
+		Type:      gotenresource.ConditionContainsTypeValue,
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().FieldPath(),
+		Value:     NewChatModelFieldPathBuilder().Cost().Tiers().WithItemValue(value),
+	})
+}
+
+func (b *filterCndBuilderCostTiers) ContainsAnyOf(values []*ChatModel_Cost_Tier) *FilterBuilder {
+	pathSelector := NewChatModelFieldPathBuilder().Cost().Tiers()
+	itemValues := make([]ChatModel_FieldPathArrayItemValue, 0, len(values))
+	for _, value := range values {
+		itemValues = append(itemValues, pathSelector.WithItemValue(value))
+	}
+	return b.builder.addCond(&FilterConditionContains{
+		Type:      gotenresource.ConditionContainsTypeAny,
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().FieldPath(),
+		Values:    itemValues,
+	})
+}
+
+func (b *filterCndBuilderCostTiers) ContainsAll(values []*ChatModel_Cost_Tier) *FilterBuilder {
+	pathSelector := NewChatModelFieldPathBuilder().Cost().Tiers()
+	itemValues := make([]ChatModel_FieldPathArrayItemValue, 0, len(values))
+	for _, value := range values {
+		itemValues = append(itemValues, pathSelector.WithItemValue(value))
+	}
+	return b.builder.addCond(&FilterConditionContains{
+		Type:      gotenresource.ConditionContainsTypeAll,
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().FieldPath(),
+		Values:    itemValues,
+	})
+}
+
+func (b *filterCndBuilderCostTiers) compare(op gotenfilter.CompareOperator, value []*ChatModel_Cost_Tier) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                 op,
-		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Cost().InputPerMillion().WithValue(value),
+		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Cost().Tiers().WithValue(value),
 	})
 }
 
-type filterCndBuilderCostCachedInputPerMillion struct {
+func (b *filterCndBuilderCostTiers) MaxInputTokens() *filterCndBuilderCostTiersMaxInputTokens {
+	return &filterCndBuilderCostTiersMaxInputTokens{builder: b.builder}
+}
+
+func (b *filterCndBuilderCostTiers) InputPerMillion() *filterCndBuilderCostTiersInputPerMillion {
+	return &filterCndBuilderCostTiersInputPerMillion{builder: b.builder}
+}
+
+func (b *filterCndBuilderCostTiers) CachedInputPerMillion() *filterCndBuilderCostTiersCachedInputPerMillion {
+	return &filterCndBuilderCostTiersCachedInputPerMillion{builder: b.builder}
+}
+
+func (b *filterCndBuilderCostTiers) CacheWritePerMillion() *filterCndBuilderCostTiersCacheWritePerMillion {
+	return &filterCndBuilderCostTiersCacheWritePerMillion{builder: b.builder}
+}
+
+func (b *filterCndBuilderCostTiers) OutputPerMillion() *filterCndBuilderCostTiersOutputPerMillion {
+	return &filterCndBuilderCostTiersOutputPerMillion{builder: b.builder}
+}
+
+type filterCndBuilderCostTiersMaxInputTokens struct {
 	builder *FilterBuilder
 }
 
-func (b *filterCndBuilderCostCachedInputPerMillion) Eq(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersMaxInputTokens) Eq(value int32) *FilterBuilder {
 	return b.compare(gotenfilter.Eq, value)
 }
 
-func (b *filterCndBuilderCostCachedInputPerMillion) Neq(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersMaxInputTokens) Neq(value int32) *FilterBuilder {
 	return b.compare(gotenfilter.Neq, value)
 }
 
-func (b *filterCndBuilderCostCachedInputPerMillion) Gt(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersMaxInputTokens) Gt(value int32) *FilterBuilder {
 	return b.compare(gotenfilter.Gt, value)
 }
 
-func (b *filterCndBuilderCostCachedInputPerMillion) Gte(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersMaxInputTokens) Gte(value int32) *FilterBuilder {
 	return b.compare(gotenfilter.Gte, value)
 }
 
-func (b *filterCndBuilderCostCachedInputPerMillion) Lt(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersMaxInputTokens) Lt(value int32) *FilterBuilder {
 	return b.compare(gotenfilter.Lt, value)
 }
 
-func (b *filterCndBuilderCostCachedInputPerMillion) Lte(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersMaxInputTokens) Lte(value int32) *FilterBuilder {
 	return b.compare(gotenfilter.Lte, value)
 }
 
-func (b *filterCndBuilderCostCachedInputPerMillion) In(values []*money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersMaxInputTokens) In(values []int32) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().CachedInputPerMillion().WithArrayOfValues(values),
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().Tiers().MaxInputTokens().WithArrayOfValues(values),
 	})
 }
 
-func (b *filterCndBuilderCostCachedInputPerMillion) NotIn(values []*money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersMaxInputTokens) NotIn(values []int32) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionNotIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().CachedInputPerMillion().WithArrayOfValues(values),
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().Tiers().MaxInputTokens().WithArrayOfValues(values),
 	})
 }
 
-func (b *filterCndBuilderCostCachedInputPerMillion) IsNull() *FilterBuilder {
+func (b *filterCndBuilderCostTiersMaxInputTokens) IsNull() *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewChatModelFieldPathBuilder().Cost().CachedInputPerMillion().FieldPath(),
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().MaxInputTokens().FieldPath(),
 	})
 }
 
-func (b *filterCndBuilderCostCachedInputPerMillion) IsNan() *FilterBuilder {
+func (b *filterCndBuilderCostTiersMaxInputTokens) IsNan() *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewChatModelFieldPathBuilder().Cost().CachedInputPerMillion().FieldPath(),
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().MaxInputTokens().FieldPath(),
 	})
 }
 
-func (b *filterCndBuilderCostCachedInputPerMillion) compare(op gotenfilter.CompareOperator, value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersMaxInputTokens) compare(op gotenfilter.CompareOperator, value int32) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                 op,
-		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Cost().CachedInputPerMillion().WithValue(value),
+		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Cost().Tiers().MaxInputTokens().WithValue(value),
 	})
 }
 
-type filterCndBuilderCostCacheWriteFiveMinPerMillion struct {
+type filterCndBuilderCostTiersInputPerMillion struct {
 	builder *FilterBuilder
 }
 
-func (b *filterCndBuilderCostCacheWriteFiveMinPerMillion) Eq(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersInputPerMillion) Eq(value *money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Eq, value)
 }
 
-func (b *filterCndBuilderCostCacheWriteFiveMinPerMillion) Neq(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersInputPerMillion) Neq(value *money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Neq, value)
 }
 
-func (b *filterCndBuilderCostCacheWriteFiveMinPerMillion) Gt(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersInputPerMillion) Gt(value *money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Gt, value)
 }
 
-func (b *filterCndBuilderCostCacheWriteFiveMinPerMillion) Gte(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersInputPerMillion) Gte(value *money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Gte, value)
 }
 
-func (b *filterCndBuilderCostCacheWriteFiveMinPerMillion) Lt(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersInputPerMillion) Lt(value *money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Lt, value)
 }
 
-func (b *filterCndBuilderCostCacheWriteFiveMinPerMillion) Lte(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersInputPerMillion) Lte(value *money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Lte, value)
 }
 
-func (b *filterCndBuilderCostCacheWriteFiveMinPerMillion) In(values []*money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersInputPerMillion) In(values []*money.Money) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().CacheWriteFiveMinPerMillion().WithArrayOfValues(values),
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().Tiers().InputPerMillion().WithArrayOfValues(values),
 	})
 }
 
-func (b *filterCndBuilderCostCacheWriteFiveMinPerMillion) NotIn(values []*money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersInputPerMillion) NotIn(values []*money.Money) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionNotIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().CacheWriteFiveMinPerMillion().WithArrayOfValues(values),
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().Tiers().InputPerMillion().WithArrayOfValues(values),
 	})
 }
 
-func (b *filterCndBuilderCostCacheWriteFiveMinPerMillion) IsNull() *FilterBuilder {
+func (b *filterCndBuilderCostTiersInputPerMillion) IsNull() *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewChatModelFieldPathBuilder().Cost().CacheWriteFiveMinPerMillion().FieldPath(),
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().InputPerMillion().FieldPath(),
 	})
 }
 
-func (b *filterCndBuilderCostCacheWriteFiveMinPerMillion) IsNan() *FilterBuilder {
+func (b *filterCndBuilderCostTiersInputPerMillion) IsNan() *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewChatModelFieldPathBuilder().Cost().CacheWriteFiveMinPerMillion().FieldPath(),
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().InputPerMillion().FieldPath(),
 	})
 }
 
-func (b *filterCndBuilderCostCacheWriteFiveMinPerMillion) compare(op gotenfilter.CompareOperator, value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersInputPerMillion) compare(op gotenfilter.CompareOperator, value *money.Money) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                 op,
-		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Cost().CacheWriteFiveMinPerMillion().WithValue(value),
+		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Cost().Tiers().InputPerMillion().WithValue(value),
 	})
 }
 
-type filterCndBuilderCostCacheWriteOneHourPerMillion struct {
+type filterCndBuilderCostTiersCachedInputPerMillion struct {
 	builder *FilterBuilder
 }
 
-func (b *filterCndBuilderCostCacheWriteOneHourPerMillion) Eq(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCachedInputPerMillion) Eq(value *money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Eq, value)
 }
 
-func (b *filterCndBuilderCostCacheWriteOneHourPerMillion) Neq(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCachedInputPerMillion) Neq(value *money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Neq, value)
 }
 
-func (b *filterCndBuilderCostCacheWriteOneHourPerMillion) Gt(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCachedInputPerMillion) Gt(value *money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Gt, value)
 }
 
-func (b *filterCndBuilderCostCacheWriteOneHourPerMillion) Gte(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCachedInputPerMillion) Gte(value *money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Gte, value)
 }
 
-func (b *filterCndBuilderCostCacheWriteOneHourPerMillion) Lt(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCachedInputPerMillion) Lt(value *money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Lt, value)
 }
 
-func (b *filterCndBuilderCostCacheWriteOneHourPerMillion) Lte(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCachedInputPerMillion) Lte(value *money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Lte, value)
 }
 
-func (b *filterCndBuilderCostCacheWriteOneHourPerMillion) In(values []*money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCachedInputPerMillion) In(values []*money.Money) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().CacheWriteOneHourPerMillion().WithArrayOfValues(values),
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().Tiers().CachedInputPerMillion().WithArrayOfValues(values),
 	})
 }
 
-func (b *filterCndBuilderCostCacheWriteOneHourPerMillion) NotIn(values []*money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCachedInputPerMillion) NotIn(values []*money.Money) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionNotIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().CacheWriteOneHourPerMillion().WithArrayOfValues(values),
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().Tiers().CachedInputPerMillion().WithArrayOfValues(values),
 	})
 }
 
-func (b *filterCndBuilderCostCacheWriteOneHourPerMillion) IsNull() *FilterBuilder {
+func (b *filterCndBuilderCostTiersCachedInputPerMillion) IsNull() *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewChatModelFieldPathBuilder().Cost().CacheWriteOneHourPerMillion().FieldPath(),
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().CachedInputPerMillion().FieldPath(),
 	})
 }
 
-func (b *filterCndBuilderCostCacheWriteOneHourPerMillion) IsNan() *FilterBuilder {
+func (b *filterCndBuilderCostTiersCachedInputPerMillion) IsNan() *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewChatModelFieldPathBuilder().Cost().CacheWriteOneHourPerMillion().FieldPath(),
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().CachedInputPerMillion().FieldPath(),
 	})
 }
 
-func (b *filterCndBuilderCostCacheWriteOneHourPerMillion) compare(op gotenfilter.CompareOperator, value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCachedInputPerMillion) compare(op gotenfilter.CompareOperator, value *money.Money) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                 op,
-		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Cost().CacheWriteOneHourPerMillion().WithValue(value),
+		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Cost().Tiers().CachedInputPerMillion().WithValue(value),
 	})
 }
 
-type filterCndBuilderCostOutputPerMillion struct {
+type filterCndBuilderCostTiersCacheWritePerMillion struct {
 	builder *FilterBuilder
 }
 
-func (b *filterCndBuilderCostOutputPerMillion) Eq(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCacheWritePerMillion) Eq(value map[string]*money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Eq, value)
 }
 
-func (b *filterCndBuilderCostOutputPerMillion) Neq(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCacheWritePerMillion) Neq(value map[string]*money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Neq, value)
 }
 
-func (b *filterCndBuilderCostOutputPerMillion) Gt(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCacheWritePerMillion) Gt(value map[string]*money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Gt, value)
 }
 
-func (b *filterCndBuilderCostOutputPerMillion) Gte(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCacheWritePerMillion) Gte(value map[string]*money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Gte, value)
 }
 
-func (b *filterCndBuilderCostOutputPerMillion) Lt(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCacheWritePerMillion) Lt(value map[string]*money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Lt, value)
 }
 
-func (b *filterCndBuilderCostOutputPerMillion) Lte(value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCacheWritePerMillion) Lte(value map[string]*money.Money) *FilterBuilder {
 	return b.compare(gotenfilter.Lte, value)
 }
 
-func (b *filterCndBuilderCostOutputPerMillion) In(values []*money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCacheWritePerMillion) In(values []map[string]*money.Money) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().OutputPerMillion().WithArrayOfValues(values),
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().Tiers().CacheWritePerMillion().WithArrayOfValues(values),
 	})
 }
 
-func (b *filterCndBuilderCostOutputPerMillion) NotIn(values []*money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCacheWritePerMillion) NotIn(values []map[string]*money.Money) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionNotIn{
-		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().OutputPerMillion().WithArrayOfValues(values),
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().Tiers().CacheWritePerMillion().WithArrayOfValues(values),
 	})
 }
 
-func (b *filterCndBuilderCostOutputPerMillion) IsNull() *FilterBuilder {
+func (b *filterCndBuilderCostTiersCacheWritePerMillion) IsNull() *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIsNull{
-		FieldPath: NewChatModelFieldPathBuilder().Cost().OutputPerMillion().FieldPath(),
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().CacheWritePerMillion().FieldPath(),
 	})
 }
 
-func (b *filterCndBuilderCostOutputPerMillion) IsNan() *FilterBuilder {
+func (b *filterCndBuilderCostTiersCacheWritePerMillion) IsNan() *FilterBuilder {
 	return b.builder.addCond(&FilterConditionIsNaN{
-		FieldPath: NewChatModelFieldPathBuilder().Cost().OutputPerMillion().FieldPath(),
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().CacheWritePerMillion().FieldPath(),
 	})
 }
 
-func (b *filterCndBuilderCostOutputPerMillion) compare(op gotenfilter.CompareOperator, value *money.Money) *FilterBuilder {
+func (b *filterCndBuilderCostTiersCacheWritePerMillion) compare(op gotenfilter.CompareOperator, value map[string]*money.Money) *FilterBuilder {
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:                 op,
-		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Cost().OutputPerMillion().WithValue(value),
+		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Cost().Tiers().CacheWritePerMillion().WithValue(value),
+	})
+}
+
+func (b *filterCndBuilderCostTiersCacheWritePerMillion) WithKey(key string) *mapFilterCndBuilderCostTiersCacheWritePerMillion {
+	return &mapFilterCndBuilderCostTiersCacheWritePerMillion{builder: b.builder, key: key}
+}
+
+type mapFilterCndBuilderCostTiersCacheWritePerMillion struct {
+	builder *FilterBuilder
+	key     string
+}
+
+func (b *mapFilterCndBuilderCostTiersCacheWritePerMillion) Eq(value *money.Money) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *mapFilterCndBuilderCostTiersCacheWritePerMillion) Neq(value *money.Money) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *mapFilterCndBuilderCostTiersCacheWritePerMillion) Gt(value *money.Money) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *mapFilterCndBuilderCostTiersCacheWritePerMillion) Gte(value *money.Money) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *mapFilterCndBuilderCostTiersCacheWritePerMillion) Lt(value *money.Money) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *mapFilterCndBuilderCostTiersCacheWritePerMillion) Lte(value *money.Money) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *mapFilterCndBuilderCostTiersCacheWritePerMillion) In(values []*money.Money) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().Tiers().CacheWritePerMillion().WithKey(b.key).WithArrayOfValues(values),
+	})
+}
+
+func (b *mapFilterCndBuilderCostTiersCacheWritePerMillion) NotIn(values []*money.Money) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().Tiers().CacheWritePerMillion().WithKey(b.key).WithArrayOfValues(values),
+	})
+}
+
+func (b *mapFilterCndBuilderCostTiersCacheWritePerMillion) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().CacheWritePerMillion().WithKey(b.key).FieldPath(),
+	})
+}
+
+func (b *mapFilterCndBuilderCostTiersCacheWritePerMillion) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().CacheWritePerMillion().WithKey(b.key).FieldPath(),
+	})
+}
+
+func (b *mapFilterCndBuilderCostTiersCacheWritePerMillion) compare(op gotenfilter.CompareOperator, value *money.Money) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                 op,
+		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Cost().Tiers().CacheWritePerMillion().WithKey(b.key).WithValue(value),
+	})
+}
+
+type filterCndBuilderCostTiersOutputPerMillion struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderCostTiersOutputPerMillion) Eq(value *money.Money) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderCostTiersOutputPerMillion) Neq(value *money.Money) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderCostTiersOutputPerMillion) Gt(value *money.Money) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderCostTiersOutputPerMillion) Gte(value *money.Money) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderCostTiersOutputPerMillion) Lt(value *money.Money) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderCostTiersOutputPerMillion) Lte(value *money.Money) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderCostTiersOutputPerMillion) In(values []*money.Money) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().Tiers().OutputPerMillion().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderCostTiersOutputPerMillion) NotIn(values []*money.Money) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		ChatModel_FieldPathArrayOfValues: NewChatModelFieldPathBuilder().Cost().Tiers().OutputPerMillion().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderCostTiersOutputPerMillion) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().OutputPerMillion().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderCostTiersOutputPerMillion) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewChatModelFieldPathBuilder().Cost().Tiers().OutputPerMillion().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderCostTiersOutputPerMillion) compare(op gotenfilter.CompareOperator, value *money.Money) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:                 op,
+		ChatModel_FieldPathValue: NewChatModelFieldPathBuilder().Cost().Tiers().OutputPerMillion().WithValue(value),
 	})
 }
 

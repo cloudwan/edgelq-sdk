@@ -149,29 +149,11 @@ func (obj *ChatModel_Cost) GotenValidate() error {
 	if obj == nil {
 		return nil
 	}
-	if subobj, ok := interface{}(obj.InputPerMillion).(gotenvalidate.Validator); ok {
-		if err := subobj.GotenValidate(); err != nil {
-			return gotenvalidate.NewValidationError("Cost", "inputPerMillion", obj.InputPerMillion, "nested object validation failed", err)
-		}
-	}
-	if subobj, ok := interface{}(obj.CachedInputPerMillion).(gotenvalidate.Validator); ok {
-		if err := subobj.GotenValidate(); err != nil {
-			return gotenvalidate.NewValidationError("Cost", "cachedInputPerMillion", obj.CachedInputPerMillion, "nested object validation failed", err)
-		}
-	}
-	if subobj, ok := interface{}(obj.CacheWriteFiveMinPerMillion).(gotenvalidate.Validator); ok {
-		if err := subobj.GotenValidate(); err != nil {
-			return gotenvalidate.NewValidationError("Cost", "cacheWriteFiveMinPerMillion", obj.CacheWriteFiveMinPerMillion, "nested object validation failed", err)
-		}
-	}
-	if subobj, ok := interface{}(obj.CacheWriteOneHourPerMillion).(gotenvalidate.Validator); ok {
-		if err := subobj.GotenValidate(); err != nil {
-			return gotenvalidate.NewValidationError("Cost", "cacheWriteOneHourPerMillion", obj.CacheWriteOneHourPerMillion, "nested object validation failed", err)
-		}
-	}
-	if subobj, ok := interface{}(obj.OutputPerMillion).(gotenvalidate.Validator); ok {
-		if err := subobj.GotenValidate(); err != nil {
-			return gotenvalidate.NewValidationError("Cost", "outputPerMillion", obj.OutputPerMillion, "nested object validation failed", err)
+	for idx, elem := range obj.Tiers {
+		if subobj, ok := interface{}(elem).(gotenvalidate.Validator); ok {
+			if err := subobj.GotenValidate(); err != nil {
+				return gotenvalidate.NewValidationError("Cost", "tiers", obj.Tiers[idx], "nested object validation failed", err)
+			}
 		}
 	}
 	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
@@ -182,6 +164,30 @@ func (obj *ChatModel_Cost) GotenValidate() error {
 func (obj *ChatModel_ReasoningConfig) GotenValidate() error {
 	if obj == nil {
 		return nil
+	}
+	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
+		return cvobj.GotenCustomValidate()
+	}
+	return nil
+}
+func (obj *ChatModel_Cost_Tier) GotenValidate() error {
+	if obj == nil {
+		return nil
+	}
+	if subobj, ok := interface{}(obj.InputPerMillion).(gotenvalidate.Validator); ok {
+		if err := subobj.GotenValidate(); err != nil {
+			return gotenvalidate.NewValidationError("Tier", "inputPerMillion", obj.InputPerMillion, "nested object validation failed", err)
+		}
+	}
+	if subobj, ok := interface{}(obj.CachedInputPerMillion).(gotenvalidate.Validator); ok {
+		if err := subobj.GotenValidate(); err != nil {
+			return gotenvalidate.NewValidationError("Tier", "cachedInputPerMillion", obj.CachedInputPerMillion, "nested object validation failed", err)
+		}
+	}
+	if subobj, ok := interface{}(obj.OutputPerMillion).(gotenvalidate.Validator); ok {
+		if err := subobj.GotenValidate(); err != nil {
+			return gotenvalidate.NewValidationError("Tier", "outputPerMillion", obj.OutputPerMillion, "nested object validation failed", err)
+		}
 	}
 	if cvobj, ok := interface{}(obj).(gotenvalidate.CustomValidator); ok {
 		return cvobj.GotenCustomValidate()

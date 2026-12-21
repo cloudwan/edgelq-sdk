@@ -135,22 +135,40 @@ message ChatModel {
     int32 max_output_tokens = 5;
   }
 
-  // Cost captures pricing per 1M tokens for each billing bucket.
+  // Cost captures prompt-length tiered pricing per 1M tokens for each billing
+  // bucket.
   message Cost {
-    // Cost for uncached input tokens per 1M tokens.
-    google.type.Money input_per_million = 1;
+    // Tiers with positive max_input_tokens in strictly ascending order,
+    // followed by exactly one unbounded fallback tier with
+    // max_input_tokens = 0. Flat-rate models have a single tier with
+    // max_input_tokens = 0.
+    repeated Tier tiers = 6;
 
-    // Cost for cached input tokens per 1M tokens (discounted rate).
-    google.type.Money cached_input_per_million = 2;
+    message Tier {
+      // Inclusive upper bound on a single provider request's total input
+      // tokens for this tier to apply. 0 means unbounded (final tier only).
+      int32 max_input_tokens = 1;
 
-    // Cost for cache writes with a 5 minute TTL per 1M tokens.
-    google.type.Money cache_write_five_min_per_million = 3;
+      // Cost for uncached input tokens per 1M tokens (also applies to
+      // tool_use_input).
+      google.type.Money input_per_million = 2;
 
-    // Cost for cache writes with a 1 hour TTL per 1M tokens.
-    google.type.Money cache_write_one_hour_per_million = 4;
+      // Cost for cached input tokens per 1M tokens.
+      google.type.Money cached_input_per_million = 3;
 
-    // Cost for output tokens per 1M tokens.
-    google.type.Money output_per_million = 5;
+      // Cost for cache-write tokens per 1M tokens, keyed by canonical
+      // duration string (e.g., "5m", "30m", "1h", "12h").
+      map<string, google.type.Money> cache_write_per_million = 4;
+
+      // Cost for output tokens per 1M tokens (includes reasoning tokens).
+      google.type.Money output_per_million = 5;
+    }
+
+    reserved 1, 2, 3, 4, 5;
+
+    reserved "input_per_million", "cached_input_per_million",
+        "cache_write_five_min_per_million", "cache_write_one_hour_per_million",
+        "output_per_million";
   }
 
   // Reasoning configuration for this deployment.

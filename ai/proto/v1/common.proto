@@ -169,15 +169,19 @@ message TokenUsage {
 
   google.type.Money cached_input_cost = 8; // Cost for cached_input tokens
 
-  google.type.Money cache_write_five_min_cost =
-      9; // Cost for cache_write_five_min tokens
-
-  google.type.Money cache_write_one_hour_cost =
-      10; // Cost for cache_write_one_hour tokens
-
   google.type.Money output_cost = 11; // Cost for output tokens (all types)
 
   google.type.Money total_cost = 12; // Sum of all costs
+
+  // Cost for cache-write tokens, keyed by canonical TTL duration string
+  // (e.g., "5m", "30m", "1h", "12h").
+  map<string, google.type.Money> cache_write_costs = 15;
+
+  google.type.Money tool_use_input_cost = 16; // Cost for tool_use_input tokens
+
+  reserved 9, 10;
+
+  reserved "cache_write_five_min_cost", "cache_write_one_hour_cost";
 }
 
 // Universal input token breakdown (all providers map here)
@@ -186,13 +190,17 @@ message InputTokenBreakdown {
 
   int32 cached_input = 2; // Input tokens served from cache (cache hits)
 
-  int32 cache_write_five_min = 3; // Tokens written to cache with 5-minute TTL
-
-  int32 cache_write_one_hour = 4; // Tokens written to cache with 1-hour TTL
-
-  int32 audio_input = 5; // Audio input tokens (OpenAI, Azure)
+  int32 audio_input = 5; // Audio input tokens
 
   int32 tool_use_input = 6; // Tool execution results fed back to model (Gemini)
+
+  // Tokens written to cache, keyed by canonical TTL duration string
+  // (e.g., "5m", "30m", "1h", "12h").
+  map<string, int32> cache_writes = 7;
+
+  reserved 3, 4;
+
+  reserved "cache_write_five_min", "cache_write_one_hour";
 }
 
 // Universal output token breakdown (all providers map here)

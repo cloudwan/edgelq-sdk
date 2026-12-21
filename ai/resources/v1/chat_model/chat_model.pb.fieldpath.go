@@ -3533,25 +3533,13 @@ type ChatModelCost_FieldPath interface {
 type ChatModelCost_FieldPathSelector int32
 
 const (
-	ChatModelCost_FieldPathSelectorInputPerMillion             ChatModelCost_FieldPathSelector = 0
-	ChatModelCost_FieldPathSelectorCachedInputPerMillion       ChatModelCost_FieldPathSelector = 1
-	ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion ChatModelCost_FieldPathSelector = 2
-	ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion ChatModelCost_FieldPathSelector = 3
-	ChatModelCost_FieldPathSelectorOutputPerMillion            ChatModelCost_FieldPathSelector = 4
+	ChatModelCost_FieldPathSelectorTiers ChatModelCost_FieldPathSelector = 0
 )
 
 func (s ChatModelCost_FieldPathSelector) String() string {
 	switch s {
-	case ChatModelCost_FieldPathSelectorInputPerMillion:
-		return "input_per_million"
-	case ChatModelCost_FieldPathSelectorCachedInputPerMillion:
-		return "cached_input_per_million"
-	case ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion:
-		return "cache_write_five_min_per_million"
-	case ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion:
-		return "cache_write_one_hour_per_million"
-	case ChatModelCost_FieldPathSelectorOutputPerMillion:
-		return "output_per_million"
+	case ChatModelCost_FieldPathSelectorTiers:
+		return "tiers"
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", s))
 	}
@@ -3563,17 +3551,30 @@ func BuildChatModelCost_FieldPath(fp gotenobject.RawFieldPath) (ChatModelCost_Fi
 	}
 	if len(fp) == 1 {
 		switch fp[0] {
-		case "input_per_million", "inputPerMillion", "input-per-million":
-			return &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorInputPerMillion}, nil
-		case "cached_input_per_million", "cachedInputPerMillion", "cached-input-per-million":
-			return &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorCachedInputPerMillion}, nil
-		case "cache_write_five_min_per_million", "cacheWriteFiveMinPerMillion", "cache-write-five-min-per-million":
-			return &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion}, nil
-		case "cache_write_one_hour_per_million", "cacheWriteOneHourPerMillion", "cache-write-one-hour-per-million":
-			return &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion}, nil
-		case "output_per_million", "outputPerMillion", "output-per-million":
-			return &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorOutputPerMillion}, nil
+		case "tiers":
+			return &ChatModelCost_FieldTerminalPath{selector: ChatModelCost_FieldPathSelectorTiers}, nil
 		}
+	} else {
+		switch fp[0] {
+		case "tiers":
+			if subpath, err := BuildChatModelCostTier_FieldPath(fp[1:]); err != nil {
+				return nil, err
+			} else {
+				return &ChatModelCost_FieldSubPath{selector: ChatModelCost_FieldPathSelectorTiers, subPath: subpath}, nil
+			}
+		}
+	}
+	switch fp[0] {
+	case "input_per_million", "inputPerMillion", "input-per-million":
+		return nil, gotenobject.ReservedFieldPathError()
+	case "cached_input_per_million", "cachedInputPerMillion", "cached-input-per-million":
+		return nil, gotenobject.ReservedFieldPathError()
+	case "cache_write_five_min_per_million", "cacheWriteFiveMinPerMillion", "cache-write-five-min-per-million":
+		return nil, gotenobject.ReservedFieldPathError()
+	case "cache_write_one_hour_per_million", "cacheWriteOneHourPerMillion", "cache-write-one-hour-per-million":
+		return nil, gotenobject.ReservedFieldPathError()
+	case "output_per_million", "outputPerMillion", "output-per-million":
+		return nil, gotenobject.ReservedFieldPathError()
 	}
 	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object ChatModel_Cost", fp)
 }
@@ -3618,25 +3619,9 @@ func (fp *ChatModelCost_FieldTerminalPath) JSONString() string {
 func (fp *ChatModelCost_FieldTerminalPath) Get(source *ChatModel_Cost) (values []interface{}) {
 	if source != nil {
 		switch fp.selector {
-		case ChatModelCost_FieldPathSelectorInputPerMillion:
-			if source.InputPerMillion != nil {
-				values = append(values, source.InputPerMillion)
-			}
-		case ChatModelCost_FieldPathSelectorCachedInputPerMillion:
-			if source.CachedInputPerMillion != nil {
-				values = append(values, source.CachedInputPerMillion)
-			}
-		case ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion:
-			if source.CacheWriteFiveMinPerMillion != nil {
-				values = append(values, source.CacheWriteFiveMinPerMillion)
-			}
-		case ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion:
-			if source.CacheWriteOneHourPerMillion != nil {
-				values = append(values, source.CacheWriteOneHourPerMillion)
-			}
-		case ChatModelCost_FieldPathSelectorOutputPerMillion:
-			if source.OutputPerMillion != nil {
-				values = append(values, source.OutputPerMillion)
+		case ChatModelCost_FieldPathSelectorTiers:
+			for _, value := range source.GetTiers() {
+				values = append(values, value)
 			}
 		default:
 			panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", fp.selector))
@@ -3652,20 +3637,8 @@ func (fp *ChatModelCost_FieldTerminalPath) GetRaw(source proto.Message) []interf
 // GetSingle returns value pointed by specific field of from source ChatModel_Cost
 func (fp *ChatModelCost_FieldTerminalPath) GetSingle(source *ChatModel_Cost) (interface{}, bool) {
 	switch fp.selector {
-	case ChatModelCost_FieldPathSelectorInputPerMillion:
-		res := source.GetInputPerMillion()
-		return res, res != nil
-	case ChatModelCost_FieldPathSelectorCachedInputPerMillion:
-		res := source.GetCachedInputPerMillion()
-		return res, res != nil
-	case ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion:
-		res := source.GetCacheWriteFiveMinPerMillion()
-		return res, res != nil
-	case ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion:
-		res := source.GetCacheWriteOneHourPerMillion()
-		return res, res != nil
-	case ChatModelCost_FieldPathSelectorOutputPerMillion:
-		res := source.GetOutputPerMillion()
+	case ChatModelCost_FieldPathSelectorTiers:
+		res := source.GetTiers()
 		return res, res != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", fp.selector))
@@ -3679,16 +3652,8 @@ func (fp *ChatModelCost_FieldTerminalPath) GetSingleRaw(source proto.Message) (i
 // GetDefault returns a default value of the field type
 func (fp *ChatModelCost_FieldTerminalPath) GetDefault() interface{} {
 	switch fp.selector {
-	case ChatModelCost_FieldPathSelectorInputPerMillion:
-		return (*money.Money)(nil)
-	case ChatModelCost_FieldPathSelectorCachedInputPerMillion:
-		return (*money.Money)(nil)
-	case ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion:
-		return (*money.Money)(nil)
-	case ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion:
-		return (*money.Money)(nil)
-	case ChatModelCost_FieldPathSelectorOutputPerMillion:
-		return (*money.Money)(nil)
+	case ChatModelCost_FieldPathSelectorTiers:
+		return ([]*ChatModel_Cost_Tier)(nil)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", fp.selector))
 	}
@@ -3697,16 +3662,8 @@ func (fp *ChatModelCost_FieldTerminalPath) GetDefault() interface{} {
 func (fp *ChatModelCost_FieldTerminalPath) ClearValue(item *ChatModel_Cost) {
 	if item != nil {
 		switch fp.selector {
-		case ChatModelCost_FieldPathSelectorInputPerMillion:
-			item.InputPerMillion = nil
-		case ChatModelCost_FieldPathSelectorCachedInputPerMillion:
-			item.CachedInputPerMillion = nil
-		case ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion:
-			item.CacheWriteFiveMinPerMillion = nil
-		case ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion:
-			item.CacheWriteOneHourPerMillion = nil
-		case ChatModelCost_FieldPathSelectorOutputPerMillion:
-			item.OutputPerMillion = nil
+		case ChatModelCost_FieldPathSelectorTiers:
+			item.Tiers = nil
 		default:
 			panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", fp.selector))
 		}
@@ -3719,11 +3676,7 @@ func (fp *ChatModelCost_FieldTerminalPath) ClearValueRaw(item proto.Message) {
 
 // IsLeaf - whether field path is holds simple value
 func (fp *ChatModelCost_FieldTerminalPath) IsLeaf() bool {
-	return fp.selector == ChatModelCost_FieldPathSelectorInputPerMillion ||
-		fp.selector == ChatModelCost_FieldPathSelectorCachedInputPerMillion ||
-		fp.selector == ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion ||
-		fp.selector == ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion ||
-		fp.selector == ChatModelCost_FieldPathSelectorOutputPerMillion
+	return false
 }
 
 func (fp *ChatModelCost_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -3732,16 +3685,8 @@ func (fp *ChatModelCost_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobje
 
 func (fp *ChatModelCost_FieldTerminalPath) WithIValue(value interface{}) ChatModelCost_FieldPathValue {
 	switch fp.selector {
-	case ChatModelCost_FieldPathSelectorInputPerMillion:
-		return &ChatModelCost_FieldTerminalPathValue{ChatModelCost_FieldTerminalPath: *fp, value: value.(*money.Money)}
-	case ChatModelCost_FieldPathSelectorCachedInputPerMillion:
-		return &ChatModelCost_FieldTerminalPathValue{ChatModelCost_FieldTerminalPath: *fp, value: value.(*money.Money)}
-	case ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion:
-		return &ChatModelCost_FieldTerminalPathValue{ChatModelCost_FieldTerminalPath: *fp, value: value.(*money.Money)}
-	case ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion:
-		return &ChatModelCost_FieldTerminalPathValue{ChatModelCost_FieldTerminalPath: *fp, value: value.(*money.Money)}
-	case ChatModelCost_FieldPathSelectorOutputPerMillion:
-		return &ChatModelCost_FieldTerminalPathValue{ChatModelCost_FieldTerminalPath: *fp, value: value.(*money.Money)}
+	case ChatModelCost_FieldPathSelectorTiers:
+		return &ChatModelCost_FieldTerminalPathValue{ChatModelCost_FieldTerminalPath: *fp, value: value.([]*ChatModel_Cost_Tier)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", fp.selector))
 	}
@@ -3754,16 +3699,8 @@ func (fp *ChatModelCost_FieldTerminalPath) WithRawIValue(value interface{}) gote
 func (fp *ChatModelCost_FieldTerminalPath) WithIArrayOfValues(values interface{}) ChatModelCost_FieldPathArrayOfValues {
 	fpaov := &ChatModelCost_FieldTerminalPathArrayOfValues{ChatModelCost_FieldTerminalPath: *fp}
 	switch fp.selector {
-	case ChatModelCost_FieldPathSelectorInputPerMillion:
-		return &ChatModelCost_FieldTerminalPathArrayOfValues{ChatModelCost_FieldTerminalPath: *fp, values: values.([]*money.Money)}
-	case ChatModelCost_FieldPathSelectorCachedInputPerMillion:
-		return &ChatModelCost_FieldTerminalPathArrayOfValues{ChatModelCost_FieldTerminalPath: *fp, values: values.([]*money.Money)}
-	case ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion:
-		return &ChatModelCost_FieldTerminalPathArrayOfValues{ChatModelCost_FieldTerminalPath: *fp, values: values.([]*money.Money)}
-	case ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion:
-		return &ChatModelCost_FieldTerminalPathArrayOfValues{ChatModelCost_FieldTerminalPath: *fp, values: values.([]*money.Money)}
-	case ChatModelCost_FieldPathSelectorOutputPerMillion:
-		return &ChatModelCost_FieldTerminalPathArrayOfValues{ChatModelCost_FieldTerminalPath: *fp, values: values.([]*money.Money)}
+	case ChatModelCost_FieldPathSelectorTiers:
+		return &ChatModelCost_FieldTerminalPathArrayOfValues{ChatModelCost_FieldTerminalPath: *fp, values: values.([][]*ChatModel_Cost_Tier)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", fp.selector))
 	}
@@ -3776,6 +3713,8 @@ func (fp *ChatModelCost_FieldTerminalPath) WithRawIArrayOfValues(values interfac
 
 func (fp *ChatModelCost_FieldTerminalPath) WithIArrayItemValue(value interface{}) ChatModelCost_FieldPathArrayItemValue {
 	switch fp.selector {
+	case ChatModelCost_FieldPathSelectorTiers:
+		return &ChatModelCost_FieldTerminalPathArrayItemValue{ChatModelCost_FieldTerminalPath: *fp, value: value.(*ChatModel_Cost_Tier)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", fp.selector))
 	}
@@ -3783,6 +3722,122 @@ func (fp *ChatModelCost_FieldTerminalPath) WithIArrayItemValue(value interface{}
 
 func (fp *ChatModelCost_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
 	return fp.WithIArrayItemValue(value)
+}
+
+type ChatModelCost_FieldSubPath struct {
+	selector ChatModelCost_FieldPathSelector
+	subPath  gotenobject.FieldPath
+}
+
+var _ ChatModelCost_FieldPath = (*ChatModelCost_FieldSubPath)(nil)
+
+func (fps *ChatModelCost_FieldSubPath) Selector() ChatModelCost_FieldPathSelector {
+	return fps.selector
+}
+func (fps *ChatModelCost_FieldSubPath) AsTiersSubPath() (ChatModelCostTier_FieldPath, bool) {
+	res, ok := fps.subPath.(ChatModelCostTier_FieldPath)
+	return res, ok
+}
+
+// String returns path representation in proto convention
+func (fps *ChatModelCost_FieldSubPath) String() string {
+	return fps.selector.String() + "." + fps.subPath.String()
+}
+
+// JSONString returns path representation is JSON convention
+func (fps *ChatModelCost_FieldSubPath) JSONString() string {
+	return strcase.ToLowerCamel(fps.selector.String()) + "." + fps.subPath.JSONString()
+}
+
+// Get returns all values pointed by selected field from source ChatModel_Cost
+func (fps *ChatModelCost_FieldSubPath) Get(source *ChatModel_Cost) (values []interface{}) {
+	switch fps.selector {
+	case ChatModelCost_FieldPathSelectorTiers:
+		for _, item := range source.GetTiers() {
+			values = append(values, fps.subPath.GetRaw(item)...)
+		}
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", fps.selector))
+	}
+	return
+}
+
+func (fps *ChatModelCost_FieldSubPath) GetRaw(source proto.Message) []interface{} {
+	return fps.Get(source.(*ChatModel_Cost))
+}
+
+// GetSingle returns value of selected field from source ChatModel_Cost
+func (fps *ChatModelCost_FieldSubPath) GetSingle(source *ChatModel_Cost) (interface{}, bool) {
+	switch fps.selector {
+	case ChatModelCost_FieldPathSelectorTiers:
+		if len(source.GetTiers()) == 0 {
+			return nil, false
+		}
+		return fps.subPath.GetSingleRaw(source.GetTiers()[0])
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", fps.selector))
+	}
+}
+
+func (fps *ChatModelCost_FieldSubPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
+	return fps.GetSingle(source.(*ChatModel_Cost))
+}
+
+// GetDefault returns a default value of the field type
+func (fps *ChatModelCost_FieldSubPath) GetDefault() interface{} {
+	return fps.subPath.GetDefault()
+}
+
+func (fps *ChatModelCost_FieldSubPath) ClearValue(item *ChatModel_Cost) {
+	if item != nil {
+		switch fps.selector {
+		case ChatModelCost_FieldPathSelectorTiers:
+			for _, subItem := range item.Tiers {
+				fps.subPath.ClearValueRaw(subItem)
+			}
+		default:
+			panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", fps.selector))
+		}
+	}
+}
+
+func (fps *ChatModelCost_FieldSubPath) ClearValueRaw(item proto.Message) {
+	fps.ClearValue(item.(*ChatModel_Cost))
+}
+
+// IsLeaf - whether field path is holds simple value
+func (fps *ChatModelCost_FieldSubPath) IsLeaf() bool {
+	return fps.subPath.IsLeaf()
+}
+
+func (fps *ChatModelCost_FieldSubPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
+	iPaths := []gotenobject.FieldPath{&ChatModelCost_FieldTerminalPath{selector: fps.selector}}
+	iPaths = append(iPaths, fps.subPath.SplitIntoTerminalIPaths()...)
+	return iPaths
+}
+
+func (fps *ChatModelCost_FieldSubPath) WithIValue(value interface{}) ChatModelCost_FieldPathValue {
+	return &ChatModelCost_FieldSubPathValue{fps, fps.subPath.WithRawIValue(value)}
+}
+
+func (fps *ChatModelCost_FieldSubPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
+	return fps.WithIValue(value)
+}
+
+func (fps *ChatModelCost_FieldSubPath) WithIArrayOfValues(values interface{}) ChatModelCost_FieldPathArrayOfValues {
+	return &ChatModelCost_FieldSubPathArrayOfValues{fps, fps.subPath.WithRawIArrayOfValues(values)}
+}
+
+func (fps *ChatModelCost_FieldSubPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
+	return fps.WithIArrayOfValues(values)
+}
+
+func (fps *ChatModelCost_FieldSubPath) WithIArrayItemValue(value interface{}) ChatModelCost_FieldPathArrayItemValue {
+	return &ChatModelCost_FieldSubPathArrayItemValue{fps, fps.subPath.WithRawIArrayItemValue(value)}
+}
+
+func (fps *ChatModelCost_FieldSubPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
+	return fps.WithIArrayItemValue(value)
 }
 
 // ChatModelCost_FieldPathValue allows storing values for Cost fields according to their type
@@ -3824,24 +3879,8 @@ var _ ChatModelCost_FieldPathValue = (*ChatModelCost_FieldTerminalPathValue)(nil
 func (fpv *ChatModelCost_FieldTerminalPathValue) GetRawValue() interface{} {
 	return fpv.value
 }
-func (fpv *ChatModelCost_FieldTerminalPathValue) AsInputPerMillionValue() (*money.Money, bool) {
-	res, ok := fpv.value.(*money.Money)
-	return res, ok
-}
-func (fpv *ChatModelCost_FieldTerminalPathValue) AsCachedInputPerMillionValue() (*money.Money, bool) {
-	res, ok := fpv.value.(*money.Money)
-	return res, ok
-}
-func (fpv *ChatModelCost_FieldTerminalPathValue) AsCacheWriteFiveMinPerMillionValue() (*money.Money, bool) {
-	res, ok := fpv.value.(*money.Money)
-	return res, ok
-}
-func (fpv *ChatModelCost_FieldTerminalPathValue) AsCacheWriteOneHourPerMillionValue() (*money.Money, bool) {
-	res, ok := fpv.value.(*money.Money)
-	return res, ok
-}
-func (fpv *ChatModelCost_FieldTerminalPathValue) AsOutputPerMillionValue() (*money.Money, bool) {
-	res, ok := fpv.value.(*money.Money)
+func (fpv *ChatModelCost_FieldTerminalPathValue) AsTiersValue() ([]*ChatModel_Cost_Tier, bool) {
+	res, ok := fpv.value.([]*ChatModel_Cost_Tier)
 	return res, ok
 }
 
@@ -3851,16 +3890,8 @@ func (fpv *ChatModelCost_FieldTerminalPathValue) SetTo(target **ChatModel_Cost) 
 		*target = new(ChatModel_Cost)
 	}
 	switch fpv.selector {
-	case ChatModelCost_FieldPathSelectorInputPerMillion:
-		(*target).InputPerMillion = fpv.value.(*money.Money)
-	case ChatModelCost_FieldPathSelectorCachedInputPerMillion:
-		(*target).CachedInputPerMillion = fpv.value.(*money.Money)
-	case ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion:
-		(*target).CacheWriteFiveMinPerMillion = fpv.value.(*money.Money)
-	case ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion:
-		(*target).CacheWriteOneHourPerMillion = fpv.value.(*money.Money)
-	case ChatModelCost_FieldPathSelectorOutputPerMillion:
-		(*target).OutputPerMillion = fpv.value.(*money.Money)
+	case ChatModelCost_FieldPathSelectorTiers:
+		(*target).Tiers = fpv.value.([]*ChatModel_Cost_Tier)
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", fpv.selector))
 	}
@@ -3874,15 +3905,7 @@ func (fpv *ChatModelCost_FieldTerminalPathValue) SetToRaw(target proto.Message) 
 // CompareWith compares value in the 'ChatModelCost_FieldTerminalPathValue' with the value under path in 'ChatModel_Cost'.
 func (fpv *ChatModelCost_FieldTerminalPathValue) CompareWith(source *ChatModel_Cost) (int, bool) {
 	switch fpv.selector {
-	case ChatModelCost_FieldPathSelectorInputPerMillion:
-		return 0, false
-	case ChatModelCost_FieldPathSelectorCachedInputPerMillion:
-		return 0, false
-	case ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion:
-		return 0, false
-	case ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion:
-		return 0, false
-	case ChatModelCost_FieldPathSelectorOutputPerMillion:
+	case ChatModelCost_FieldPathSelectorTiers:
 		return 0, false
 	default:
 		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", fpv.selector))
@@ -3891,6 +3914,52 @@ func (fpv *ChatModelCost_FieldTerminalPathValue) CompareWith(source *ChatModel_C
 
 func (fpv *ChatModelCost_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
 	return fpv.CompareWith(source.(*ChatModel_Cost))
+}
+
+type ChatModelCost_FieldSubPathValue struct {
+	ChatModelCost_FieldPath
+	subPathValue gotenobject.FieldPathValue
+}
+
+var _ ChatModelCost_FieldPathValue = (*ChatModelCost_FieldSubPathValue)(nil)
+
+func (fpvs *ChatModelCost_FieldSubPathValue) AsTiersPathValue() (ChatModelCostTier_FieldPathValue, bool) {
+	res, ok := fpvs.subPathValue.(ChatModelCostTier_FieldPathValue)
+	return res, ok
+}
+
+func (fpvs *ChatModelCost_FieldSubPathValue) SetTo(target **ChatModel_Cost) {
+	if *target == nil {
+		*target = new(ChatModel_Cost)
+	}
+	switch fpvs.Selector() {
+	case ChatModelCost_FieldPathSelectorTiers:
+		panic("FieldPath setter is unsupported for array subpaths")
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", fpvs.Selector()))
+	}
+}
+
+func (fpvs *ChatModelCost_FieldSubPathValue) SetToRaw(target proto.Message) {
+	typedObject := target.(*ChatModel_Cost)
+	fpvs.SetTo(&typedObject)
+}
+
+func (fpvs *ChatModelCost_FieldSubPathValue) GetRawValue() interface{} {
+	return fpvs.subPathValue.GetRawValue()
+}
+
+func (fpvs *ChatModelCost_FieldSubPathValue) CompareWith(source *ChatModel_Cost) (int, bool) {
+	switch fpvs.Selector() {
+	case ChatModelCost_FieldPathSelectorTiers:
+		return 0, false // repeated field
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", fpvs.Selector()))
+	}
+}
+
+func (fpvs *ChatModelCost_FieldSubPathValue) CompareWithRaw(source proto.Message) (int, bool) {
+	return fpvs.CompareWith(source.(*ChatModel_Cost))
 }
 
 // ChatModelCost_FieldPathArrayItemValue allows storing single item in Path-specific values for Cost according to their type
@@ -3933,6 +4002,10 @@ var _ ChatModelCost_FieldPathArrayItemValue = (*ChatModelCost_FieldTerminalPathA
 func (fpaiv *ChatModelCost_FieldTerminalPathArrayItemValue) GetRawItemValue() interface{} {
 	return fpaiv.value
 }
+func (fpaiv *ChatModelCost_FieldTerminalPathArrayItemValue) AsTiersItemValue() (*ChatModel_Cost_Tier, bool) {
+	res, ok := fpaiv.value.(*ChatModel_Cost_Tier)
+	return res, ok
+}
 
 func (fpaiv *ChatModelCost_FieldTerminalPathArrayItemValue) GetSingle(source *ChatModel_Cost) (interface{}, bool) {
 	return nil, false
@@ -3955,6 +4028,30 @@ func (fpaiv *ChatModelCost_FieldTerminalPathArrayItemValue) ContainsValue(source
 		}
 	}
 	return false
+}
+
+type ChatModelCost_FieldSubPathArrayItemValue struct {
+	ChatModelCost_FieldPath
+	subPathItemValue gotenobject.FieldPathArrayItemValue
+}
+
+// GetRawValue returns stored array item value
+func (fpaivs *ChatModelCost_FieldSubPathArrayItemValue) GetRawItemValue() interface{} {
+	return fpaivs.subPathItemValue.GetRawItemValue()
+}
+func (fpaivs *ChatModelCost_FieldSubPathArrayItemValue) AsTiersPathItemValue() (ChatModelCostTier_FieldPathArrayItemValue, bool) {
+	res, ok := fpaivs.subPathItemValue.(ChatModelCostTier_FieldPathArrayItemValue)
+	return res, ok
+}
+
+// Contains returns a boolean indicating if value that is being held is present in given 'Cost'
+func (fpaivs *ChatModelCost_FieldSubPathArrayItemValue) ContainsValue(source *ChatModel_Cost) bool {
+	switch fpaivs.Selector() {
+	case ChatModelCost_FieldPathSelectorTiers:
+		return false // repeated/map field
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost: %d", fpaivs.Selector()))
+	}
 }
 
 // ChatModelCost_FieldPathArrayOfValues allows storing slice of values for Cost fields according to their type
@@ -3992,47 +4089,30 @@ var _ ChatModelCost_FieldPathArrayOfValues = (*ChatModelCost_FieldTerminalPathAr
 
 func (fpaov *ChatModelCost_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
 	switch fpaov.selector {
-	case ChatModelCost_FieldPathSelectorInputPerMillion:
-		for _, v := range fpaov.values.([]*money.Money) {
-			values = append(values, v)
-		}
-	case ChatModelCost_FieldPathSelectorCachedInputPerMillion:
-		for _, v := range fpaov.values.([]*money.Money) {
-			values = append(values, v)
-		}
-	case ChatModelCost_FieldPathSelectorCacheWriteFiveMinPerMillion:
-		for _, v := range fpaov.values.([]*money.Money) {
-			values = append(values, v)
-		}
-	case ChatModelCost_FieldPathSelectorCacheWriteOneHourPerMillion:
-		for _, v := range fpaov.values.([]*money.Money) {
-			values = append(values, v)
-		}
-	case ChatModelCost_FieldPathSelectorOutputPerMillion:
-		for _, v := range fpaov.values.([]*money.Money) {
+	case ChatModelCost_FieldPathSelectorTiers:
+		for _, v := range fpaov.values.([][]*ChatModel_Cost_Tier) {
 			values = append(values, v)
 		}
 	}
 	return
 }
-func (fpaov *ChatModelCost_FieldTerminalPathArrayOfValues) AsInputPerMillionArrayOfValues() ([]*money.Money, bool) {
-	res, ok := fpaov.values.([]*money.Money)
+func (fpaov *ChatModelCost_FieldTerminalPathArrayOfValues) AsTiersArrayOfValues() ([][]*ChatModel_Cost_Tier, bool) {
+	res, ok := fpaov.values.([][]*ChatModel_Cost_Tier)
 	return res, ok
 }
-func (fpaov *ChatModelCost_FieldTerminalPathArrayOfValues) AsCachedInputPerMillionArrayOfValues() ([]*money.Money, bool) {
-	res, ok := fpaov.values.([]*money.Money)
-	return res, ok
+
+type ChatModelCost_FieldSubPathArrayOfValues struct {
+	ChatModelCost_FieldPath
+	subPathArrayOfValues gotenobject.FieldPathArrayOfValues
 }
-func (fpaov *ChatModelCost_FieldTerminalPathArrayOfValues) AsCacheWriteFiveMinPerMillionArrayOfValues() ([]*money.Money, bool) {
-	res, ok := fpaov.values.([]*money.Money)
-	return res, ok
+
+var _ ChatModelCost_FieldPathArrayOfValues = (*ChatModelCost_FieldSubPathArrayOfValues)(nil)
+
+func (fpsaov *ChatModelCost_FieldSubPathArrayOfValues) GetRawValues() []interface{} {
+	return fpsaov.subPathArrayOfValues.GetRawValues()
 }
-func (fpaov *ChatModelCost_FieldTerminalPathArrayOfValues) AsCacheWriteOneHourPerMillionArrayOfValues() ([]*money.Money, bool) {
-	res, ok := fpaov.values.([]*money.Money)
-	return res, ok
-}
-func (fpaov *ChatModelCost_FieldTerminalPathArrayOfValues) AsOutputPerMillionArrayOfValues() ([]*money.Money, bool) {
-	res, ok := fpaov.values.([]*money.Money)
+func (fpsaov *ChatModelCost_FieldSubPathArrayOfValues) AsTiersPathArrayOfValues() (ChatModelCostTier_FieldPathArrayOfValues, bool) {
+	res, ok := fpsaov.subPathArrayOfValues.(ChatModelCostTier_FieldPathArrayOfValues)
 	return res, ok
 }
 
@@ -4539,5 +4619,744 @@ func (fpaov *ChatModelReasoningConfig_FieldTerminalPathArrayOfValues) AsSupporte
 }
 func (fpaov *ChatModelReasoningConfig_FieldTerminalPathArrayOfValues) AsRequirePrefixMatchArrayOfValues() ([]bool, bool) {
 	res, ok := fpaov.values.([]bool)
+	return res, ok
+}
+
+// FieldPath provides implementation to handle
+// https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/field_mask.proto
+type ChatModelCostTier_FieldPath interface {
+	gotenobject.FieldPath
+	Selector() ChatModelCostTier_FieldPathSelector
+	Get(source *ChatModel_Cost_Tier) []interface{}
+	GetSingle(source *ChatModel_Cost_Tier) (interface{}, bool)
+	ClearValue(item *ChatModel_Cost_Tier)
+
+	// Those methods build corresponding ChatModelCostTier_FieldPathValue
+	// (or array of values) and holds passed value. Panics if injected type is incorrect.
+	WithIValue(value interface{}) ChatModelCostTier_FieldPathValue
+	WithIArrayOfValues(values interface{}) ChatModelCostTier_FieldPathArrayOfValues
+	WithIArrayItemValue(value interface{}) ChatModelCostTier_FieldPathArrayItemValue
+}
+
+type ChatModelCostTier_FieldPathSelector int32
+
+const (
+	ChatModelCostTier_FieldPathSelectorMaxInputTokens        ChatModelCostTier_FieldPathSelector = 0
+	ChatModelCostTier_FieldPathSelectorInputPerMillion       ChatModelCostTier_FieldPathSelector = 1
+	ChatModelCostTier_FieldPathSelectorCachedInputPerMillion ChatModelCostTier_FieldPathSelector = 2
+	ChatModelCostTier_FieldPathSelectorCacheWritePerMillion  ChatModelCostTier_FieldPathSelector = 3
+	ChatModelCostTier_FieldPathSelectorOutputPerMillion      ChatModelCostTier_FieldPathSelector = 4
+)
+
+func (s ChatModelCostTier_FieldPathSelector) String() string {
+	switch s {
+	case ChatModelCostTier_FieldPathSelectorMaxInputTokens:
+		return "max_input_tokens"
+	case ChatModelCostTier_FieldPathSelectorInputPerMillion:
+		return "input_per_million"
+	case ChatModelCostTier_FieldPathSelectorCachedInputPerMillion:
+		return "cached_input_per_million"
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		return "cache_write_per_million"
+	case ChatModelCostTier_FieldPathSelectorOutputPerMillion:
+		return "output_per_million"
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", s))
+	}
+}
+
+func BuildChatModelCostTier_FieldPath(fp gotenobject.RawFieldPath) (ChatModelCostTier_FieldPath, error) {
+	if len(fp) == 0 {
+		return nil, status.Error(codes.InvalidArgument, "empty field path for object ChatModel_Cost_Tier")
+	}
+	if len(fp) == 1 {
+		switch fp[0] {
+		case "max_input_tokens", "maxInputTokens", "max-input-tokens":
+			return &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorMaxInputTokens}, nil
+		case "input_per_million", "inputPerMillion", "input-per-million":
+			return &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorInputPerMillion}, nil
+		case "cached_input_per_million", "cachedInputPerMillion", "cached-input-per-million":
+			return &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorCachedInputPerMillion}, nil
+		case "cache_write_per_million", "cacheWritePerMillion", "cache-write-per-million":
+			return &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorCacheWritePerMillion}, nil
+		case "output_per_million", "outputPerMillion", "output-per-million":
+			return &ChatModelCostTier_FieldTerminalPath{selector: ChatModelCostTier_FieldPathSelectorOutputPerMillion}, nil
+		}
+	} else {
+		switch fp[0] {
+		case "cache_write_per_million", "cacheWritePerMillion", "cache-write-per-million":
+			if len(fp) > 2 {
+				return nil, status.Errorf(codes.InvalidArgument, "sub path for maps ('%s') are not supported (object ChatModel_Cost_Tier)", fp)
+			}
+			return &ChatModelCostTier_FieldPathMap{selector: ChatModelCostTier_FieldPathSelectorCacheWritePerMillion, key: fp[1]}, nil
+		}
+	}
+	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object ChatModel_Cost_Tier", fp)
+}
+
+func ParseChatModelCostTier_FieldPath(rawField string) (ChatModelCostTier_FieldPath, error) {
+	fp, err := gotenobject.ParseRawFieldPath(rawField)
+	if err != nil {
+		return nil, err
+	}
+	return BuildChatModelCostTier_FieldPath(fp)
+}
+
+func MustParseChatModelCostTier_FieldPath(rawField string) ChatModelCostTier_FieldPath {
+	fp, err := ParseChatModelCostTier_FieldPath(rawField)
+	if err != nil {
+		panic(err)
+	}
+	return fp
+}
+
+type ChatModelCostTier_FieldTerminalPath struct {
+	selector ChatModelCostTier_FieldPathSelector
+}
+
+var _ ChatModelCostTier_FieldPath = (*ChatModelCostTier_FieldTerminalPath)(nil)
+
+func (fp *ChatModelCostTier_FieldTerminalPath) Selector() ChatModelCostTier_FieldPathSelector {
+	return fp.selector
+}
+
+// String returns path representation in proto convention
+func (fp *ChatModelCostTier_FieldTerminalPath) String() string {
+	return fp.selector.String()
+}
+
+// JSONString returns path representation is JSON convention
+func (fp *ChatModelCostTier_FieldTerminalPath) JSONString() string {
+	return strcase.ToLowerCamel(fp.String())
+}
+
+// Get returns all values pointed by specific field from source ChatModel_Cost_Tier
+func (fp *ChatModelCostTier_FieldTerminalPath) Get(source *ChatModel_Cost_Tier) (values []interface{}) {
+	if source != nil {
+		switch fp.selector {
+		case ChatModelCostTier_FieldPathSelectorMaxInputTokens:
+			values = append(values, source.MaxInputTokens)
+		case ChatModelCostTier_FieldPathSelectorInputPerMillion:
+			if source.InputPerMillion != nil {
+				values = append(values, source.InputPerMillion)
+			}
+		case ChatModelCostTier_FieldPathSelectorCachedInputPerMillion:
+			if source.CachedInputPerMillion != nil {
+				values = append(values, source.CachedInputPerMillion)
+			}
+		case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+			if source.CacheWritePerMillion != nil {
+				values = append(values, source.CacheWritePerMillion)
+			}
+		case ChatModelCostTier_FieldPathSelectorOutputPerMillion:
+			if source.OutputPerMillion != nil {
+				values = append(values, source.OutputPerMillion)
+			}
+		default:
+			panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fp.selector))
+		}
+	}
+	return
+}
+
+func (fp *ChatModelCostTier_FieldTerminalPath) GetRaw(source proto.Message) []interface{} {
+	return fp.Get(source.(*ChatModel_Cost_Tier))
+}
+
+// GetSingle returns value pointed by specific field of from source ChatModel_Cost_Tier
+func (fp *ChatModelCostTier_FieldTerminalPath) GetSingle(source *ChatModel_Cost_Tier) (interface{}, bool) {
+	switch fp.selector {
+	case ChatModelCostTier_FieldPathSelectorMaxInputTokens:
+		return source.GetMaxInputTokens(), source != nil
+	case ChatModelCostTier_FieldPathSelectorInputPerMillion:
+		res := source.GetInputPerMillion()
+		return res, res != nil
+	case ChatModelCostTier_FieldPathSelectorCachedInputPerMillion:
+		res := source.GetCachedInputPerMillion()
+		return res, res != nil
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		res := source.GetCacheWritePerMillion()
+		return res, res != nil
+	case ChatModelCostTier_FieldPathSelectorOutputPerMillion:
+		res := source.GetOutputPerMillion()
+		return res, res != nil
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fp.selector))
+	}
+}
+
+func (fp *ChatModelCostTier_FieldTerminalPath) GetSingleRaw(source proto.Message) (interface{}, bool) {
+	return fp.GetSingle(source.(*ChatModel_Cost_Tier))
+}
+
+// GetDefault returns a default value of the field type
+func (fp *ChatModelCostTier_FieldTerminalPath) GetDefault() interface{} {
+	switch fp.selector {
+	case ChatModelCostTier_FieldPathSelectorMaxInputTokens:
+		return int32(0)
+	case ChatModelCostTier_FieldPathSelectorInputPerMillion:
+		return (*money.Money)(nil)
+	case ChatModelCostTier_FieldPathSelectorCachedInputPerMillion:
+		return (*money.Money)(nil)
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		return (map[string]*money.Money)(nil)
+	case ChatModelCostTier_FieldPathSelectorOutputPerMillion:
+		return (*money.Money)(nil)
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fp.selector))
+	}
+}
+
+func (fp *ChatModelCostTier_FieldTerminalPath) ClearValue(item *ChatModel_Cost_Tier) {
+	if item != nil {
+		switch fp.selector {
+		case ChatModelCostTier_FieldPathSelectorMaxInputTokens:
+			item.MaxInputTokens = int32(0)
+		case ChatModelCostTier_FieldPathSelectorInputPerMillion:
+			item.InputPerMillion = nil
+		case ChatModelCostTier_FieldPathSelectorCachedInputPerMillion:
+			item.CachedInputPerMillion = nil
+		case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+			item.CacheWritePerMillion = nil
+		case ChatModelCostTier_FieldPathSelectorOutputPerMillion:
+			item.OutputPerMillion = nil
+		default:
+			panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fp.selector))
+		}
+	}
+}
+
+func (fp *ChatModelCostTier_FieldTerminalPath) ClearValueRaw(item proto.Message) {
+	fp.ClearValue(item.(*ChatModel_Cost_Tier))
+}
+
+// IsLeaf - whether field path is holds simple value
+func (fp *ChatModelCostTier_FieldTerminalPath) IsLeaf() bool {
+	return fp.selector == ChatModelCostTier_FieldPathSelectorMaxInputTokens ||
+		fp.selector == ChatModelCostTier_FieldPathSelectorInputPerMillion ||
+		fp.selector == ChatModelCostTier_FieldPathSelectorCachedInputPerMillion ||
+		fp.selector == ChatModelCostTier_FieldPathSelectorCacheWritePerMillion ||
+		fp.selector == ChatModelCostTier_FieldPathSelectorOutputPerMillion
+}
+
+func (fp *ChatModelCostTier_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
+	return []gotenobject.FieldPath{fp}
+}
+
+func (fp *ChatModelCostTier_FieldTerminalPath) WithIValue(value interface{}) ChatModelCostTier_FieldPathValue {
+	switch fp.selector {
+	case ChatModelCostTier_FieldPathSelectorMaxInputTokens:
+		return &ChatModelCostTier_FieldTerminalPathValue{ChatModelCostTier_FieldTerminalPath: *fp, value: value.(int32)}
+	case ChatModelCostTier_FieldPathSelectorInputPerMillion:
+		return &ChatModelCostTier_FieldTerminalPathValue{ChatModelCostTier_FieldTerminalPath: *fp, value: value.(*money.Money)}
+	case ChatModelCostTier_FieldPathSelectorCachedInputPerMillion:
+		return &ChatModelCostTier_FieldTerminalPathValue{ChatModelCostTier_FieldTerminalPath: *fp, value: value.(*money.Money)}
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		return &ChatModelCostTier_FieldTerminalPathValue{ChatModelCostTier_FieldTerminalPath: *fp, value: value.(map[string]*money.Money)}
+	case ChatModelCostTier_FieldPathSelectorOutputPerMillion:
+		return &ChatModelCostTier_FieldTerminalPathValue{ChatModelCostTier_FieldTerminalPath: *fp, value: value.(*money.Money)}
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fp.selector))
+	}
+}
+
+func (fp *ChatModelCostTier_FieldTerminalPath) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
+	return fp.WithIValue(value)
+}
+
+func (fp *ChatModelCostTier_FieldTerminalPath) WithIArrayOfValues(values interface{}) ChatModelCostTier_FieldPathArrayOfValues {
+	fpaov := &ChatModelCostTier_FieldTerminalPathArrayOfValues{ChatModelCostTier_FieldTerminalPath: *fp}
+	switch fp.selector {
+	case ChatModelCostTier_FieldPathSelectorMaxInputTokens:
+		return &ChatModelCostTier_FieldTerminalPathArrayOfValues{ChatModelCostTier_FieldTerminalPath: *fp, values: values.([]int32)}
+	case ChatModelCostTier_FieldPathSelectorInputPerMillion:
+		return &ChatModelCostTier_FieldTerminalPathArrayOfValues{ChatModelCostTier_FieldTerminalPath: *fp, values: values.([]*money.Money)}
+	case ChatModelCostTier_FieldPathSelectorCachedInputPerMillion:
+		return &ChatModelCostTier_FieldTerminalPathArrayOfValues{ChatModelCostTier_FieldTerminalPath: *fp, values: values.([]*money.Money)}
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		return &ChatModelCostTier_FieldTerminalPathArrayOfValues{ChatModelCostTier_FieldTerminalPath: *fp, values: values.([]map[string]*money.Money)}
+	case ChatModelCostTier_FieldPathSelectorOutputPerMillion:
+		return &ChatModelCostTier_FieldTerminalPathArrayOfValues{ChatModelCostTier_FieldTerminalPath: *fp, values: values.([]*money.Money)}
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fp.selector))
+	}
+	return fpaov
+}
+
+func (fp *ChatModelCostTier_FieldTerminalPath) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
+	return fp.WithIArrayOfValues(values)
+}
+
+func (fp *ChatModelCostTier_FieldTerminalPath) WithIArrayItemValue(value interface{}) ChatModelCostTier_FieldPathArrayItemValue {
+	switch fp.selector {
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fp.selector))
+	}
+}
+
+func (fp *ChatModelCostTier_FieldTerminalPath) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
+	return fp.WithIArrayItemValue(value)
+}
+
+// FieldPath for map type with additional Key information
+type ChatModelCostTier_FieldPathMap struct {
+	key      string
+	selector ChatModelCostTier_FieldPathSelector
+}
+
+var _ ChatModelCostTier_FieldPath = (*ChatModelCostTier_FieldPathMap)(nil)
+
+func (fpm *ChatModelCostTier_FieldPathMap) Selector() ChatModelCostTier_FieldPathSelector {
+	return fpm.selector
+}
+
+func (fpm *ChatModelCostTier_FieldPathMap) Key() string {
+	return fpm.key
+}
+
+// String returns path representation in proto convention
+func (fpm *ChatModelCostTier_FieldPathMap) String() string {
+	return fpm.selector.String() + "." + fpm.key
+}
+
+// JSONString returns path representation is JSON convention. Note that map keys are not transformed
+func (fpm *ChatModelCostTier_FieldPathMap) JSONString() string {
+	return strcase.ToLowerCamel(fpm.selector.String()) + "." + fpm.key
+}
+
+// Get returns all values pointed by selected field map key from source ChatModel_Cost_Tier
+func (fpm *ChatModelCostTier_FieldPathMap) Get(source *ChatModel_Cost_Tier) (values []interface{}) {
+	switch fpm.selector {
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		if value, ok := source.GetCacheWritePerMillion()[fpm.key]; ok {
+			values = append(values, value)
+		}
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fpm.selector))
+	}
+	return
+}
+
+func (fpm *ChatModelCostTier_FieldPathMap) GetRaw(source proto.Message) []interface{} {
+	return fpm.Get(source.(*ChatModel_Cost_Tier))
+}
+
+// GetSingle returns value by selected field map key from source ChatModel_Cost_Tier
+func (fpm *ChatModelCostTier_FieldPathMap) GetSingle(source *ChatModel_Cost_Tier) (interface{}, bool) {
+	switch fpm.selector {
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		res, ok := source.GetCacheWritePerMillion()[fpm.key]
+		return res, ok
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fpm.selector))
+	}
+}
+
+func (fpm *ChatModelCostTier_FieldPathMap) GetSingleRaw(source proto.Message) (interface{}, bool) {
+	return fpm.GetSingle(source.(*ChatModel_Cost_Tier))
+}
+
+// GetDefault returns a default value of the field type
+func (fpm *ChatModelCostTier_FieldPathMap) GetDefault() interface{} {
+	switch fpm.selector {
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		var v *money.Money
+		return v
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fpm.selector))
+	}
+}
+
+func (fpm *ChatModelCostTier_FieldPathMap) ClearValue(item *ChatModel_Cost_Tier) {
+	if item != nil {
+		switch fpm.selector {
+		case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+			delete(item.CacheWritePerMillion, fpm.key)
+		default:
+			panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fpm.selector))
+		}
+	}
+}
+
+func (fpm *ChatModelCostTier_FieldPathMap) ClearValueRaw(item proto.Message) {
+	fpm.ClearValue(item.(*ChatModel_Cost_Tier))
+}
+
+// IsLeaf - whether field path is holds simple value
+func (fpm *ChatModelCostTier_FieldPathMap) IsLeaf() bool {
+	switch fpm.selector {
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		return true
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fpm.selector))
+	}
+}
+
+func (fpm *ChatModelCostTier_FieldPathMap) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
+	return []gotenobject.FieldPath{fpm}
+}
+
+func (fpm *ChatModelCostTier_FieldPathMap) WithIValue(value interface{}) ChatModelCostTier_FieldPathValue {
+	switch fpm.selector {
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		return &ChatModelCostTier_FieldPathMapValue{ChatModelCostTier_FieldPathMap: *fpm, value: value.(*money.Money)}
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fpm.selector))
+	}
+}
+
+func (fpm *ChatModelCostTier_FieldPathMap) WithRawIValue(value interface{}) gotenobject.FieldPathValue {
+	return fpm.WithIValue(value)
+}
+
+func (fpm *ChatModelCostTier_FieldPathMap) WithIArrayOfValues(values interface{}) ChatModelCostTier_FieldPathArrayOfValues {
+	switch fpm.selector {
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		return &ChatModelCostTier_FieldPathMapArrayOfValues{ChatModelCostTier_FieldPathMap: *fpm, values: values.([]*money.Money)}
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fpm.selector))
+	}
+}
+
+func (fpm *ChatModelCostTier_FieldPathMap) WithRawIArrayOfValues(values interface{}) gotenobject.FieldPathArrayOfValues {
+	return fpm.WithIArrayOfValues(values)
+}
+
+func (fpm *ChatModelCostTier_FieldPathMap) WithIArrayItemValue(value interface{}) ChatModelCostTier_FieldPathArrayItemValue {
+	panic("Cannot create array item value from map fieldpath")
+}
+
+func (fpm *ChatModelCostTier_FieldPathMap) WithRawIArrayItemValue(value interface{}) gotenobject.FieldPathArrayItemValue {
+	return fpm.WithIArrayItemValue(value)
+}
+
+// ChatModelCostTier_FieldPathValue allows storing values for Tier fields according to their type
+type ChatModelCostTier_FieldPathValue interface {
+	ChatModelCostTier_FieldPath
+	gotenobject.FieldPathValue
+	SetTo(target **ChatModel_Cost_Tier)
+	CompareWith(*ChatModel_Cost_Tier) (cmp int, comparable bool)
+}
+
+func ParseChatModelCostTier_FieldPathValue(pathStr, valueStr string) (ChatModelCostTier_FieldPathValue, error) {
+	fp, err := ParseChatModelCostTier_FieldPath(pathStr)
+	if err != nil {
+		return nil, err
+	}
+	fpv, err := gotenobject.ParseFieldPathValue(fp, valueStr)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "error parsing Tier field path value from %s: %v", valueStr, err)
+	}
+	return fpv.(ChatModelCostTier_FieldPathValue), nil
+}
+
+func MustParseChatModelCostTier_FieldPathValue(pathStr, valueStr string) ChatModelCostTier_FieldPathValue {
+	fpv, err := ParseChatModelCostTier_FieldPathValue(pathStr, valueStr)
+	if err != nil {
+		panic(err)
+	}
+	return fpv
+}
+
+type ChatModelCostTier_FieldTerminalPathValue struct {
+	ChatModelCostTier_FieldTerminalPath
+	value interface{}
+}
+
+var _ ChatModelCostTier_FieldPathValue = (*ChatModelCostTier_FieldTerminalPathValue)(nil)
+
+// GetRawValue returns raw value stored under selected path for 'Tier' as interface{}
+func (fpv *ChatModelCostTier_FieldTerminalPathValue) GetRawValue() interface{} {
+	return fpv.value
+}
+func (fpv *ChatModelCostTier_FieldTerminalPathValue) AsMaxInputTokensValue() (int32, bool) {
+	res, ok := fpv.value.(int32)
+	return res, ok
+}
+func (fpv *ChatModelCostTier_FieldTerminalPathValue) AsInputPerMillionValue() (*money.Money, bool) {
+	res, ok := fpv.value.(*money.Money)
+	return res, ok
+}
+func (fpv *ChatModelCostTier_FieldTerminalPathValue) AsCachedInputPerMillionValue() (*money.Money, bool) {
+	res, ok := fpv.value.(*money.Money)
+	return res, ok
+}
+func (fpv *ChatModelCostTier_FieldTerminalPathValue) AsCacheWritePerMillionValue() (map[string]*money.Money, bool) {
+	res, ok := fpv.value.(map[string]*money.Money)
+	return res, ok
+}
+func (fpv *ChatModelCostTier_FieldTerminalPathValue) AsOutputPerMillionValue() (*money.Money, bool) {
+	res, ok := fpv.value.(*money.Money)
+	return res, ok
+}
+
+// SetTo stores value for selected field for object Tier
+func (fpv *ChatModelCostTier_FieldTerminalPathValue) SetTo(target **ChatModel_Cost_Tier) {
+	if *target == nil {
+		*target = new(ChatModel_Cost_Tier)
+	}
+	switch fpv.selector {
+	case ChatModelCostTier_FieldPathSelectorMaxInputTokens:
+		(*target).MaxInputTokens = fpv.value.(int32)
+	case ChatModelCostTier_FieldPathSelectorInputPerMillion:
+		(*target).InputPerMillion = fpv.value.(*money.Money)
+	case ChatModelCostTier_FieldPathSelectorCachedInputPerMillion:
+		(*target).CachedInputPerMillion = fpv.value.(*money.Money)
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		(*target).CacheWritePerMillion = fpv.value.(map[string]*money.Money)
+	case ChatModelCostTier_FieldPathSelectorOutputPerMillion:
+		(*target).OutputPerMillion = fpv.value.(*money.Money)
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fpv.selector))
+	}
+}
+
+func (fpv *ChatModelCostTier_FieldTerminalPathValue) SetToRaw(target proto.Message) {
+	typedObject := target.(*ChatModel_Cost_Tier)
+	fpv.SetTo(&typedObject)
+}
+
+// CompareWith compares value in the 'ChatModelCostTier_FieldTerminalPathValue' with the value under path in 'ChatModel_Cost_Tier'.
+func (fpv *ChatModelCostTier_FieldTerminalPathValue) CompareWith(source *ChatModel_Cost_Tier) (int, bool) {
+	switch fpv.selector {
+	case ChatModelCostTier_FieldPathSelectorMaxInputTokens:
+		leftValue := fpv.value.(int32)
+		rightValue := source.GetMaxInputTokens()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case ChatModelCostTier_FieldPathSelectorInputPerMillion:
+		return 0, false
+	case ChatModelCostTier_FieldPathSelectorCachedInputPerMillion:
+		return 0, false
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		return 0, false
+	case ChatModelCostTier_FieldPathSelectorOutputPerMillion:
+		return 0, false
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fpv.selector))
+	}
+}
+
+func (fpv *ChatModelCostTier_FieldTerminalPathValue) CompareWithRaw(source proto.Message) (int, bool) {
+	return fpv.CompareWith(source.(*ChatModel_Cost_Tier))
+}
+
+type ChatModelCostTier_FieldPathMapValue struct {
+	ChatModelCostTier_FieldPathMap
+	value interface{}
+}
+
+var _ ChatModelCostTier_FieldPathValue = (*ChatModelCostTier_FieldPathMapValue)(nil)
+
+// GetValue returns value stored under selected field in Tier as interface{}
+func (fpmv *ChatModelCostTier_FieldPathMapValue) GetRawValue() interface{} {
+	return fpmv.value
+}
+func (fpmv *ChatModelCostTier_FieldPathMapValue) AsCacheWritePerMillionElementValue() (*money.Money, bool) {
+	res, ok := fpmv.value.(*money.Money)
+	return res, ok
+}
+
+// SetTo stores value for selected field in Tier
+func (fpmv *ChatModelCostTier_FieldPathMapValue) SetTo(target **ChatModel_Cost_Tier) {
+	if *target == nil {
+		*target = new(ChatModel_Cost_Tier)
+	}
+	switch fpmv.selector {
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		if (*target).CacheWritePerMillion == nil {
+			(*target).CacheWritePerMillion = make(map[string]*money.Money)
+		}
+		(*target).CacheWritePerMillion[fpmv.key] = fpmv.value.(*money.Money)
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fpmv.selector))
+	}
+}
+
+func (fpmv *ChatModelCostTier_FieldPathMapValue) SetToRaw(target proto.Message) {
+	typedObject := target.(*ChatModel_Cost_Tier)
+	fpmv.SetTo(&typedObject)
+}
+
+// CompareWith compares value in the 'ChatModelCostTier_FieldPathMapValue' with the value under path in 'ChatModel_Cost_Tier'.
+func (fpmv *ChatModelCostTier_FieldPathMapValue) CompareWith(source *ChatModel_Cost_Tier) (int, bool) {
+	switch fpmv.selector {
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		return 0, false
+	default:
+		panic(fmt.Sprintf("Invalid selector for ChatModel_Cost_Tier: %d", fpmv.selector))
+	}
+}
+
+func (fpmv *ChatModelCostTier_FieldPathMapValue) CompareWithRaw(source proto.Message) (int, bool) {
+	return fpmv.CompareWith(source.(*ChatModel_Cost_Tier))
+}
+
+// ChatModelCostTier_FieldPathArrayItemValue allows storing single item in Path-specific values for Tier according to their type
+// Present only for array (repeated) types.
+type ChatModelCostTier_FieldPathArrayItemValue interface {
+	gotenobject.FieldPathArrayItemValue
+	ChatModelCostTier_FieldPath
+	ContainsValue(*ChatModel_Cost_Tier) bool
+}
+
+// ParseChatModelCostTier_FieldPathArrayItemValue parses string and JSON-encoded value to its Value
+func ParseChatModelCostTier_FieldPathArrayItemValue(pathStr, valueStr string) (ChatModelCostTier_FieldPathArrayItemValue, error) {
+	fp, err := ParseChatModelCostTier_FieldPath(pathStr)
+	if err != nil {
+		return nil, err
+	}
+	fpaiv, err := gotenobject.ParseFieldPathArrayItemValue(fp, valueStr)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "error parsing Tier field path array item value from %s: %v", valueStr, err)
+	}
+	return fpaiv.(ChatModelCostTier_FieldPathArrayItemValue), nil
+}
+
+func MustParseChatModelCostTier_FieldPathArrayItemValue(pathStr, valueStr string) ChatModelCostTier_FieldPathArrayItemValue {
+	fpaiv, err := ParseChatModelCostTier_FieldPathArrayItemValue(pathStr, valueStr)
+	if err != nil {
+		panic(err)
+	}
+	return fpaiv
+}
+
+type ChatModelCostTier_FieldTerminalPathArrayItemValue struct {
+	ChatModelCostTier_FieldTerminalPath
+	value interface{}
+}
+
+var _ ChatModelCostTier_FieldPathArrayItemValue = (*ChatModelCostTier_FieldTerminalPathArrayItemValue)(nil)
+
+// GetRawValue returns stored element value for array in object ChatModel_Cost_Tier as interface{}
+func (fpaiv *ChatModelCostTier_FieldTerminalPathArrayItemValue) GetRawItemValue() interface{} {
+	return fpaiv.value
+}
+
+func (fpaiv *ChatModelCostTier_FieldTerminalPathArrayItemValue) GetSingle(source *ChatModel_Cost_Tier) (interface{}, bool) {
+	return nil, false
+}
+
+func (fpaiv *ChatModelCostTier_FieldTerminalPathArrayItemValue) GetSingleRaw(source proto.Message) (interface{}, bool) {
+	return fpaiv.GetSingle(source.(*ChatModel_Cost_Tier))
+}
+
+// Contains returns a boolean indicating if value that is being held is present in given 'Tier'
+func (fpaiv *ChatModelCostTier_FieldTerminalPathArrayItemValue) ContainsValue(source *ChatModel_Cost_Tier) bool {
+	slice := fpaiv.ChatModelCostTier_FieldTerminalPath.Get(source)
+	for _, v := range slice {
+		if asProtoMsg, ok := fpaiv.value.(proto.Message); ok {
+			if proto.Equal(asProtoMsg, v.(proto.Message)) {
+				return true
+			}
+		} else if reflect.DeepEqual(v, fpaiv.value) {
+			return true
+		}
+	}
+	return false
+}
+
+// ChatModelCostTier_FieldPathArrayOfValues allows storing slice of values for Tier fields according to their type
+type ChatModelCostTier_FieldPathArrayOfValues interface {
+	gotenobject.FieldPathArrayOfValues
+	ChatModelCostTier_FieldPath
+}
+
+func ParseChatModelCostTier_FieldPathArrayOfValues(pathStr, valuesStr string) (ChatModelCostTier_FieldPathArrayOfValues, error) {
+	fp, err := ParseChatModelCostTier_FieldPath(pathStr)
+	if err != nil {
+		return nil, err
+	}
+	fpaov, err := gotenobject.ParseFieldPathArrayOfValues(fp, valuesStr)
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "error parsing Tier field path array of values from %s: %v", valuesStr, err)
+	}
+	return fpaov.(ChatModelCostTier_FieldPathArrayOfValues), nil
+}
+
+func MustParseChatModelCostTier_FieldPathArrayOfValues(pathStr, valuesStr string) ChatModelCostTier_FieldPathArrayOfValues {
+	fpaov, err := ParseChatModelCostTier_FieldPathArrayOfValues(pathStr, valuesStr)
+	if err != nil {
+		panic(err)
+	}
+	return fpaov
+}
+
+type ChatModelCostTier_FieldTerminalPathArrayOfValues struct {
+	ChatModelCostTier_FieldTerminalPath
+	values interface{}
+}
+
+var _ ChatModelCostTier_FieldPathArrayOfValues = (*ChatModelCostTier_FieldTerminalPathArrayOfValues)(nil)
+
+func (fpaov *ChatModelCostTier_FieldTerminalPathArrayOfValues) GetRawValues() (values []interface{}) {
+	switch fpaov.selector {
+	case ChatModelCostTier_FieldPathSelectorMaxInputTokens:
+		for _, v := range fpaov.values.([]int32) {
+			values = append(values, v)
+		}
+	case ChatModelCostTier_FieldPathSelectorInputPerMillion:
+		for _, v := range fpaov.values.([]*money.Money) {
+			values = append(values, v)
+		}
+	case ChatModelCostTier_FieldPathSelectorCachedInputPerMillion:
+		for _, v := range fpaov.values.([]*money.Money) {
+			values = append(values, v)
+		}
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		for _, v := range fpaov.values.([]map[string]*money.Money) {
+			values = append(values, v)
+		}
+	case ChatModelCostTier_FieldPathSelectorOutputPerMillion:
+		for _, v := range fpaov.values.([]*money.Money) {
+			values = append(values, v)
+		}
+	}
+	return
+}
+func (fpaov *ChatModelCostTier_FieldTerminalPathArrayOfValues) AsMaxInputTokensArrayOfValues() ([]int32, bool) {
+	res, ok := fpaov.values.([]int32)
+	return res, ok
+}
+func (fpaov *ChatModelCostTier_FieldTerminalPathArrayOfValues) AsInputPerMillionArrayOfValues() ([]*money.Money, bool) {
+	res, ok := fpaov.values.([]*money.Money)
+	return res, ok
+}
+func (fpaov *ChatModelCostTier_FieldTerminalPathArrayOfValues) AsCachedInputPerMillionArrayOfValues() ([]*money.Money, bool) {
+	res, ok := fpaov.values.([]*money.Money)
+	return res, ok
+}
+func (fpaov *ChatModelCostTier_FieldTerminalPathArrayOfValues) AsCacheWritePerMillionArrayOfValues() ([]map[string]*money.Money, bool) {
+	res, ok := fpaov.values.([]map[string]*money.Money)
+	return res, ok
+}
+func (fpaov *ChatModelCostTier_FieldTerminalPathArrayOfValues) AsOutputPerMillionArrayOfValues() ([]*money.Money, bool) {
+	res, ok := fpaov.values.([]*money.Money)
+	return res, ok
+}
+
+type ChatModelCostTier_FieldPathMapArrayOfValues struct {
+	ChatModelCostTier_FieldPathMap
+	values interface{}
+}
+
+var _ ChatModelCostTier_FieldPathArrayOfValues = (*ChatModelCostTier_FieldPathMapArrayOfValues)(nil)
+
+func (fpmaov *ChatModelCostTier_FieldPathMapArrayOfValues) GetRawValues() (values []interface{}) {
+	switch fpmaov.selector {
+	case ChatModelCostTier_FieldPathSelectorCacheWritePerMillion:
+		for _, v := range fpmaov.values.([]*money.Money) {
+			values = append(values, v)
+		}
+	}
+	return
+}
+func (fpmaov *ChatModelCostTier_FieldPathMapArrayOfValues) AsCacheWritePerMillionArrayOfElementValues() ([]*money.Money, bool) {
+	res, ok := fpmaov.values.([]*money.Money)
 	return res, ok
 }
