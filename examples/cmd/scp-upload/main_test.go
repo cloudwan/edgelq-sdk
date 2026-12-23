@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"net"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -20,6 +22,21 @@ import (
 	"google.golang.org/grpc/test/bufconn"
 	"google.golang.org/protobuf/proto"
 )
+
+func TestRunRejectsMalformedCredentials(t *testing.T) {
+	fixture := filepath.Join(t.TempDir(), "malformed.json")
+	if err := os.WriteFile(fixture, []byte("not a service-account key"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	err := run(context.Background(), []string{
+		"-endpoint", "127.0.0.1:1", "-project", "test-project", "-region", "test-region",
+		"-device", "test-device", "-file", fixture, "-remote-dir", "/tmp/test",
+		"-credentials", fixture, "-timeout", "200ms",
+	})
+	if err == nil || err.Error() != "invalid service account credentials in -credentials" {
+		t.Fatalf("want a credential error without file contents, got %v", err)
+	}
+}
 
 func TestUploadOverGRPC(t *testing.T) {
 	tests := []struct {

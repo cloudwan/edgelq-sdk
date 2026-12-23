@@ -20,6 +20,7 @@ import (
 	device "github.com/cloudwan/edgelq-sdk/devices/client/v1/broker"
 	proxy "github.com/cloudwan/edgelq-sdk/proxies/client/v1/broker"
 	proxyproject "github.com/cloudwan/edgelq-sdk/proxies/resources/v1/project"
+	"golang.org/x/oauth2/google"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
 	"google.golang.org/grpc/credentials/oauth"
@@ -109,7 +110,20 @@ func run(ctx context.Context, args []string) error {
 	}
 	file := uploadFile{Reader: f, name: name, size: info.Size(), mode: info.Mode().Perm()}
 
-	key, err := oauth.NewJWTAccessFromFile(*keyFile)
+	keyInfo, err := os.Stat(*keyFile)
+	if err != nil || !keyInfo.Mode().IsRegular() {
+		return errors.New("-credentials must refer to a regular service account key file")
+	}
+	keyJSON, err := os.ReadFile(*keyFile)
+	if err != nil {
+		return errors.New("could not read service account credentials from -credentials")
+	}
+	// gRPC otherwise waits until the first request to parse this JSON.
+	account, err := google.JWTConfigFromJSON(keyJSON)
+	if err != nil || account.Email == "" || len(account.PrivateKey) == 0 {
+		return errors.New("invalid service account credentials in -credentials")
+	}
+	key, err := oauth.NewJWTAccessFromKey(keyJSON)
 	if err != nil {
 		return errors.New("could not load service account credentials from -credentials")
 	}
