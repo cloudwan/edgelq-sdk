@@ -7,11 +7,14 @@ and selects `BROKER_SERVICE_SCP`. It does not use a REST upload endpoint.
 ## Before you run the example
 
 - Use the Go version in the SDK's `go.mod` or later. Run the command from the
-  root of this checkout.
+  root of this checkout. The published `goten-sdk v1.12.2` does not build
+  under its declared Go language version. This example needs a checkout
+  that pins a corrected release.
 - Find the Proxies gRPC endpoint for your environment. Use `host:port` without
   a URL scheme. The client uses TLS and verifies the server certificate.
-- Have the project ID, region ID, and device ID of an online device, plus a
-  service account key JSON file. The account needs
+- Have the project ID, region ID, and device ID of an online device that
+  sends a Proxies `Close` after SCP upload, plus a service account key JSON
+  file. The account needs
   `services/proxies.edgelq.com/permissions/projects.connect` for the project.
   Keep the key file outside the repository.
 - Pick a writable absolute directory on the device. Use a new destination
@@ -38,11 +41,15 @@ POSIX permission bits. `-remote-dir` is a directory, not the name of the
 destination file. `-timeout` sets the connection and transfer deadline and
 defaults to two minutes. Use `-help` to list the flags.
 
+If macOS reports `missing LC_UUID`, use the system linker. Set
+`CGO_ENABLED=1` and add `-ldflags=-linkmode=external` to the `go run` command.
+
 The client waits for the Proxies open response before it sends SCP config,
 file metadata, bounded chunks, file EOF, and end of transfer. It prints
 `Upload complete (device reported a clean close).` only after a Proxies
 `Close` response. A provider error, gRPC error, deadline, or gRPC EOF without
-that response fails the command.
+that response fails the command. If the device ends the stream without a
+`Close`, the result is unconfirmed. Check the destination before retrying.
 
 The SCP protocol does not return a checksum or an independent confirmation
 of each file's contents. To verify a test upload, read the destination file
