@@ -24,6 +24,7 @@ EdgeLQ SDK provides:
   compilers from Goten.
 * Docs in HTML format located [here](./docs/apis), with API reference for each service.
 * [Examples](./examples/cmd) - they use our Golang libraries.
+  * [Upload a file to a device through Proxies](./examples/cmd/scp-upload)
 
 In simple words, EdgeLQ SDK provides code for client-based applications talking to EdgeLQ services.
 
