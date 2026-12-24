@@ -6,10 +6,7 @@ and selects `BROKER_SERVICE_SCP`. It does not use a REST upload endpoint.
 
 ## Before you run the example
 
-- Use the Go version in the SDK's `go.mod` or later. Run the command from the
-  root of this checkout. The published `goten-sdk v1.12.2` does not build
-  under its declared Go language version. This example needs a checkout
-  that pins a corrected release.
+- Use Go 1.26 or later. Run the command from the root of this checkout.
 - Find the Proxies gRPC endpoint for your environment. Use `host:port` without
   a URL scheme. The client uses TLS and verifies the server certificate.
 - Have the project ID, region ID, and device ID of an online device that
