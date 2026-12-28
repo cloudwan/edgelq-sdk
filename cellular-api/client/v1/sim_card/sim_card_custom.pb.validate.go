@@ -21,6 +21,7 @@ import (
 // proto imports
 import (
 	carrier "github.com/cloudwan/edgelq-sdk/cellular-api/carrier"
+	common "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/common"
 	sim_card "github.com/cloudwan/edgelq-sdk/cellular-api/resources/v1/sim_card"
 	iam_project "github.com/cloudwan/edgelq-sdk/iam/resources/v1/project"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -44,6 +45,7 @@ var (
 // make sure we're using proto imports
 var (
 	_ = &carrier.TransatelAccount{}
+	_ = &common.DataAllowance{}
 	_ = &sim_card.SimCard{}
 	_ = &iam_project.ProjectFeatureConfig{}
 	_ = &timestamppb.Timestamp{}

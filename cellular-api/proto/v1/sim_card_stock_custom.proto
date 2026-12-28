@@ -12,6 +12,10 @@ option java_outer_classname = "SimCardStockCustomProto";
 option java_package = "com.ntt.cellular_api.pb.v1";
 
 // A request message of the Allocate method.
+//
+// Allocate creates the SimCard of a stocked SIM in a project and region, and
+// marks the stock IN_USE. Calling it again finishes an allocation that stopped
+// before the stock was marked.
 message AllocateRequest {
   // Name of ntt.cellular_api.v1.SimCardStock
   string name = 1;
@@ -20,8 +24,9 @@ message AllocateRequest {
 
   string region_id = 3;
 
-  // expected state just after allocated
-  // if unspecified, will try to transit to ACTIVE
+  // Expected state just after allocated.
+  // If unspecified, will try to transit to ACTIVE.
+  // AVAILABLE leaves the SIM in the state the carrier has it in.
   ntt.cellular_api.carrier.SimState state = 4;
 }
 

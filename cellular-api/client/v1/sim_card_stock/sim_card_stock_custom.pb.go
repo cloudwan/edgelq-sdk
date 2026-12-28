@@ -51,6 +51,10 @@ const (
 )
 
 // A request message of the Allocate method.
+//
+// Allocate creates the SimCard of a stocked SIM in a project and region, and
+// marks the stock IN_USE. Calling it again finishes an allocation that stopped
+// before the stock was marked.
 type AllocateRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -59,8 +63,9 @@ type AllocateRequest struct {
 	Name     *sim_card_stock.Name   `protobuf:"bytes,1,opt,customtype=Name,name=name,proto3" json:"name,omitempty"`
 	Project  *iam_project.Reference `protobuf:"bytes,2,opt,customtype=Reference,name=project,proto3" json:"project,omitempty"`
 	RegionId string                 `protobuf:"bytes,3,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
-	// expected state just after allocated
-	// if unspecified, will try to transit to ACTIVE
+	// Expected state just after allocated.
+	// If unspecified, will try to transit to ACTIVE.
+	// AVAILABLE leaves the SIM in the state the carrier has it in.
 	State carrier.SimState `protobuf:"varint,4,opt,name=state,proto3,enum=ntt.cellular_api.carrier.SimState" json:"state,omitempty"`
 }
 

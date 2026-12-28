@@ -81,8 +81,8 @@ message SimCard {
   // a new id -- is how another bundle is asked for. On an active SIM it is
   // carried out straight away, by the controller; on one not yet active, at
   // activation or reactivation. It orders through Subscribe, so the result is
-  // a Bundle child of the SIM, FAILED if the carrier refused. status.terms says
-  // how far it has got. See docs/bundles.md#bundle_request.
+  // a Bundle child of the SIM, FAILED if the carrier returned an error.
+  // status.terms says how far it has got. See docs/bundles.md#bundle_request.
   message BundleRequest {
     // Id names the request, and is what makes carrying it out idempotent:
     // the same id again asks for nothing new. Chosen by the caller.
@@ -97,6 +97,9 @@ message SimCard {
 
     // When the request was made. Set by the service.
     google.protobuf.Timestamp request_time = 4;
+
+    // How the bundle came to be ordered. The Bundle keeps it.
+    BundleOrigin origin = 5;
 
     // What happens to the bundles the SIM already holds.
     enum OtherBundles {
@@ -227,7 +230,8 @@ message SimCard {
     // is active, and the bundle is ordered after it. On bundle pricing an
     // active SIM without its bundle carries nothing, so a consumer waiting for
     // connectivity waits for APPLIED, not for ACTIVE. The record of the order
-    // itself is the Bundle child it created, FAILED if the carrier refused.
+    // itself is the Bundle child it created, FAILED if the carrier returned an
+    // error.
     message Terms {
       State state = 1;
 
@@ -244,6 +248,10 @@ message SimCard {
       // The carrier's id of the subscription the request ordered, once it has.
       string subscription_id = 6;
 
+      // When the request became APPLIED or FAILED. Unset while it is PENDING,
+      // and for a request that ended before this field existed.
+      google.protobuf.Timestamp completed_time = 7;
+
       enum State {
         STATE_UNSPECIFIED = 0;
 
@@ -253,9 +261,9 @@ message SimCard {
         // In place: a Bundle of this request exists and is not FAILED.
         APPLIED = 2;
 
-        // Retrying cannot fix it -- an unknown product, a refusal, an order
-        // that would stack, a SIM on pay per use. Cleared by asking with a new
-        // request id.
+        // Retrying cannot fix it -- an unknown product, an error the carrier
+        // returned, an order that would stack, a SIM on pay per use. Cleared by
+        // asking with a new request id.
         FAILED = 3;
       }
     }
@@ -294,8 +302,8 @@ message SimCard {
         // In place: the carrier reports the label the SIM asks for.
         APPLIED = 2;
 
-        // Retrying cannot fix it -- a label the carrier refuses, or a SIM it
-        // has no subscription for. Cleared by saving the label again.
+        // Retrying cannot fix it -- a label the carrier does not accept, or a
+        // SIM it has no subscription for. Cleared by saving the label again.
         FAILED = 3;
       }
     }

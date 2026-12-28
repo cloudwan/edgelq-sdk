@@ -59,6 +59,7 @@ func FullBundle_FieldMask() *Bundle_FieldMask {
 	res.Paths = append(res.Paths, &Bundle_FieldTerminalPath{selector: Bundle_FieldPathSelectorKind})
 	res.Paths = append(res.Paths, &Bundle_FieldTerminalPath{selector: Bundle_FieldPathSelectorStatus})
 	res.Paths = append(res.Paths, &Bundle_FieldTerminalPath{selector: Bundle_FieldPathSelectorDataAllowance})
+	res.Paths = append(res.Paths, &Bundle_FieldTerminalPath{selector: Bundle_FieldPathSelectorOrigin})
 	return res
 }
 
@@ -77,7 +78,7 @@ func (fieldMask *Bundle_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 6)
+	presentSelectors := make([]bool, 7)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*Bundle_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -107,7 +108,7 @@ func (fieldMask *Bundle_FieldMask) Reset() {
 
 func (fieldMask *Bundle_FieldMask) Subtract(other *Bundle_FieldMask) *Bundle_FieldMask {
 	result := &Bundle_FieldMask{}
-	removedSelectors := make([]bool, 6)
+	removedSelectors := make([]bool, 7)
 	otherSubMasks := map[Bundle_FieldPathSelector]gotenobject.FieldMask{
 		Bundle_FieldPathSelectorMetadata:      &meta.Meta_FieldMask{},
 		Bundle_FieldPathSelectorStatus:        &Bundle_Status_FieldMask{},
@@ -337,6 +338,8 @@ func (fieldMask *Bundle_FieldMask) Project(source *Bundle) *Bundle {
 			case Bundle_FieldPathSelectorDataAllowance:
 				result.DataAllowance = source.DataAllowance
 				wholeDataAllowanceAccepted = true
+			case Bundle_FieldPathSelectorOrigin:
+				result.Origin = source.Origin
 			}
 		case *Bundle_FieldSubPath:
 			switch tp.selector {

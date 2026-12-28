@@ -19,3 +19,12 @@ message DataAllowance {
     bool unlimited = 2;
   }
 }
+
+// BundleOrigin is how a bundle came to be ordered.
+enum BundleOrigin {
+  // By a person, by staging, by an installation, or at the carrier's portal.
+  MANUAL = 0;
+
+  // By an automatic top-up, because the SIM's data was running out.
+  AUTOMATIC = 1;
+}

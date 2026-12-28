@@ -248,6 +248,10 @@ func (b *filterCndBuilder) DataAllowance() *filterCndBuilderDataAllowance {
 	return &filterCndBuilderDataAllowance{builder: b.builder}
 }
 
+func (b *filterCndBuilder) Origin() *filterCndBuilderOrigin {
+	return &filterCndBuilderOrigin{builder: b.builder}
+}
+
 type filterCndBuilderName struct {
 	builder *FilterBuilder
 }
@@ -3573,5 +3577,64 @@ func (b *filterCndBuilderDataAllowanceUnlimited) compare(op gotenfilter.CompareO
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:              op,
 		Bundle_FieldPathValue: NewBundleFieldPathBuilder().DataAllowance().Unlimited().WithValue(value),
+	})
+}
+
+type filterCndBuilderOrigin struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderOrigin) Eq(value common.BundleOrigin) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderOrigin) Neq(value common.BundleOrigin) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderOrigin) Gt(value common.BundleOrigin) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderOrigin) Gte(value common.BundleOrigin) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderOrigin) Lt(value common.BundleOrigin) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderOrigin) Lte(value common.BundleOrigin) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderOrigin) In(values []common.BundleOrigin) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		Bundle_FieldPathArrayOfValues: NewBundleFieldPathBuilder().Origin().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderOrigin) NotIn(values []common.BundleOrigin) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		Bundle_FieldPathArrayOfValues: NewBundleFieldPathBuilder().Origin().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderOrigin) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewBundleFieldPathBuilder().Origin().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderOrigin) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewBundleFieldPathBuilder().Origin().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderOrigin) compare(op gotenfilter.CompareOperator, value common.BundleOrigin) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:              op,
+		Bundle_FieldPathValue: NewBundleFieldPathBuilder().Origin().WithValue(value),
 	})
 }

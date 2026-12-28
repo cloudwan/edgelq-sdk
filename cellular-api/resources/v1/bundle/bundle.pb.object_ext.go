@@ -99,6 +99,9 @@ func (o *Bundle) MakeDiffFieldMask(other *Bundle) *Bundle_FieldMask {
 			}
 		}
 	}
+	if o.GetOrigin() != other.GetOrigin() {
+		res.Paths = append(res.Paths, &Bundle_FieldTerminalPath{selector: Bundle_FieldPathSelectorOrigin})
+	}
 	return res
 }
 
@@ -126,6 +129,7 @@ func (o *Bundle) Clone() *Bundle {
 	result.Kind = o.Kind
 	result.Status = o.Status.Clone()
 	result.DataAllowance = o.DataAllowance.Clone()
+	result.Origin = o.Origin
 	return result
 }
 
@@ -166,6 +170,7 @@ func (o *Bundle) Merge(source *Bundle) {
 		}
 		o.DataAllowance.Merge(source.GetDataAllowance())
 	}
+	o.Origin = source.GetOrigin()
 }
 
 func (o *Bundle) MergeRaw(source gotenobject.GotenObjectExt) {

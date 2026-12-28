@@ -65,6 +65,9 @@ func (BundleFieldPathBuilder) Status() BundlePathSelectorStatus {
 func (BundleFieldPathBuilder) DataAllowance() BundlePathSelectorDataAllowance {
 	return BundlePathSelectorDataAllowance{}
 }
+func (BundleFieldPathBuilder) Origin() BundlePathSelectorOrigin {
+	return BundlePathSelectorOrigin{}
+}
 
 type BundlePathSelectorName struct{}
 
@@ -1163,6 +1166,20 @@ func (s BundlePathSelectorDataAllowanceUnlimited) WithValue(value bool) *Bundle_
 
 func (s BundlePathSelectorDataAllowanceUnlimited) WithArrayOfValues(values []bool) *Bundle_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*Bundle_FieldSubPathArrayOfValues)
+}
+
+type BundlePathSelectorOrigin struct{}
+
+func (BundlePathSelectorOrigin) FieldPath() *Bundle_FieldTerminalPath {
+	return &Bundle_FieldTerminalPath{selector: Bundle_FieldPathSelectorOrigin}
+}
+
+func (s BundlePathSelectorOrigin) WithValue(value common.BundleOrigin) *Bundle_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*Bundle_FieldTerminalPathValue)
+}
+
+func (s BundlePathSelectorOrigin) WithArrayOfValues(values []common.BundleOrigin) *Bundle_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*Bundle_FieldTerminalPathArrayOfValues)
 }
 
 type BundleRecurrenceFieldPathBuilder struct{}

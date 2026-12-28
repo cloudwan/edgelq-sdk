@@ -885,6 +885,10 @@ func (SimCardPathSelectorBundleRequest) RequestTime() SimCardPathSelectorBundleR
 	return SimCardPathSelectorBundleRequestRequestTime{}
 }
 
+func (SimCardPathSelectorBundleRequest) Origin() SimCardPathSelectorBundleRequestOrigin {
+	return SimCardPathSelectorBundleRequestOrigin{}
+}
+
 type SimCardPathSelectorBundleRequestId struct{}
 
 func (SimCardPathSelectorBundleRequestId) FieldPath() *SimCard_FieldSubPath {
@@ -950,6 +954,23 @@ func (s SimCardPathSelectorBundleRequestRequestTime) WithValue(value *timestampp
 }
 
 func (s SimCardPathSelectorBundleRequestRequestTime) WithArrayOfValues(values []*timestamppb.Timestamp) *SimCard_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCard_FieldSubPathArrayOfValues)
+}
+
+type SimCardPathSelectorBundleRequestOrigin struct{}
+
+func (SimCardPathSelectorBundleRequestOrigin) FieldPath() *SimCard_FieldSubPath {
+	return &SimCard_FieldSubPath{
+		selector: SimCard_FieldPathSelectorBundleRequest,
+		subPath:  NewSimCardBundleRequestFieldPathBuilder().Origin().FieldPath(),
+	}
+}
+
+func (s SimCardPathSelectorBundleRequestOrigin) WithValue(value common.BundleOrigin) *SimCard_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCard_FieldSubPathValue)
+}
+
+func (s SimCardPathSelectorBundleRequestOrigin) WithArrayOfValues(values []common.BundleOrigin) *SimCard_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*SimCard_FieldSubPathArrayOfValues)
 }
 
@@ -1523,6 +1544,10 @@ func (SimCardPathSelectorStatusTerms) SubscriptionId() SimCardPathSelectorStatus
 	return SimCardPathSelectorStatusTermsSubscriptionId{}
 }
 
+func (SimCardPathSelectorStatusTerms) CompletedTime() SimCardPathSelectorStatusTermsCompletedTime {
+	return SimCardPathSelectorStatusTermsCompletedTime{}
+}
+
 type SimCardPathSelectorStatusTermsState struct{}
 
 func (SimCardPathSelectorStatusTermsState) FieldPath() *SimCard_FieldSubPath {
@@ -1622,6 +1647,23 @@ func (s SimCardPathSelectorStatusTermsSubscriptionId) WithValue(value string) *S
 }
 
 func (s SimCardPathSelectorStatusTermsSubscriptionId) WithArrayOfValues(values []string) *SimCard_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCard_FieldSubPathArrayOfValues)
+}
+
+type SimCardPathSelectorStatusTermsCompletedTime struct{}
+
+func (SimCardPathSelectorStatusTermsCompletedTime) FieldPath() *SimCard_FieldSubPath {
+	return &SimCard_FieldSubPath{
+		selector: SimCard_FieldPathSelectorStatus,
+		subPath:  NewSimCardStatusFieldPathBuilder().Terms().CompletedTime().FieldPath(),
+	}
+}
+
+func (s SimCardPathSelectorStatusTermsCompletedTime) WithValue(value *timestamppb.Timestamp) *SimCard_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCard_FieldSubPathValue)
+}
+
+func (s SimCardPathSelectorStatusTermsCompletedTime) WithArrayOfValues(values []*timestamppb.Timestamp) *SimCard_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*SimCard_FieldSubPathArrayOfValues)
 }
 
@@ -1785,6 +1827,9 @@ func (SimCardBundleRequestFieldPathBuilder) OtherBundles() SimCard_BundleRequest
 func (SimCardBundleRequestFieldPathBuilder) RequestTime() SimCard_BundleRequestPathSelectorRequestTime {
 	return SimCard_BundleRequestPathSelectorRequestTime{}
 }
+func (SimCardBundleRequestFieldPathBuilder) Origin() SimCard_BundleRequestPathSelectorOrigin {
+	return SimCard_BundleRequestPathSelectorOrigin{}
+}
 
 type SimCard_BundleRequestPathSelectorId struct{}
 
@@ -1839,6 +1884,20 @@ func (s SimCard_BundleRequestPathSelectorRequestTime) WithValue(value *timestamp
 }
 
 func (s SimCard_BundleRequestPathSelectorRequestTime) WithArrayOfValues(values []*timestamppb.Timestamp) *SimCardBundleRequest_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardBundleRequest_FieldTerminalPathArrayOfValues)
+}
+
+type SimCard_BundleRequestPathSelectorOrigin struct{}
+
+func (SimCard_BundleRequestPathSelectorOrigin) FieldPath() *SimCardBundleRequest_FieldTerminalPath {
+	return &SimCardBundleRequest_FieldTerminalPath{selector: SimCardBundleRequest_FieldPathSelectorOrigin}
+}
+
+func (s SimCard_BundleRequestPathSelectorOrigin) WithValue(value common.BundleOrigin) *SimCardBundleRequest_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardBundleRequest_FieldTerminalPathValue)
+}
+
+func (s SimCard_BundleRequestPathSelectorOrigin) WithArrayOfValues(values []common.BundleOrigin) *SimCardBundleRequest_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*SimCardBundleRequest_FieldTerminalPathArrayOfValues)
 }
 
@@ -2381,6 +2440,10 @@ func (SimCard_StatusPathSelectorTerms) SubscriptionId() SimCard_StatusPathSelect
 	return SimCard_StatusPathSelectorTermsSubscriptionId{}
 }
 
+func (SimCard_StatusPathSelectorTerms) CompletedTime() SimCard_StatusPathSelectorTermsCompletedTime {
+	return SimCard_StatusPathSelectorTermsCompletedTime{}
+}
+
 type SimCard_StatusPathSelectorTermsState struct{}
 
 func (SimCard_StatusPathSelectorTermsState) FieldPath() *SimCardStatus_FieldSubPath {
@@ -2480,6 +2543,23 @@ func (s SimCard_StatusPathSelectorTermsSubscriptionId) WithValue(value string) *
 }
 
 func (s SimCard_StatusPathSelectorTermsSubscriptionId) WithArrayOfValues(values []string) *SimCardStatus_FieldSubPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatus_FieldSubPathArrayOfValues)
+}
+
+type SimCard_StatusPathSelectorTermsCompletedTime struct{}
+
+func (SimCard_StatusPathSelectorTermsCompletedTime) FieldPath() *SimCardStatus_FieldSubPath {
+	return &SimCardStatus_FieldSubPath{
+		selector: SimCardStatus_FieldPathSelectorTerms,
+		subPath:  NewSimCardStatusTermsFieldPathBuilder().CompletedTime().FieldPath(),
+	}
+}
+
+func (s SimCard_StatusPathSelectorTermsCompletedTime) WithValue(value *timestamppb.Timestamp) *SimCardStatus_FieldSubPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatus_FieldSubPathValue)
+}
+
+func (s SimCard_StatusPathSelectorTermsCompletedTime) WithArrayOfValues(values []*timestamppb.Timestamp) *SimCardStatus_FieldSubPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatus_FieldSubPathArrayOfValues)
 }
 
@@ -3029,6 +3109,9 @@ func (SimCardStatusTermsFieldPathBuilder) RequestId() SimCard_Status_TermsPathSe
 func (SimCardStatusTermsFieldPathBuilder) SubscriptionId() SimCard_Status_TermsPathSelectorSubscriptionId {
 	return SimCard_Status_TermsPathSelectorSubscriptionId{}
 }
+func (SimCardStatusTermsFieldPathBuilder) CompletedTime() SimCard_Status_TermsPathSelectorCompletedTime {
+	return SimCard_Status_TermsPathSelectorCompletedTime{}
+}
 
 type SimCard_Status_TermsPathSelectorState struct{}
 
@@ -3111,6 +3194,20 @@ func (s SimCard_Status_TermsPathSelectorSubscriptionId) WithValue(value string) 
 }
 
 func (s SimCard_Status_TermsPathSelectorSubscriptionId) WithArrayOfValues(values []string) *SimCardStatusTerms_FieldTerminalPathArrayOfValues {
+	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatusTerms_FieldTerminalPathArrayOfValues)
+}
+
+type SimCard_Status_TermsPathSelectorCompletedTime struct{}
+
+func (SimCard_Status_TermsPathSelectorCompletedTime) FieldPath() *SimCardStatusTerms_FieldTerminalPath {
+	return &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorCompletedTime}
+}
+
+func (s SimCard_Status_TermsPathSelectorCompletedTime) WithValue(value *timestamppb.Timestamp) *SimCardStatusTerms_FieldTerminalPathValue {
+	return s.FieldPath().WithIValue(value).(*SimCardStatusTerms_FieldTerminalPathValue)
+}
+
+func (s SimCard_Status_TermsPathSelectorCompletedTime) WithArrayOfValues(values []*timestamppb.Timestamp) *SimCardStatusTerms_FieldTerminalPathArrayOfValues {
 	return s.FieldPath().WithIArrayOfValues(values).(*SimCardStatusTerms_FieldTerminalPathArrayOfValues)
 }
 

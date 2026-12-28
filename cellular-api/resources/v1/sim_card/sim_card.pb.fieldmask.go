@@ -395,6 +395,7 @@ func FullSimCard_BundleRequest_FieldMask() *SimCard_BundleRequest_FieldMask {
 	res.Paths = append(res.Paths, &SimCardBundleRequest_FieldTerminalPath{selector: SimCardBundleRequest_FieldPathSelectorProductId})
 	res.Paths = append(res.Paths, &SimCardBundleRequest_FieldTerminalPath{selector: SimCardBundleRequest_FieldPathSelectorOtherBundles})
 	res.Paths = append(res.Paths, &SimCardBundleRequest_FieldTerminalPath{selector: SimCardBundleRequest_FieldPathSelectorRequestTime})
+	res.Paths = append(res.Paths, &SimCardBundleRequest_FieldTerminalPath{selector: SimCardBundleRequest_FieldPathSelectorOrigin})
 	return res
 }
 
@@ -413,7 +414,7 @@ func (fieldMask *SimCard_BundleRequest_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 4)
+	presentSelectors := make([]bool, 5)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*SimCardBundleRequest_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -443,7 +444,7 @@ func (fieldMask *SimCard_BundleRequest_FieldMask) Reset() {
 
 func (fieldMask *SimCard_BundleRequest_FieldMask) Subtract(other *SimCard_BundleRequest_FieldMask) *SimCard_BundleRequest_FieldMask {
 	result := &SimCard_BundleRequest_FieldMask{}
-	removedSelectors := make([]bool, 4)
+	removedSelectors := make([]bool, 5)
 
 	for _, path := range other.GetPaths() {
 		switch tp := path.(type) {
@@ -608,6 +609,8 @@ func (fieldMask *SimCard_BundleRequest_FieldMask) Project(source *SimCard_Bundle
 				result.OtherBundles = source.OtherBundles
 			case SimCardBundleRequest_FieldPathSelectorRequestTime:
 				result.RequestTime = source.RequestTime
+			case SimCardBundleRequest_FieldPathSelectorOrigin:
+				result.Origin = source.Origin
 			}
 		}
 	}
@@ -1505,6 +1508,7 @@ func FullSimCard_Status_Terms_FieldMask() *SimCard_Status_Terms_FieldMask {
 	res.Paths = append(res.Paths, &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorNextAttemptTime})
 	res.Paths = append(res.Paths, &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorRequestId})
 	res.Paths = append(res.Paths, &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorSubscriptionId})
+	res.Paths = append(res.Paths, &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorCompletedTime})
 	return res
 }
 
@@ -1523,7 +1527,7 @@ func (fieldMask *SimCard_Status_Terms_FieldMask) IsFull() bool {
 	if fieldMask == nil {
 		return false
 	}
-	presentSelectors := make([]bool, 6)
+	presentSelectors := make([]bool, 7)
 	for _, path := range fieldMask.Paths {
 		if asFinal, ok := path.(*SimCardStatusTerms_FieldTerminalPath); ok {
 			presentSelectors[int(asFinal.selector)] = true
@@ -1553,7 +1557,7 @@ func (fieldMask *SimCard_Status_Terms_FieldMask) Reset() {
 
 func (fieldMask *SimCard_Status_Terms_FieldMask) Subtract(other *SimCard_Status_Terms_FieldMask) *SimCard_Status_Terms_FieldMask {
 	result := &SimCard_Status_Terms_FieldMask{}
-	removedSelectors := make([]bool, 6)
+	removedSelectors := make([]bool, 7)
 
 	for _, path := range other.GetPaths() {
 		switch tp := path.(type) {
@@ -1722,6 +1726,8 @@ func (fieldMask *SimCard_Status_Terms_FieldMask) Project(source *SimCard_Status_
 				result.RequestId = source.RequestId
 			case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
 				result.SubscriptionId = source.SubscriptionId
+			case SimCardStatusTerms_FieldPathSelectorCompletedTime:
+				result.CompletedTime = source.CompletedTime
 			}
 		}
 	}

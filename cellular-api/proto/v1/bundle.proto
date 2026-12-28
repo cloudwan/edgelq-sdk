@@ -65,6 +65,10 @@ message Bundle {
   // stated none.
   DataAllowance data_allowance = 6;
 
+  // How the bundle came to be ordered, as Subscribe was told. MANUAL for an
+  // imported bundle.
+  BundleOrigin origin = 7;
+
   // Recurrence is the current cycle of a renewing bundle as the carrier
   // reports it. The history of cycles is not stored here. The period labels
   // of the Monitoring metric bundle_remaining show the past periods of a
@@ -162,8 +166,8 @@ message Bundle {
     // the carrier. The resource is kept.
     TERMINATED = 7;
 
-    // The subscribe order was refused or never placed, so nothing exists at
-    // the carrier. status.error says why.
+    // The carrier returned an error for the subscribe order, or it was never
+    // placed, so nothing exists at the carrier. status.error says why.
     FAILED = 8;
   }
 }

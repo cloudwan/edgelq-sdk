@@ -80,6 +80,7 @@ const (
 	Bundle_FieldPathSelectorKind          Bundle_FieldPathSelector = 3
 	Bundle_FieldPathSelectorStatus        Bundle_FieldPathSelector = 4
 	Bundle_FieldPathSelectorDataAllowance Bundle_FieldPathSelector = 5
+	Bundle_FieldPathSelectorOrigin        Bundle_FieldPathSelector = 6
 )
 
 func (s Bundle_FieldPathSelector) String() string {
@@ -96,6 +97,8 @@ func (s Bundle_FieldPathSelector) String() string {
 		return "status"
 	case Bundle_FieldPathSelectorDataAllowance:
 		return "data_allowance"
+	case Bundle_FieldPathSelectorOrigin:
+		return "origin"
 	default:
 		panic(fmt.Sprintf("Invalid selector for Bundle: %d", s))
 	}
@@ -119,6 +122,8 @@ func BuildBundle_FieldPath(fp gotenobject.RawFieldPath) (Bundle_FieldPath, error
 			return &Bundle_FieldTerminalPath{selector: Bundle_FieldPathSelectorStatus}, nil
 		case "data_allowance", "dataAllowance", "data-allowance":
 			return &Bundle_FieldTerminalPath{selector: Bundle_FieldPathSelectorDataAllowance}, nil
+		case "origin":
+			return &Bundle_FieldTerminalPath{selector: Bundle_FieldPathSelectorOrigin}, nil
 		}
 	} else {
 		switch fp[0] {
@@ -205,6 +210,8 @@ func (fp *Bundle_FieldTerminalPath) Get(source *Bundle) (values []interface{}) {
 			if source.DataAllowance != nil {
 				values = append(values, source.DataAllowance)
 			}
+		case Bundle_FieldPathSelectorOrigin:
+			values = append(values, source.Origin)
 		default:
 			panic(fmt.Sprintf("Invalid selector for Bundle: %d", fp.selector))
 		}
@@ -235,6 +242,8 @@ func (fp *Bundle_FieldTerminalPath) GetSingle(source *Bundle) (interface{}, bool
 	case Bundle_FieldPathSelectorDataAllowance:
 		res := source.GetDataAllowance()
 		return res, res != nil
+	case Bundle_FieldPathSelectorOrigin:
+		return source.GetOrigin(), source != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for Bundle: %d", fp.selector))
 	}
@@ -259,6 +268,8 @@ func (fp *Bundle_FieldTerminalPath) GetDefault() interface{} {
 		return (*Bundle_Status)(nil)
 	case Bundle_FieldPathSelectorDataAllowance:
 		return (*common.DataAllowance)(nil)
+	case Bundle_FieldPathSelectorOrigin:
+		return common.BundleOrigin_MANUAL
 	default:
 		panic(fmt.Sprintf("Invalid selector for Bundle: %d", fp.selector))
 	}
@@ -279,6 +290,8 @@ func (fp *Bundle_FieldTerminalPath) ClearValue(item *Bundle) {
 			item.Status = nil
 		case Bundle_FieldPathSelectorDataAllowance:
 			item.DataAllowance = nil
+		case Bundle_FieldPathSelectorOrigin:
+			item.Origin = common.BundleOrigin_MANUAL
 		default:
 			panic(fmt.Sprintf("Invalid selector for Bundle: %d", fp.selector))
 		}
@@ -293,7 +306,8 @@ func (fp *Bundle_FieldTerminalPath) ClearValueRaw(item proto.Message) {
 func (fp *Bundle_FieldTerminalPath) IsLeaf() bool {
 	return fp.selector == Bundle_FieldPathSelectorName ||
 		fp.selector == Bundle_FieldPathSelectorProductId ||
-		fp.selector == Bundle_FieldPathSelectorKind
+		fp.selector == Bundle_FieldPathSelectorKind ||
+		fp.selector == Bundle_FieldPathSelectorOrigin
 }
 
 func (fp *Bundle_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -314,6 +328,8 @@ func (fp *Bundle_FieldTerminalPath) WithIValue(value interface{}) Bundle_FieldPa
 		return &Bundle_FieldTerminalPathValue{Bundle_FieldTerminalPath: *fp, value: value.(*Bundle_Status)}
 	case Bundle_FieldPathSelectorDataAllowance:
 		return &Bundle_FieldTerminalPathValue{Bundle_FieldTerminalPath: *fp, value: value.(*common.DataAllowance)}
+	case Bundle_FieldPathSelectorOrigin:
+		return &Bundle_FieldTerminalPathValue{Bundle_FieldTerminalPath: *fp, value: value.(common.BundleOrigin)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for Bundle: %d", fp.selector))
 	}
@@ -338,6 +354,8 @@ func (fp *Bundle_FieldTerminalPath) WithIArrayOfValues(values interface{}) Bundl
 		return &Bundle_FieldTerminalPathArrayOfValues{Bundle_FieldTerminalPath: *fp, values: values.([]*Bundle_Status)}
 	case Bundle_FieldPathSelectorDataAllowance:
 		return &Bundle_FieldTerminalPathArrayOfValues{Bundle_FieldTerminalPath: *fp, values: values.([]*common.DataAllowance)}
+	case Bundle_FieldPathSelectorOrigin:
+		return &Bundle_FieldTerminalPathArrayOfValues{Bundle_FieldTerminalPath: *fp, values: values.([]common.BundleOrigin)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for Bundle: %d", fp.selector))
 	}
@@ -560,6 +578,10 @@ func (fpv *Bundle_FieldTerminalPathValue) AsDataAllowanceValue() (*common.DataAl
 	res, ok := fpv.value.(*common.DataAllowance)
 	return res, ok
 }
+func (fpv *Bundle_FieldTerminalPathValue) AsOriginValue() (common.BundleOrigin, bool) {
+	res, ok := fpv.value.(common.BundleOrigin)
+	return res, ok
+}
 
 // SetTo stores value for selected field for object Bundle
 func (fpv *Bundle_FieldTerminalPathValue) SetTo(target **Bundle) {
@@ -579,6 +601,8 @@ func (fpv *Bundle_FieldTerminalPathValue) SetTo(target **Bundle) {
 		(*target).Status = fpv.value.(*Bundle_Status)
 	case Bundle_FieldPathSelectorDataAllowance:
 		(*target).DataAllowance = fpv.value.(*common.DataAllowance)
+	case Bundle_FieldPathSelectorOrigin:
+		(*target).Origin = fpv.value.(common.BundleOrigin)
 	default:
 		panic(fmt.Sprintf("Invalid selector for Bundle: %d", fpv.selector))
 	}
@@ -637,6 +661,16 @@ func (fpv *Bundle_FieldTerminalPathValue) CompareWith(source *Bundle) (int, bool
 		return 0, false
 	case Bundle_FieldPathSelectorDataAllowance:
 		return 0, false
+	case Bundle_FieldPathSelectorOrigin:
+		leftValue := fpv.value.(common.BundleOrigin)
+		rightValue := source.GetOrigin()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
 	default:
 		panic(fmt.Sprintf("Invalid selector for Bundle: %d", fpv.selector))
 	}
@@ -867,6 +901,10 @@ func (fpaov *Bundle_FieldTerminalPathArrayOfValues) GetRawValues() (values []int
 		for _, v := range fpaov.values.([]*common.DataAllowance) {
 			values = append(values, v)
 		}
+	case Bundle_FieldPathSelectorOrigin:
+		for _, v := range fpaov.values.([]common.BundleOrigin) {
+			values = append(values, v)
+		}
 	}
 	return
 }
@@ -892,6 +930,10 @@ func (fpaov *Bundle_FieldTerminalPathArrayOfValues) AsStatusArrayOfValues() ([]*
 }
 func (fpaov *Bundle_FieldTerminalPathArrayOfValues) AsDataAllowanceArrayOfValues() ([]*common.DataAllowance, bool) {
 	res, ok := fpaov.values.([]*common.DataAllowance)
+	return res, ok
+}
+func (fpaov *Bundle_FieldTerminalPathArrayOfValues) AsOriginArrayOfValues() ([]common.BundleOrigin, bool) {
+	res, ok := fpaov.values.([]common.BundleOrigin)
 	return res, ok
 }
 

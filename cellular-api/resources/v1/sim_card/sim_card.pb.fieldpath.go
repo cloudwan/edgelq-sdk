@@ -1083,6 +1083,7 @@ const (
 	SimCardBundleRequest_FieldPathSelectorProductId    SimCardBundleRequest_FieldPathSelector = 1
 	SimCardBundleRequest_FieldPathSelectorOtherBundles SimCardBundleRequest_FieldPathSelector = 2
 	SimCardBundleRequest_FieldPathSelectorRequestTime  SimCardBundleRequest_FieldPathSelector = 3
+	SimCardBundleRequest_FieldPathSelectorOrigin       SimCardBundleRequest_FieldPathSelector = 4
 )
 
 func (s SimCardBundleRequest_FieldPathSelector) String() string {
@@ -1095,6 +1096,8 @@ func (s SimCardBundleRequest_FieldPathSelector) String() string {
 		return "other_bundles"
 	case SimCardBundleRequest_FieldPathSelectorRequestTime:
 		return "request_time"
+	case SimCardBundleRequest_FieldPathSelectorOrigin:
+		return "origin"
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_BundleRequest: %d", s))
 	}
@@ -1114,6 +1117,8 @@ func BuildSimCardBundleRequest_FieldPath(fp gotenobject.RawFieldPath) (SimCardBu
 			return &SimCardBundleRequest_FieldTerminalPath{selector: SimCardBundleRequest_FieldPathSelectorOtherBundles}, nil
 		case "request_time", "requestTime", "request-time":
 			return &SimCardBundleRequest_FieldTerminalPath{selector: SimCardBundleRequest_FieldPathSelectorRequestTime}, nil
+		case "origin":
+			return &SimCardBundleRequest_FieldTerminalPath{selector: SimCardBundleRequest_FieldPathSelectorOrigin}, nil
 		}
 	}
 	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object SimCard_BundleRequest", fp)
@@ -1169,6 +1174,8 @@ func (fp *SimCardBundleRequest_FieldTerminalPath) Get(source *SimCard_BundleRequ
 			if source.RequestTime != nil {
 				values = append(values, source.RequestTime)
 			}
+		case SimCardBundleRequest_FieldPathSelectorOrigin:
+			values = append(values, source.Origin)
 		default:
 			panic(fmt.Sprintf("Invalid selector for SimCard_BundleRequest: %d", fp.selector))
 		}
@@ -1192,6 +1199,8 @@ func (fp *SimCardBundleRequest_FieldTerminalPath) GetSingle(source *SimCard_Bund
 	case SimCardBundleRequest_FieldPathSelectorRequestTime:
 		res := source.GetRequestTime()
 		return res, res != nil
+	case SimCardBundleRequest_FieldPathSelectorOrigin:
+		return source.GetOrigin(), source != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_BundleRequest: %d", fp.selector))
 	}
@@ -1212,6 +1221,8 @@ func (fp *SimCardBundleRequest_FieldTerminalPath) GetDefault() interface{} {
 		return SimCard_BundleRequest_OTHER_BUNDLES_UNSPECIFIED
 	case SimCardBundleRequest_FieldPathSelectorRequestTime:
 		return (*timestamppb.Timestamp)(nil)
+	case SimCardBundleRequest_FieldPathSelectorOrigin:
+		return common.BundleOrigin_MANUAL
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_BundleRequest: %d", fp.selector))
 	}
@@ -1228,6 +1239,8 @@ func (fp *SimCardBundleRequest_FieldTerminalPath) ClearValue(item *SimCard_Bundl
 			item.OtherBundles = SimCard_BundleRequest_OTHER_BUNDLES_UNSPECIFIED
 		case SimCardBundleRequest_FieldPathSelectorRequestTime:
 			item.RequestTime = nil
+		case SimCardBundleRequest_FieldPathSelectorOrigin:
+			item.Origin = common.BundleOrigin_MANUAL
 		default:
 			panic(fmt.Sprintf("Invalid selector for SimCard_BundleRequest: %d", fp.selector))
 		}
@@ -1243,7 +1256,8 @@ func (fp *SimCardBundleRequest_FieldTerminalPath) IsLeaf() bool {
 	return fp.selector == SimCardBundleRequest_FieldPathSelectorId ||
 		fp.selector == SimCardBundleRequest_FieldPathSelectorProductId ||
 		fp.selector == SimCardBundleRequest_FieldPathSelectorOtherBundles ||
-		fp.selector == SimCardBundleRequest_FieldPathSelectorRequestTime
+		fp.selector == SimCardBundleRequest_FieldPathSelectorRequestTime ||
+		fp.selector == SimCardBundleRequest_FieldPathSelectorOrigin
 }
 
 func (fp *SimCardBundleRequest_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -1260,6 +1274,8 @@ func (fp *SimCardBundleRequest_FieldTerminalPath) WithIValue(value interface{}) 
 		return &SimCardBundleRequest_FieldTerminalPathValue{SimCardBundleRequest_FieldTerminalPath: *fp, value: value.(SimCard_BundleRequest_OtherBundles)}
 	case SimCardBundleRequest_FieldPathSelectorRequestTime:
 		return &SimCardBundleRequest_FieldTerminalPathValue{SimCardBundleRequest_FieldTerminalPath: *fp, value: value.(*timestamppb.Timestamp)}
+	case SimCardBundleRequest_FieldPathSelectorOrigin:
+		return &SimCardBundleRequest_FieldTerminalPathValue{SimCardBundleRequest_FieldTerminalPath: *fp, value: value.(common.BundleOrigin)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_BundleRequest: %d", fp.selector))
 	}
@@ -1280,6 +1296,8 @@ func (fp *SimCardBundleRequest_FieldTerminalPath) WithIArrayOfValues(values inte
 		return &SimCardBundleRequest_FieldTerminalPathArrayOfValues{SimCardBundleRequest_FieldTerminalPath: *fp, values: values.([]SimCard_BundleRequest_OtherBundles)}
 	case SimCardBundleRequest_FieldPathSelectorRequestTime:
 		return &SimCardBundleRequest_FieldTerminalPathArrayOfValues{SimCardBundleRequest_FieldTerminalPath: *fp, values: values.([]*timestamppb.Timestamp)}
+	case SimCardBundleRequest_FieldPathSelectorOrigin:
+		return &SimCardBundleRequest_FieldTerminalPathArrayOfValues{SimCardBundleRequest_FieldTerminalPath: *fp, values: values.([]common.BundleOrigin)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_BundleRequest: %d", fp.selector))
 	}
@@ -1356,6 +1374,10 @@ func (fpv *SimCardBundleRequest_FieldTerminalPathValue) AsRequestTimeValue() (*t
 	res, ok := fpv.value.(*timestamppb.Timestamp)
 	return res, ok
 }
+func (fpv *SimCardBundleRequest_FieldTerminalPathValue) AsOriginValue() (common.BundleOrigin, bool) {
+	res, ok := fpv.value.(common.BundleOrigin)
+	return res, ok
+}
 
 // SetTo stores value for selected field for object BundleRequest
 func (fpv *SimCardBundleRequest_FieldTerminalPathValue) SetTo(target **SimCard_BundleRequest) {
@@ -1371,6 +1393,8 @@ func (fpv *SimCardBundleRequest_FieldTerminalPathValue) SetTo(target **SimCard_B
 		(*target).OtherBundles = fpv.value.(SimCard_BundleRequest_OtherBundles)
 	case SimCardBundleRequest_FieldPathSelectorRequestTime:
 		(*target).RequestTime = fpv.value.(*timestamppb.Timestamp)
+	case SimCardBundleRequest_FieldPathSelectorOrigin:
+		(*target).Origin = fpv.value.(common.BundleOrigin)
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_BundleRequest: %d", fpv.selector))
 	}
@@ -1429,6 +1453,16 @@ func (fpv *SimCardBundleRequest_FieldTerminalPathValue) CompareWith(source *SimC
 		if leftValue.AsTime().Equal(rightValue.AsTime()) {
 			return 0, true
 		} else if leftValue.AsTime().Before(rightValue.AsTime()) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case SimCardBundleRequest_FieldPathSelectorOrigin:
+		leftValue := fpv.value.(common.BundleOrigin)
+		rightValue := source.GetOrigin()
+		if (leftValue) == (rightValue) {
+			return 0, true
+		} else if (leftValue) < (rightValue) {
 			return -1, true
 		} else {
 			return 1, true
@@ -1557,6 +1591,10 @@ func (fpaov *SimCardBundleRequest_FieldTerminalPathArrayOfValues) GetRawValues()
 		for _, v := range fpaov.values.([]*timestamppb.Timestamp) {
 			values = append(values, v)
 		}
+	case SimCardBundleRequest_FieldPathSelectorOrigin:
+		for _, v := range fpaov.values.([]common.BundleOrigin) {
+			values = append(values, v)
+		}
 	}
 	return
 }
@@ -1574,6 +1612,10 @@ func (fpaov *SimCardBundleRequest_FieldTerminalPathArrayOfValues) AsOtherBundles
 }
 func (fpaov *SimCardBundleRequest_FieldTerminalPathArrayOfValues) AsRequestTimeArrayOfValues() ([]*timestamppb.Timestamp, bool) {
 	res, ok := fpaov.values.([]*timestamppb.Timestamp)
+	return res, ok
+}
+func (fpaov *SimCardBundleRequest_FieldTerminalPathArrayOfValues) AsOriginArrayOfValues() ([]common.BundleOrigin, bool) {
+	res, ok := fpaov.values.([]common.BundleOrigin)
 	return res, ok
 }
 
@@ -4137,6 +4179,7 @@ const (
 	SimCardStatusTerms_FieldPathSelectorNextAttemptTime SimCardStatusTerms_FieldPathSelector = 3
 	SimCardStatusTerms_FieldPathSelectorRequestId       SimCardStatusTerms_FieldPathSelector = 4
 	SimCardStatusTerms_FieldPathSelectorSubscriptionId  SimCardStatusTerms_FieldPathSelector = 5
+	SimCardStatusTerms_FieldPathSelectorCompletedTime   SimCardStatusTerms_FieldPathSelector = 6
 )
 
 func (s SimCardStatusTerms_FieldPathSelector) String() string {
@@ -4153,6 +4196,8 @@ func (s SimCardStatusTerms_FieldPathSelector) String() string {
 		return "request_id"
 	case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
 		return "subscription_id"
+	case SimCardStatusTerms_FieldPathSelectorCompletedTime:
+		return "completed_time"
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", s))
 	}
@@ -4176,6 +4221,8 @@ func BuildSimCardStatusTerms_FieldPath(fp gotenobject.RawFieldPath) (SimCardStat
 			return &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorRequestId}, nil
 		case "subscription_id", "subscriptionId", "subscription-id":
 			return &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorSubscriptionId}, nil
+		case "completed_time", "completedTime", "completed-time":
+			return &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorCompletedTime}, nil
 		}
 	}
 	return nil, status.Errorf(codes.InvalidArgument, "unknown field path '%s' for object SimCard_Status_Terms", fp)
@@ -4235,6 +4282,10 @@ func (fp *SimCardStatusTerms_FieldTerminalPath) Get(source *SimCard_Status_Terms
 			values = append(values, source.RequestId)
 		case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
 			values = append(values, source.SubscriptionId)
+		case SimCardStatusTerms_FieldPathSelectorCompletedTime:
+			if source.CompletedTime != nil {
+				values = append(values, source.CompletedTime)
+			}
 		default:
 			panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fp.selector))
 		}
@@ -4262,6 +4313,9 @@ func (fp *SimCardStatusTerms_FieldTerminalPath) GetSingle(source *SimCard_Status
 		return source.GetRequestId(), source != nil
 	case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
 		return source.GetSubscriptionId(), source != nil
+	case SimCardStatusTerms_FieldPathSelectorCompletedTime:
+		res := source.GetCompletedTime()
+		return res, res != nil
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fp.selector))
 	}
@@ -4286,6 +4340,8 @@ func (fp *SimCardStatusTerms_FieldTerminalPath) GetDefault() interface{} {
 		return ""
 	case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
 		return ""
+	case SimCardStatusTerms_FieldPathSelectorCompletedTime:
+		return (*timestamppb.Timestamp)(nil)
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fp.selector))
 	}
@@ -4306,6 +4362,8 @@ func (fp *SimCardStatusTerms_FieldTerminalPath) ClearValue(item *SimCard_Status_
 			item.RequestId = ""
 		case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
 			item.SubscriptionId = ""
+		case SimCardStatusTerms_FieldPathSelectorCompletedTime:
+			item.CompletedTime = nil
 		default:
 			panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fp.selector))
 		}
@@ -4323,7 +4381,8 @@ func (fp *SimCardStatusTerms_FieldTerminalPath) IsLeaf() bool {
 		fp.selector == SimCardStatusTerms_FieldPathSelectorAttempts ||
 		fp.selector == SimCardStatusTerms_FieldPathSelectorNextAttemptTime ||
 		fp.selector == SimCardStatusTerms_FieldPathSelectorRequestId ||
-		fp.selector == SimCardStatusTerms_FieldPathSelectorSubscriptionId
+		fp.selector == SimCardStatusTerms_FieldPathSelectorSubscriptionId ||
+		fp.selector == SimCardStatusTerms_FieldPathSelectorCompletedTime
 }
 
 func (fp *SimCardStatusTerms_FieldTerminalPath) SplitIntoTerminalIPaths() []gotenobject.FieldPath {
@@ -4344,6 +4403,8 @@ func (fp *SimCardStatusTerms_FieldTerminalPath) WithIValue(value interface{}) Si
 		return &SimCardStatusTerms_FieldTerminalPathValue{SimCardStatusTerms_FieldTerminalPath: *fp, value: value.(string)}
 	case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
 		return &SimCardStatusTerms_FieldTerminalPathValue{SimCardStatusTerms_FieldTerminalPath: *fp, value: value.(string)}
+	case SimCardStatusTerms_FieldPathSelectorCompletedTime:
+		return &SimCardStatusTerms_FieldTerminalPathValue{SimCardStatusTerms_FieldTerminalPath: *fp, value: value.(*timestamppb.Timestamp)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fp.selector))
 	}
@@ -4368,6 +4429,8 @@ func (fp *SimCardStatusTerms_FieldTerminalPath) WithIArrayOfValues(values interf
 		return &SimCardStatusTerms_FieldTerminalPathArrayOfValues{SimCardStatusTerms_FieldTerminalPath: *fp, values: values.([]string)}
 	case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
 		return &SimCardStatusTerms_FieldTerminalPathArrayOfValues{SimCardStatusTerms_FieldTerminalPath: *fp, values: values.([]string)}
+	case SimCardStatusTerms_FieldPathSelectorCompletedTime:
+		return &SimCardStatusTerms_FieldTerminalPathArrayOfValues{SimCardStatusTerms_FieldTerminalPath: *fp, values: values.([]*timestamppb.Timestamp)}
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fp.selector))
 	}
@@ -4452,6 +4515,10 @@ func (fpv *SimCardStatusTerms_FieldTerminalPathValue) AsSubscriptionIdValue() (s
 	res, ok := fpv.value.(string)
 	return res, ok
 }
+func (fpv *SimCardStatusTerms_FieldTerminalPathValue) AsCompletedTimeValue() (*timestamppb.Timestamp, bool) {
+	res, ok := fpv.value.(*timestamppb.Timestamp)
+	return res, ok
+}
 
 // SetTo stores value for selected field for object Terms
 func (fpv *SimCardStatusTerms_FieldTerminalPathValue) SetTo(target **SimCard_Status_Terms) {
@@ -4471,6 +4538,8 @@ func (fpv *SimCardStatusTerms_FieldTerminalPathValue) SetTo(target **SimCard_Sta
 		(*target).RequestId = fpv.value.(string)
 	case SimCardStatusTerms_FieldPathSelectorSubscriptionId:
 		(*target).SubscriptionId = fpv.value.(string)
+	case SimCardStatusTerms_FieldPathSelectorCompletedTime:
+		(*target).CompletedTime = fpv.value.(*timestamppb.Timestamp)
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_Status_Terms: %d", fpv.selector))
 	}
@@ -4549,6 +4618,25 @@ func (fpv *SimCardStatusTerms_FieldTerminalPathValue) CompareWith(source *SimCar
 		if (leftValue) == (rightValue) {
 			return 0, true
 		} else if (leftValue) < (rightValue) {
+			return -1, true
+		} else {
+			return 1, true
+		}
+	case SimCardStatusTerms_FieldPathSelectorCompletedTime:
+		leftValue := fpv.value.(*timestamppb.Timestamp)
+		rightValue := source.GetCompletedTime()
+		if leftValue == nil {
+			if rightValue != nil {
+				return -1, true
+			}
+			return 0, true
+		}
+		if rightValue == nil {
+			return 1, true
+		}
+		if leftValue.AsTime().Equal(rightValue.AsTime()) {
+			return 0, true
+		} else if leftValue.AsTime().Before(rightValue.AsTime()) {
 			return -1, true
 		} else {
 			return 1, true
@@ -4685,6 +4773,10 @@ func (fpaov *SimCardStatusTerms_FieldTerminalPathArrayOfValues) GetRawValues() (
 		for _, v := range fpaov.values.([]string) {
 			values = append(values, v)
 		}
+	case SimCardStatusTerms_FieldPathSelectorCompletedTime:
+		for _, v := range fpaov.values.([]*timestamppb.Timestamp) {
+			values = append(values, v)
+		}
 	}
 	return
 }
@@ -4710,6 +4802,10 @@ func (fpaov *SimCardStatusTerms_FieldTerminalPathArrayOfValues) AsRequestIdArray
 }
 func (fpaov *SimCardStatusTerms_FieldTerminalPathArrayOfValues) AsSubscriptionIdArrayOfValues() ([]string, bool) {
 	res, ok := fpaov.values.([]string)
+	return res, ok
+}
+func (fpaov *SimCardStatusTerms_FieldTerminalPathArrayOfValues) AsCompletedTimeArrayOfValues() ([]*timestamppb.Timestamp, bool) {
+	res, ok := fpaov.values.([]*timestamppb.Timestamp)
 	return res, ok
 }
 

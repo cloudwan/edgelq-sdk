@@ -4,6 +4,7 @@ package ntt.cellular_api.v1;
 
 import "edgelq-sdk/cellular-api/carrier/carrier.proto";
 import "edgelq-sdk/cellular-api/proto/v1/bundle.proto";
+import "edgelq-sdk/cellular-api/proto/v1/common.proto";
 import "edgelq-sdk/cellular-api/proto/v1/sim_card.proto";
 import "edgelq-sdk/cellular-api/proto/v1/sim_card_change.proto";
 import "google/protobuf/timestamp.proto";
@@ -158,10 +159,11 @@ message GetDataUsageResponse {
 // The Bundle is recorded as SUBMITTING before the order is placed.
 // When the carrier confirms the order it becomes ACTIVE, or SCHEDULED for a
 // future activation_time, and a later sync corrects it to the exact carrier
-// status. When the carrier refuses the order or it is not sent, it becomes
-// FAILED with status.error and the call fails. When the carrier's answer is
-// lost, the call fails with UNAVAILABLE and the Bundle stays SUBMITTING
-// until a later sync settles it: do not subscribe again with another id.
+// status. When the carrier returns an error or the order is not sent, it
+// becomes FAILED with status.error and the call fails. When the carrier's
+// answer is lost, the call fails with UNAVAILABLE and the Bundle stays
+// SUBMITTING until a later sync settles it: do not subscribe again with another
+// id.
 //
 // The carrier has no idempotency key, so bundle_id is the key: a
 // repeated request with the same bundle_id and product_id returns the
@@ -186,6 +188,9 @@ message SubscribeRequest {
   // Day of the month, 1 to 28, on which a RECURRING product renews. 0 leaves
   // it to the carrier. Refused for other kinds.
   int32 renewal_day = 6;
+
+  // How the bundle came to be ordered. The Bundle keeps it.
+  BundleOrigin origin = 7;
 }
 
 // One metered resource on a bundle, and what is left of it.

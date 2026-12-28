@@ -2775,6 +2775,10 @@ func (b *filterCndBuilderBundleRequest) RequestTime() *filterCndBuilderBundleReq
 	return &filterCndBuilderBundleRequestRequestTime{builder: b.builder}
 }
 
+func (b *filterCndBuilderBundleRequest) Origin() *filterCndBuilderBundleRequestOrigin {
+	return &filterCndBuilderBundleRequestOrigin{builder: b.builder}
+}
+
 type filterCndBuilderBundleRequestId struct {
 	builder *FilterBuilder
 }
@@ -3008,6 +3012,65 @@ func (b *filterCndBuilderBundleRequestRequestTime) compare(op gotenfilter.Compar
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:               op,
 		SimCard_FieldPathValue: NewSimCardFieldPathBuilder().BundleRequest().RequestTime().WithValue(value),
+	})
+}
+
+type filterCndBuilderBundleRequestOrigin struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderBundleRequestOrigin) Eq(value common.BundleOrigin) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderBundleRequestOrigin) Neq(value common.BundleOrigin) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderBundleRequestOrigin) Gt(value common.BundleOrigin) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderBundleRequestOrigin) Gte(value common.BundleOrigin) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderBundleRequestOrigin) Lt(value common.BundleOrigin) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderBundleRequestOrigin) Lte(value common.BundleOrigin) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderBundleRequestOrigin) In(values []common.BundleOrigin) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().BundleRequest().Origin().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderBundleRequestOrigin) NotIn(values []common.BundleOrigin) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().BundleRequest().Origin().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderBundleRequestOrigin) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewSimCardFieldPathBuilder().BundleRequest().Origin().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderBundleRequestOrigin) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewSimCardFieldPathBuilder().BundleRequest().Origin().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderBundleRequestOrigin) compare(op gotenfilter.CompareOperator, value common.BundleOrigin) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:               op,
+		SimCard_FieldPathValue: NewSimCardFieldPathBuilder().BundleRequest().Origin().WithValue(value),
 	})
 }
 
@@ -4648,6 +4711,10 @@ func (b *filterCndBuilderStatusTerms) SubscriptionId() *filterCndBuilderStatusTe
 	return &filterCndBuilderStatusTermsSubscriptionId{builder: b.builder}
 }
 
+func (b *filterCndBuilderStatusTerms) CompletedTime() *filterCndBuilderStatusTermsCompletedTime {
+	return &filterCndBuilderStatusTermsCompletedTime{builder: b.builder}
+}
+
 type filterCndBuilderStatusTermsState struct {
 	builder *FilterBuilder
 }
@@ -4999,6 +5066,65 @@ func (b *filterCndBuilderStatusTermsSubscriptionId) compare(op gotenfilter.Compa
 	return b.builder.addCond(&FilterConditionCompare{
 		Operator:               op,
 		SimCard_FieldPathValue: NewSimCardFieldPathBuilder().Status().Terms().SubscriptionId().WithValue(value),
+	})
+}
+
+type filterCndBuilderStatusTermsCompletedTime struct {
+	builder *FilterBuilder
+}
+
+func (b *filterCndBuilderStatusTermsCompletedTime) Eq(value *timestamppb.Timestamp) *FilterBuilder {
+	return b.compare(gotenfilter.Eq, value)
+}
+
+func (b *filterCndBuilderStatusTermsCompletedTime) Neq(value *timestamppb.Timestamp) *FilterBuilder {
+	return b.compare(gotenfilter.Neq, value)
+}
+
+func (b *filterCndBuilderStatusTermsCompletedTime) Gt(value *timestamppb.Timestamp) *FilterBuilder {
+	return b.compare(gotenfilter.Gt, value)
+}
+
+func (b *filterCndBuilderStatusTermsCompletedTime) Gte(value *timestamppb.Timestamp) *FilterBuilder {
+	return b.compare(gotenfilter.Gte, value)
+}
+
+func (b *filterCndBuilderStatusTermsCompletedTime) Lt(value *timestamppb.Timestamp) *FilterBuilder {
+	return b.compare(gotenfilter.Lt, value)
+}
+
+func (b *filterCndBuilderStatusTermsCompletedTime) Lte(value *timestamppb.Timestamp) *FilterBuilder {
+	return b.compare(gotenfilter.Lte, value)
+}
+
+func (b *filterCndBuilderStatusTermsCompletedTime) In(values []*timestamppb.Timestamp) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Terms().CompletedTime().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusTermsCompletedTime) NotIn(values []*timestamppb.Timestamp) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionNotIn{
+		SimCard_FieldPathArrayOfValues: NewSimCardFieldPathBuilder().Status().Terms().CompletedTime().WithArrayOfValues(values),
+	})
+}
+
+func (b *filterCndBuilderStatusTermsCompletedTime) IsNull() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNull{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Terms().CompletedTime().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusTermsCompletedTime) IsNan() *FilterBuilder {
+	return b.builder.addCond(&FilterConditionIsNaN{
+		FieldPath: NewSimCardFieldPathBuilder().Status().Terms().CompletedTime().FieldPath(),
+	})
+}
+
+func (b *filterCndBuilderStatusTermsCompletedTime) compare(op gotenfilter.CompareOperator, value *timestamppb.Timestamp) *FilterBuilder {
+	return b.builder.addCond(&FilterConditionCompare{
+		Operator:               op,
+		SimCard_FieldPathValue: NewSimCardFieldPathBuilder().Status().Terms().CompletedTime().WithValue(value),
 	})
 }
 

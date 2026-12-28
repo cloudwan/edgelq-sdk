@@ -242,6 +242,9 @@ func (o *SimCard_BundleRequest) MakeDiffFieldMask(other *SimCard_BundleRequest) 
 	if !proto.Equal(o.GetRequestTime(), other.GetRequestTime()) {
 		res.Paths = append(res.Paths, &SimCardBundleRequest_FieldTerminalPath{selector: SimCardBundleRequest_FieldPathSelectorRequestTime})
 	}
+	if o.GetOrigin() != other.GetOrigin() {
+		res.Paths = append(res.Paths, &SimCardBundleRequest_FieldTerminalPath{selector: SimCardBundleRequest_FieldPathSelectorOrigin})
+	}
 	return res
 }
 
@@ -258,6 +261,7 @@ func (o *SimCard_BundleRequest) Clone() *SimCard_BundleRequest {
 	result.ProductId = o.ProductId
 	result.OtherBundles = o.OtherBundles
 	result.RequestTime = proto.Clone(o.RequestTime).(*timestamppb.Timestamp)
+	result.Origin = o.Origin
 	return result
 }
 
@@ -275,6 +279,7 @@ func (o *SimCard_BundleRequest) Merge(source *SimCard_BundleRequest) {
 		}
 		proto.Merge(o.RequestTime, source.GetRequestTime())
 	}
+	o.Origin = source.GetOrigin()
 }
 
 func (o *SimCard_BundleRequest) MergeRaw(source gotenobject.GotenObjectExt) {
@@ -681,6 +686,9 @@ func (o *SimCard_Status_Terms) MakeDiffFieldMask(other *SimCard_Status_Terms) *S
 	if o.GetSubscriptionId() != other.GetSubscriptionId() {
 		res.Paths = append(res.Paths, &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorSubscriptionId})
 	}
+	if !proto.Equal(o.GetCompletedTime(), other.GetCompletedTime()) {
+		res.Paths = append(res.Paths, &SimCardStatusTerms_FieldTerminalPath{selector: SimCardStatusTerms_FieldPathSelectorCompletedTime})
+	}
 	return res
 }
 
@@ -699,6 +707,7 @@ func (o *SimCard_Status_Terms) Clone() *SimCard_Status_Terms {
 	result.NextAttemptTime = proto.Clone(o.NextAttemptTime).(*timestamppb.Timestamp)
 	result.RequestId = o.RequestId
 	result.SubscriptionId = o.SubscriptionId
+	result.CompletedTime = proto.Clone(o.CompletedTime).(*timestamppb.Timestamp)
 	return result
 }
 
@@ -718,6 +727,12 @@ func (o *SimCard_Status_Terms) Merge(source *SimCard_Status_Terms) {
 	}
 	o.RequestId = source.GetRequestId()
 	o.SubscriptionId = source.GetSubscriptionId()
+	if source.GetCompletedTime() != nil {
+		if o.CompletedTime == nil {
+			o.CompletedTime = new(timestamppb.Timestamp)
+		}
+		proto.Merge(o.CompletedTime, source.GetCompletedTime())
+	}
 }
 
 func (o *SimCard_Status_Terms) MergeRaw(source gotenobject.GotenObjectExt) {
