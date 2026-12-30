@@ -65,8 +65,8 @@ message Bundle {
   // stated none.
   DataAllowance data_allowance = 6;
 
-  // How the bundle came to be ordered, as Subscribe was told. MANUAL for an
-  // imported bundle.
+  // How the bundle came to be ordered, as set on Subscribe.
+  // BUNDLE_ORIGIN_UNSPECIFIED for an imported bundle.
   BundleOrigin origin = 7;
 
   // Recurrence is the current cycle of a renewing bundle as the carrier

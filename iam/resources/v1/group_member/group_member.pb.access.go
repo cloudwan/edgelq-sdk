@@ -43,6 +43,7 @@ type GroupMemberAccess interface {
 	GetGroupMember(context.Context, *GetQuery, ...gotenresource.GetOption) (*GroupMember, error)
 	BatchGetGroupMembers(context.Context, []*Reference, ...gotenresource.BatchGetOption) error
 	QueryGroupMembers(context.Context, *ListQuery, ...gotenresource.QueryOption) (*QueryResultSnapshot, error)
+	SearchGroupMembers(context.Context, *SearchQuery, ...gotenresource.QueryOption) (*QueryResultSnapshot, error)
 	WatchGroupMember(context.Context, *GetQuery, func(*GroupMemberChange) error) error
 	WatchGroupMembers(context.Context, *WatchQuery, func(*QueryResultChange) error) error
 	SaveGroupMember(context.Context, *GroupMember, ...gotenresource.SaveOption) error
@@ -76,7 +77,12 @@ func (a *anyCastAccess) Query(ctx context.Context, q gotenresource.ListQuery, op
 }
 
 func (a *anyCastAccess) Search(ctx context.Context, q gotenresource.SearchQuery, opts ...gotenresource.QueryOption) (gotenresource.QueryResultSnapshot, error) {
-	return nil, status.Errorf(codes.Internal, "Search is not available for GroupMember")
+	if asGroupMemberQuery, ok := q.(*SearchQuery); ok {
+		return a.SearchGroupMembers(ctx, asGroupMemberQuery, opts...)
+	}
+	return nil, status.Errorf(codes.Internal,
+		"Unrecognized descriptor, expected GroupMember, got: %s",
+		q.GetResourceDescriptor().GetResourceTypeName().FullyQualifiedTypeName())
 }
 
 func (a *anyCastAccess) Watch(ctx context.Context, q gotenresource.GetQuery, cb func(ch gotenresource.ResourceChange) error) error {

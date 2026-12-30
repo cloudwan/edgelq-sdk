@@ -41,6 +41,7 @@ var (
 	createGroupMemberDescriptor           *CreateGroupMemberDescriptor
 	updateGroupMemberDescriptor           *UpdateGroupMemberDescriptor
 	deleteGroupMemberDescriptor           *DeleteGroupMemberDescriptor
+	searchGroupMembersDescriptor          *SearchGroupMembersDescriptor
 	listGroupMembersWithMembersDescriptor *ListGroupMembersWithMembersDescriptor
 )
 
@@ -1856,6 +1857,235 @@ func GetDeleteGroupMemberDescriptor() *DeleteGroupMemberDescriptor {
 	return deleteGroupMemberDescriptor
 }
 
+type SearchGroupMembersDescriptor struct{}
+
+type SearchGroupMembersDescriptorClientMsgHandle struct{}
+
+type SearchGroupMembersDescriptorServerMsgHandle struct{}
+
+func (d *SearchGroupMembersDescriptor) NewEmptyClientMsg() proto.Message {
+	return &SearchGroupMembersRequest{}
+}
+
+func (d *SearchGroupMembersDescriptor) NewEmptyServerMsg() proto.Message {
+	return &SearchGroupMembersResponse{}
+}
+
+func (d *SearchGroupMembersDescriptor) IsUnary() bool {
+	return true
+}
+
+func (d *SearchGroupMembersDescriptor) IsClientStream() bool {
+	return false
+}
+
+func (d *SearchGroupMembersDescriptor) IsServerStream() bool {
+	return false
+}
+
+func (d *SearchGroupMembersDescriptor) IsCollection() bool {
+	return true
+}
+
+func (d *SearchGroupMembersDescriptor) IsPlural() bool {
+	return true
+}
+
+func (d *SearchGroupMembersDescriptor) HasResource() bool {
+	return true
+}
+
+func (d *SearchGroupMembersDescriptor) RequestHasResourceBody() bool {
+	return false
+}
+
+func (d *SearchGroupMembersDescriptor) GetVerb() string {
+	return "search"
+}
+
+func (d *SearchGroupMembersDescriptor) GetMethodName() string {
+	return "SearchGroupMembers"
+}
+
+func (d *SearchGroupMembersDescriptor) GetFullMethodName() string {
+	return "/ntt.iam.v1.GroupMemberService/SearchGroupMembers"
+}
+
+func (d *SearchGroupMembersDescriptor) GetProtoPkgName() string {
+	return "ntt.iam.v1"
+}
+
+func (d *SearchGroupMembersDescriptor) GetApiName() string {
+	return "GroupMemberService"
+}
+
+func (d *SearchGroupMembersDescriptor) GetServiceDomain() string {
+	return "iam.edgelq.com"
+}
+
+func (d *SearchGroupMembersDescriptor) GetServiceVersion() string {
+	return "v1"
+}
+
+func (d *SearchGroupMembersDescriptor) GetApiDescriptor() gotenclient.ApiDescriptor {
+	return groupMemberServiceDescriptor
+}
+
+func (d *SearchGroupMembersDescriptor) GetResourceDescriptor() gotenresource.Descriptor {
+	return group_member.GetDescriptor()
+}
+
+func (d *SearchGroupMembersDescriptor) GetClientMsgReflectHandle() gotenclient.MethodMsgHandle {
+	return &SearchGroupMembersDescriptorClientMsgHandle{}
+}
+
+func (d *SearchGroupMembersDescriptor) GetServerMsgReflectHandle() gotenclient.MethodMsgHandle {
+	return &SearchGroupMembersDescriptorServerMsgHandle{}
+}
+
+func (h *SearchGroupMembersDescriptorClientMsgHandle) ExtractResourceName(msg proto.Message) gotenresource.Name {
+	typedMsg := msg.(*SearchGroupMembersRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceName(*SearchGroupMembersRequest) *group_member.Name
+	})
+	if ok {
+		return override.OverrideExtractResourceName(typedMsg)
+	}
+	return nil
+}
+
+func (h *SearchGroupMembersDescriptorClientMsgHandle) ExtractResourceNames(msg proto.Message) gotenresource.NameList {
+	typedMsg := msg.(*SearchGroupMembersRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceNames(*SearchGroupMembersRequest) []*group_member.Name
+	})
+	if ok {
+		return group_member.GroupMemberNameList(override.OverrideExtractResourceNames(typedMsg))
+	}
+	return nil
+}
+
+func (h *SearchGroupMembersDescriptorClientMsgHandle) ExtractCollectionName(msg proto.Message) gotenresource.Name {
+	typedMsg := msg.(*SearchGroupMembersRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractCollectionName(*SearchGroupMembersRequest) *group_member.ParentName
+	})
+	if ok {
+		return override.OverrideExtractCollectionName(typedMsg)
+	}
+	{
+		if parentName := typedMsg.GetParent(); parentName != nil {
+			return parentName
+		}
+	}
+	return (*group_member.ParentName)(nil)
+}
+
+func (h *SearchGroupMembersDescriptorClientMsgHandle) ExtractResourceBody(msg proto.Message) gotenresource.Resource {
+	typedMsg := msg.(*SearchGroupMembersRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBody(*SearchGroupMembersRequest) *group_member.GroupMember
+	})
+	if ok {
+		return override.OverrideExtractResourceBody(typedMsg)
+	}
+	return nil
+}
+
+func (h *SearchGroupMembersDescriptorClientMsgHandle) ExtractResourceBodies(msg proto.Message) gotenresource.ResourceList {
+	typedMsg := msg.(*SearchGroupMembersRequest)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBodies(*SearchGroupMembersRequest) []*group_member.GroupMember
+	})
+	if ok {
+		return group_member.GroupMemberList(override.OverrideExtractResourceBodies(typedMsg))
+	}
+	return nil
+}
+
+func (h *SearchGroupMembersDescriptorServerMsgHandle) ExtractResourceName(msg proto.Message) gotenresource.Name {
+	typedMsg := msg.(*SearchGroupMembersResponse)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceName(*SearchGroupMembersResponse) *group_member.Name
+	})
+	if ok {
+		return override.OverrideExtractResourceName(typedMsg)
+	}
+	return nil
+}
+
+func (h *SearchGroupMembersDescriptorServerMsgHandle) ExtractResourceNames(msg proto.Message) gotenresource.NameList {
+	typedMsg := msg.(*SearchGroupMembersResponse)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceNames(*SearchGroupMembersResponse) []*group_member.Name
+	})
+	if ok {
+		return group_member.GroupMemberNameList(override.OverrideExtractResourceNames(typedMsg))
+	}
+	{
+		if resources := typedMsg.GetGroupMembers(); len(resources) > 0 {
+			list := make(group_member.GroupMemberNameList, 0, len(resources))
+			for _, res := range resources {
+				list = append(list, res.GetName())
+			}
+			return list
+		}
+	}
+	return (group_member.GroupMemberNameList)(nil)
+}
+
+func (h *SearchGroupMembersDescriptorServerMsgHandle) ExtractCollectionName(msg proto.Message) gotenresource.Name {
+	typedMsg := msg.(*SearchGroupMembersResponse)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractCollectionName(*SearchGroupMembersResponse) *group_member.ParentName
+	})
+	if ok {
+		return override.OverrideExtractCollectionName(typedMsg)
+	}
+	return nil
+}
+
+func (h *SearchGroupMembersDescriptorServerMsgHandle) ExtractResourceBody(msg proto.Message) gotenresource.Resource {
+	typedMsg := msg.(*SearchGroupMembersResponse)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBody(*SearchGroupMembersResponse) *group_member.GroupMember
+	})
+	if ok {
+		return override.OverrideExtractResourceBody(typedMsg)
+	}
+	return nil
+}
+
+func (h *SearchGroupMembersDescriptorServerMsgHandle) ExtractResourceBodies(msg proto.Message) gotenresource.ResourceList {
+	typedMsg := msg.(*SearchGroupMembersResponse)
+	var asInterface interface{} = h
+	override, ok := asInterface.(interface {
+		OverrideExtractResourceBodies(*SearchGroupMembersResponse) []*group_member.GroupMember
+	})
+	if ok {
+		return group_member.GroupMemberList(override.OverrideExtractResourceBodies(typedMsg))
+	}
+	{
+		if resources := typedMsg.GetGroupMembers(); len(resources) > 0 {
+			return group_member.GroupMemberList(resources)
+		}
+	}
+	return (group_member.GroupMemberList)(nil)
+}
+
+func GetSearchGroupMembersDescriptor() *SearchGroupMembersDescriptor {
+	return searchGroupMembersDescriptor
+}
+
 type ListGroupMembersWithMembersDescriptor struct{}
 
 type ListGroupMembersWithMembersDescriptorClientMsgHandle struct{}
@@ -2083,6 +2313,7 @@ func (d *GroupMemberServiceDescriptor) AllMethodDescriptors() []gotenclient.Meth
 		createGroupMemberDescriptor,
 		updateGroupMemberDescriptor,
 		deleteGroupMemberDescriptor,
+		searchGroupMembersDescriptor,
 		listGroupMembersWithMembersDescriptor,
 	}
 }
@@ -2121,6 +2352,7 @@ func initDescriptors() {
 	createGroupMemberDescriptor = &CreateGroupMemberDescriptor{}
 	updateGroupMemberDescriptor = &UpdateGroupMemberDescriptor{}
 	deleteGroupMemberDescriptor = &DeleteGroupMemberDescriptor{}
+	searchGroupMembersDescriptor = &SearchGroupMembersDescriptor{}
 	listGroupMembersWithMembersDescriptor = &ListGroupMembersWithMembersDescriptor{}
 	gotenclient.GetRegistry().RegisterApiDescriptor(groupMemberServiceDescriptor)
 	gotenclient.GetRegistry().RegisterMethodDescriptor(getGroupMemberDescriptor)
@@ -2131,6 +2363,7 @@ func initDescriptors() {
 	gotenclient.GetRegistry().RegisterMethodDescriptor(createGroupMemberDescriptor)
 	gotenclient.GetRegistry().RegisterMethodDescriptor(updateGroupMemberDescriptor)
 	gotenclient.GetRegistry().RegisterMethodDescriptor(deleteGroupMemberDescriptor)
+	gotenclient.GetRegistry().RegisterMethodDescriptor(searchGroupMembersDescriptor)
 	gotenclient.GetRegistry().RegisterMethodDescriptor(listGroupMembersWithMembersDescriptor)
 }
 

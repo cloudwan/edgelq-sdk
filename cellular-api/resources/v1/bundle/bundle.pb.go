@@ -232,8 +232,8 @@ type Bundle struct {
 	// without it. Unset when the product has no data allowance or the carrier
 	// stated none.
 	DataAllowance *common.DataAllowance `protobuf:"bytes,6,opt,name=data_allowance,json=dataAllowance,proto3" json:"data_allowance,omitempty"`
-	// How the bundle came to be ordered, as Subscribe was told. MANUAL for an
-	// imported bundle.
+	// How the bundle came to be ordered, as set on Subscribe.
+	// BUNDLE_ORIGIN_UNSPECIFIED for an imported bundle.
 	Origin common.BundleOrigin `protobuf:"varint,7,opt,name=origin,proto3,enum=ntt.cellular_api.v1.BundleOrigin" json:"origin,omitempty"`
 }
 
@@ -333,7 +333,7 @@ func (m *Bundle) GetOrigin() common.BundleOrigin {
 	if m != nil {
 		return m.Origin
 	}
-	return common.BundleOrigin_MANUAL
+	return common.BundleOrigin_BUNDLE_ORIGIN_UNSPECIFIED
 }
 
 func (m *Bundle) SetName(fv *Name) {

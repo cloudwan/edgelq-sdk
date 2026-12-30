@@ -1222,7 +1222,7 @@ func (fp *SimCardBundleRequest_FieldTerminalPath) GetDefault() interface{} {
 	case SimCardBundleRequest_FieldPathSelectorRequestTime:
 		return (*timestamppb.Timestamp)(nil)
 	case SimCardBundleRequest_FieldPathSelectorOrigin:
-		return common.BundleOrigin_MANUAL
+		return common.BundleOrigin_BUNDLE_ORIGIN_UNSPECIFIED
 	default:
 		panic(fmt.Sprintf("Invalid selector for SimCard_BundleRequest: %d", fp.selector))
 	}
@@ -1240,7 +1240,7 @@ func (fp *SimCardBundleRequest_FieldTerminalPath) ClearValue(item *SimCard_Bundl
 		case SimCardBundleRequest_FieldPathSelectorRequestTime:
 			item.RequestTime = nil
 		case SimCardBundleRequest_FieldPathSelectorOrigin:
-			item.Origin = common.BundleOrigin_MANUAL
+			item.Origin = common.BundleOrigin_BUNDLE_ORIGIN_UNSPECIFIED
 		default:
 			panic(fmt.Sprintf("Invalid selector for SimCard_BundleRequest: %d", fp.selector))
 		}

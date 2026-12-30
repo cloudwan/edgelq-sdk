@@ -269,7 +269,7 @@ func (fp *Bundle_FieldTerminalPath) GetDefault() interface{} {
 	case Bundle_FieldPathSelectorDataAllowance:
 		return (*common.DataAllowance)(nil)
 	case Bundle_FieldPathSelectorOrigin:
-		return common.BundleOrigin_MANUAL
+		return common.BundleOrigin_BUNDLE_ORIGIN_UNSPECIFIED
 	default:
 		panic(fmt.Sprintf("Invalid selector for Bundle: %d", fp.selector))
 	}
@@ -291,7 +291,7 @@ func (fp *Bundle_FieldTerminalPath) ClearValue(item *Bundle) {
 		case Bundle_FieldPathSelectorDataAllowance:
 			item.DataAllowance = nil
 		case Bundle_FieldPathSelectorOrigin:
-			item.Origin = common.BundleOrigin_MANUAL
+			item.Origin = common.BundleOrigin_BUNDLE_ORIGIN_UNSPECIFIED
 		default:
 			panic(fmt.Sprintf("Invalid selector for Bundle: %d", fp.selector))
 		}

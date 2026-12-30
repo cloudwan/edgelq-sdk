@@ -552,7 +552,7 @@ func (m *SimCard_BundleRequest) GetOrigin() common.BundleOrigin {
 	if m != nil {
 		return m.Origin
 	}
-	return common.BundleOrigin_MANUAL
+	return common.BundleOrigin_BUNDLE_ORIGIN_UNSPECIFIED
 }
 
 func (m *SimCard_BundleRequest) SetId(fv string) {

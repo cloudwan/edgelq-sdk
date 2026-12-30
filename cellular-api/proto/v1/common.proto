@@ -22,9 +22,19 @@ message DataAllowance {
 
 // BundleOrigin is how a bundle came to be ordered.
 enum BundleOrigin {
-  // By a person, by staging, by an installation, or at the carrier's portal.
-  MANUAL = 0;
+  // The client did not set the origin, or the bundle was imported from the
+  // carrier.
+  BUNDLE_ORIGIN_UNSPECIFIED = 0;
+
+  // By a person.
+  MANUAL = 1;
 
   // By an automatic top-up, because the SIM's data was running out.
-  AUTOMATIC = 1;
+  AUTOMATIC = 2;
+
+  // By the staging of the router the SIM is in.
+  STAGING = 3;
+
+  // By the installation, at a site, of the router the SIM is in.
+  INSTALLATION = 4;
 }
