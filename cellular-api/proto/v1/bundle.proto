@@ -97,9 +97,7 @@ message Bundle {
 
     State state = 2;
 
-    // When the carrier recorded the bundle. Subscribe sets it to when the
-    // carrier accepted the order, and the next sync to the carrier's own time.
-    // Unset for an order that failed.
+    // When the carrier recorded the bundle.
     google.protobuf.Timestamp subscription_time = 3;
 
     // When it started or, while SCHEDULED, is to start.
