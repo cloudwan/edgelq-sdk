@@ -169,6 +169,13 @@ message GetDataUsageResponse {
 // repeated request with the same bundle_id and product_id returns the
 // existing Bundle, in whatever state, without a new order. The same
 // bundle_id with another product_id fails with ALREADY_EXISTS.
+//
+// The number of ONE_OFF bundles that a SIM card can get in 24 hours is limited.
+// One more fails with FAILED_PRECONDITION and the ErrorInfo reason
+// ONE_OFF_LIMIT_REACHED, and creates no Bundle, unless force is set.
+//
+// Once the Bundle is recorded as SUBMITTING, the order is finished and its
+// outcome recorded also when the client leaves.
 message SubscribeRequest {
   // Name of ntt.cellular_api.v1.SimCard
   string name = 1;
@@ -191,6 +198,10 @@ message SubscribeRequest {
 
   // How the bundle came to be ordered. The Bundle keeps it.
   BundleOrigin origin = 7;
+
+  // Orders a ONE_OFF product also when the SIM card is at the limit of them.
+  // No effect on other kinds.
+  bool force = 8;
 }
 
 // One metered resource on a bundle, and what is left of it.
